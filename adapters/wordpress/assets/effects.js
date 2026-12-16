@@ -267,5 +267,14 @@
         };
     }
 
-    w.TemporaEffects = { mount: mount, stage: stage, types: Object.keys(kinds) };
+    /** Negro o blanco, lo que mejor se lea sobre un color. */
+    function ink(hex) {
+        var l = [1, 3, 5].reduce(function (sum, at, i) {
+            var c = parseInt(hex.substr(at, 2), 16) / 255;
+            return sum + [0.2126, 0.7152, 0.0722][i] * (c <= 0.04045 ? c / 12.92 : Math.pow((c + 0.055) / 1.055, 2.4));
+        }, 0);
+        return l > 0.179 ? '#000000' : '#ffffff';
+    }
+
+    w.TemporaEffects = { ink: ink, mount: mount, stage: stage, types: Object.keys(kinds) };
 })(window);

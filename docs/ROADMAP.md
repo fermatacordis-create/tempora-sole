@@ -12,7 +12,9 @@ Tempora es un producto independiente. No forma parte de otro plugin ni lo necesi
 
 - **Catálogo, efectos y pantalla nueva:** cerrado el 16 de diciembre de 2026 (0.3.0). Detalle en `docs/MILESTONES/CATALOGO.md`.
 
-`vendor/bin/phpunit`: 94 tests, 398 assertions, OK (PHP 8.5.4).
+- **Asistente, plantillas y calendarios que faltaban:** cerrado el 16 de diciembre de 2026 (0.4.0). Detalle en `docs/MILESTONES/ASISTENTE.md`.
+
+`vendor/bin/phpunit`: 104 tests, 5407 assertions, OK (PHP 8.5.4).
 
 ## Siguiente: conector de Moodle (no implementado)
 
@@ -29,7 +31,7 @@ Es la prueba de que el núcleo sirve fuera de WordPress.
 
 - **Otros CMS** (PrestaShop, Drupal, Joomla). Antes de cada conector hay que comprobar su versión de PHP: el núcleo pide 8.2.
 - **Tempora Context.** No crea una v2 ni toca Resolver, Scheduler ni Action Bus. Solo rellenará `context`; las ampliaciones futuras solo podrán añadir claves opcionales, y ninguna clave existente cambiará de significado.
-- **Calendarios que faltan:** hinduismo, budismo, sijismo, China y Japón como países, maya, navajo y Feria de Abril.
+- **Calendarios:** Losar y fiestas propias de Tailandia, Birmania y Sri Lanka; más países y regiones.
 - **Tienda:** cupones, descuentos y páginas temporales.
 - **Avisos fuera de la web:** correo, push, webhook y cola.
 - **Para desarrolladores:** REST, GraphQL, SDK de PHP y JavaScript, móvil y SOLΞ.
@@ -43,5 +45,8 @@ Es la prueba de que el núcleo sirve fuera de WordPress.
 - **Idiomas:** cada texto es uno solo para todo el sitio.
 - **Fechas religiosas:** las islámicas pueden variar un día según el país.
 - **Festivos trasladados:** cuando una comunidad o un país mueve un festivo que cae en domingo, el calendario muestra la fecha original.
+- **Hinduismo, budismo y sijismo:** fechas de Nueva Delhi; otras tradiciones pueden variar un día. De 2032 en adelante, sin contrastar.
+- **Feria de Abril:** solo los años ya anunciados.
+- **«Volvemos el…» con «Repetir cada año»:** el día se escribe al añadirlo; si cambian las fechas, hay que cambiar el texto.
 - **Alemania y México 2027:** contrastados solo con una fuente no oficial.
 - **Matariki 2029–2035:** sin contrastar con la ley.

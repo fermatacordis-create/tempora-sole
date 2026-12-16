@@ -55,13 +55,7 @@
     });
 
     /* Vista previa del aviso */
-    function ink(hex) {
-        var l = [1, 3, 5].reduce(function (sum, at, i) {
-            var c = parseInt(hex.substr(at, 2), 16) / 255;
-            return sum + [0.2126, 0.7152, 0.0722][i] * (c <= 0.04045 ? c / 12.92 : Math.pow((c + 0.055) / 1.055, 2.4));
-        }, 0);
-        return l > 0.179 ? '#000000' : '#ffffff';
-    }
+    var ink = window.TemporaEffects.ink;
     function node(tag, cls, text) { var n = d.createElement(tag); n.className = cls || ''; if (text) { n.textContent = text; } return n; }
 
     all('.tp-body').forEach(function (body) {
@@ -93,5 +87,5 @@
 
     var last = null;
     try { last = d.getElementById(sessionStorage.getItem('tempora-tab')); } catch (e) { /* sin almacenamiento */ }
-    open(root.querySelector('.tp-error') || !last ? tabs[0] : last);
+    open(root.querySelector('.tp-error') || !last || /[?&]added=/.test(location.search) ? tabs[0] : last);
 })(document);

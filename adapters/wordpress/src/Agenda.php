@@ -36,6 +36,8 @@ final class Agenda
         return [
             'id' => preg_match('/^[a-f0-9]{8}$/D', $text('id')) === 1 ? $text('id') : bin2hex(random_bytes(4)),
             'on' => !empty($row['on']),
+            // Plantilla y pieza del asistente de la que salió.
+            'tpl' => preg_match('/^[a-z0-9-]+:[a-z0-9-]+$/D', $text('tpl')) === 1 ? $text('tpl') : '',
             'what' => in_array($what, [...ActionConsumer::CONTENT, ...ActionConsumer::EFFECTS], true) ? $what : 'banner',
             'when' => $text('when'),
             'from' => $text('from'),

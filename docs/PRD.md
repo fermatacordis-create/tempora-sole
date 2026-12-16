@@ -73,6 +73,7 @@ Calendarios vacíos producen cero ocurrencias.
 - **Avisos por fecha:** `content.banner` y agenda sin JSON en WordPress. El texto vive en el adaptador.
 
 - **0.3.0:** 20 calendarios, fechas móviles, diez efectos, aviso, cuenta atrás, ventana, fases y revisión anual. Detalle en `docs/MILESTONES/CATALOGO.md`.
+- **0.4.0:** asistente con plantillas y 27 calendarios. Detalle en `docs/MILESTONES/ASISTENTE.md`.
 
 ## No objetivos de este corte
 

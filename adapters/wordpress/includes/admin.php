@@ -6,18 +6,41 @@ if (!defined('ABSPATH')) {
     exit;
 }
 
+require_once __DIR__ . '/wizard.php';
+
 add_action('admin_menu', static function (): void {
     add_menu_page('Tempora', 'Tempora', 'manage_options', 'tempora', 'tempora_render_admin_page', 'dashicons-clock', 58);
+    add_submenu_page('tempora', 'Tempora', __('Agenda', 'tempora'), 'manage_options', 'tempora', 'tempora_render_admin_page');
+    add_submenu_page('tempora', __('Asistente de Tempora', 'tempora'), __('Asistente', 'tempora'), 'manage_options', 'tempora-asistente', 'tempora_render_wizard');
 });
 
 add_action('admin_enqueue_scripts', static function (string $hook): void {
-    if ($hook !== 'toplevel_page_tempora') {
+    $wizard = str_ends_with($hook, '_page_tempora-asistente');
+    if ($hook !== 'toplevel_page_tempora' && !$wizard) {
         return;
     }
     wp_enqueue_style('tempora-front', tempora_asset('front.css'), [], TEMPORA_VERSION);
     wp_enqueue_style('tempora-admin', tempora_asset('admin.css'), ['tempora-front'], TEMPORA_VERSION);
     wp_enqueue_script('tempora-effects', tempora_asset('effects.js'), [], TEMPORA_VERSION, true);
-    wp_enqueue_script('tempora-admin', tempora_asset('admin.js'), ['tempora-effects'], TEMPORA_VERSION, true);
+    if (!$wizard) {
+        wp_enqueue_script('tempora-admin', tempora_asset('admin.js'), ['tempora-effects'], TEMPORA_VERSION, true);
+
+        return;
+    }
+    wp_enqueue_script('tempora-wizard', tempora_asset('wizard.js'), ['tempora-effects'], TEMPORA_VERSION, true);
+    wp_add_inline_script('tempora-wizard', 'window.TemporaWizard=' . wp_json_encode([
+        'none' => __('Elige al menos una', 'tempora'),
+        'one' => __('1 elegida', 'tempora'),
+        /* translators: %d: number of templates */
+        'many' => __('%d elegidas', 'tempora'),
+        'order' => __('La fecha «hasta» es anterior a «desde».', 'tempora'),
+        'yearly' => __('cada año', 'tempora'),
+        'more' => __('Ver más', 'tempora'),
+        'empty' => __('No has dejado nada marcado. Vuelve atrás y marca algo.', 'tempora'),
+        /* translators: %s: calendar names */
+        'packs' => __('Se marcarán estos calendarios, que son los que dan las fechas: %s.', 'tempora'),
+        'units' => [__('días', 'tempora'), __('horas', 'tempora'), __('min', 'tempora'), __('seg', 'tempora')],
+    ]) . ';', 'before');
 });
 
 /** Aviso anual: los calendarios cambian cada año y llegan con las versiones nuevas. */
@@ -163,7 +186,7 @@ function tempora_render_fields(int $i, array $row, array $errors, array $events,
         echo '<label class="tp-check"><input type="checkbox" name="' . $name($key) . '" value="1"' . checked($on, true, false) . ' /> ' . esc_html($text) . '</label>';
     };
 
-    echo '<input type="hidden" name="' . $name('id') . '" value="' . esc_attr($row['id']) . '" />';
+    echo '<input type="hidden" name="' . $name('id') . '" value="' . esc_attr($row['id']) . '" /><input type="hidden" name="' . $name('tpl') . '" value="' . esc_attr($row['tpl']) . '" />';
     foreach ($errors as $code) {
         echo '<p class="tp-error">' . esc_html(tempora_error_text(['code' => $code, 'item' => ''])) . '</p>';
     }
@@ -293,8 +316,11 @@ function tempora_render_admin_page(): void
             'when' => $row['when'] === '' ? '' : ($names[$row['when']] ?? $row['when']),
             'color' => $effect ? '#f2a541' : $row['color'],
             'spans' => $rule === null || !$row['on'] ? [] : $runtime->between($rule, $timezone, $from, $to),
+            'order' => [(int) array_search($status['state'], ['error', 'live', 'next', 'off', 'done'], true), $next === null ? 0 : $next->start->getTimestamp()],
         ];
     }
+    // Primero lo que pide atención y lo activo; después, por fecha. La clave sigue siendo el número de línea.
+    uasort($items, static fn (array $a, array $b): int => $a['order'] <=> $b['order']);
 
     echo '<div class="wrap tp">';
     echo '<h1 class="screen-reader-text">Tempora</h1><hr class="wp-header-end" />';
@@ -306,6 +332,14 @@ function tempora_render_admin_page(): void
     }
     if (isset($_GET['saved']) && $draft === []) {
         echo '<div class="notice notice-success is-dismissible"><p>' . esc_html__('Guardado.', 'tempora') . '</p></div>';
+    }
+    if (isset($_GET['added'])) {
+        $added = max(1, (int) $_GET['added']);
+        /* translators: %d: number of agenda items */
+        echo '<div class="notice notice-success is-dismissible"><p>' . esc_html(sprintf(_n('Añadido %d elemento a tu agenda.', 'Añadidos %d elementos a tu agenda.', $added, 'tempora'), $added)) . '</p></div>';
+    }
+    if (isset($_GET['cut'])) {
+        echo '<div class="notice notice-error"><p>' . esc_html__('No se ha guardado nada: tu servidor no admite un formulario tan grande. Pide a tu alojamiento que suba «max_input_vars», o borra de la agenda lo que ya ha terminado.', 'tempora') . '</p></div>';
     }
     $unknown = \Tempora\Adapters\WordPress\SettingsValidator::unknownEvents((string) ($settings['bindings_json'] ?? ''), array_map('strval', array_keys($registry)));
     foreach ($unknown as $eventId) {
@@ -365,6 +399,7 @@ function tempora_render_admin_page(): void
 
     // Agenda.
     echo '<section class="tp-panel" id="tp-agenda" role="tabpanel" aria-labelledby="tp-tab-agenda">';
+    echo '<div class="tp-start"><p><strong>' . esc_html($items === [] ? __('Empieza con el asistente', 'tempora') : __('Añade fechas con el asistente', 'tempora')) . '</strong>' . esc_html__('Plantillas listas para Navidad, Black Friday, cambios de temporada, vacaciones y más.', 'tempora') . '</p><a href="' . esc_url(tempora_wizard_url()) . '">' . esc_html__('Abrir el asistente', 'tempora') . '</a></div>';
     foreach ($items as $i => $item) {
         $bad = isset($agendaErrors[$i]);
         $thumb = \Tempora\Adapters\WordPress\Agenda::isEffect($item['row'])
@@ -376,7 +411,7 @@ function tempora_render_admin_page(): void
         tempora_render_fields($i, $item['row'], $agendaErrors[$i] ?? [], $events, false);
         echo '</div></details>';
     }
-    echo '<details class="tp-item tp-new"' . ($items === [] ? ' open' : '') . '><summary><span class="tp-plus" aria-hidden="true">+</span><span class="tp-name"><strong>' . esc_html__('Añadir a la agenda', 'tempora') . '</strong><small>' . esc_html__('Un aviso, una cuenta atrás, una ventana o un efecto', 'tempora') . '</small></span></summary><div class="tp-body">';
+    echo '<details class="tp-item tp-new"><summary><span class="tp-plus" aria-hidden="true">+</span><span class="tp-name"><strong>' . esc_html__('Añadir a la agenda', 'tempora') . '</strong><small>' . esc_html__('Un aviso, una cuenta atrás, una ventana o un efecto', 'tempora') . '</small></span></summary><div class="tp-body">';
     tempora_render_fields(count($items), \Tempora\Adapters\WordPress\Agenda::normalize(['on' => '1', 'mode' => 'micro']), [], $events, true);
     echo '</div></details></section>';
 
@@ -432,7 +467,7 @@ function tempora_render_admin_page(): void
     echo '</datalist><p class="tp-help">' . esc_html__('Vacía, usa la de WordPress.', 'tempora') . '</p></div>';
     $selects = [
         'hemisphere' => [__('Hemisferio', 'tempora'), $hemisphere, ['' => __('Sin definir', 'tempora'), 'north' => __('Norte', 'tempora'), 'south' => __('Sur', 'tempora')], __('Pone nombre a las estaciones.', 'tempora')],
-        'country' => [__('País', 'tempora'), $country, ['' => __('Sin definir', 'tempora'), 'ES' => __('España', 'tempora'), 'MX' => __('México', 'tempora'), 'FR' => __('Francia', 'tempora'), 'DE' => __('Alemania', 'tempora'), 'US' => __('Estados Unidos', 'tempora')], __('Solo para sugerirte un calendario.', 'tempora')],
+        'country' => [__('País', 'tempora'), $country, ['' => __('Sin definir', 'tempora')] + tempora_countries(), __('Solo para sugerirte un calendario.', 'tempora')],
     ];
     foreach ($selects as $key => [$text, $current, $options, $help]) {
         echo '<div class="tp-field"><label for="tempora_' . esc_attr($key) . '">' . esc_html($text) . '</label><select id="tempora_' . esc_attr($key) . '" name="tempora_' . esc_attr($key) . '">';
@@ -456,7 +491,7 @@ function tempora_render_admin_page(): void
     }
     echo '</details></section>';
 
-    echo '<div class="tp-save"><button class="button button-primary button-hero">' . esc_html__('Guardar', 'tempora') . '</button></div></form></div>';
+    echo '<div class="tp-save"><button class="button button-primary button-hero">' . esc_html__('Guardar', 'tempora') . '</button></div><input type="hidden" name="tempora_end" value="1" /></form></div>';
 }
 
 /** País informado o, si falta, el del idioma del sitio. Solo sugiere: no marca casillas. */
@@ -467,7 +502,7 @@ function tempora_suggested_pack(array $settings): string
         $country = substr(get_locale(), 3, 2);
     }
 
-    return ['ES' => 'civic-es', 'MX' => 'civic-mx', 'FR' => 'civic-fr', 'DE' => 'civic-de', 'US' => 'civic-us'][$country] ?? '';
+    return ['ES' => 'civic-es', 'MX' => 'civic-mx', 'FR' => 'civic-fr', 'DE' => 'civic-de', 'US' => 'civic-us', 'CN' => 'civic-cn', 'JP' => 'civic-jp'][$country] ?? '';
 }
 
 /** @param array{code:string,item:string} $error */
@@ -487,6 +522,15 @@ function tempora_error_text(array $error): string
         'agenda_url' => __('El enlace debe empezar por https:// o por /.', 'tempora'),
         default => __('Hay un dato que no se ha podido guardar.', 'tempora'),
     };
+}
+
+/** PHP corta en silencio los formularios con demasiados campos: si falta el último, no se guarda nada. */
+function tempora_require_whole_form(): void
+{
+    if (!isset($_POST['tempora_end'])) {
+        wp_safe_redirect(admin_url('admin.php?page=tempora&cut=1'));
+        exit;
+    }
 }
 
 /** Al guardar, las cachés de página conocidas se vacían. Cada llamada es inocua si el plugin no está. */
@@ -509,6 +553,7 @@ add_action('admin_post_tempora_save_settings', static function (): void {
     }
 
     check_admin_referer('tempora_save_settings', 'tempora_nonce');
+    tempora_require_whole_form();
 
     $post = static fn (string $key): string => is_string($_POST[$key] ?? null)
         ? sanitize_textarea_field(wp_unslash($_POST[$key]))
@@ -516,7 +561,7 @@ add_action('admin_post_tempora_save_settings', static function (): void {
 
     $settings = tempora_get_settings();
     $settings['hemisphere'] = in_array($post('tempora_hemisphere'), ['north', 'south'], true) ? $post('tempora_hemisphere') : '';
-    $settings['country'] = in_array($post('tempora_country'), ['ES', 'MX', 'FR', 'DE', 'US'], true) ? $post('tempora_country') : '';
+    $settings['country'] = isset(tempora_countries()[$post('tempora_country')]) ? $post('tempora_country') : '';
     $settings['packs'] = array_values(array_intersect(
         tempora_packs()->available(),
         array_filter((array) wp_unslash($_POST['tempora_packs'] ?? []), 'is_string')
