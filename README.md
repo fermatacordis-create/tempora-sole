@@ -1,0 +1,41 @@
+# Tempora SOLΞ
+
+Cuando el tiempo activa la experiencia.
+
+Tempora hace que una web cambie sola en sus fechas: avisos, efectos, campañas, descuentos, páginas que se abren y se cierran, y el horario del comercio. Es un producto independiente: no necesita ningún otro plugin.
+
+## Qué hay
+
+| Parte | Dónde | Estado |
+|---|---|---|
+| Núcleo: fechas, calendarios y Action Bus. No depende de ningún sistema | `src/`, `packs/`, `data/` | En uso |
+| WordPress y WooCommerce | `adapters/wordpress/` | 0.10.0, sin publicar |
+| Moodle: exámenes y entregas | `adapters/moodle/` | 0.2.1, sin publicar |
+| PrestaShop, Drupal, Joomla | — | Previsto |
+
+El núcleo dice qué está pasando; cada adaptador decide cómo se ve. El contrato entre los dos está en `docs/ACTION-BUS.md` y está congelado.
+
+## Para empezar
+
+Necesita PHP 8.2 o posterior.
+
+```bash
+composer install
+composer test            # pruebas
+bin/build-zip.sh         # dist/tempora-<versión>.zip, para WordPress
+bin/build-moodle-zip.sh  # dist/tempora-moodle-<versión>.zip
+```
+
+## Documentos
+
+- `docs/PRD.md`: qué es y qué no es.
+- `docs/ROADMAP.md`: hecho, siguiente y límites conocidos.
+- `docs/MILESTONES/`: detalle y pruebas de cada versión.
+- `docs/LICENCIA.md`: licencia y qué cambia en cada sistema.
+- `docs/REVISION-ANUAL.md`: los calendarios se revisan cada año.
+
+## Licencia
+
+GPL 2.0 o posterior (`LICENSE`). La extensión de Moodle se distribuye como GPL 3.0 o posterior, la licencia de Moodle.
+
+Notorius Vision · OPNV Systems. Made in Menorca.

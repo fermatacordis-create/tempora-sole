@@ -12,7 +12,7 @@ stage=$(mktemp -d)
 trap 'rm -rf "$stage"' EXIT
 
 mkdir -p "$stage/tempora/adapters/wordpress" dist
-cp adapters/wordpress/tempora.php "$stage/tempora/"
+cp adapters/wordpress/tempora.php LICENSE "$stage/tempora/"
 cp -r adapters/wordpress/{src,includes,assets} "$stage/tempora/adapters/wordpress/"
 cp -r src packs data "$stage/tempora/"
 

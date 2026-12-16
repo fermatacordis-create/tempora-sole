@@ -34,6 +34,16 @@ Tempora es un producto independiente. No forma parte de otro plugin ni lo necesi
 
 - **Preventa:** comprar con descuento antes de que el producto esté disponible, cobrando todo al reservar; y la plantilla «Lanzamiento de un producto».
 
+## Publicar en WordPress.org (decidido por el dueño, sin empezar)
+
+- [x] Licencia GPL 2.0 o posterior, con su texto en el ZIP.
+- [ ] `readme.txt` en inglés, con capturas, versión probada y registro de cambios.
+- [ ] Textos del plugin en inglés, con el español como traducción. Hoy están escritos en español.
+- [ ] Borrar los ajustes al desinstalar, si el administrador quiere.
+- [ ] Pasar Plugin Check, la herramienta de revisión de WordPress.org.
+- [ ] Comprobar que el nombre «tempora» está libre y que existe la página `opnv.systems/tempora`.
+- [ ] Probar con una caché de página, Elementor y Divi.
+
 ## Más adelante (no implementado)
 
 - **Moodle:** exámenes presenciales; publicación en el directorio de Moodle.
