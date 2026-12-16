@@ -28,7 +28,7 @@ Tempora es un producto independiente. No forma parte de otro plugin ni lo necesi
 
 - **Moodle, avisos de exámenes y entregas:** cerrado el 16 de diciembre de 2026 (extensión 0.2.1). Detalle y límites en `docs/MILESTONES/MOODLE.md`.
 
-`vendor/bin/phpunit`: 155 tests, 6667 assertions, OK (PHP 8.5.4).
+`vendor/bin/phpunit`: 157 tests, 6671 assertions, OK (PHP 8.5.4).
 
 ## Siguiente (propuesto al dueño el 16 de diciembre de 2026, sin empezar)
 
