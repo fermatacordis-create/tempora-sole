@@ -6,7 +6,7 @@
     "es_MX": "Sijismo",
     "en_US": "Sikhism"
   },
-  "note": "Guru Nanak, Hola Mohalla y Bandi Chhor Divas siguen la luna. Vaisakhi y los martirios siguen el calendario Nanakshahi: algunos templos usan otra fecha.",
+  "note": {"es": "Guru Nanak, Hola Mohalla y Bandi Chhor Divas siguen la luna. Vaisakhi y los martirios siguen el calendario Nanakshahi: algunos templos usan otra fecha.", "en": "Guru Nanak, Hola Mohalla and Bandi Chhor Divas follow the moon. Vaisakhi and the martyrdoms follow the Nanakshahi calendar: some temples use another date."},
   "sources": ["Calendario Nanakshahi", "Cálculo lunar"],
   "rules": [
     {"id": "hola-mohalla", "type": "authority", "provider": "hindu", "key": "holi", "titles": {"es": "Hola Mohalla", "en": "Hola Mohalla"}},

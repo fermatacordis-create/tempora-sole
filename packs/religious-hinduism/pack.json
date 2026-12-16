@@ -6,7 +6,7 @@
     "es_MX": "Hinduismo",
     "en_US": "Hinduism"
   },
-  "note": "Fechas para Nueva Delhi. Otras regiones y tradiciones pueden celebrarlo un día antes o después.",
+  "note": {"es": "Fechas para Nueva Delhi. Otras regiones y tradiciones pueden celebrarlo un día antes o después.", "en": "Dates for New Delhi. Other regions and traditions may celebrate it a day before or after."},
   "sources": ["Cálculo lunar, contrastado con drikpanchang.com y con los festivos de la India"],
   "rules": [
     {"id": "makar-sankranti", "type": "fixed", "month": 1, "day": 14, "titles": {"es": "Makar Sankranti", "en": "Makar Sankranti"}},

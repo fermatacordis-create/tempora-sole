@@ -8,15 +8,15 @@ namespace Tempora\Adapters\WordPress;
 final class Templates
 {
     /** Se cambia por el día siguiente al último: «Volvemos el 1 de septiembre». */
-    public const BACK = '{vuelta}';
+    public const BACK = '{back}';
 
     /** Se cambian por los del descuento o cupón de la misma plantilla. */
-    public const CODE = '{codigo}';
-    public const AMOUNT = '{descuento}';
+    public const CODE = '{code}';
+    public const AMOUNT = '{discount}';
 
     /** Para cuántas compras es la oferta y cuántas quedan. Solo dentro de una campaña. */
-    public const FIRST = '{compras}';
-    public const LEFT = '{quedan}';
+    public const FIRST = '{orders}';
+    public const LEFT = '{left}';
 
     /**
      * @param array<string, mixed> $template
@@ -42,7 +42,7 @@ final class Templates
                 $tokens += [self::LEFT => $tokens[self::FIRST]];
             }
         }
-        $tokens = array_diff_key($tokens, array_flip($live));
+        $tokens = self::both(array_diff_key($tokens, array_flip($live)));
 
         foreach ($template['pieces'] as $key => $piece) {
             $edited = $input['p'][$key] ?? null;
@@ -76,6 +76,29 @@ final class Templates
         }
 
         return $rows;
+    }
+
+    /** Las mismas llaves en español: se pueden escribir en los dos idiomas. */
+    private const SPANISH = ['{vuelta}' => self::BACK, '{codigo}' => self::CODE, '{descuento}' => self::AMOUNT, '{compras}' => self::FIRST, '{quedan}' => self::LEFT];
+
+    public static function canon(string $text): string
+    {
+        return strtr($text, self::SPANISH);
+    }
+
+    /**
+     * @param array<string, string> $tokens
+     * @return array<string, string> con su nombre en los dos idiomas
+     */
+    public static function both(array $tokens): array
+    {
+        foreach (self::SPANISH as $spanish => $token) {
+            if (isset($tokens[$token])) {
+                $tokens[$spanish] = $tokens[$token];
+            }
+        }
+
+        return $tokens;
     }
 
     /**

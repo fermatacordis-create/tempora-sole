@@ -94,11 +94,11 @@ function tempora_use_problem(array $row, array $customer, array $except = []): s
 
     return match (true) {
         $row['max'] !== '' && tempora_uses($row['key'], null, $except) >= (int) $row['max'] => $coupon
-            ? __('Este cupón ya se ha agotado.', 'tempora')
-            : __('La oferta de tu carrito ya se ha agotado.', 'tempora'),
+            ? __('This coupon has run out.', 'tempora')
+            : __('The offer in your cart has run out.', 'tempora'),
         $row['each'] !== '' && tempora_uses($row['key'], $customer, $except) >= (int) $row['each'] => $coupon
-            ? __('Ya has usado este cupón.', 'tempora')
-            : __('Ya has usado la oferta de tu carrito.', 'tempora'),
+            ? __('You have already used this coupon.', 'tempora')
+            : __('You have already used the offer in your cart.', 'tempora'),
         default => '',
     };
 }
@@ -182,7 +182,7 @@ function tempora_use_turn(array $keys = []): void
         $name = 'tempora_' . md5(DB_NAME . $wpdb->prefix . $key);
         if ($wpdb->get_var($wpdb->prepare('SELECT GET_LOCK(%s, 10)', $name)) === '0') {
             tempora_use_turn();
-            throw new \Exception(esc_html__('Hay mucha gente comprando ahora mismo. Vuelve a intentarlo.', 'tempora'));
+            throw new \Exception(esc_html__('A lot of people are buying right now. Please try again.', 'tempora'));
         }
         $held[] = $name;
     }
@@ -201,8 +201,8 @@ function tempora_stop_order(string $problem, ?string $coupon = null): never
     WC()->session->set('refresh_totals', true);
 
     throw new \Exception(esc_html($problem . ' ' . ($coupon !== null
-        ? __('Lo hemos quitado del carrito: revisa el total antes de pagar.', 'tempora')
-        : __('El precio vuelve a ser el normal: revisa el total antes de pagar.', 'tempora'))));
+        ? __('We have removed it from the cart: check the total before paying.', 'tempora')
+        : __('The price is back to normal: check the total before paying.', 'tempora'))));
 }
 
 /** Apunta en el pedido los cupones y descuentos que usa. Si alguno ya no se puede usar, no deja seguir. */
@@ -214,7 +214,7 @@ function tempora_take_uses(\WC_Order $order): void
     // El precio no puede subir sin avisar entre lo que vio y lo que paga.
     foreach (array_diff((array) (WC()->session?->get('tempora_offers') ?: []), array_keys($offers)) as $lost) {
         $row = array_values(array_filter(tempora_commerce_now()['discount'], static fn (array $row): bool => $row['key'] === $lost))[0] ?? null;
-        tempora_stop_order(($row === null ? '' : tempora_cart_problem($row)) ?: __('La oferta de tu carrito ya ha terminado.', 'tempora'));
+        tempora_stop_order(($row === null ? '' : tempora_cart_problem($row)) ?: __('The offer in your cart has ended.', 'tempora'));
     }
 
     $rows = [...array_filter(array_map('tempora_coupon_now', array_values($order->get_coupon_codes()))), ...array_values($offers)];
@@ -273,7 +273,7 @@ function tempora_offers_left(bool $shown = false): array
     $left = [];
     $rows = Agenda::rows($settings);
     // Campañas con un texto que dice cuántas quedan.
-    $told = array_column(array_filter($rows, static fn (array $row): bool => $row['camp'] !== '' && str_contains($row['text'] . $row['detail'], \Tempora\Adapters\WordPress\Templates::LEFT)), 'camp');
+    $told = array_column(array_filter($rows, static fn (array $row): bool => $row['camp'] !== '' && str_contains(\Tempora\Adapters\WordPress\Templates::canon($row['text'] . $row['detail']), \Tempora\Adapters\WordPress\Templates::LEFT)), 'camp');
     foreach ($rows as $row) {
         if (!$row['on'] || !in_array($row['what'], ['discount', 'coupon'], true) || $row['max'] === ''
             || ($shown && !($row['what'] === 'discount' && $row['show']) && !in_array($row['camp'], $told, true))) {

@@ -2,8 +2,9 @@
 /**
  * Plugin Name:       Tempora
  * Plugin URI:        https://opnv.systems/tempora
- * Description:       Cuando el tiempo activa la experiencia. Avisos, efectos, descuentos y páginas que aparecen y se van solos en su fecha.
- * Version:           0.10.0
+ * Description:       When time activates the experience. Notices, campaigns, effects, discounts, pages and opening hours that appear and go away by themselves on their dates.
+ * Version:           0.11.0
+ * Requires at least: 6.5
  * Requires PHP:      8.2
  * Author:            Notorius Vision · OPNV Systems
  * License:           GPL-2.0-or-later
@@ -18,7 +19,7 @@ if (!defined('ABSPATH')) {
     exit;
 }
 
-define('TEMPORA_VERSION', '0.10.0');
+define('TEMPORA_VERSION', '0.11.0');
 define('TEMPORA_PLUGIN_FILE', __FILE__);
 
 // En el ZIP este archivo está en la raíz; en el repositorio, en adapters/wordpress/.
@@ -64,6 +65,38 @@ register_deactivation_hook(__FILE__, static function (): void {
 add_action('init', static function (): void {
     load_plugin_textdomain('tempora', false, dirname(plugin_basename(__FILE__)) . '/languages');
 });
+
+/** Español de cualquier país: si no hay traducción propia, la de España. */
+add_filter('load_textdomain_mofile', static function (mixed $file, mixed $domain): mixed {
+    $own = TEMPORA_ROOT . '/languages/tempora-es_ES.mo';
+
+    return $domain === 'tempora' && is_string($file) && !is_readable($file) && preg_match('/tempora-es_[A-Z]{2}\.mo$/D', $file) === 1 && is_readable($own) ? $own : $file;
+}, 10, 2);
+
+/** Cómo se escribe una fecha en cada idioma. Lo que no es uno de estos nombres ya es un formato. */
+function tempora_format(string $name): string
+{
+    return match ($name) {
+        /* translators: date format with day and month, see https://www.php.net/date */
+        'day' => _x('F j', 'date format', 'tempora'),
+        /* translators: date format with day, month and year, see https://www.php.net/date */
+        'date' => _x('F j, Y', 'date format', 'tempora'),
+        /* translators: date format with weekday, day and month, see https://www.php.net/date */
+        'today' => _x('l, F j', 'date format', 'tempora'),
+        /* translators: short date format with day and month, see https://www.php.net/date */
+        'short' => _x('M j', 'date format', 'tempora'),
+        /* translators: short date format with day, month and year, see https://www.php.net/date */
+        'full' => _x('M j, Y', 'date format', 'tempora'),
+        default => $name,
+    };
+}
+
+/** «10%» o «10 %», según el idioma. */
+function tempora_percent(string $amount): string
+{
+    /* translators: %s: number. Keep the double percent sign: it prints one. */
+    return sprintf(_x('%s%%', 'percentage', 'tempora'), $amount);
+}
 
 function tempora_get_settings(): array
 {

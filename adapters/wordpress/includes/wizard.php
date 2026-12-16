@@ -15,24 +15,24 @@ require_once __DIR__ . '/templates.php';
 function tempora_countries(): array
 {
     return [
-        'ES' => __('España', 'tempora'), 'MX' => __('México', 'tempora'), 'FR' => __('Francia', 'tempora'), 'DE' => __('Alemania', 'tempora'),
-        'US' => __('Estados Unidos', 'tempora'), 'CN' => __('China', 'tempora'), 'JP' => __('Japón', 'tempora'),
+        'ES' => __('Spain', 'tempora'), 'MX' => __('Mexico', 'tempora'), 'FR' => __('France', 'tempora'), 'DE' => __('Germany', 'tempora'),
+        'US' => __('United States', 'tempora'), 'CN' => __('China', 'tempora'), 'JP' => __('Japan', 'tempora'),
     ];
 }
 
 function tempora_wizard_url(array $args = []): string
 {
-    return add_query_arg($args, admin_url('admin.php?page=tempora-asistente'));
+    return add_query_arg($args, admin_url('admin.php?page=tempora-assistant'));
 }
 
 /** @return array<string, array{0:string,1:string}> */
 function tempora_site_kinds(): array
 {
     return [
-        'shop' => [__('Tienda', 'tempora'), __('Vendo productos', 'tempora')],
-        'food' => [__('Restaurante o alojamiento', 'tempora'), __('Recibo clientes en mi local', 'tempora')],
-        'services' => [__('Servicios', 'tempora'), __('Consulta, taller, despacho, academia…', 'tempora')],
-        'community' => [__('Blog o asociación', 'tempora'), __('Informo o reúno a gente', 'tempora')],
+        'shop' => [__('Shop', 'tempora'), __('I sell products', 'tempora')],
+        'food' => [__('Restaurant or accommodation', 'tempora'), __('I receive customers at my premises', 'tempora')],
+        'services' => [__('Services', 'tempora'), __('Practice, workshop, office, academy…', 'tempora')],
+        'community' => [__('Blog or association', 'tempora'), __('I inform people or bring them together', 'tempora')],
     ];
 }
 
@@ -46,9 +46,9 @@ function tempora_render_wizard(): void
     $kind = isset(tempora_site_kinds()[$query('tipo')]) ? $query('tipo') : '';
     $settings = tempora_get_settings();
 
-    echo '<div class="wrap tp tw"><h1 class="screen-reader-text">' . esc_html__('Asistente de Tempora', 'tempora') . '</h1><hr class="wp-header-end" />';
-    echo '<header class="tp-year tw-head"><div><p class="tp-brand">' . esc_html__('Asistente', 'tempora') . '</p><p class="tw-lead">' . esc_html__('Cuatro pasos. No cambia nada en tu web hasta el último.', 'tempora') . '</p></div><ol class="tw-steps">';
-    foreach ([__('Tu web', 'tempora'), __('Elige', 'tempora'), __('Retoca', 'tempora'), __('Confirma', 'tempora')] as $i => $step) {
+    echo '<div class="wrap tp tw"><h1 class="screen-reader-text">' . esc_html__('Tempora assistant', 'tempora') . '</h1><hr class="wp-header-end" />';
+    echo '<header class="tp-year tw-head"><div><p class="tp-brand">' . esc_html__('Assistant', 'tempora') . '</p><p class="tw-lead">' . esc_html__('Four steps. Nothing changes on your site until the last one.', 'tempora') . '</p></div><ol class="tw-steps">';
+    foreach ([__('Your site', 'tempora'), __('Choose', 'tempora'), __('Adjust', 'tempora'), __('Confirm', 'tempora')] as $i => $step) {
         echo '<li' . ($i === ($kind === '' ? 0 : 1) ? ' aria-current="step"' : '') . ($kind !== '' && $i === 0 ? ' class="is-done"' : '') . '><b>' . ($i + 1) . '</b> ' . esc_html($step) . '</li>';
     }
     echo '</ol></header>';
@@ -67,23 +67,23 @@ function tempora_render_wizard(): void
 function tempora_render_wizard_start(array $settings): void
 {
     $country = (string) ($settings['country'] ?? '') ?: substr(get_locale(), 3, 2);
-    echo '<form method="get" action="' . esc_url(admin_url('admin.php')) . '" class="tp-box tw-start"><input type="hidden" name="page" value="tempora-asistente" />';
-    echo '<fieldset><legend>' . esc_html__('¿Qué es tu web?', 'tempora') . '</legend><div class="tw-kinds">';
+    echo '<form method="get" action="' . esc_url(admin_url('admin.php')) . '" class="tp-box tw-start"><input type="hidden" name="page" value="tempora-assistant" />';
+    echo '<fieldset><legend>' . esc_html__('What is your site?', 'tempora') . '</legend><div class="tw-kinds">';
     foreach (tempora_site_kinds() as $value => [$name, $help]) {
         echo '<label class="tp-tile tw-kind"><input type="radio" name="tipo" value="' . esc_attr($value) . '"' . checked($value, class_exists('WooCommerce') ? 'shop' : 'services', false) . ' /><strong>' . esc_html($name) . '</strong><small>' . esc_html($help) . '</small></label>';
     }
-    echo '</div></fieldset><fieldset><legend>' . esc_html__('¿Dónde está tu público?', 'tempora') . '</legend><div class="tp-grid">';
-    echo '<div class="tp-field"><label for="tw-country">' . esc_html__('País', 'tempora') . '</label><select id="tw-country" name="pais">';
-    foreach (tempora_countries() + ['' => __('Otro', 'tempora')] as $value => $name) {
+    echo '</div></fieldset><fieldset><legend>' . esc_html__('Where is your audience?', 'tempora') . '</legend><div class="tp-grid">';
+    echo '<div class="tp-field"><label for="tw-country">' . esc_html__('Country', 'tempora') . '</label><select id="tw-country" name="pais">';
+    foreach (tempora_countries() + ['' => __('Other', 'tempora')] as $value => $name) {
         echo '<option value="' . esc_attr($value) . '"' . selected(isset(tempora_countries()[$country]) ? $country : '', $value, false) . '>' . esc_html($name) . '</option>';
     }
-    echo '</select><p class="tp-help">' . esc_html__('Para los festivos y el Día de la Madre o del Padre.', 'tempora') . '</p></div>';
-    echo '<div class="tp-field"><label for="tw-hemisphere">' . esc_html__('Hemisferio', 'tempora') . '</label><select id="tw-hemisphere" name="hemisferio">';
-    foreach (['north' => __('Norte: verano en julio', 'tempora'), 'south' => __('Sur: verano en enero', 'tempora')] as $value => $name) {
+    echo '</select><p class="tp-help">' . esc_html__('For public holidays and Mother\'s or Father\'s Day.', 'tempora') . '</p></div>';
+    echo '<div class="tp-field"><label for="tw-hemisphere">' . esc_html__('Hemisphere', 'tempora') . '</label><select id="tw-hemisphere" name="hemisferio">';
+    foreach (['north' => __('Northern: summer in July', 'tempora'), 'south' => __('Southern: summer in January', 'tempora')] as $value => $name) {
         echo '<option value="' . esc_attr($value) . '"' . selected((string) ($settings['hemisphere'] ?? ''), $value, false) . '>' . esc_html($name) . '</option>';
     }
-    echo '</select><p class="tp-help">' . esc_html__('Para que cada estación empiece cuando toca.', 'tempora') . '</p></div></div></fieldset>';
-    echo '<div class="tw-nav"><a class="tw-back" href="' . esc_url(admin_url('admin.php?page=tempora')) . '">' . esc_html__('Salir', 'tempora') . '</a><button class="button button-primary button-hero">' . esc_html__('Ver plantillas', 'tempora') . '</button></div></form>';
+    echo '</select><p class="tp-help">' . esc_html__('So that each season starts when it should.', 'tempora') . '</p></div></div></fieldset>';
+    echo '<div class="tw-nav"><a class="tw-back" href="' . esc_url(admin_url('admin.php?page=tempora')) . '">' . esc_html__('Exit', 'tempora') . '</a><button class="button button-primary button-hero">' . esc_html__('See templates', 'tempora') . '</button></div></form>';
 }
 
 /**
@@ -105,7 +105,7 @@ function tempora_piece_dates(array $piece, array $registry, \DateTimeImmutable $
 
     return [
         $next->start->getTimestamp(),
-        tempora_date($next->start, $next->start->format('Y') === $next->end->format('Y') ? 'j M' : 'j M Y') . ' – ' . tempora_date($next->end),
+        tempora_date($next->start, $next->start->format('Y') === $next->end->format('Y') ? 'short' : 'full') . ' – ' . tempora_date($next->end),
     ];
 }
 
@@ -145,7 +145,7 @@ function tempora_render_wizard_choose(array $settings, string $kind, string $cou
     }
 
     if ($draft['errors'] !== []) {
-        echo '<div class="notice notice-error"><p>' . esc_html__('No se ha añadido nada todavía: corrige lo marcado en rojo.', 'tempora') . '</p></div>';
+        echo '<div class="notice notice-error"><p>' . esc_html__('Nothing has been added yet: fix what is marked in red.', 'tempora') . '</p></div>';
     }
     echo '<form method="post" action="' . esc_url(admin_url('admin-post.php')) . '" class="tw-form" data-step="' . ($draft['errors'] !== [] ? 3 : 2) . '">';
     wp_nonce_field('tempora_wizard', 'tempora_nonce');
@@ -154,7 +154,7 @@ function tempora_render_wizard_choose(array $settings, string $kind, string $cou
     }
 
     // Paso 2.
-    echo '<section data-panel="2"><h2 tabindex="-1">' . esc_html__('¿Qué fechas quieres preparar?', 'tempora') . '</h2><p class="tp-lead">' . esc_html__('Elige todas las que quieras. En el paso siguiente podrás cambiar los textos, los colores y las fechas.', 'tempora') . '</p>';
+    echo '<section data-panel="2"><h2 tabindex="-1">' . esc_html__('Which dates do you want to prepare?', 'tempora') . '</h2><p class="tp-lead">' . esc_html__('Choose as many as you like. In the next step you can change the texts, colors and dates.', 'tempora') . '</p>';
     foreach (tempora_template_groups() as $group => $groupName) {
         if (!isset($cards[$group])) {
             continue;
@@ -170,7 +170,7 @@ function tempora_render_wizard_choose(array $settings, string $kind, string $cou
     echo '</section>';
 
     // Paso 3.
-    echo '<section data-panel="3"><h2 tabindex="-1">' . esc_html__('Déjalo a tu gusto', 'tempora') . '</h2><p class="tp-lead">' . esc_html__('Puedes dejarlo como está. Desmarca lo que no quieras.', 'tempora') . '</p>';
+    echo '<section data-panel="3"><h2 tabindex="-1">' . esc_html__('Make it yours', 'tempora') . '</h2><p class="tp-lead">' . esc_html__('You can leave it as it is. Untick what you do not want.', 'tempora') . '</p>';
     foreach (array_merge(...array_values($cards)) as $card) {
         if (!$card['used']) {
             $in = $draft['input'][$card['id']] ?? null;
@@ -180,12 +180,12 @@ function tempora_render_wizard_choose(array $settings, string $kind, string $cou
     echo '</section>';
 
     // Paso 4.
-    echo '<section data-panel="4"><h2 tabindex="-1">' . esc_html__('¿Todo bien?', 'tempora') . '</h2><div class="tp-box tw-summary" hidden></div>';
-    echo '<fieldset class="tp-box"><legend>' . esc_html__('Al añadirlo a la agenda', 'tempora') . '</legend><div class="tp-choice">';
-    echo '<label class="tp-pill"><input type="radio" name="encender" value="1" checked /><span>' . esc_html__('Encendido: cada cosa saldrá sola en su fecha', 'tempora') . '</span></label>';
-    echo '<label class="tp-pill"><input type="radio" name="encender" value="0" /><span>' . esc_html__('Apagado: lo enciendo yo cuando quiera', 'tempora') . '</span></label></div></fieldset></section>';
+    echo '<section data-panel="4"><h2 tabindex="-1">' . esc_html__('All good?', 'tempora') . '</h2><div class="tp-box tw-summary" hidden></div>';
+    echo '<fieldset class="tp-box"><legend>' . esc_html__('When it is added to the schedule', 'tempora') . '</legend><div class="tp-choice">';
+    echo '<label class="tp-pill"><input type="radio" name="encender" value="1" checked /><span>' . esc_html__('On: each thing will appear by itself on its date', 'tempora') . '</span></label>';
+    echo '<label class="tp-pill"><input type="radio" name="encender" value="0" /><span>' . esc_html__('Off: I will switch it on when I want', 'tempora') . '</span></label></div></fieldset></section>';
 
-    echo '<div class="tw-nav tp-save"><a class="tw-back" href="' . esc_url(tempora_wizard_url()) . '">' . esc_html__('Atrás', 'tempora') . '</a><span class="tw-count" role="status"></span><button type="button" class="button button-primary button-hero tw-next" hidden>' . esc_html__('Seguir', 'tempora') . '</button><button class="button button-primary button-hero tw-send">' . esc_html__('Añadir a mi agenda', 'tempora') . '</button></div>';
+    echo '<div class="tw-nav tp-save"><a class="tw-back" href="' . esc_url(tempora_wizard_url()) . '">' . esc_html__('Back', 'tempora') . '</a><span class="tw-count" role="status"></span><button type="button" class="button button-primary button-hero tw-next" hidden>' . esc_html__('Continue', 'tempora') . '</button><button class="button button-primary button-hero tw-send">' . esc_html__('Add to my schedule', 'tempora') . '</button></div>';
     echo '<input type="hidden" name="tempora_end" value="1" /></form>';
 }
 
@@ -207,16 +207,16 @@ function tempora_render_wizard_card(array $card, bool $picked, \DateTimeImmutabl
     echo '<label class="tw-card' . ($card['used'] ? ' is-used' : '') . '"><input type="checkbox" data-pick="' . esc_attr($card['id']) . '" name="tw[' . esc_attr($card['id']) . '][pick]" value="1"' . disabled($card['used'], true, false) . checked($picked, true, false) . ' />';
     echo '<span class="tw-scene" style="--c:' . esc_attr($card['color']) . '" aria-hidden="true">' . implode('', $shapes) . $effect . '</span><span class="tw-text"><strong>' . esc_html($card['name']) . '</strong>';
     if ($card['used']) {
-        echo '<em class="is-used">' . esc_html__('Ya está en tu agenda', 'tempora') . '</em>';
+        echo '<em class="is-used">' . esc_html__('Already in your schedule', 'tempora') . '</em>';
     } elseif ($card['good']) {
-        echo '<em>' . esc_html__('Recomendada', 'tempora') . '</em>';
+        echo '<em>' . esc_html__('Recommended', 'tempora') . '</em>';
     }
     $start = $now->setTimestamp($card['first']);
     $when = match (true) {
-        isset($card['dates']) => __('Tú pones las fechas', 'tempora'),
-        $card['first'] <= $now->getTimestamp() => __('Empezaría hoy', 'tempora'),
+        isset($card['dates']) => __('You set the dates', 'tempora'),
+        $card['first'] <= $now->getTimestamp() => __('It would start today', 'tempora'),
         /* translators: %s: date */
-        default => sprintf(__('Empieza el %s', 'tempora'), tempora_date($start)),
+        default => sprintf(__('Starts on %s', 'tempora'), tempora_date($start)),
     };
     echo '<small>' . esc_html($card['help']) . '</small><small class="tw-when">' . esc_html($when) . '</small></span></label>';
 }
@@ -239,14 +239,14 @@ function tempora_render_wizard_edit(array $card, array $in, array $errors, array
     echo '<div class="tw-cols"><div>';
     if (isset($card['dates'])) {
         echo '<div class="tw-dates">';
-        foreach (['from' => __('Desde', 'tempora'), 'to' => __('Hasta, incluido', 'tempora')] as $key => $label) {
+        foreach (['from' => __('From', 'tempora'), 'to' => __('To, inclusive', 'tempora')] as $key => $label) {
             echo '<div class="tp-field"><label for="' . $id($key) . '">' . esc_html($label) . '</label><input type="date" id="' . $id($key) . '" name="' . $name('[' . $key . ']') . '" value="' . esc_attr((string) ($in[$key] ?? $card['dates'][$key === 'from' ? 0 : 1])) . '" /></div>';
         }
-        echo '<label class="tp-check"><input type="checkbox" name="' . $name('[yearly]') . '" value="1"' . checked($in === [] ? !empty($card['yearly']) : !empty($in['yearly']), true, false) . ' /> ' . esc_html__('Repetir cada año', 'tempora') . '</label></div>';
+        echo '<label class="tp-check"><input type="checkbox" name="' . $name('[yearly]') . '" value="1"' . checked($in === [] ? !empty($card['yearly']) : !empty($in['yearly']), true, false) . ' /> ' . esc_html__('Repeat every year', 'tempora') . '</label></div>';
     }
 
     if (isset($card['products'])) {
-        echo '<div class="tp-field tw-products"><label for="' . $id('products') . '">' . esc_html($card['products'] ? __('En qué productos', 'tempora') : __('En qué productos (vacío, toda la tienda)', 'tempora')) . '</label>';
+        echo '<div class="tp-field tw-products"><label for="' . $id('products') . '">' . esc_html($card['products'] ? __('On which products', 'tempora') : __('On which products (empty: the whole shop)', 'tempora')) . '</label>';
         tempora_product_picker('tw[' . $card['id'] . '][products]', 'tw-' . $card['id'] . '-products', array_map('absint', (array) ($in['products'] ?? [])));
         echo '</div>';
     }
@@ -261,43 +261,43 @@ function tempora_render_wizard_edit(array $card, array $in, array $errors, array
         if (isset($piece['amount'])) {
             echo '<span class="tw-money">';
             if ($piece['what'] === 'coupon') {
-                echo '<label>' . esc_html__('Código', 'tempora') . ' <input type="text" maxlength="30" autocomplete="off" data-k="code" name="' . $field('code') . '" value="' . esc_attr((string) ($edited['code'] ?? $piece['code'])) . '" /></label>';
+                echo '<label>' . esc_html__('Code', 'tempora') . ' <input type="text" maxlength="30" autocomplete="off" data-k="code" name="' . $field('code') . '" value="' . esc_attr((string) ($edited['code'] ?? $piece['code'])) . '" /></label>';
             }
-            echo '<label>' . esc_html__('Descuento', 'tempora') . ' <input type="text" inputmode="decimal" maxlength="5" data-k="amount" name="' . $field('amount') . '" value="' . esc_attr((string) ($edited['amount'] ?? $piece['amount'])) . '" /> %</label>';
+            echo '<label>' . esc_html__('Discount', 'tempora') . ' <input type="text" inputmode="decimal" maxlength="5" data-k="amount" name="' . $field('amount') . '" value="' . esc_attr((string) ($edited['amount'] ?? $piece['amount'])) . '" /> %</label>';
             foreach (isset($card['products']) ? tempora_limit_names() : [] as $limit => $label) {
-                echo '<label>' . esc_html($label) . ' <input type="number" min="1" max="9999999" placeholder="' . esc_attr__('Sin límite', 'tempora') . '" data-k="' . esc_attr($limit) . '" name="' . $field($limit) . '" value="' . esc_attr((string) ($edited[$limit] ?? $piece[$limit] ?? '')) . '" /></label>';
+                echo '<label>' . esc_html($label) . ' <input type="number" min="1" max="9999999" placeholder="' . esc_attr__('No limit', 'tempora') . '" data-k="' . esc_attr($limit) . '" name="' . $field($limit) . '" value="' . esc_attr((string) ($edited[$limit] ?? $piece[$limit] ?? '')) . '" /></label>';
             }
             echo '</span>';
         } elseif ($piece['what'] === 'label') {
-            echo '<input type="text" maxlength="20" data-k="tag" name="' . $field('tag') . '" aria-label="' . esc_attr__('Texto de la etiqueta', 'tempora') . '" value="' . esc_attr((string) ($edited['tag'] ?? $piece['tag'])) . '" />';
+            echo '<input type="text" maxlength="20" data-k="tag" name="' . $field('tag') . '" aria-label="' . esc_attr__('Badge text', 'tempora') . '" value="' . esc_attr((string) ($edited['tag'] ?? $piece['tag'])) . '" />';
         } elseif ($piece['what'] === 'page') {
-            echo '<select data-k="page" name="' . $field('page') . '" aria-label="' . esc_attr__('Página', 'tempora') . '"><option value="">' . esc_html__('Elige una página', 'tempora') . '</option>';
+            echo '<select data-k="page" name="' . $field('page') . '" aria-label="' . esc_attr__('Page', 'tempora') . '"><option value="">' . esc_html__('Choose a page', 'tempora') . '</option>';
             foreach (tempora_page_options() as $value => $title) {
                 echo '<option value="' . esc_attr((string) $value) . '"' . selected((string) ($edited['page'] ?? ''), (string) $value, false) . '>' . esc_html($title) . '</option>';
             }
-            echo '</select><p class="tp-help">' . esc_html__('Fuera de esas fechas los visitantes no la ven: se les explica que aún no está abierta o que ya terminó. El aviso enlaza solo con ella.', 'tempora') . ' <a href="' . esc_url(admin_url('post-new.php?post_type=page')) . '" target="_blank">' . esc_html__('Crear una página', 'tempora') . '</a></p>';
+            echo '</select><p class="tp-help">' . esc_html__('Outside those dates visitors cannot see it: they are told that it is not open yet or that it has ended. The notice links to it by itself.', 'tempora') . ' <a href="' . esc_url(admin_url('post-new.php?post_type=page')) . '" target="_blank">' . esc_html__('Create a page', 'tempora') . '</a></p>';
         } elseif (!isset($effects[$piece['what']])) {
             $hasText = true;
-            $hasBack = $hasBack || str_contains($piece['text'] . ($piece['detail'] ?? ''), Templates::BACK);
-            echo '<input type="text" maxlength="200" data-k="text" name="' . $field('text') . '" aria-label="' . esc_attr__('Texto', 'tempora') . '" value="' . esc_attr((string) ($edited['text'] ?? $piece['text'])) . '" />';
+            $hasBack = $hasBack || str_contains(Templates::canon($piece['text'] . ($piece['detail'] ?? '')), Templates::BACK);
+            echo '<input type="text" maxlength="200" data-k="text" name="' . $field('text') . '" aria-label="' . esc_attr__('Text', 'tempora') . '" value="' . esc_attr((string) ($edited['text'] ?? $piece['text'])) . '" />';
             if ($piece['what'] === 'popup') {
-                echo '<input type="text" maxlength="400" data-k="detail" name="' . $field('detail') . '" aria-label="' . esc_attr__('Explicación', 'tempora') . '" value="' . esc_attr((string) ($edited['detail'] ?? $piece['detail'])) . '" />';
+                echo '<input type="text" maxlength="400" data-k="detail" name="' . $field('detail') . '" aria-label="' . esc_attr__('Explanation', 'tempora') . '" value="' . esc_attr((string) ($edited['detail'] ?? $piece['detail'])) . '" />';
             }
         }
         echo '</li>';
     }
     echo '</ul>';
     if (array_filter($card['pieces'], static fn (array $piece): bool => $piece['what'] === 'discount') !== []) {
-        echo '<p class="tp-help">' . esc_html(isset($card['products']) ? __('El descuento baja los precios de verdad. Para elegir categorías, ábrelo después en la agenda.', 'tempora') : __('El descuento vale para toda la tienda y baja los precios de verdad. Para limitarlo a unos productos o categorías, ábrelo después en la agenda.', 'tempora')) . '</p>';
+        echo '<p class="tp-help">' . esc_html(isset($card['products']) ? __('The discount really lowers the prices. To choose categories, open it in the schedule afterwards.', 'tempora') : __('The discount applies to the whole shop and really lowers the prices. To limit it to some products or categories, open it in the schedule afterwards.', 'tempora')) . '</p>';
     }
     if ($hasBack) {
-        echo '<p class="tp-help">' . esc_html__('{vuelta} se cambia solo por el día en que vuelves: el siguiente al último, también si cambias las fechas.', 'tempora') . '</p>';
+        echo '<p class="tp-help">' . esc_html__('{back} is replaced by the day you are back: the day after the last one, even if you change the dates.', 'tempora') . '</p>';
     }
     echo '</div>';
 
     if ($hasText) {
-        echo '<div><p class="tp-label">' . esc_html__('Así se verá', 'tempora') . '</p><div class="tp-preview" aria-hidden="true"></div><div class="tw-style">';
-        echo '<div class="tp-field"><label for="' . $id('url') . '">' . esc_html__('Enlace, si quieres', 'tempora') . '</label><input type="text" id="' . $id('url') . '" name="' . $name('[url]') . '" placeholder="/ofertas/" value="' . esc_attr((string) ($in['url'] ?? '')) . '" /></div>';
+        echo '<div><p class="tp-label">' . esc_html__('How it will look', 'tempora') . '</p><div class="tp-preview" aria-hidden="true"></div><div class="tw-style">';
+        echo '<div class="tp-field"><label for="' . $id('url') . '">' . esc_html__('Link, if you want one', 'tempora') . '</label><input type="text" id="' . $id('url') . '" name="' . $name('[url]') . '" placeholder="/ofertas/" value="' . esc_attr((string) ($in['url'] ?? '')) . '" /></div>';
         echo '<div class="tp-field"><label for="' . $id('color') . '">' . esc_html__('Color', 'tempora') . '</label><input type="color" id="' . $id('color') . '" name="' . $name('[color]') . '" value="' . esc_attr((string) ($in['color'] ?? $card['color'])) . '" /></div></div></div>';
     }
     echo '</div></fieldset>';
@@ -305,7 +305,7 @@ function tempora_render_wizard_edit(array $card, array $in, array $errors, array
 
 add_action('admin_post_tempora_wizard', static function (): void {
     if (!current_user_can('manage_options')) {
-        wp_die(esc_html__('Sin permiso.', 'tempora'));
+        wp_die(esc_html__('You are not allowed to do this.', 'tempora'));
     }
     check_admin_referer('tempora_wizard', 'tempora_nonce');
     tempora_require_whole_form();

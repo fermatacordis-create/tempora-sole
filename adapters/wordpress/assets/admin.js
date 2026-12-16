@@ -74,7 +74,7 @@
             if (popup && val('detail')) { n.appendChild(node('p', '', filled('detail'))); }
             if (what === 'countdown') {
                 var count = node('div', 'tempora-count');
-                [['12', 'días'], ['08', 'horas'], ['45', 'min'], ['30', 'seg']].forEach(function (u) {
+                ['12', '08', '45', '30'].map(function (v, i) { return [v, window.TemporaAdmin.units[i]]; }).forEach(function (u) {
                     var s = node('span'); s.appendChild(node('b', '', u[0])); s.appendChild(d.createTextNode(u[1])); count.appendChild(s);
                 });
                 n.appendChild(count);

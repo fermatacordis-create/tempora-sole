@@ -147,10 +147,12 @@ final class Agenda
         return in_array($row['what'], ActionConsumer::PAGES, true);
     }
 
-    /** «10 %» o «5», sin moneda. */
+    /** «10 %» o «5», sin moneda, como se escribe en cada idioma. */
     public static function amountText(array $row): string
     {
-        return str_replace('.', ',', $row['amount']) . ($row['unit'] === 'percent' ? ' %' : '');
+        $amount = str_replace('.', _x('.', 'decimal separator', 'tempora'), $row['amount']);
+
+        return $row['unit'] === 'percent' ? tempora_percent($amount) : $amount;
     }
 
     public static function isBlank(array $row): bool

@@ -132,6 +132,21 @@ final class WordPressTemplatesTest extends TestCase
         $this->assertSame(['christmas-campaign', [false, true, true]], [$christmas['when'], array_column($rows, 'own')]);
     }
 
+    public function test_braces_work_in_both_languages(): void
+    {
+        $this->assertSame('{discount} {left}', Templates::canon('{descuento} {quedan}'));
+        $this->assertSame('3 3', strtr('{left} {quedan}', Templates::both([Templates::LEFT => '3'])));
+    }
+
+    /** Un texto sin traducir saldría en inglés en una web en español. */
+    public function test_spanish_is_complete(): void
+    {
+        $po = (string) file_get_contents(dirname(__DIR__, 2) . '/adapters/wordpress/languages/tempora-es_ES.po');
+        preg_match_all('/\nmsgid ((?:"[^\n]*"\n)+)(?:msgid_plural [^\n]*\n)?msgstr(?:\[0\])? ""\n(?!")/', $po, $empty);
+        $this->assertSame([], $empty[1]);
+        $this->assertStringNotContainsString('#, fuzzy', $po);
+    }
+
     public function test_page_with_dates(): void
     {
         $template = tempora_templates('ES', 'north', new \DateTimeImmutable('2026-12-16'))['own-page'];

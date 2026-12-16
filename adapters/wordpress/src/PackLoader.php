@@ -49,7 +49,7 @@ final class PackLoader
             'id' => $packId,
             'title' => (string) ($titles[$locale] ?? $titles[$lang === 'es' ? 'es_ES' : 'en_US'] ?? $packId),
             'class' => (string) ($data['class'] ?? ''),
-            'note' => $lang === 'es' ? (string) ($data['note'] ?? '') : '',
+            'note' => (string) ($data['note'][$lang] ?? ''),
             'events' => $events,
         ];
     }

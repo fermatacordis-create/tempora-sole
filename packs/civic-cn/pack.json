@@ -6,7 +6,7 @@
     "es_MX": "Festivos de China",
     "en_US": "Public holidays in China"
   },
-  "note": "Solo los días festivos por ley. Los puentes y los sábados que se trabajan a cambio los anuncia cada año el Gobierno.",
+  "note": {"es": "Solo los días festivos por ley. Los puentes y los sábados que se trabajan a cambio los anuncia cada año el Gobierno.", "en": "Only the statutory holidays. The bridging days, and the weekend days worked in exchange, are announced by the Government every year."},
   "sources": ["Reglamento de festivos nacionales de China, en vigor desde 2025"],
   "rules": [
     {"id": "cn-new-year", "type": "fixed", "month": 1, "day": 1, "titles": {"es": "Año Nuevo", "en": "New Year's Day"}},

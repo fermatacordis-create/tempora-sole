@@ -6,7 +6,7 @@
     "es_MX": "Pueblo mapuche",
     "en_US": "Mapuche people"
   },
-  "note": "Se celebra en torno al solsticio; cada comunidad fija su día.",
+  "note": {"es": "Se celebra en torno al solsticio; cada comunidad fija su día.", "en": "Celebrated around the solstice; each community sets its own day."},
   "sources": [
     "Solsticio de junio"
   ],

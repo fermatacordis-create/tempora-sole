@@ -229,7 +229,7 @@ add_filter('woocommerce_coupon_error', static function (mixed $error, mixed $err
     return match (true) {
         !$known => $error,
         /* translators: %s: date */
-        $starts !== null => esc_html(sprintf(__('Este cupón vale a partir del %s.', 'tempora'), wp_date('j \d\e F', $starts->getTimestamp(), $starts->getTimezone()))),
-        default => esc_html__('Este cupón ya ha terminado.', 'tempora'),
+        $starts !== null => esc_html(sprintf(__('This coupon is valid from %s.', 'tempora'), wp_date(tempora_format('day'), $starts->getTimestamp(), $starts->getTimezone()))),
+        default => esc_html__('This coupon has ended.', 'tempora'),
     };
 }, 20, 3);

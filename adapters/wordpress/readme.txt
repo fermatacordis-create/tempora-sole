@@ -1,0 +1,96 @@
+=== Tempora – Scheduled notices, campaigns, discounts and opening hours ===
+Contributors: opnvsole
+Tags: scheduled content, opening hours, countdown, announcement bar, woocommerce discounts
+Requires at least: 6.5
+Tested up to: 7.2
+Requires PHP: 8.2
+Stable tag: 0.11.0
+License: GPLv2 or later
+License URI: https://www.gnu.org/licenses/gpl-2.0.html
+
+Your site changes by itself on its dates: notices, campaigns, seasonal effects, discounts, pages that open and close, and your opening hours.
+
+== Description ==
+
+When time activates the experience. Tell Tempora what should happen and when. It appears on its date and goes away by itself.
+
+* **Notices, countdowns and pop-ups** between two dates, or around a day such as Christmas or Black Friday.
+* **Campaigns**: several things with the same dates, in order. Confetti falls, then the offer pops up and, once closed, a bar stays.
+* **Seasonal effects**: snow, lights, fireworks, leaves, petals and more. They respect the reduced motion setting, and lasting ones have a stop button.
+* **Pages with dates**: a page opens and closes by itself. Outside its dates, visitors are told why or sent somewhere else.
+* **Opening hours**: "Open until 8:00 pm" or "Closed. We open tomorrow at 9:30 am", with your week and a button to write to you by WhatsApp, email or your contact page.
+* **Assistant**: ready-made templates for sales, holidays, vacations and changes of season. Nothing changes on your site until the last step.
+
+Nothing is switched on when you install it.
+
+= For WooCommerce shops =
+
+* Scheduled discounts for the whole shop, some categories or some products. Your products are not edited: prices go back by themselves.
+* Scheduled coupons.
+* Limits: "for the first 50 purchases", or one per customer. The number left is the real one.
+* Badges such as "New" on the product photo.
+
+= Calendars =
+
+27 calendars are included, and none is ticked for you: public holidays in Spain, Mexico, France, Germany, the United States, China and Japan; Christian, Orthodox, Jewish, Islamic, Hindu, Sikh and Buddhist holidays; commercial dates, seasons in both hemispheres, and Chinese, Korean, Maori, Maya, Mapuche, Quechua, Navajo and Inuit celebrations.
+
+Some dates are announced or reviewed every year. Tempora tells you when a new version brings them.
+
+= Privacy =
+
+Tempora does not connect to any external service, does not load anything from other sites and does not track visitors. In the browser it only remembers, for that visit, which notices were closed. With purchase limits, it stores in each order which offer was used. If you add a WhatsApp button, the visitor only goes to WhatsApp when pressing it.
+
+== Installation ==
+
+1. Install and activate the plugin.
+2. Open Tempora > Assistant and choose the dates you want to prepare.
+3. Adjust the texts, colors and dates, and add them to your schedule.
+
+To show your opening hours, use the Opening hours tab. To place them inside a page, write `[tempora_hours]` in it.
+
+== Frequently Asked Questions ==
+
+= Does it work with page caching? =
+
+Notices, campaigns and opening hours are decided in the browser, so they end on time even if the page comes from a cache. Their start can be late if a cache kept the page for more than 48 hours. Discounts are always right in the cart and at checkout; a cached page may show the previous price until the cache is cleared. Tempora asks the best-known caching plugins to do it.
+
+= Do I need WooCommerce? =
+
+No. Only discounts, coupons and badges need it.
+
+= What happens if I deactivate it? =
+
+Notices disappear and prices go back to normal, because your products were never changed. Pages with dates become visible to everyone again: switch them to draft first if you do not want that.
+
+= Does it delete my data when I remove the plugin? =
+
+Only if you ask for it in Tempora > Settings. Otherwise your schedule is kept in case you come back.
+
+= Which time zone does it use? =
+
+The one set in WordPress, unless you choose another one in Tempora > Settings. Opening hours always follow the time of your business, wherever the visitor is.
+
+= In which languages is it available? =
+
+English and Spanish. Each notice has a single text for the whole site.
+
+== Screenshots ==
+
+1. The year at a glance and the schedule.
+2. A campaign: what happens, in order.
+3. The assistant, with templates for every occasion.
+4. Opening hours.
+5. What visitors see: the offer.
+6. What visitors see: the opening hours.
+
+== Changelog ==
+
+= 0.11.0 =
+* First version prepared for WordPress.org.
+* English texts, with Spanish included.
+* Option to delete all data when the plugin is removed.
+
+== Upgrade Notice ==
+
+= 0.11.0 =
+First public version.

@@ -6,7 +6,7 @@
     "es_MX": "Judaísmo",
     "en_US": "Judaism"
   },
-  "note": "Cada fiesta empieza al anochecer del día anterior.",
+  "note": {"es": "Cada fiesta empieza al anochecer del día anterior.", "en": "Each holiday begins at nightfall on the day before."},
   "sources": [
     "Calendario hebreo"
   ],
