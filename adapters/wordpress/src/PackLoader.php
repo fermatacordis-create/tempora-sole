@@ -14,40 +14,50 @@ final class PackLoader
     /** @return array<string, Rule> */
     public function load(string $packId): array
     {
-        $file = rtrim($this->packsDir, '/') . '/' . $packId . '/pack.json';
-        if (!is_readable($file)) {
-            return [];
-        }
-
-        $raw = file_get_contents($file);
-        if ($raw === false) {
-            return [];
-        }
-
-        $data = json_decode($raw, true);
-        if (!is_array($data) || !is_array($data['rules'] ?? null)) {
-            return [];
-        }
-
         $rules = [];
 
-        foreach ($data['rules'] as $ruleData) {
-            if (!is_array($ruleData)) {
-                continue;
-            }
-
+        foreach ($this->read($packId)['rules'] ?? [] as $ruleData) {
             $eventId = (string) ($ruleData['id'] ?? '');
-            if ($eventId === '') {
-                continue;
-            }
+            $rule = $eventId === '' ? null : RuleFactory::fromArray($ruleData);
 
-            $rule = RuleFactory::fromArray($ruleData);
             if ($rule !== null) {
                 $rules[$eventId] = $rule;
             }
         }
 
         return $rules;
+    }
+
+    /** Nombre del paquete en el idioma del sitio. */
+    public function title(string $packId, string $locale): string
+    {
+        $titles = $this->read($packId)['titles'] ?? [];
+        $fallback = str_starts_with($locale, 'es') ? 'es_ES' : 'en_US';
+
+        return (string) ($titles[$locale] ?? $titles[$fallback] ?? $packId);
+    }
+
+    /**
+     * Nombre de cada evento. Con hemisferio, las estaciones llevan el nombre que les toca allí.
+     *
+     * @return array<string, string>
+     */
+    public function eventTitles(string $packId, string $hemisphere = ''): array
+    {
+        $data = $this->read($packId);
+        $labels = ($data['hemisphere_invert'] ?? false) === true
+            ? ($data['hemisphere_labels'][$hemisphere] ?? [])
+            : [];
+        $titles = [];
+
+        foreach ($data['rules'] ?? [] as $ruleData) {
+            $eventId = (string) ($ruleData['id'] ?? '');
+            if ($eventId !== '') {
+                $titles[$eventId] = (string) ($labels[(string) ($ruleData['month'] ?? '')] ?? $ruleData['title'] ?? $eventId);
+            }
+        }
+
+        return $titles;
     }
 
     /** @return list<string> */
@@ -57,19 +67,27 @@ final class PackLoader
             return [];
         }
 
-        $packs = [];
+        return array_values(array_filter(
+            scandir($this->packsDir) ?: [],
+            fn (string $entry): bool => $this->read($entry) !== []
+        ));
+    }
 
-        foreach (scandir($this->packsDir) ?: [] as $entry) {
-            if ($entry === '.' || $entry === '..') {
-                continue;
-            }
-
-            $file = $this->packsDir . '/' . $entry . '/pack.json';
-            if (is_readable($file)) {
-                $packs[] = $entry;
-            }
+    private function read(string $packId): array
+    {
+        if (preg_match('/^[a-z0-9-]+$/D', $packId) !== 1) {
+            return [];
         }
 
-        return $packs;
+        $file = rtrim($this->packsDir, '/') . '/' . $packId . '/pack.json';
+        $data = is_readable($file) ? json_decode((string) file_get_contents($file), true) : null;
+
+        if (!is_array($data) || !is_array($data['rules'] ?? null)) {
+            return [];
+        }
+
+        $data['rules'] = array_filter($data['rules'], 'is_array');
+
+        return $data;
     }
 }

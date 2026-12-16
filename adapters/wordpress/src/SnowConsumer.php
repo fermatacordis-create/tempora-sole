@@ -8,6 +8,21 @@ use Tempora\Actions\ActionMessage;
 
 final class SnowConsumer
 {
+    private bool $requested = false;
+
+    /** Suscriptor del Action Bus. Lo que no acepta, lo ignora en silencio. */
+    public function __invoke(ActionMessage $message): void
+    {
+        if ($this->accepts($message)) {
+            $this->requested = true;
+        }
+    }
+
+    public function isRequested(): bool
+    {
+        return $this->requested;
+    }
+
     public function accepts(ActionMessage $message): bool
     {
         return $message->action === 'effect.snow'

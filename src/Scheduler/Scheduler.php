@@ -31,6 +31,18 @@ final class Scheduler
         return $now >= $this->triggerAt($occurrence, $phase, $amount);
     }
 
+    /** Emite el mensaje solo si la ocurrencia está en curso. */
+    public function emitDuring(Occurrence $occurrence, \DateTimeImmutable $now, ActionMessage $message): bool
+    {
+        if (!$occurrence->contains($now)) {
+            return false;
+        }
+
+        $this->emit($message);
+
+        return true;
+    }
+
     public function emit(ActionMessage $message): void
     {
         $this->bus->emit($message);

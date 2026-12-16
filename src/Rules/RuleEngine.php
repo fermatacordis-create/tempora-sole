@@ -12,6 +12,11 @@ final class RuleEngine
     public function resolve(Rule $rule, int $year, string $timezone): array
     {
         if ($rule instanceof FixedRule) {
+            // Una fecha que no existe ese año (29 de febrero, mes 13) no ocurre.
+            if (!checkdate($rule->month, $rule->day, $year)) {
+                return [];
+            }
+
             return [$this->window($year, $rule->month, $rule->day, $timezone, 'computed')];
         }
 
@@ -29,6 +34,12 @@ final class RuleEngine
     /** @return list<Occurrence> */
     private function resolveNthWeekday(NthWeekdayRule $rule, int $year, string $timezone): array
     {
+        if ($rule->month < 1 || $rule->month > 12
+            || $rule->weekday < 1 || $rule->weekday > 7
+            || $rule->nth < -1 || $rule->nth === 0) {
+            return [];
+        }
+
         $tz = new \DateTimeZone($timezone);
         $first = new \DateTimeImmutable(
             sprintf('%04d-%02d-01 00:00:00', $year, $rule->month),

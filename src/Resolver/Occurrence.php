@@ -13,6 +13,13 @@ final readonly class Occurrence
         public string $source,
     ) {}
 
+    /** Compara por segundos: el último segundo del día cuenta entero. */
+    public function contains(\DateTimeImmutable $now): bool
+    {
+        return $now->getTimestamp() >= $this->start->getTimestamp()
+            && $now->getTimestamp() <= $this->end->getTimestamp();
+    }
+
     /**
      * @return array{start:string,end:string,timezone:string,source:string}
      */

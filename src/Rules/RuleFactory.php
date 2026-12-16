@@ -4,51 +4,88 @@ declare(strict_types=1);
 
 namespace Tempora\Rules;
 
+/** Convierte datos en reglas. Si los datos no describen una fecha posible, devuelve null. */
 final class RuleFactory
 {
+    private const MAX_OFFSET_DAYS = 366;
+
     public static function fromArray(array $data): ?Rule
     {
-        $type = $data['type'] ?? null;
+        return match ($data['type'] ?? null) {
+            'fixed' => self::fixed($data),
+            'relative' => self::relative($data),
+            'authority' => self::authority($data),
+            default => null,
+        };
+    }
 
-        if ($type === 'fixed') {
-            return new FixedRule(
-                (int) ($data['month'] ?? 0),
-                (int) ($data['day'] ?? 0),
-            );
+    private static function fixed(array $data): ?Rule
+    {
+        $month = self::int($data['month'] ?? null, 1, 12);
+        $day = self::int($data['day'] ?? null, 1, 31);
+
+        // 2024 es bisiesto: el 29 de febrero es una regla válida.
+        if ($month === null || $day === null || !checkdate($month, $day, 2024)) {
+            return null;
         }
 
-        if ($type === 'relative') {
-            $relative = $data['relative'] ?? null;
+        return new FixedRule($month, $day);
+    }
 
-            if ($relative === 'nth_weekday') {
-                $rule = new NthWeekdayRule(
-                    (int) ($data['month'] ?? 0),
-                    (int) ($data['weekday'] ?? 0),
-                    (int) ($data['nth'] ?? 0),
-                );
+    private static function relative(array $data): ?Rule
+    {
+        $relative = $data['relative'] ?? null;
 
-                if (isset($data['offset_days'])) {
-                    $rule = new OffsetDaysRule($rule, (int) $data['offset_days']);
-                }
+        if ($relative === 'nth_weekday') {
+            $month = self::int($data['month'] ?? null, 1, 12);
+            $weekday = self::int($data['weekday'] ?? null, 1, 7);
+            $nth = self::int($data['nth'] ?? null, -1, 5);
 
-                return $rule;
+            if ($month === null || $weekday === null || $nth === null || $nth === 0) {
+                return null;
             }
 
-            if ($relative === 'offset_days' && isset($data['base']) && is_array($data['base'])) {
-                $base = self::fromArray($data['base']);
-                if ($base !== null) {
-                    return new OffsetDaysRule($base, (int) ($data['offset_days'] ?? 0));
-                }
-            }
+            $rule = new NthWeekdayRule($month, $weekday, $nth);
+
+            return isset($data['offset_days']) ? self::offset($rule, $data['offset_days']) : $rule;
         }
 
-        if ($type === 'authority') {
-            return new AuthorityRule(
-                (string) ($data['provider'] ?? ''),
-                (string) ($data['key'] ?? ''),
-            );
+        if ($relative === 'offset_days' && is_array($data['base'] ?? null)) {
+            $base = self::fromArray($data['base']);
+
+            return $base === null ? null : self::offset($base, $data['offset_days'] ?? null);
         }
 
         return null;
+    }
+
+    private static function authority(array $data): ?Rule
+    {
+        $provider = $data['provider'] ?? null;
+        $key = $data['key'] ?? null;
+
+        if (!is_string($provider) || $provider === '' || !is_string($key) || $key === '') {
+            return null;
+        }
+
+        return new AuthorityRule($provider, $key);
+    }
+
+    private static function offset(Rule $base, mixed $days): ?Rule
+    {
+        $days = self::int($days, -self::MAX_OFFSET_DAYS, self::MAX_OFFSET_DAYS);
+
+        return $days === null ? null : new OffsetDaysRule($base, $days);
+    }
+
+    private static function int(mixed $value, int $min, int $max): ?int
+    {
+        if (!is_int($value) && !is_string($value)) {
+            return null;
+        }
+
+        $int = filter_var($value, FILTER_VALIDATE_INT, ['options' => ['min_range' => $min, 'max_range' => $max]]);
+
+        return $int === false ? null : $int;
     }
 }

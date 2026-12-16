@@ -55,6 +55,10 @@ final class Resolver
         $occurrences = [];
 
         foreach ($this->authority->get($rule->provider, $year, $rule->key) as $entry) {
+            if (!checkdate((int) ($entry['month'] ?? 0), (int) ($entry['day'] ?? 0), $year)) {
+                continue;
+            }
+
             $start = new \DateTimeImmutable(
                 sprintf('%04d-%02d-%02d 00:00:00', $year, (int) $entry['month'], (int) $entry['day']),
                 $tz
