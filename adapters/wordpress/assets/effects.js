@@ -238,7 +238,7 @@
             start: function () { if (!raf) { last = 0; raf = requestAnimationFrame(loop); } },
             stop: function () { cancelAnimationFrame(raf); raf = 0; },
             fade: function (done) { api.done = done; ending = ending || performance.now() + 600; },
-            still: function () { for (var i = 0; i < 40; i++) { advance(0.03); } paint(); },
+            still: function () { for (var i = kind.make ? 1 : 40; i > 0; i--) { advance(0.03); } paint(); },   // lo que cae ya está repartido
             resize: size
         };
         size();
