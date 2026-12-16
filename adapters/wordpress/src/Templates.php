@@ -14,13 +14,18 @@ final class Templates
     public const CODE = '{codigo}';
     public const AMOUNT = '{descuento}';
 
+    /** Para cuántas compras es la oferta y cuántas quedan. Solo dentro de una campaña. */
+    public const FIRST = '{compras}';
+    public const LEFT = '{quedan}';
+
     /**
      * @param array<string, mixed> $template
      * @param array<string, mixed> $input lo que el administrador ha dejado en el asistente; sin «p», todas las piezas
      * @param callable(\DateTimeImmutable): string $day cómo se escribe un día
+     * @param list<string> $live lo que no se cambia ahora, sino al enseñarlo
      * @return list<array<string, mixed>> líneas normalizadas, sin comprobar
      */
-    public static function rows(string $id, array $template, array $input, bool $on, callable $day): array
+    public static function rows(string $id, array $template, array $input, bool $on, callable $day, array $live = []): array
     {
         $get = static fn (array $from, string $key, string $default = ''): string => is_scalar($from[$key] ?? null) ? trim((string) $from[$key]) : $default;
         $own = is_array($template['dates'] ?? null);
@@ -33,9 +38,11 @@ final class Templates
             if (isset($piece['amount'])) {
                 $edited = is_array($input['p'][$key] ?? null) ? $input['p'][$key] : [];
                 $row = Agenda::normalize(['amount' => $get($edited, 'amount', $piece['amount']), 'code' => $get($edited, 'code', $piece['code'] ?? '')] + $piece);
-                $tokens += [self::CODE => $row['code'], self::AMOUNT => Agenda::amountText($row)];
+                $tokens += [self::CODE => $row['code'], self::AMOUNT => Agenda::amountText($row), self::FIRST => $get($edited, 'max', $row['max'])];
+                $tokens += [self::LEFT => $tokens[self::FIRST]];
             }
         }
+        $tokens = array_diff_key($tokens, array_flip($live));
 
         foreach ($template['pieces'] as $key => $piece) {
             $edited = $input['p'][$key] ?? null;
@@ -57,7 +64,7 @@ final class Templates
             if ($row['what'] === 'label') {
                 $row = Agenda::normalize(['tag' => $get($edited, 'tag', $row['tag']), 'tagcolor' => $row['color'], 'products' => $products] + $row);
             } elseif (Agenda::isCommerce($row)) {
-                $row = Agenda::normalize(['products' => $products, 'amount' => $get($edited, 'amount', $row['amount']), 'code' => $get($edited, 'code', $row['code']), 'max' => $get($edited, 'max'), 'each' => $get($edited, 'each')] + $row);
+                $row = Agenda::normalize(['products' => $products, 'amount' => $get($edited, 'amount', $row['amount']), 'code' => $get($edited, 'code', $row['code']), 'max' => $get($edited, 'max', $row['max']), 'each' => $get($edited, 'each', $row['each'])] + $row);
             } elseif (Agenda::isPage($row)) {
                 $row = Agenda::normalize(['page' => $get($edited, 'page'), 'outcolor' => $row['color']] + $row);
             } elseif (!Agenda::isEffect($row)) {
@@ -69,6 +76,23 @@ final class Templates
         }
 
         return $rows;
+    }
+
+    /**
+     * Junta en una campaña lo que sale de una plantilla: las fechas son las de la primera línea.
+     *
+     * @param list<array<string, mixed>> $rows
+     * @return array{0:array<string, mixed>,1:list<array<string, mixed>>}
+     */
+    public static function campaign(string $name, array $rows, bool $on): array
+    {
+        $campaign = Agenda::campaign(['id' => '', 'name' => $name, 'on' => $on] + $rows[0]);
+        foreach ($rows as $i => $row) {
+            $same = Agenda::follow(['own' => false] + $row, $campaign);
+            $rows[$i] = ['camp' => $campaign['id'], 'on' => true, 'own' => $same != ['own' => false] + $row] + $row;
+        }
+
+        return [$campaign, $rows];
     }
 
     /**

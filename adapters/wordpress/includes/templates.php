@@ -25,6 +25,7 @@ function tempora_template_groups(): array
  * - packs: calendarios que hay que marcar para que funcione.
  * - for: tipos de web a los que se recomienda.
  * - off (en una pieza): viene desmarcada; los descuentos nunca se ofrecen ya puestos en plantillas de fiesta.
+ * - loose: cada cosa va por su cuenta; las demás plantillas con varias cosas forman una campaña, en este orden.
  * - products: se eligen productos; true si hace falta alguno.
  * - repeat: se puede añadir más de una vez.
  *
@@ -55,10 +56,10 @@ function tempora_templates(string $country, string $hemisphere, \DateTimeImmutab
             'group' => 'sales', 'name' => __('Black Friday', 'tempora'), 'for' => ['shop'], 'color' => '#111111', 'packs' => ['commercial'],
             'help' => __('Cuenta atrás 15 días antes, aviso la última semana, ventana en las 48 horas finales y confeti ese día.', 'tempora'),
             'pieces' => [
+                'party' => $effect('confetti', 'black-friday'),
+                'window' => $popup('black-friday', __('Llega el Black Friday', 'tempora'), __('Echa un vistazo a las ofertas antes de que se agoten.', 'tempora'), 2),
                 'count' => $count('black-friday', __('Black Friday empieza en', 'tempora'), 15),
                 'notice' => $banner('black-friday', __('Black Friday: descuentos en toda la web', 'tempora'), 7),
-                'window' => $popup('black-friday', __('Llega el Black Friday', 'tempora'), __('Echa un vistazo a las ofertas antes de que se agoten.', 'tempora'), 2),
-                'party' => $effect('confetti', 'black-friday'),
                 'price' => $discount('black-friday', '20'),
                 'page' => $page('black-friday'),
             ],
@@ -94,6 +95,16 @@ function tempora_templates(string $country, string $hemisphere, \DateTimeImmutab
             'pieces' => [
                 'price' => $discount('', '10', false),
                 'notice' => $banner('', __('{descuento} de descuento por tiempo limitado', 'tempora')),
+            ],
+        ],
+        'own-campaign' => [
+            'group' => 'sales', 'name' => __('Oferta para los primeros', 'tempora'), 'for' => ['shop'], 'color' => '#b3261e', 'packs' => [], 'products' => false, 'dates' => ['', ''], 'repeat' => true,
+            'help' => __('Cae el confeti, después se abre el cartel de la oferta y, al cerrarlo, queda una barra con las compras que faltan. El precio baja solo.', 'tempora'),
+            'pieces' => [
+                'party' => $effect('confetti', ''),
+                'window' => $popup('', __('{descuento} de descuento', 'tempora'), __('Para las {compras} primeras compras. Sin códigos: el precio ya está rebajado.', 'tempora')),
+                'notice' => $banner('', __('{descuento} de descuento: quedan {quedan}', 'tempora')),
+                'price' => ['show' => '1', 'max' => '50'] + $discount('', '20', false),
             ],
         ],
         'own-new' => [
@@ -141,8 +152,8 @@ function tempora_templates(string $country, string $hemisphere, \DateTimeImmutab
             'group' => 'feasts', 'name' => __('Año Nuevo', 'tempora'), 'for' => ['food', 'community'], 'color' => '#14213d', 'packs' => ['commercial'],
             'help' => __('Fuegos artificiales y felicitación el 31 de diciembre y el 1 de enero.', 'tempora'),
             'pieces' => [
-                'fireworks' => $effect('fireworks', 'new-years-eve', 'micro', 0, 1),
                 'notice' => $banner('new-years-eve', __('¡Feliz Año Nuevo!', 'tempora'), 0, 1),
+                'fireworks' => $effect('fireworks', 'new-years-eve', 'micro', 0, 1),
             ],
         ],
         'valentine' => [
@@ -251,7 +262,7 @@ function tempora_templates(string $country, string $hemisphere, \DateTimeImmutab
     }
 
     if (!$shop) {
-        unset($list['own-discount'], $list['own-coupon'], $list['own-new']);
+        unset($list['own-discount'], $list['own-coupon'], $list['own-new'], $list['own-campaign']);
         foreach ($list as $id => $template) {
             $list[$id]['pieces'] = array_filter($template['pieces'], static fn (array $piece): bool => $piece['what'] !== 'discount');
         }
@@ -272,7 +283,7 @@ function tempora_templates(string $country, string $hemisphere, \DateTimeImmutab
             $pieces[$eventId] = $banner($eventId, sprintf(__('Cerrado por festivo: %s', 'tempora'), $title), 1);
         }
         $list['public-holidays-' . strtolower($country)] = [
-            'group' => 'closed', 'name' => $info['title'], 'for' => ['food', 'services'], 'color' => '#3f4b63', 'packs' => [$civic], 'pieces' => $pieces,
+            'group' => 'closed', 'name' => $info['title'], 'for' => ['food', 'services'], 'color' => '#3f4b63', 'packs' => [$civic], 'pieces' => $pieces, 'loose' => true,
             'help' => __('Un aviso de cierre por cada festivo, desde el día anterior. Quita los días en que abres.', 'tempora'),
         ];
     }

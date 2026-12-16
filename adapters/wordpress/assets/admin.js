@@ -64,12 +64,14 @@
             var f = all('[name$="[' + key + ']"]', body), r = f.filter(function (x) { return x.checked; })[0];
             return f[0].type === 'radio' ? (r ? r.value : '') : f[0].value;
         }
+        var fill = JSON.parse(body.dataset.fill || '{}');
+        function filled(key) { return Object.keys(fill).reduce(function (t, k) { return t.split(k).join(fill[k]); }, val(key)); }
         function show() {
             var what = val('what'), popup = what === 'popup', n = node('div', popup ? 'tempora-popup' : 'tempora-notice is-' + val('look'));
             n.style.setProperty('--tp-bg', val('color'));
             n.style.setProperty('--tp-ink', ink(val('color')));
-            n.appendChild(node(popup ? 'h2' : 'p', '', val('text') || body.querySelector('[name$="[text]"]').placeholder));
-            if (popup && val('detail')) { n.appendChild(node('p', '', val('detail'))); }
+            n.appendChild(node(popup ? 'h2' : 'p', '', filled('text') || body.querySelector('[name$="[text]"]').placeholder));
+            if (popup && val('detail')) { n.appendChild(node('p', '', filled('detail'))); }
             if (what === 'countdown') {
                 var count = node('div', 'tempora-count');
                 [['12', 'días'], ['08', 'horas'], ['45', 'min'], ['30', 'seg']].forEach(function (u) {
@@ -83,6 +85,35 @@
         }
         body.addEventListener('input', show);
         show();
+    });
+
+    /* Campañas: el orden de la pantalla es el orden en que se guarda */
+    all('.tp-pieces').forEach(function (list) {
+        function ends() {
+            [].forEach.call(list.children, function (li, i) {
+                li.querySelector('.tp-move').hidden = list.children.length < 2;
+                li.querySelector('[data-move="-1"]').disabled = i === 0;
+                li.querySelector('[data-move="1"]').disabled = i === list.children.length - 1;
+            });
+        }
+        list.addEventListener('click', function (e) {
+            var button = e.target.closest('[data-move]');
+            if (!button) { return; }
+            var li = button.closest('li'), up = button.dataset.move === '-1', other = up ? li.previousElementSibling : li.nextElementSibling;
+            if (!other) { return; }
+            list.insertBefore(up ? li : other, up ? other : li);
+            ends();
+            (button.disabled ? li.querySelector('[data-move]:not(:disabled)') : button).focus();
+        });
+        ends();
+    });
+    /* La campaña que se estaba editando sigue abierta al guardar */
+    all('.tp-campaign').forEach(function (x) {
+        var key = 'tempora-c-' + x.dataset.camp;
+        try { if (sessionStorage.getItem(key)) { x.open = true; } } catch (e) { /* sin almacenamiento */ }
+        x.addEventListener('toggle', function () {
+            try { if (x.open) { sessionStorage.setItem(key, '1'); } else { sessionStorage.removeItem(key); } } catch (e) { /* sin almacenamiento */ }
+        });
     });
 
     var last = null;

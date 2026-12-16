@@ -259,7 +259,7 @@ add_action('woocommerce_store_api_checkout_order_processed', static function (\W
 }, 1);
 
 /**
- * Descuentos con límite que están en curso, en cualquier tipo de petición.
+ * Descuentos y cupones con límite que están en curso, en cualquier tipo de petición.
  *
  * @return array<string, int> id de la línea => compras que quedan
  */
@@ -271,8 +271,12 @@ function tempora_offers_left(bool $shown = false): array
     $runtime = tempora_runtime();
     $registry = $runtime->registry($settings);
     $left = [];
-    foreach (Agenda::rows($settings) as $row) {
-        if (!$row['on'] || $row['what'] !== 'discount' || $row['max'] === '' || ($shown && !$row['show'])) {
+    $rows = Agenda::rows($settings);
+    // Campañas con un texto que dice cuántas quedan.
+    $told = array_column(array_filter($rows, static fn (array $row): bool => $row['camp'] !== '' && str_contains($row['text'] . $row['detail'], \Tempora\Adapters\WordPress\Templates::LEFT)), 'camp');
+    foreach ($rows as $row) {
+        if (!$row['on'] || !in_array($row['what'], ['discount', 'coupon'], true) || $row['max'] === ''
+            || ($shown && !($row['what'] === 'discount' && $row['show']) && !in_array($row['camp'], $told, true))) {
             continue;
         }
         $rule = Agenda::rule($row, $registry);

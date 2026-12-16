@@ -7,6 +7,8 @@
     var gone = {};
 
     function seen(id, set) {
+        // «Ver en la web»: se puede repetir cuantas veces se quiera.
+        if (data.preview) { return !!gone[id]; }
         try {
             if (set) { sessionStorage.setItem('tempora-' + id, '1'); }
             return gone[id] || sessionStorage.getItem('tempora-' + id) === '1';
@@ -28,7 +30,7 @@
         function close() { if (p.open) { p.close(); } }
         p.querySelector('.tempora-close').addEventListener('click', close);
         p.addEventListener('click', function (e) { if (e.target === p) { close(); } });
-        p.addEventListener('close', function () { dismiss(p.dataset.id); });
+        p.addEventListener('close', function () { dismiss(p.dataset.id); update(); });
     });
 
     function count(n) {
@@ -41,18 +43,41 @@
         });
     }
 
+    /* Campañas: cada cosa espera a que acabe la anterior. Solo hacen esperar el efecto breve y la ventana. */
+    var playing = {}, unknown = false, steps = [];
+    function all(n, sel) { return [].slice.call(n.querySelectorAll(sel)); }
+    /* 'yes' si el texto está completo, 'wait' si falta el número de compras, 'no' si no quedan o no se sabe. */
+    function known(n) {
+        var need = all(n, '[data-tempora-n]');
+        if (need.some(function (s) { return s.dataset.out; })) { return 'no'; }
+        return need.every(function (s) { return s.textContent; }) ? 'yes' : unknown ? 'no' : 'wait';
+    }
+    data.effects.forEach(function (e) {
+        if (e.camp && e.mode === 'micro') {
+            steps.push({ camp: e.camp, step: e.step, done: function () { return calm || !w.TemporaEffects || !inside(e.start, e.end) || (seen('m-' + e.id) && !playing[e.id]); } });
+        }
+    });
+    popups.forEach(function (p) {
+        if (p.dataset.camp) {
+            steps.push({ camp: p.dataset.camp, step: +p.dataset.step, done: function () { return !p.open && (!p.showModal || !inside(p.dataset.start, p.dataset.end) || seen(p.dataset.id) || known(p) === 'no'); } });
+        }
+    });
+    function turn(camp, step) {
+        return !camp || steps.every(function (s) { return s.camp !== camp || s.step >= +step || s.done(); });
+    }
+
     var running = {}, paused = seen('pausa'), button = null;
 
     function effects() {
         if (calm || !w.TemporaEffects) { return; }
         var lasting = 0;
         data.effects.forEach(function (e) {
-            var on = inside(e.start, e.end);
+            var on = inside(e.start, e.end) && turn(e.camp, e.step);
             if (e.mode === 'micro') {
                 if (on && !seen('m-' + e.id)) {
                     dismiss('m-' + e.id);
                     var once = w.TemporaEffects.stage(e.type);
-                    if (once) { setTimeout(once.end, e.duration); }
+                    if (once) { playing[e.id] = true; setTimeout(function () { once.end(); delete playing[e.id]; update(); }, e.duration); }
                 }
                 return;
             }
@@ -79,28 +104,36 @@
 
     function update() {
         notices.forEach(function (n) {
-            n.hidden = seen(n.dataset.id) || !inside(n.dataset.start, n.dataset.end);
+            n.hidden = seen(n.dataset.id) || !inside(n.dataset.start, n.dataset.end) || known(n) !== 'yes' || !turn(n.dataset.camp, n.dataset.step);
             if (!n.hidden) { count(n); }
         });
         popups.forEach(function (p) {
-            var on = inside(p.dataset.start, p.dataset.end);
-            if (on && !p.open && !seen(p.dataset.id) && p.showModal && !d.querySelector('dialog[open]')) { p.showModal(); }
+            var on = inside(p.dataset.start, p.dataset.end) && known(p) === 'yes';
+            if (on && !p.open && turn(p.dataset.camp, p.dataset.step) && !seen(p.dataset.id) && p.showModal && !d.querySelector('dialog[open]')) { p.showModal(); }
             if (!on && p.open) { p.close(); }
         });
         effects();
     }
 
     /* Compras que quedan: se pregunta siempre, porque la página puede venir de una caché. */
-    var left = [].slice.call(d.querySelectorAll('[data-tempora-left]'));
-    if (left.length && w.fetch) {
-        w.fetch(data.left, { cache: 'no-store' }).then(function (r) { return r.json(); }).then(function (all) {
+    var left = all(d, '[data-tempora-left]'), numbers = all(d, '[data-tempora-n]');
+    if ((left.length || numbers.length) && w.fetch) {
+        w.fetch(data.left, { cache: 'no-store' }).then(function (r) { return r.json(); }).then(function (counts) {
             left.forEach(function (n) {
-                var many = all[n.dataset.temporaLeft];
+                var many = counts[n.dataset.temporaLeft];
                 if (many === 0 || many === undefined) { n.parentNode.hidden = true; return; }
                 n.textContent = many === 1 ? data.text.one : data.text.many.replace('%d', many);
             });
-        }).catch(function () { /* sin el número, el resto de la frase sigue siendo verdad */ });
-    }
+            numbers.forEach(function (n) {
+                var many = counts[n.dataset.temporaN];
+                if (many) { n.textContent = many; } else { n.dataset.out = '1'; }
+            });
+            update();
+        }).catch(function () {
+            // La ficha sigue diciendo la verdad sin el número; un cartel que lo necesita no sale.
+            unknown = true; update();
+        });
+    } else { unknown = true; }
 
     update();
     setInterval(update, 1000);

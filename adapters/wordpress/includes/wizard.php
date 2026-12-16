@@ -265,7 +265,7 @@ function tempora_render_wizard_edit(array $card, array $in, array $errors, array
             }
             echo '<label>' . esc_html__('Descuento', 'tempora') . ' <input type="text" inputmode="decimal" maxlength="5" data-k="amount" name="' . $field('amount') . '" value="' . esc_attr((string) ($edited['amount'] ?? $piece['amount'])) . '" /> %</label>';
             foreach (isset($card['products']) ? tempora_limit_names() : [] as $limit => $label) {
-                echo '<label>' . esc_html($label) . ' <input type="number" min="1" max="9999999" placeholder="' . esc_attr__('Sin límite', 'tempora') . '" data-k="' . esc_attr($limit) . '" name="' . $field($limit) . '" value="' . esc_attr((string) ($edited[$limit] ?? '')) . '" /></label>';
+                echo '<label>' . esc_html($label) . ' <input type="number" min="1" max="9999999" placeholder="' . esc_attr__('Sin límite', 'tempora') . '" data-k="' . esc_attr($limit) . '" name="' . $field($limit) . '" value="' . esc_attr((string) ($edited[$limit] ?? $piece[$limit] ?? '')) . '" /></label>';
             }
             echo '</span>';
         } elseif ($piece['what'] === 'label') {
@@ -291,7 +291,7 @@ function tempora_render_wizard_edit(array $card, array $in, array $errors, array
         echo '<p class="tp-help">' . esc_html(isset($card['products']) ? __('El descuento baja los precios de verdad. Para elegir categorías, ábrelo después en la agenda.', 'tempora') : __('El descuento vale para toda la tienda y baja los precios de verdad. Para limitarlo a unos productos o categorías, ábrelo después en la agenda.', 'tempora')) . '</p>';
     }
     if ($hasBack) {
-        echo '<p class="tp-help">' . esc_html__('{vuelta} se cambia solo por el día en que vuelves: el siguiente al último.', 'tempora') . '</p>';
+        echo '<p class="tp-help">' . esc_html__('{vuelta} se cambia solo por el día en que vuelves: el siguiente al último, también si cambias las fechas.', 'tempora') . '</p>';
     }
     echo '</div>';
 
@@ -314,7 +314,7 @@ add_action('admin_post_tempora_wizard', static function (): void {
     $country = isset(tempora_countries()[$post('pais')]) ? $post('pais') : '';
     $hemisphere = $post('hemisferio') === 'south' ? 'south' : 'north';
     $settings = tempora_get_settings();
-    $agenda = Agenda::rows($settings);
+    $agenda = Agenda::plain($settings);
     $used = Templates::used($agenda);
     $now = new \DateTimeImmutable('now', new \DateTimeZone(tempora_resolve_timezone($settings)));
     $raw = is_array($_POST['tw'] ?? null) ? wp_unslash($_POST['tw']) : [];
@@ -322,6 +322,7 @@ add_action('admin_post_tempora_wizard', static function (): void {
     $input = [];
     $errors = [];
     $rows = [];
+    $campaigns = [];
     $enable = [];
     foreach (tempora_templates($country, $hemisphere, $now, tempora_has_shop()) as $id => $template) {
         if (!is_array($raw[$id] ?? null) || empty($raw[$id]['pick']) || (empty($template['repeat']) && in_array($id, $used, true))) {
@@ -332,7 +333,18 @@ add_action('admin_post_tempora_wizard', static function (): void {
         $input[$id] = ['url' => $url] + map_deep($raw[$id], static fn (mixed $v): string => is_string($v) ? sanitize_text_field($v) : '');
         $input[$id]['p'] = is_array($input[$id]['p'] ?? null) ? $input[$id]['p'] : [];
 
-        $new = Templates::rows($id, $template, $input[$id], $post('encender') !== '0', static fn (\DateTimeImmutable $d): string => tempora_date($d, 'j \d\e F'));
+        $on = $post('encender') !== '0';
+        // Varias cosas de una plantilla forman una campaña: sus textos se rellenan al enseñarlos.
+        $together = empty($template['loose']) && count(array_filter($input[$id]['p'], static fn (mixed $p): bool => is_array($p) && !empty($p['on']))) > 1;
+        $live = $together ? [Templates::BACK, Templates::CODE, Templates::AMOUNT, Templates::FIRST, Templates::LEFT] : [Templates::BACK];
+        $new = Templates::rows($id, $template, $input[$id], $on, tempora_day(...), $live);
+        if ($together && count($new) > 1) {
+            [$campaign, $new] = Templates::campaign($template['name'], $new, $on);
+            $campaigns[] = $campaign;
+            if (tempora_token_errors($new) !== []) {
+                $errors[$id] = ['agenda_tokens'];
+            }
+        }
         // Sin otro enlace, el aviso lleva a la página que se abre o al producto, si es uno solo.
         $page = max([0, ...array_column($new, 'page')]);
         $chosen = array_filter(array_map('absint', (array) ($input[$id]['products'] ?? [])));
@@ -366,6 +378,7 @@ add_action('admin_post_tempora_wizard', static function (): void {
     $settings['hemisphere'] = $hemisphere;
     $settings['packs'] = array_values(array_unique([...(is_array($settings['packs'] ?? null) ? $settings['packs'] : []), ...$enable]));
     $settings['agenda'] = [...$agenda, ...$rows];
+    $settings['campaigns'] = [...array_values(Agenda::campaigns($settings)), ...$campaigns];
     update_option('tempora_settings', $settings);
     tempora_purge_page_cache();
 

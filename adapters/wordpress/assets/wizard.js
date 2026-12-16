@@ -51,9 +51,10 @@
     }
 
     function fill(box, text) {
-        var to = field(box, 'to'), code = box.querySelector('[data-k=code]'), amount = box.querySelector('[data-k=amount]');
+        var to = field(box, 'to'), code = box.querySelector('[data-k=code]'), amount = box.querySelector('[data-k=amount]'), max = box.querySelector('[data-k=max]');
         return text.replace('{vuelta}', to && to.value ? day(to.value, 1) : '…')
-            .replace('{codigo}', code ? code.value : '').replace('{descuento}', amount ? amount.value + ' %' : '');
+            .replace('{codigo}', code ? code.value : '').replace('{descuento}', amount ? amount.value + ' %' : '')
+            .replace('{compras}', max ? max.value : '').replace('{quedan}', max ? max.value : '');
     }
 
     function preview(box, li) {

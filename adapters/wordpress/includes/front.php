@@ -64,28 +64,37 @@ function tempora_today(): array
         $settings = tempora_get_settings();
         $timezone = tempora_resolve_timezone($settings);
         $now = new \DateTimeImmutable('now', new \DateTimeZone($timezone));
+        if (tempora_preview() !== '') {
+            return $today = tempora_preview_items($settings, tempora_preview(), $now);
+        }
         $bus = new \Tempora\Actions\ActionBus();
         $bus->subscribe($consumer = new \Tempora\Adapters\WordPress\ActionConsumer());
         $windows = tempora_runtime()->run($settings, $timezone, $now, $bus, TEMPORA_AHEAD_SECONDS);
 
         $rows = [];
-        foreach (\Tempora\Adapters\WordPress\Agenda::rows($settings) as $row) {
-            $rows[\Tempora\Adapters\WordPress\Agenda::eventId($row)] = $row;
+        $agenda = \Tempora\Adapters\WordPress\Agenda::rows($settings);
+        $soldout = tempora_soldout_campaigns($agenda);
+        foreach ($agenda as $step => $row) {
+            $rows[\Tempora\Adapters\WordPress\Agenda::eventId($row)] = $row + ['step' => $step];
         }
 
         $found = ['content' => [], 'effects' => []];
         foreach ($consumer->messages('content') as $message) {
             // Sin texto en la agenda no hay nada que enseñar.
-            if (isset($rows[$message->eventId])) {
+            if (isset($rows[$message->eventId]) && !in_array($rows[$message->eventId]['camp'], $soldout, true)) {
                 $window = $windows[$message->eventId];
                 $found['content'][] = $rows[$message->eventId] + [
                     'start' => $window->start->getTimestamp(),
                     'end' => $window->end->getTimestamp(),
                     'active' => $window->contains($now),
+                    'tokens' => tempora_tokens($rows[$message->eventId], $agenda, $window->end),
                 ];
             }
         }
         foreach ($consumer->messages('effect') as $message) {
+            if (in_array($rows[$message->eventId]['camp'] ?? '', $soldout, true)) {
+                continue;
+            }
             $window = $windows[$message->eventId];
             $found['effects'][] = [
                 'id' => $message->eventId,
@@ -94,6 +103,8 @@ function tempora_today(): array
                 'duration' => $message->durationMs,
                 'start' => $window->start->getTimestamp(),
                 'end' => $window->end->getTimestamp(),
+                'camp' => $rows[$message->eventId]['camp'] ?? '',
+                'step' => $rows[$message->eventId]['step'] ?? 0,
             ];
         }
         $today = $found;
@@ -102,6 +113,36 @@ function tempora_today(): array
     }
 
     return $today;
+}
+
+/**
+ * Una campaña tal como se verá, fuera de su fecha y aunque esté apagada. Los precios no cambian.
+ *
+ * @return array{content:list<array>,effects:list<array>}
+ */
+function tempora_preview_items(array $settings, string $campaign, \DateTimeImmutable $now): array
+{
+    tempora_do_not_cache();
+    $found = ['content' => [], 'effects' => []];
+    $agenda = \Tempora\Adapters\WordPress\Agenda::plain($settings);
+    $runtime = tempora_runtime();
+    $registry = $runtime->registry($settings);
+    foreach ($agenda as $step => $row) {
+        if ($row['camp'] !== $campaign || !$row['on']) {
+            continue;
+        }
+        $rule = \Tempora\Adapters\WordPress\Agenda::rule($row, $registry);
+        $next = $rule === null ? null : $runtime->next($rule, $now->getTimezone()->getName(), $now);
+        $window = ['start' => $now->getTimestamp() - 60, 'end' => $next === null ? $now->getTimestamp() + 3 * DAY_IN_SECONDS : $next->end->getTimestamp()];
+        $message = \Tempora\Adapters\WordPress\Agenda::message($row);
+        if (str_starts_with($message->action, 'content.')) {
+            $found['content'][] = $row + $window + ['active' => true, 'step' => $step, 'tokens' => tempora_tokens($row, $agenda, $next?->end)];
+        } elseif (str_starts_with($message->action, 'effect.')) {
+            $found['effects'][] = ['id' => $message->eventId, 'type' => $row['what'], 'mode' => $message->mode, 'duration' => $message->durationMs, 'camp' => $campaign, 'step' => $step] + $window;
+        }
+    }
+
+    return $found;
 }
 
 add_action('wp_enqueue_scripts', static function (): void {
@@ -123,7 +164,8 @@ add_action('wp_enqueue_scripts', static function (): void {
         'text' => ['pause' => __('Parar la animación', 'tempora'), 'resume' => __('Volver a animar', 'tempora'),
             /* translators: %d: number of purchases left */
             'one' => __('Queda 1.', 'tempora'), 'many' => __('Quedan %d.', 'tempora')],
-        'left' => $marks ? rest_url('tempora/v1/left') : '',
+        'left' => rest_url('tempora/v1/left'),
+        'preview' => tempora_preview() !== '',
     ]) . ';', 'before');
 });
 
@@ -139,9 +181,12 @@ function tempora_print_content(): void
     echo '<div class="tempora-slot"' . (doing_action('wp_footer') ? ' data-late="1"' : '') . '>';
     foreach ($items as $item) {
         // Si cambian el texto o las fechas, es otro aviso: vuelve a salir a quien lo cerró.
+        $html = static fn (string $key): string => tempora_fill_html($item[$key], $item['tokens'], tempora_preview() !== '');
         $attributes = sprintf(
-            ' data-id="%s" data-start="%d" data-end="%d" style="--tp-bg:%s;--tp-ink:%s"',
+            ' data-id="%s" data-camp="%s" data-step="%d" data-start="%d" data-end="%d" style="--tp-bg:%s;--tp-ink:%s"',
             esc_attr(substr(md5((string) wp_json_encode([$item['id'], $item['text'], $item['detail'], $item['start'], $item['end']])), 0, 12)),
+            esc_attr($item['camp']),
+            $item['step'],
             $item['start'],
             $item['end'],
             esc_attr($item['color']),
@@ -151,8 +196,8 @@ function tempora_print_content(): void
         $close = '<button type="button" class="tempora-close" aria-label="' . esc_attr__('Cerrar', 'tempora') . '">&times;</button>';
 
         if ($item['what'] === 'popup') {
-            echo '<dialog class="tempora-popup" aria-label="' . esc_attr($item['text']) . '"' . $attributes . '><h2>' . esc_html($item['text']) . '</h2>'
-                . ($item['detail'] !== '' ? '<p>' . esc_html($item['detail']) . '</p>' : '') . $link . $close . '</dialog>';
+            echo '<dialog class="tempora-popup" aria-labelledby="tempora-' . esc_attr($item['id']) . '"' . $attributes . '><h2 id="tempora-' . esc_attr($item['id']) . '">' . $html('text') . '</h2>'
+                . ($item['detail'] !== '' ? '<p>' . $html('detail') . '</p>' : '') . $link . $close . '</dialog>';
             continue;
         }
 
@@ -165,7 +210,7 @@ function tempora_print_content(): void
             $count .= '</div>';
         }
         echo '<div class="tempora-notice is-' . esc_attr($item['look']) . '" role="region" aria-label="' . esc_attr__('Aviso', 'tempora') . '"' . $attributes
-            . ($item['active'] ? '' : ' hidden') . '><p>' . esc_html($item['text']) . '</p>' . $count . $link . $close . '</div>';
+            . ($item['active'] && ($item['camp'] === '' || $item['what'] === 'popup') ? '' : ' hidden') . '><p>' . $html('text') . '</p>' . $count . $link . $close . '</div>';
     }
     echo '</div>';
 }

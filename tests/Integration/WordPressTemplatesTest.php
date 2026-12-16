@@ -108,6 +108,30 @@ final class WordPressTemplatesTest extends TestCase
         $this->assertSame('MARZO: 12,5 %', $rows[1]['text']);
     }
 
+    public function test_campaign_shares_dates_and_keeps_order(): void
+    {
+        $all = tempora_templates('ES', 'north', new \DateTimeImmutable('2026-12-16'), true);
+        $rows = Templates::rows('own-campaign', $all['own-campaign'], ['from' => '2027-03-01', 'to' => '2027-03-08'], true, self::day(...), [Templates::AMOUNT, Templates::LEFT]);
+        $this->assertSame('{descuento} de descuento: quedan {quedan}', $rows[2]['text'], 'se rellena al enseñarlo');
+        [$campaign, $rows] = Templates::campaign('Marzo', $rows, false);
+        $this->assertSame(['confetti', 'popup', 'banner', 'discount'], array_column($rows, 'what'));
+        $this->assertSame([$campaign['id']], array_values(array_unique(array_column($rows, 'camp'))));
+        $this->assertSame([false], array_values(array_unique(array_column($rows, 'own'))));
+
+        // Apagar la campaña apaga todo; las líneas siguen encendidas para cuando se vuelva a encender.
+        $settings = ['agenda' => $rows, 'campaigns' => [$campaign]];
+        $this->assertSame([false], array_values(array_unique(array_column(Agenda::rows($settings), 'on'))));
+        $this->assertSame([true], array_values(array_unique(array_column(Agenda::plain($settings), 'on'))));
+
+        // Mover la campaña mueve sus líneas, menos las que tienen otras fechas.
+        $moved = Agenda::campaign(['from' => '2027-04-01', 'to' => '2027-04-02'] + $campaign);
+        $this->assertSame('2027-04-01', Agenda::follow($rows[0], $moved)['from']);
+        $this->assertSame('2027-03-01', Agenda::follow(['own' => true] + $rows[0], $moved)['from']);
+
+        [$christmas, $rows] = Templates::campaign('Navidad', Templates::rows('christmas', $all['christmas'], [], true, self::day(...)), true);
+        $this->assertSame(['christmas-campaign', [false, true, true]], [$christmas['when'], array_column($rows, 'own')]);
+    }
+
     public function test_page_with_dates(): void
     {
         $template = tempora_templates('ES', 'north', new \DateTimeImmutable('2026-12-16'))['own-page'];

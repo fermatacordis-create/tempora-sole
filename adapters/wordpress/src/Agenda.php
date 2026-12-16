@@ -18,15 +18,62 @@ final class Agenda
     public const MICRO_MS = 3000;
     private const MAX_DAYS = 365;
     private const MAX_MARGIN = 90;
+    private const DATES = ['when', 'from', 'to', 'yearly'];
     /** Por encima, casi siempre es un error al teclear. */
     private const MAX_PERCENT = 90;
 
-    /** @return list<array<string, mixed>> */
+    /**
+     * Las líneas como funcionan: apagar una campaña apaga lo que lleva dentro.
+     *
+     * @return list<array<string, mixed>>
+     */
     public static function rows(array $settings): array
+    {
+        $off = array_keys(array_filter(self::campaigns($settings), static fn (array $campaign): bool => !$campaign['on']));
+
+        return array_map(
+            static fn (array $row): array => ['on' => $row['on'] && !in_array($row['camp'], $off, true)] + $row,
+            self::plain($settings)
+        );
+    }
+
+    /**
+     * Las líneas como se guardaron, para editarlas.
+     *
+     * @return list<array<string, mixed>>
+     */
+    public static function plain(array $settings): array
     {
         $rows = is_array($settings['agenda'] ?? null) ? $settings['agenda'] : [];
 
         return array_map(self::normalize(...), array_values(array_filter($rows, 'is_array')));
+    }
+
+    /** @return array<string, array<string, mixed>> por id */
+    public static function campaigns(array $settings): array
+    {
+        $found = [];
+        foreach (is_array($settings['campaigns'] ?? null) ? $settings['campaigns'] : [] as $campaign) {
+            if (is_array($campaign)) {
+                $campaign = self::campaign($campaign);
+                $found[$campaign['id']] = $campaign;
+            }
+        }
+
+        return $found;
+    }
+
+    /** Una campaña es un nombre y unas fechas. Lo que hace son sus líneas, en el orden en que están. */
+    public static function campaign(array $data): array
+    {
+        return ['name' => is_scalar($data['name'] ?? null) ? trim((string) $data['name']) : '']
+            + array_intersect_key(self::normalize($data), array_flip(['id', 'on', ...self::DATES]));
+    }
+
+    /** Pone a una línea las fechas de su campaña, salvo que tenga otras. */
+    public static function follow(array $row, array $campaign): array
+    {
+        return $row['own'] ? $row : array_intersect_key($campaign, array_flip(self::DATES)) + $row;
     }
 
     public static function normalize(array $row): array
@@ -41,6 +88,9 @@ final class Agenda
             // Plantilla y pieza del asistente de la que salió.
             'tpl' => preg_match('/^[a-z0-9-]+:[a-z0-9-]+$/D', $text('tpl')) === 1 ? $text('tpl') : '',
             'what' => in_array($what, [...ActionConsumer::CONTENT, ...ActionConsumer::EFFECTS, ...ActionConsumer::COMMERCE, ...ActionConsumer::PAGES], true) ? $what : 'banner',
+            // Campaña a la que pertenece y si, dentro de ella, tiene sus propias fechas.
+            'camp' => preg_match('/^[a-f0-9]{8}$/D', $text('camp')) === 1 ? $text('camp') : '',
+            'own' => !empty($row['own']),
             'when' => $text('when'),
             'from' => $text('from'),
             'to' => $text('to'),
@@ -106,23 +156,25 @@ final class Agenda
         return $row['when'] . $row['from'] . $row['to'] . $row['text'] . $row['detail'] . $row['url'] . $row['amount'] . $row['code'] . $row['tag'] . ($row['page'] ?: '') === '';
     }
 
+    /** @return list<string> */
+    public static function dateErrors(array $row): array
+    {
+        $from = self::date($row['from']);
+        $to = self::date($row['to']);
+
+        return match (true) {
+            $row['when'] !== '' => [],
+            $from === null || $to === null => ['agenda_dates'],
+            $to < $from => ['agenda_order'],
+            $from->diff($to)->days >= self::MAX_DAYS => ['agenda_long'],
+            default => [],
+        };
+    }
+
     /** @return list<string> códigos de error; vacío si se puede guardar */
     public static function errors(array $row): array
     {
-        $errors = [];
-
-        if ($row['when'] === '') {
-            $from = self::date($row['from']);
-            $to = self::date($row['to']);
-
-            if ($from === null || $to === null) {
-                $errors[] = 'agenda_dates';
-            } elseif ($to < $from) {
-                $errors[] = 'agenda_order';
-            } elseif ($from->diff($to)->days >= self::MAX_DAYS) {
-                $errors[] = 'agenda_long';
-            }
-        }
+        $errors = self::dateErrors($row);
 
         if (self::isPage($row)) {
             if ($row['page'] === 0) {

@@ -22,14 +22,16 @@ Tempora es un producto independiente. No forma parte de otro plugin ni lo necesi
 
 - **Ofertas de productos concretos, primeras compras y etiquetas:** cerrado el 16 de diciembre de 2026 (0.8.0). Detalle y límites en `docs/MILESTONES/OFERTAS.md`.
 
+- **Campañas:** cerrado el 16 de diciembre de 2026 (0.9.0). Detalle y límites en `docs/MILESTONES/CAMPANAS.md`.
+
 - **Moodle, avisos de exámenes y entregas:** cerrado el 16 de diciembre de 2026 (extensión 0.2.1). Detalle y límites en `docs/MILESTONES/MOODLE.md`.
 
-`vendor/bin/phpunit`: 145 tests, 6279 assertions, OK (PHP 8.5.4).
+`vendor/bin/phpunit`: 146 tests, 6640 assertions, OK (PHP 8.5.4).
 
 ## Siguiente (propuesto al dueño el 16 de diciembre de 2026, sin empezar)
 
-- **Campañas:** una sola línea con varias acciones en orden (confeti, después el cartel, después una barra).
 - **Preventa:** comprar con descuento antes de que el producto esté disponible, cobrando todo al reservar; y la plantilla «Lanzamiento de un producto».
+- **Horario del comercio** (idea del dueño): «Abierto hasta las 20:00» o «Cerrado, abrimos mañana a las 9:30», con el horario de la semana y un botón para mandar un mensaje. Los festivos y vacaciones de la agenda cuentan como cerrado.
 
 ## Más adelante (no implementado)
 
@@ -53,6 +55,5 @@ Tempora es un producto independiente. No forma parte de otro plugin ni lo necesi
 - **Festivos trasladados:** cuando una comunidad o un país mueve un festivo que cae en domingo, el calendario muestra la fecha original.
 - **Hinduismo, budismo y sijismo:** fechas de Nueva Delhi; otras tradiciones pueden variar un día. De 2032 en adelante, sin contrastar.
 - **Feria de Abril:** solo los años ya anunciados.
-- **«Volvemos el…» con «Repetir cada año»:** el día se escribe al añadirlo; si cambian las fechas, hay que cambiar el texto.
 - **Alemania y México 2027:** contrastados solo con una fuente no oficial.
 - **Matariki 2029–2035:** sin contrastar con la ley.

@@ -241,3 +241,28 @@
 .tp .select2-container .select2-selection--multiple{min-height:42px;padding:4px 6px;border:1px solid #b4bfd1;border-radius:9px}
 .tp .select2-container .select2-search__field{min-height:28px!important;padding:0 6px!important;border:0!important;background:none!important;box-shadow:none!important}
 .tw-products{margin:0 0 18px}
+
+/* Campañas */
+.tp-campaign:not(.tp-new){border-color:#e3a9bc}
+.tp-camp-body{padding:8px 24px 22px}
+.tp-camp-body>.tp-grid{margin-top:16px}
+.tp-camp-body>.tp-foot{margin-top:18px}
+.tp-field-name{max-width:520px}
+.tp-camp-body>.tp-grid:has(.tp-field-when option:not([value=""]):checked) :is(.tp-field-from,.tp-field-to,.tp-field-yearly){display:none}
+.tp-body:not(:has(.tp-tile :checked)) .tp-for-content{display:none}
+.tp-body:has([name$="[own]"][value=""]:checked) :is(.tp-field-when,.tp-field-from,.tp-field-to,.tp-field-yearly){display:none}
+.tp-own{margin-bottom:14px}
+.tp-field-camp{max-width:420px;margin:0 0 16px}
+.tp-order{display:flex;align-items:center;justify-content:space-between;gap:16px;margin-top:22px}
+.tp-order h3{margin:0;color:var(--ink);font-size:16px}
+.tp-pieces{margin:14px 0 10px;padding:0;list-style:none;counter-reset:tp}
+.tp-pieces>li{position:relative;margin:0;padding:0 46px 0 34px;counter-increment:tp}
+.tp-pieces>li::before{content:counter(tp);position:absolute;top:24px;left:2px;display:grid;place-items:center;width:24px;height:24px;border-radius:50%;background:var(--ink);color:#fff;font-size:13px;font-weight:600}
+.tp-move{position:absolute;top:10px;right:0;display:grid;gap:4px}
+.tp-move[hidden]{display:none}
+.tp-move button{width:36px;height:30px;border:1px solid #b4bfd1;border-radius:8px;background:#fff;color:var(--ink);font-size:15px;line-height:1;cursor:pointer}
+.tp-move button:disabled{opacity:.35;cursor:default}
+.tp-stack{position:relative}
+.tp-stack i{position:absolute;left:22%;right:22%;height:24%;border-radius:4px;background:#e86a92}
+.tp-stack i:nth-child(1){top:16%;right:44%}.tp-stack i:nth-child(2){top:40%;background:var(--ink)}.tp-stack i:nth-child(3){top:64%;left:40%;background:var(--sun)}
+@media (max-width:782px){.tp-camp-body{padding:8px 14px 18px}.tp-pieces>li{padding:0 0 40px 30px}.tp-move{top:auto;bottom:10px;right:0;display:flex}.tp-move[hidden]{display:none}}
