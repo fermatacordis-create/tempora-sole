@@ -14,6 +14,8 @@ final class RuleFactory
         return match ($data['type'] ?? null) {
             'fixed' => self::fixed($data),
             'relative' => self::relative($data),
+            'period' => self::period($data),
+            'once' => self::once($data),
             'authority' => self::authority($data),
             default => null,
         };
@@ -69,6 +71,48 @@ final class RuleFactory
         }
 
         return new AuthorityRule($provider, $key);
+    }
+
+    private static function period(array $data): ?Rule
+    {
+        $ends = [];
+
+        foreach (['from', 'to'] as $key) {
+            $rule = is_array($data[$key] ?? null) ? self::fromArray($data[$key]) : null;
+            if (!$rule instanceof FixedRule && !$rule instanceof NthWeekdayRule && !$rule instanceof OffsetDaysRule) {
+                return null;
+            }
+            $ends[] = $rule;
+        }
+
+        return new PeriodRule(...$ends);
+    }
+
+    private static function once(array $data): ?Rule
+    {
+        $start = self::dateTime($data['start'] ?? null);
+        $end = self::dateTime($data['end'] ?? null);
+
+        if ($start === null || $end === null || $end < $start
+            || $start->diff($end)->days > self::MAX_OFFSET_DAYS) {
+            return null;
+        }
+
+        return new OnceRule($start->format(OnceRule::FORMAT), $end->format(OnceRule::FORMAT));
+    }
+
+    /** «2027-01-14 10:00», con segundos opcionales. */
+    private static function dateTime(mixed $value): ?\DateTimeImmutable
+    {
+        if (!is_string($value)) {
+            return null;
+        }
+
+        $value = strlen($value) === 16 ? $value . ':00' : $value;
+        $date = \DateTimeImmutable::createFromFormat('!' . OnceRule::FORMAT, $value, new \DateTimeZone('UTC'));
+
+        // Ida y vuelta: descarta el 30 de febrero y las 25:00, que PHP corregiría en silencio.
+        return $date !== false && $date->format(OnceRule::FORMAT) === $value ? $date : null;
     }
 
     private static function offset(Rule $base, mixed $days): ?Rule

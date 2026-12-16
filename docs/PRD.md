@@ -51,6 +51,8 @@ El Action Bus pertenece al núcleo desde M0. Ningún adaptador puede definir, mo
 
 - `fixed`
 - `relative` (`nth_weekday` y `offset_days`)
+- `period` (cada año, de una regla a otra; puede acabar al año siguiente)
+- `once` (una sola vez, con hora)
 - `authority` (JSON versionado por año; solo un fixture)
 
 Toda regla resuelta produce `start`, `end`, `timezone` y `source` (`computed` o `authority`).
@@ -65,6 +67,8 @@ Calendarios vacíos producen cero ocurrencias.
 - **M0:** núcleo (`RuleEngine`, `Resolver`, `Scheduler`, `ActionBus`) y pruebas de contrato.
 - **M1:** plugin WordPress instalable, menú propio, zona horaria, hemisferio, paquetes desmarcados, eventos propios, nieve persistente en canvas propio.
 - **M2:** paquetes `civic-es`, `civic-mx`, `seasonal-hemisphere`.
+
+- **Avisos por fecha:** `content.banner` y agenda sin JSON en WordPress. El texto vive en el adaptador.
 
 ## No objetivos de este corte
 

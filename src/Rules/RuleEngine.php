@@ -28,6 +28,37 @@ final class RuleEngine
             return $this->resolveOffsetDays($rule, $year, $timezone);
         }
 
+        if ($rule instanceof PeriodRule) {
+            return $this->resolvePeriod($rule, $year, $timezone);
+        }
+
+        if ($rule instanceof OnceRule) {
+            $tz = new \DateTimeZone($timezone);
+            $start = new \DateTimeImmutable($rule->start, $tz);
+
+            return (int) $start->format('Y') === $year
+                ? [new Occurrence($start, new \DateTimeImmutable($rule->end, $tz), $timezone, 'computed')]
+                : [];
+        }
+
+        return [];
+    }
+
+    /** @return list<Occurrence> */
+    private function resolvePeriod(PeriodRule $rule, int $year, string $timezone): array
+    {
+        $from = $this->resolve($rule->from, $year, $timezone)[0] ?? null;
+        if ($from === null) {
+            return [];
+        }
+
+        foreach ([$year, $year + 1] as $endYear) {
+            $to = $this->resolve($rule->to, $endYear, $timezone)[0] ?? null;
+            if ($to !== null && $to->end >= $from->start) {
+                return [new Occurrence($from->start, $to->end, $timezone, 'computed')];
+            }
+        }
+
         return [];
     }
 

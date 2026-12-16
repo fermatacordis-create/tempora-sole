@@ -42,30 +42,41 @@ final class SiteRuntime
         return $rules;
     }
 
-    /** Emite en el bus los enlaces cuyo evento está en curso. Devuelve cuántos. */
-    public function run(array $settings, string $timezone, \DateTimeImmutable $now, ActionBus $bus): int
+    /**
+     * Emite en el bus lo que está en curso y devuelve hasta cuándo dura cada evento emitido.
+     *
+     * Con $ahead, emite también lo que empieza dentro de ese margen, como lo hará el núcleo al llegar
+     * la hora. Sirve a las páginas que una caché guarda antes de tiempo: quien consume debe respetar
+     * el inicio y el fin devueltos.
+     *
+     * @return array<string, Occurrence> por event_id
+     */
+    public function run(array $settings, string $timezone, \DateTimeImmutable $now, ActionBus $bus, int $ahead = 0): array
     {
-        $bindings = self::decode($settings['bindings_json'] ?? '');
-        if ($bindings === []) {
-            return 0;
+        $registry = $this->registry($settings);
+        $entries = [];
+
+        foreach (self::decode($settings['bindings_json'] ?? '') as $binding) {
+            $message = self::message($binding);
+            $entries[] = [$message, $message === null ? null : ($registry[$message->eventId] ?? null)];
+        }
+        foreach (Agenda::rows($settings) as $row) {
+            if ($row['on']) {
+                $entries[] = [Agenda::message($row), Agenda::rule($row, $registry)];
+            }
         }
 
-        $registry = $this->registry($settings);
         $scheduler = new Scheduler($bus);
-        $emitted = 0;
+        $emitted = [];
 
-        foreach ($bindings as $binding) {
-            $message = self::message($binding);
-            $rule = $message === null ? null : ($registry[$message->eventId] ?? null);
-            if ($rule === null) {
+        foreach ($entries as [$message, $rule]) {
+            $occurrence = $message === null || $rule === null ? null : $this->next($rule, $timezone, $now);
+            if ($occurrence === null || $occurrence->start->getTimestamp() > $now->getTimestamp() + $ahead) {
                 continue;
             }
 
-            foreach ($this->around($rule, $timezone, $now) as $occurrence) {
-                if ($scheduler->emitDuring($occurrence, $now, $message)) {
-                    $emitted++;
-                    break;
-                }
+            if ($scheduler->emitDuring($occurrence, max($now, $occurrence->start), $message)) {
+                $emitted[$message->eventId] = $occurrence;
             }
         }
 

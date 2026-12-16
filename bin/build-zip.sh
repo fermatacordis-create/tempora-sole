@@ -9,7 +9,7 @@ trap 'rm -rf "$stage"' EXIT
 
 mkdir -p "$stage/tempora/adapters/wordpress" dist
 cp adapters/wordpress/tempora.php "$stage/tempora/"
-cp -r adapters/wordpress/src "$stage/tempora/adapters/wordpress/"
+cp -r adapters/wordpress/src adapters/wordpress/includes "$stage/tempora/adapters/wordpress/"
 cp -r src packs "$stage/tempora/"
 
 rm -f "dist/tempora-$version.zip"
