@@ -37,7 +37,7 @@ function tempora_is_shopping_request(): bool
         return false;
     }
 
-    $uri = rawurldecode((string) ($_SERVER['REQUEST_URI'] ?? ''));
+    $uri = rawurldecode(esc_url_raw(wp_unslash((string) ($_SERVER['REQUEST_URI'] ?? ''))));
     if (str_contains($uri, '/' . rest_get_url_prefix() . '/') || str_contains($uri, 'rest_route=')) {
         return str_contains($uri, 'wc/store');
     }

@@ -38,7 +38,7 @@ function tempora_left_html(\WC_Product $product): string
         $row = tempora_offer($candidate, (string) $candidate->get_price('edit'))['row'] ?? null;
         if ($row !== null && $row['show'] && $row['max'] !== '') {
             /* translators: %s: number of purchases */
-            return '<p class="tempora-left">' . esc_html(sprintf(_n('Price for the first purchase.', 'Price for the first %s purchases.', (int) $row['max'], 'tempora'), number_format_i18n((int) $row['max'])))
+            return '<p class="tempora-left">' . esc_html(sprintf(_n('Price for the first %s purchase.', 'Price for the first %s purchases.', (int) $row['max'], 'tempora'), number_format_i18n((int) $row['max'])))
                 . ' <strong data-tempora-left="' . esc_attr($row['id']) . '"></strong></p>';
         }
     }
@@ -58,15 +58,15 @@ function tempora_classic_product(): ?\WC_Product
 // Temas clásicos. Lo que se imprime ya viene escapado.
 add_action('woocommerce_before_shop_loop_item_title', static function (): void {
     $product = tempora_classic_product();
-    echo $product === null ? '' : tempora_label_html($product);
+    echo $product === null ? '' : tempora_label_html($product); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Escaped where it is built.
 }, 9);
 add_action('woocommerce_single_product_summary', static function (): void {
     $product = tempora_classic_product();
-    echo $product === null ? '' : str_replace('tempora-tag', 'tempora-tag is-inline', tempora_label_html($product));
+    echo $product === null ? '' : str_replace('tempora-tag', 'tempora-tag is-inline', tempora_label_html($product)); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Escaped where it is built.
 }, 4);
 add_action('woocommerce_single_product_summary', static function (): void {
     $product = tempora_classic_product();
-    echo $product === null ? '' : tempora_left_html($product);
+    echo $product === null ? '' : tempora_left_html($product); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Escaped where it is built.
 }, 11);
 
 // Temas de bloques.

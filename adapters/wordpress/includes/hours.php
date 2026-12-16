@@ -55,13 +55,13 @@ function tempora_at(\DateTimeImmutable $at): string
 {
     $time = tempora_time($at->format('H:i'));
 
-    return sprintf(
+    return strtr(
         str_starts_with($time, '1:')
-            /* translators: %s: time of day starting at one, "1:30". Some languages need a singular article. */
-            ? _x('%s', 'time at one o\'clock', 'tempora')
-            /* translators: %s: any other time of day, "9:30" */
-            : _x('%s', 'time of day', 'tempora'),
-        $time
+            /* translators: {time}: time of day starting at one, "1:30". Some languages need a singular article. */
+            ? _x('{time}', 'time at one o\'clock', 'tempora')
+            /* translators: {time}: any other time of day, "9:30" */
+            : _x('{time}', 'time of day', 'tempora'),
+        ['{time}' => $time]
     );
 }
 
@@ -284,8 +284,10 @@ function tempora_render_hours_tab(array $hours, array $errors, array $settings, 
 /** @return array<string, mixed> lo enviado, limpio */
 function tempora_hours_from_post(): array
 {
+    // phpcs:disable WordPress.Security.NonceVerification.Missing, WordPress.Security.ValidatedSanitizedInput -- The nonce is checked before calling; every field is cleaned here.
     $raw = is_array($_POST['tempora_hours'] ?? null) ? map_deep(wp_unslash($_POST['tempora_hours']), static fn (mixed $v): string => sanitize_text_field((string) $v)) : [];
     $url = $_POST['tempora_hours']['to'] ?? null;
+    // phpcs:enable
     if (($raw['via'] ?? '') === 'url' && is_string($url)) {
         // sanitize_text_field borraría los «%20» de una dirección.
         $raw['to'] = trim(wp_strip_all_tags(wp_unslash($url)));

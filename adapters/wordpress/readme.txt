@@ -1,4 +1,4 @@
-=== Tempora – Scheduled notices, campaigns, discounts and opening hours ===
+=== Tempora ===
 Contributors: opnvsole
 Tags: scheduled content, opening hours, countdown, announcement bar, woocommerce discounts
 Requires at least: 6.5

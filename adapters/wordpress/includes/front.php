@@ -178,6 +178,7 @@ function tempora_print_content(): void
     }
     $printed = true;
 
+    // phpcs:disable WordPress.Security.EscapeOutput.OutputNotEscaped -- $html, $attributes, $link, $close and $count are built and escaped in this function.
     echo '<div class="tempora-slot"' . (doing_action('wp_footer') ? ' data-late="1"' : '') . '>';
     foreach ($items as $item) {
         // Si cambian el texto o las fechas, es otro aviso: vuelve a salir a quien lo cerró.
@@ -213,6 +214,7 @@ function tempora_print_content(): void
             . ($item['active'] && ($item['camp'] === '' || $item['what'] === 'popup') ? '' : ' hidden') . '><p>' . $html('text') . '</p>' . $count . $link . $close . '</div>';
     }
     echo '</div>';
+    // phpcs:enable
 }
 add_action('wp_body_open', 'tempora_print_content', 5);
 add_action('wp_footer', 'tempora_print_content', 5);

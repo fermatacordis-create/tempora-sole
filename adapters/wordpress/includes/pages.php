@@ -119,8 +119,8 @@ function tempora_closed_page(int $page): array
 /** Que ninguna caché guarde la respuesta: la página abre y cierra a su hora. */
 function tempora_do_not_cache(): void
 {
-    defined('DONOTCACHEPAGE') || define('DONOTCACHEPAGE', true);
-    do_action('litespeed_control_set_nocache', 'tempora');
+    defined('DONOTCACHEPAGE') || define('DONOTCACHEPAGE', true); // phpcs:ignore WordPress.NamingConventions.PrefixAllGlobals -- Name set by the caching plugins.
+    do_action('litespeed_control_set_nocache', 'tempora'); // phpcs:ignore WordPress.NamingConventions.PrefixAllGlobals -- Name set by the caching plugins.
     nocache_headers();
 }
 
@@ -242,6 +242,7 @@ add_action('template_redirect', static function (): void {
     $row = $closed['row'];
     // Si el destino también está cerrado (o es ella misma), se explica en lugar de dar vueltas.
     if ($row['out'] === 'url' && $row['goto'] !== '' && !in_array(url_to_postid($row['goto']), tempora_closed_pages(), true)) {
+        // phpcs:ignore WordPress.Security.SafeRedirect.wp_redirect_wp_redirect -- The administrator can choose an address on another site.
         wp_redirect($row['goto'], 302, 'Tempora');
         exit;
     }
@@ -265,15 +266,17 @@ function tempora_render_closed_page(array $closed): void
 
     status_header($ended && $start === null ? 410 : 404);
     header('Content-Type: text/html; charset=' . get_option('blog_charset'));
+    // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- WordPress prepares the language attributes.
     echo '<!DOCTYPE html><html ' . get_language_attributes() . '><head><meta charset="' . esc_attr((string) get_option('blog_charset')) . '"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><title>' . esc_html($title . ' – ' . $name) . '</title>';
-    echo '<link rel="stylesheet" href="' . esc_url(add_query_arg('ver', TEMPORA_VERSION, tempora_asset('front.css'))) . '">';
+    wp_enqueue_style('tempora-closed', tempora_asset('front.css'), [], TEMPORA_VERSION);
+    wp_styles()->do_items('tempora-closed');
     echo '<style>body{margin:0;background:' . esc_attr($color) . ';color:' . esc_attr(tempora_text_color($color)) . ';font:18px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}'
         . 'main{box-sizing:border-box;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:24px;min-height:100vh;padding:48px 24px;text-align:center}'
         . 'h1{max-width:18ch;margin:0;font-size:clamp(34px,7vw,64px);font-weight:600;line-height:1.1;letter-spacing:-.02em;text-wrap:balance}p{margin:0}'
         . '.site{font-weight:600}.site img{display:block;width:auto;max-width:220px;height:auto;max-height:80px}'
         . '.tempora-count{gap:10px}.tempora-count[hidden]{display:none}.tempora-count span{box-sizing:border-box;min-width:min(88px,20vw);padding:12px 6px 9px;border-radius:12px;font-size:14px}.tempora-count b{font-size:34px}.tempora-go{--tp-bg:' . esc_attr($color) . ';--tp-ink:' . esc_attr(tempora_text_color($color)) . ';padding:10px 24px;font-size:17px}</style></head><body><main>';
     $image = $logo > 0 ? wp_get_attachment_image($logo, 'medium', false, ['alt' => $name]) : '';
-    echo '<div class="site">' . ($image !== '' ? $image : esc_html($name)) . '</div><h1>' . esc_html($title) . '</h1>';
+    echo '<div class="site">' . ($image !== '' ? wp_kses_post($image) : esc_html($name)) . '</div><h1>' . esc_html($title) . '</h1>';
     if ($left > 0) {
         $format = $start->format('Y') === wp_date('Y', null, $start->getTimezone()) ? 'day' : 'date';
         /* translators: %s: date */

@@ -103,6 +103,7 @@ function tempora_token_errors(array $rows): array
 /** Campaña que el administrador quiere ver antes de su fecha (?tempora_preview=…). */
 function tempora_preview(): string
 {
+    // phpcs:ignore WordPress.Security.NonceVerification.Recommended -- A link to look at a campaign; it changes nothing and needs permission.
     $id = is_string($_GET['tempora_preview'] ?? null) ? sanitize_key(wp_unslash($_GET['tempora_preview'])) : '';
 
     return $id !== '' && current_user_can('manage_options') ? $id : '';

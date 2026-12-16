@@ -42,6 +42,7 @@ function tempora_render_wizard(): void
         return;
     }
 
+    // phpcs:ignore WordPress.Security.NonceVerification.Recommended -- It only chooses which step is shown.
     $query = static fn (string $key): string => is_string($_GET[$key] ?? null) ? sanitize_key(wp_unslash($_GET[$key])) : '';
     $kind = isset(tempora_site_kinds()[$query('tipo')]) ? $query('tipo') : '';
     $settings = tempora_get_settings();
@@ -49,7 +50,7 @@ function tempora_render_wizard(): void
     echo '<div class="wrap tp tw"><h1 class="screen-reader-text">' . esc_html__('Tempora assistant', 'tempora') . '</h1><hr class="wp-header-end" />';
     echo '<header class="tp-year tw-head"><div><p class="tp-brand">' . esc_html__('Assistant', 'tempora') . '</p><p class="tw-lead">' . esc_html__('Four steps. Nothing changes on your site until the last one.', 'tempora') . '</p></div><ol class="tw-steps">';
     foreach ([__('Your site', 'tempora'), __('Choose', 'tempora'), __('Adjust', 'tempora'), __('Confirm', 'tempora')] as $i => $step) {
-        echo '<li' . ($i === ($kind === '' ? 0 : 1) ? ' aria-current="step"' : '') . ($kind !== '' && $i === 0 ? ' class="is-done"' : '') . '><b>' . ($i + 1) . '</b> ' . esc_html($step) . '</li>';
+        echo '<li' . ($i === ($kind === '' ? 0 : 1) ? ' aria-current="step"' : '') . ($kind !== '' && $i === 0 ? ' class="is-done"' : '') . '><b>' . (int) ($i + 1) . '</b> ' . esc_html($step) . '</li>';
     }
     echo '</ol></header>';
 
@@ -205,6 +206,7 @@ function tempora_render_wizard_card(array $card, bool $picked, \DateTimeImmutabl
     }
 
     echo '<label class="tw-card' . ($card['used'] ? ' is-used' : '') . '"><input type="checkbox" data-pick="' . esc_attr($card['id']) . '" name="tw[' . esc_attr($card['id']) . '][pick]" value="1"' . disabled($card['used'], true, false) . checked($picked, true, false) . ' />';
+    // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- $shapes and $effect are built and escaped just above.
     echo '<span class="tw-scene" style="--c:' . esc_attr($card['color']) . '" aria-hidden="true">' . implode('', $shapes) . $effect . '</span><span class="tw-text"><strong>' . esc_html($card['name']) . '</strong>';
     if ($card['used']) {
         echo '<em class="is-used">' . esc_html__('Already in your schedule', 'tempora') . '</em>';
@@ -240,13 +242,13 @@ function tempora_render_wizard_edit(array $card, array $in, array $errors, array
     if (isset($card['dates'])) {
         echo '<div class="tw-dates">';
         foreach (['from' => __('From', 'tempora'), 'to' => __('To, inclusive', 'tempora')] as $key => $label) {
-            echo '<div class="tp-field"><label for="' . $id($key) . '">' . esc_html($label) . '</label><input type="date" id="' . $id($key) . '" name="' . $name('[' . $key . ']') . '" value="' . esc_attr((string) ($in[$key] ?? $card['dates'][$key === 'from' ? 0 : 1])) . '" /></div>';
+            echo '<div class="tp-field"><label for="' . esc_attr($id($key)) . '">' . esc_html($label) . '</label><input type="date" id="' . esc_attr($id($key)) . '" name="' . esc_attr($name('[' . $key . ']')) . '" value="' . esc_attr((string) ($in[$key] ?? $card['dates'][$key === 'from' ? 0 : 1])) . '" /></div>';
         }
-        echo '<label class="tp-check"><input type="checkbox" name="' . $name('[yearly]') . '" value="1"' . checked($in === [] ? !empty($card['yearly']) : !empty($in['yearly']), true, false) . ' /> ' . esc_html__('Repeat every year', 'tempora') . '</label></div>';
+        echo '<label class="tp-check"><input type="checkbox" name="' . esc_attr($name('[yearly]')) . '" value="1"' . checked($in === [] ? !empty($card['yearly']) : !empty($in['yearly']), true, false) . ' /> ' . esc_html__('Repeat every year', 'tempora') . '</label></div>';
     }
 
     if (isset($card['products'])) {
-        echo '<div class="tp-field tw-products"><label for="' . $id('products') . '">' . esc_html($card['products'] ? __('On which products', 'tempora') : __('On which products (empty: the whole shop)', 'tempora')) . '</label>';
+        echo '<div class="tp-field tw-products"><label for="' . esc_attr($id('products')) . '">' . esc_html($card['products'] ? __('On which products', 'tempora') : __('On which products (empty: the whole shop)', 'tempora')) . '</label>';
         tempora_product_picker('tw[' . $card['id'] . '][products]', 'tw-' . $card['id'] . '-products', array_map('absint', (array) ($in['products'] ?? [])));
         echo '</div>';
     }
@@ -257,21 +259,21 @@ function tempora_render_wizard_edit(array $card, array $in, array $errors, array
     foreach ($card['pieces'] as $key => $piece) {
         $edited = is_array($in['p'][$key] ?? null) ? $in['p'][$key] : [];
         $field = static fn (string $k): string => $name('[p][' . $key . '][' . $k . ']');
-        echo '<li data-what="' . esc_attr($piece['what']) . '" data-look="' . esc_attr($piece['look'] ?? 'bar') . '"><label class="tp-check"><input type="checkbox" name="' . $field('on') . '" value="1"' . checked($in === [] ? empty($piece['off']) : !empty($edited['on']), true, false) . ' /> <strong>' . esc_html((tempora_content_names() + $effects + tempora_commerce_names() + tempora_page_names())[$piece['what']]) . '</strong></label><span class="tw-when">' . esc_html($card['when'][$key][1]) . '</span>';
+        echo '<li data-what="' . esc_attr($piece['what']) . '" data-look="' . esc_attr($piece['look'] ?? 'bar') . '"><label class="tp-check"><input type="checkbox" name="' . esc_attr($field('on')) . '" value="1"' . checked($in === [] ? empty($piece['off']) : !empty($edited['on']), true, false) . ' /> <strong>' . esc_html((tempora_content_names() + $effects + tempora_commerce_names() + tempora_page_names())[$piece['what']]) . '</strong></label><span class="tw-when">' . esc_html($card['when'][$key][1]) . '</span>';
         if (isset($piece['amount'])) {
             echo '<span class="tw-money">';
             if ($piece['what'] === 'coupon') {
-                echo '<label>' . esc_html__('Code', 'tempora') . ' <input type="text" maxlength="30" autocomplete="off" data-k="code" name="' . $field('code') . '" value="' . esc_attr((string) ($edited['code'] ?? $piece['code'])) . '" /></label>';
+                echo '<label>' . esc_html__('Code', 'tempora') . ' <input type="text" maxlength="30" autocomplete="off" data-k="code" name="' . esc_attr($field('code')) . '" value="' . esc_attr((string) ($edited['code'] ?? $piece['code'])) . '" /></label>';
             }
-            echo '<label>' . esc_html__('Discount', 'tempora') . ' <input type="text" inputmode="decimal" maxlength="5" data-k="amount" name="' . $field('amount') . '" value="' . esc_attr((string) ($edited['amount'] ?? $piece['amount'])) . '" /> %</label>';
+            echo '<label>' . esc_html__('Discount', 'tempora') . ' <input type="text" inputmode="decimal" maxlength="5" data-k="amount" name="' . esc_attr($field('amount')) . '" value="' . esc_attr((string) ($edited['amount'] ?? $piece['amount'])) . '" /> %</label>';
             foreach (isset($card['products']) ? tempora_limit_names() : [] as $limit => $label) {
-                echo '<label>' . esc_html($label) . ' <input type="number" min="1" max="9999999" placeholder="' . esc_attr__('No limit', 'tempora') . '" data-k="' . esc_attr($limit) . '" name="' . $field($limit) . '" value="' . esc_attr((string) ($edited[$limit] ?? $piece[$limit] ?? '')) . '" /></label>';
+                echo '<label>' . esc_html($label) . ' <input type="number" min="1" max="9999999" placeholder="' . esc_attr__('No limit', 'tempora') . '" data-k="' . esc_attr($limit) . '" name="' . esc_attr($field($limit)) . '" value="' . esc_attr((string) ($edited[$limit] ?? $piece[$limit] ?? '')) . '" /></label>';
             }
             echo '</span>';
         } elseif ($piece['what'] === 'label') {
-            echo '<input type="text" maxlength="20" data-k="tag" name="' . $field('tag') . '" aria-label="' . esc_attr__('Badge text', 'tempora') . '" value="' . esc_attr((string) ($edited['tag'] ?? $piece['tag'])) . '" />';
+            echo '<input type="text" maxlength="20" data-k="tag" name="' . esc_attr($field('tag')) . '" aria-label="' . esc_attr__('Badge text', 'tempora') . '" value="' . esc_attr((string) ($edited['tag'] ?? $piece['tag'])) . '" />';
         } elseif ($piece['what'] === 'page') {
-            echo '<select data-k="page" name="' . $field('page') . '" aria-label="' . esc_attr__('Page', 'tempora') . '"><option value="">' . esc_html__('Choose a page', 'tempora') . '</option>';
+            echo '<select data-k="page" name="' . esc_attr($field('page')) . '" aria-label="' . esc_attr__('Page', 'tempora') . '"><option value="">' . esc_html__('Choose a page', 'tempora') . '</option>';
             foreach (tempora_page_options() as $value => $title) {
                 echo '<option value="' . esc_attr((string) $value) . '"' . selected((string) ($edited['page'] ?? ''), (string) $value, false) . '>' . esc_html($title) . '</option>';
             }
@@ -279,9 +281,9 @@ function tempora_render_wizard_edit(array $card, array $in, array $errors, array
         } elseif (!isset($effects[$piece['what']])) {
             $hasText = true;
             $hasBack = $hasBack || str_contains(Templates::canon($piece['text'] . ($piece['detail'] ?? '')), Templates::BACK);
-            echo '<input type="text" maxlength="200" data-k="text" name="' . $field('text') . '" aria-label="' . esc_attr__('Text', 'tempora') . '" value="' . esc_attr((string) ($edited['text'] ?? $piece['text'])) . '" />';
+            echo '<input type="text" maxlength="200" data-k="text" name="' . esc_attr($field('text')) . '" aria-label="' . esc_attr__('Text', 'tempora') . '" value="' . esc_attr((string) ($edited['text'] ?? $piece['text'])) . '" />';
             if ($piece['what'] === 'popup') {
-                echo '<input type="text" maxlength="400" data-k="detail" name="' . $field('detail') . '" aria-label="' . esc_attr__('Explanation', 'tempora') . '" value="' . esc_attr((string) ($edited['detail'] ?? $piece['detail'])) . '" />';
+                echo '<input type="text" maxlength="400" data-k="detail" name="' . esc_attr($field('detail')) . '" aria-label="' . esc_attr__('Explanation', 'tempora') . '" value="' . esc_attr((string) ($edited['detail'] ?? $piece['detail'])) . '" />';
             }
         }
         echo '</li>';
@@ -297,8 +299,8 @@ function tempora_render_wizard_edit(array $card, array $in, array $errors, array
 
     if ($hasText) {
         echo '<div><p class="tp-label">' . esc_html__('How it will look', 'tempora') . '</p><div class="tp-preview" aria-hidden="true"></div><div class="tw-style">';
-        echo '<div class="tp-field"><label for="' . $id('url') . '">' . esc_html__('Link, if you want one', 'tempora') . '</label><input type="text" id="' . $id('url') . '" name="' . $name('[url]') . '" placeholder="/ofertas/" value="' . esc_attr((string) ($in['url'] ?? '')) . '" /></div>';
-        echo '<div class="tp-field"><label for="' . $id('color') . '">' . esc_html__('Color', 'tempora') . '</label><input type="color" id="' . $id('color') . '" name="' . $name('[color]') . '" value="' . esc_attr((string) ($in['color'] ?? $card['color'])) . '" /></div></div></div>';
+        echo '<div class="tp-field"><label for="' . esc_attr($id('url')) . '">' . esc_html__('Link, if you want one', 'tempora') . '</label><input type="text" id="' . esc_attr($id('url')) . '" name="' . esc_attr($name('[url]')) . '" placeholder="/sale/" value="' . esc_attr((string) ($in['url'] ?? '')) . '" /></div>';
+        echo '<div class="tp-field"><label for="' . esc_attr($id('color')) . '">' . esc_html__('Color', 'tempora') . '</label><input type="color" id="' . esc_attr($id('color')) . '" name="' . esc_attr($name('[color]')) . '" value="' . esc_attr((string) ($in['color'] ?? $card['color'])) . '" /></div></div></div>';
     }
     echo '</div></fieldset>';
 }
@@ -317,6 +319,7 @@ add_action('admin_post_tempora_wizard', static function (): void {
     $agenda = Agenda::plain($settings);
     $used = Templates::used($agenda);
     $now = new \DateTimeImmutable('now', new \DateTimeZone(tempora_resolve_timezone($settings)));
+    // phpcs:ignore WordPress.Security.ValidatedSanitizedInput.InputNotSanitized -- Each field is cleaned below.
     $raw = is_array($_POST['tw'] ?? null) ? wp_unslash($_POST['tw']) : [];
 
     $input = [];

@@ -63,6 +63,7 @@ register_deactivation_hook(__FILE__, static function (): void {
 });
 
 add_action('init', static function (): void {
+    // phpcs:ignore PluginCheck.CodeAnalysis.DiscouragedFunctions.load_plugin_textdomainFound -- The translations in the plugin itself need it before WordPress 6.8.
     load_plugin_textdomain('tempora', false, dirname(plugin_basename(__FILE__)) . '/languages');
 });
 
@@ -162,7 +163,7 @@ function tempora_text_color(string $background): string
 /** Al guardar, las cachés de página conocidas se vacían. Cada llamada es inocua si el plugin no está. */
 function tempora_purge_page_cache(): void
 {
-    do_action('litespeed_purge_all');
+    do_action('litespeed_purge_all'); // phpcs:ignore WordPress.NamingConventions.PrefixAllGlobals -- Name set by the caching plugins.
     foreach (['rocket_clean_domain', 'w3tc_flush_all', 'wp_cache_clear_cache', 'sg_cachepress_purge_cache'] as $purge) {
         if (function_exists($purge)) {
             $purge();

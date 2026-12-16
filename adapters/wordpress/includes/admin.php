@@ -278,7 +278,7 @@ function tempora_agenda_status(array $row, ?\Tempora\Rules\Rule $rule, ?\Tempora
 function tempora_render_dates(string $name, string $id, array $row, array $events, bool $margins): void
 {
     $input = static function (string $key, string $text, string $type, string $extra = '') use ($name, $id, $row): void {
-        echo '<div class="tp-field tp-field-' . esc_attr($key) . '"><label for="' . esc_attr($id . '-' . $key) . '">' . esc_html($text) . '</label><input id="' . esc_attr($id . '-' . $key) . '" type="' . esc_attr($type) . '" name="' . esc_attr($name . '[' . $key . ']') . '" value="' . esc_attr((string) $row[$key]) . '" ' . $extra . ' /></div>';
+        echo '<div class="tp-field tp-field-' . esc_attr($key) . '"><label for="' . esc_attr($id . '-' . $key) . '">' . esc_html($text) . '</label><input id="' . esc_attr($id . '-' . $key) . '" type="' . esc_attr($type) . '" name="' . esc_attr($name . '[' . $key . ']') . '" value="' . esc_attr((string) $row[$key]) . '" ' . $extra . ' /></div>'; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- $extra is written by us a few lines below.
     };
 
     echo '<div class="tp-grid"><div class="tp-field tp-field-when"><label for="' . esc_attr($id . '-when') . '">' . esc_html__('Dates', 'tempora') . '</label>';
@@ -322,24 +322,24 @@ function tempora_render_fields(int $i, array $row, array $errors, array $events,
     $name = static fn (string $key): string => esc_attr('tempora_agenda[' . $i . '][' . $key . ']');
     $id = static fn (string $key): string => esc_attr('tp-' . $i . '-' . $key);
     $label = static function (string $key, string $text) use ($id): void {
-        echo '<label for="' . $id($key) . '">' . esc_html($text) . '</label>';
+        echo '<label for="' . esc_attr($id($key)) . '">' . esc_html($text) . '</label>';
     };
     $input = static function (string $key, string $text, string $type, string $extra = '') use ($name, $id, $row, $label): void {
         echo '<div class="tp-field tp-field-' . esc_attr($key) . '">';
         $label($key, $text);
-        echo '<input id="' . $id($key) . '" type="' . esc_attr($type) . '" name="' . $name($key) . '" value="' . esc_attr((string) $row[$key]) . '" ' . $extra . ' /></div>';
+        echo '<input id="' . esc_attr($id($key)) . '" type="' . esc_attr($type) . '" name="' . esc_attr($name($key)) . '" value="' . esc_attr((string) $row[$key]) . '" ' . $extra . ' /></div>'; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- $extra is written by us a few lines below.
     };
     // Al añadir a una campaña no hay nada elegido: si no se toca, no se añade nada.
     $choose = $new && $row['camp'] !== '';
     $radio = static function (string $key, string $value, string $html, string $class) use ($name, $row, $choose): void {
         $on = $key === 'own' ? $row['own'] === ($value === '1') : $row[$key] === $value;
-        echo '<label class="' . esc_attr($class) . '"><input type="radio" name="' . $name($key) . '" value="' . esc_attr($value) . '"' . checked($on && !($choose && $key === 'what'), true, false) . ' />' . $html . '</label>';
+        echo '<label class="' . esc_attr($class) . '"><input type="radio" name="' . esc_attr($name($key)) . '" value="' . esc_attr($value) . '"' . checked($on && !($choose && $key === 'what'), true, false) . ' />' . $html . '</label>'; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- $html arrives already escaped.
     };
     $check = static function (string $key, string $text, bool $on) use ($name): void {
-        echo '<label class="tp-check"><input type="checkbox" name="' . $name($key) . '" value="1"' . checked($on, true, false) . ' /> ' . esc_html($text) . '</label>';
+        echo '<label class="tp-check"><input type="checkbox" name="' . esc_attr($name($key)) . '" value="1"' . checked($on, true, false) . ' /> ' . esc_html($text) . '</label>';
     };
 
-    echo '<input type="hidden" name="' . $name('id') . '" value="' . esc_attr($row['id']) . '" /><input type="hidden" name="' . $name('tpl') . '" value="' . esc_attr($row['tpl']) . '" />';
+    echo '<input type="hidden" name="' . esc_attr($name('id')) . '" value="' . esc_attr($row['id']) . '" /><input type="hidden" name="' . esc_attr($name('tpl')) . '" value="' . esc_attr($row['tpl']) . '" />';
     foreach ($errors as $code) {
         echo '<p class="tp-error">' . esc_html(tempora_error_text(['code' => $code, 'item' => ''])) . '</p>';
     }
@@ -371,14 +371,14 @@ function tempora_render_fields(int $i, array $row, array $errors, array $events,
         echo '</div>';
     }
     tempora_render_dates('tempora_agenda[' . $i . ']', 'tp-' . $i, $row, $events, true);
-    echo '<input type="hidden" name="' . $name('shut') . '" value="0" /><div class="tp-for-content tp-gap">';
+    echo '<input type="hidden" name="' . esc_attr($name('shut')) . '" value="0" /><div class="tp-for-content tp-gap">';
     $check('shut', __('I am closed on those days (for the Opening hours tab)', 'tempora'), $row['shut']);
     echo '</div></fieldset>';
 
     echo '<fieldset class="tp-for-content"><legend>' . esc_html__('What it says', 'tempora') . '</legend><div class="tp-grid">';
     $input('text', __('Text', 'tempora'), 'text', 'maxlength="200" placeholder="' . esc_attr__('Autumn sale: up to 30% off', 'tempora') . '"');
     $input('detail', __('Explanation', 'tempora'), 'text', 'maxlength="400"');
-    $input('url', __('Link, if you want one', 'tempora'), 'text', 'placeholder="/rebajas/"');
+    $input('url', __('Link, if you want one', 'tempora'), 'text', 'placeholder="/sale/"');
     $input('link', __('Button text', 'tempora'), 'text', 'maxlength="40" placeholder="' . esc_attr__('See more', 'tempora') . '"');
     $input('color', __('Color', 'tempora'), 'color');
     echo '<div class="tp-field tp-field-look"><span class="tp-label">' . esc_html__('Where it appears', 'tempora') . '</span><div class="tp-choice">';
@@ -421,7 +421,7 @@ function tempora_render_fields(int $i, array $row, array $errors, array $events,
         $terms = tempora_has_shop() ? get_terms(['taxonomy' => 'product_cat', 'hide_empty' => false, 'fields' => 'id=>name']) : [];
         echo '<div class="tp-field tp-field-cats">';
         $label('cats', __('And everything in these categories', 'tempora'));
-        echo '<select multiple size="4" id="' . $id('cats') . '" name="' . $name('cats') . '[]">';
+        echo '<select multiple size="4" id="' . esc_attr($id('cats')) . '" name="' . esc_attr($name('cats')) . '[]">';
         foreach ((is_array($terms) ? $terms : []) + array_combine($row['cats'], array_map(static fn (int $c): string => '#' . $c, $row['cats'])) as $term => $text) {
             echo '<option value="' . esc_attr((string) $term) . '"' . selected(in_array($term, $row['cats'], true), true, false) . '>' . esc_html($text) . '</option>';
         }
@@ -431,7 +431,7 @@ function tempora_render_fields(int $i, array $row, array $errors, array $events,
     if ($page) {
         echo '<fieldset class="tp-for-page"><legend>' . esc_html__('Which page', 'tempora') . '</legend><div class="tp-grid"><div class="tp-field tp-field-page">';
         $label('page', __('It opens and closes by itself on its dates', 'tempora'));
-        echo '<select id="' . $id('page') . '" name="' . $name('page') . '"><option value="">' . esc_html__('Choose a page', 'tempora') . '</option>';
+        echo '<select id="' . esc_attr($id('page')) . '" name="' . esc_attr($name('page')) . '"><option value="">' . esc_html__('Choose a page', 'tempora') . '</option>';
         foreach (tempora_page_options($row['page']) as $value => $text) {
             echo '<option value="' . esc_attr((string) $value) . '"' . selected($row['page'], $value, false) . '>' . esc_html($text) . '</option>';
         }
@@ -454,11 +454,11 @@ function tempora_render_fields(int $i, array $row, array $errors, array $events,
     $radio('mode', 'persistent', '<span>' . esc_html__('All the time, with a button to stop it', 'tempora') . '</span>', 'tp-pill');
     echo '</div></fieldset>';
 
-    echo '<input type="hidden" name="' . $name('was') . '" value="' . esc_attr($row['camp']) . '" />';
+    echo '<input type="hidden" name="' . esc_attr($name('was')) . '" value="' . esc_attr($row['camp']) . '" />';
     if ($new || $campaigns === []) {
-        echo '<input type="hidden" name="' . $name('camp') . '" value="' . esc_attr($row['camp']) . '" />';
+        echo '<input type="hidden" name="' . esc_attr($name('camp')) . '" value="' . esc_attr($row['camp']) . '" />';
     } else {
-        echo '<div class="tp-field tp-field-camp"><label for="' . $id('camp') . '">' . esc_html__('Campaign', 'tempora') . '</label><select id="' . $id('camp') . '" name="' . $name('camp') . '"><option value="">' . esc_html__('None: it goes on its own', 'tempora') . '</option>';
+        echo '<div class="tp-field tp-field-camp"><label for="' . esc_attr($id('camp')) . '">' . esc_html__('Campaign', 'tempora') . '</label><select id="' . esc_attr($id('camp')) . '" name="' . esc_attr($name('camp')) . '"><option value="">' . esc_html__('None: it goes on its own', 'tempora') . '</option>';
         foreach ($campaigns as $campaign) {
             echo '<option value="' . esc_attr($campaign['id']) . '"' . selected($row['camp'], $campaign['id'], false) . '>' . esc_html($campaign['name']) . '</option>';
         }
@@ -479,6 +479,7 @@ function tempora_render_item(int $i, array $item, array $agendaErrors, array $ev
     $thumb = \Tempora\Adapters\WordPress\Agenda::isEffect($item['row'])
         ? '<canvas class="tp-thumb" data-effect="' . esc_attr($item['row']['what']) . '" aria-hidden="true"></canvas>'
         : '<span class="tp-thumb tp-mock tp-mock-' . esc_attr($item['row']['what']) . '" style="--c:' . esc_attr($item['color']) . '" aria-hidden="true"><i></i></span>';
+    // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- $thumb is built and escaped just above.
     echo '<details class="tp-item"' . ($bad ? ' open' : '') . '><summary>' . $thumb . '<span class="tp-name"><strong>' . esc_html($item['title']) . '</strong><small>'
         . esc_html(implode(' · ', array_unique(array_filter([$item['kind'] === $item['title'] ? '' : $item['kind'], $item['when'], $item['status']['dates'], $item['uses']])))) . '</small></span><span class="tp-state is-' . esc_attr($bad ? 'error' : $item['status']['state']) . '">'
         . esc_html($bad ? __('Needs fixing', 'tempora') : $item['status']['label']) . '</span></summary><div class="tp-body" data-fill="' . esc_attr((string) wp_json_encode((object) \Tempora\Adapters\WordPress\Templates::both(array_diff_key($item['tokens'], ['left_id' => ''])))) . '">';
@@ -669,6 +670,7 @@ function tempora_render_admin_page(): void
     foreach ($draft['errors'] ?? [] as $error) {
         echo '<div class="notice notice-error"><p>' . esc_html(tempora_error_text($error)) . '</p></div>';
     }
+    // phpcs:disable WordPress.Security.NonceVerification.Recommended -- They only choose which message is shown.
     if (isset($_GET['saved']) && $draft === []) {
         echo '<div class="notice notice-success is-dismissible"><p>' . esc_html__('Saved.', 'tempora') . '</p></div>';
     }
@@ -686,6 +688,7 @@ function tempora_render_admin_page(): void
     if (isset($_GET['cut'])) {
         echo '<div class="notice notice-error"><p>' . esc_html__('Nothing has been saved: your server does not accept such a large form. Ask your host to raise “max_input_vars”, or delete from the schedule what has already ended.', 'tempora') . '</p></div>';
     }
+    // phpcs:enable
     $unknown = \Tempora\Adapters\WordPress\SettingsValidator::unknownEvents((string) ($settings['bindings_json'] ?? ''), array_map('strval', array_keys($registry)));
     foreach ($unknown as $eventId) {
         /* translators: %s: event name */
@@ -832,8 +835,8 @@ function tempora_render_admin_page(): void
 
     $advanced = $unknown !== [] || isset($draft['values']['events_json']) || isset($draft['values']['bindings_json']);
     echo '<details class="tp-box tp-advanced"' . ($advanced ? ' open' : '') . '><summary>' . esc_html__('For developers: events and links in JSON', 'tempora') . '</summary>';
-    echo '<div class="tp-field"><label for="tempora_events">' . esc_html__('Custom events', 'tempora') . '</label><textarea id="tempora_events" name="tempora_events" rows="4">' . esc_textarea($field('events_json')) . '</textarea><p class="tp-help"><code>{"aniversario": {"type": "fixed", "month": 6, "day": 24}}</code></p></div>';
-    echo '<div class="tp-field"><label for="tempora_bindings">' . esc_html__('Links event -> action', 'tempora') . '</label><textarea id="tempora_bindings" name="tempora_bindings" rows="4">' . esc_textarea($field('bindings_json')) . '</textarea><p class="tp-help"><code>[{"event_id": "aniversario", "action": "effect.snow", "mode": "persistent", "duration_ms": 0}]</code></p></div>';
+    echo '<div class="tp-field"><label for="tempora_events">' . esc_html__('Custom events', 'tempora') . '</label><textarea id="tempora_events" name="tempora_events" rows="4">' . esc_textarea(esc_attr($field('events_json'))) . '</textarea><p class="tp-help"><code>{"aniversario": {"type": "fixed", "month": 6, "day": 24}}</code></p></div>';
+    echo '<div class="tp-field"><label for="tempora_bindings">' . esc_html__('Links event -> action', 'tempora') . '</label><textarea id="tempora_bindings" name="tempora_bindings" rows="4">' . esc_textarea(esc_attr($field('bindings_json'))) . '</textarea><p class="tp-help"><code>[{"event_id": "aniversario", "action": "effect.snow", "mode": "persistent", "duration_ms": 0}]</code></p></div>';
     if ($names !== []) {
         echo '<p class="tp-label">event_id</p><p class="tp-ids">';
         foreach ($names as $eventId => $text) {
@@ -911,7 +914,7 @@ function tempora_error_text(array $error): string
 /** PHP corta en silencio los formularios con demasiados campos: si falta el último, no se guarda nada. */
 function tempora_require_whole_form(): void
 {
-    if (!isset($_POST['tempora_end'])) {
+    if (!isset($_POST['tempora_end'])) { // phpcs:ignore WordPress.Security.NonceVerification.Missing -- Both callers check it right before.
         wp_safe_redirect(admin_url('admin.php?page=tempora&cut=1'));
         exit;
     }
@@ -935,7 +938,7 @@ add_action('admin_post_tempora_save_settings', static function (): void {
     $settings['wipe'] = $post('tempora_wipe') === '1';
     $settings['packs'] = array_values(array_intersect(
         tempora_packs()->available(),
-        array_filter((array) wp_unslash($_POST['tempora_packs'] ?? []), 'is_string')
+        array_map('sanitize_key', array_filter((array) wp_unslash($_POST['tempora_packs'] ?? []), 'is_string')) // phpcs:ignore WordPress.Security.ValidatedSanitizedInput.InputNotSanitized -- Cleaned here, and compared with the list of calendars.
     ));
 
     $timezone = trim($post('tempora_timezone'));
@@ -949,6 +952,7 @@ add_action('admin_post_tempora_save_settings', static function (): void {
     $campaigns = [];
     $campErrors = [];
     $gone = [];
+    // phpcs:ignore WordPress.Security.ValidatedSanitizedInput.InputNotSanitized -- Each field is cleaned below.
     foreach ((array) wp_unslash($_POST['tempora_campaigns'] ?? []) as $raw) {
         if (!is_array($raw)) {
             continue;
@@ -968,6 +972,7 @@ add_action('admin_post_tempora_save_settings', static function (): void {
 
     $rows = [];
     $rowErrors = [];
+    // phpcs:ignore WordPress.Security.ValidatedSanitizedInput.InputNotSanitized -- Each field is cleaned below.
     foreach ((array) wp_unslash($_POST['tempora_agenda'] ?? []) as $raw) {
         // Sin «what» es el hueco para añadir a una campaña, sin usar.
         if (!is_array($raw) || !empty($raw['delete']) || !isset($raw['what']) || in_array($raw['camp'] ?? '', $gone, true)) {
