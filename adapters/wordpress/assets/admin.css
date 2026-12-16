@@ -200,3 +200,4 @@
 .tp .tw-nav .button-hero:hover{background:#24365f}
 .tp .tw-nav .button-hero:disabled{background:#c5cddb!important;color:#3f4b63!important}
 @media (max-width:782px){.tp-start{flex-wrap:wrap}.tp-start p{flex-basis:100%}.tw-cards{grid-template-columns:1fr}.tw-steps li:not([aria-current]){gap:0;padding-right:6px;font-size:0}.tw-steps b{font-size:14px}.tp .tw-nav .button-hero{padding:0 22px}}
+.tp-preview .tempora-notice.is-card,.tp-preview .tempora-popup{max-width:calc(100% - 32px)}
