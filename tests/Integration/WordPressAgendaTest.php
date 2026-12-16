@@ -147,8 +147,24 @@ final class WordPressAgendaTest extends TestCase
         $this->assertSame(['agenda_url'], $errors(['url' => '//otra.test']));
     }
 
+    public function test_page_opens_and_closes(): void
+    {
+        $page = ['what' => 'page', 'page' => '7', 'text' => ''] + self::SALE;
+        $open = fn (string $now): bool => $this->visit($page, $now)[2] !== [];
+        $this->assertSame([false, true, true, false], array_map($open, ['2026-09-19 23:59:59', '2026-09-20 00:00:00', '2026-10-15 23:59:59', '2026-10-16 00:00:00']));
+        $this->assertSame([], $this->visit($page, '2026-10-01 12:00')[0], 'no es un aviso');
+
+        $errors = static fn (array $change): array => Agenda::errors(Agenda::normalize($change + $page));
+        $this->assertSame([], $errors([]));
+        $this->assertSame(['agenda_page'], $errors(['page' => '']));
+        $this->assertSame(['agenda_goto'], $errors(['out' => 'url']));
+        $this->assertSame(['agenda_goto'], $errors(['out' => 'url', 'goto' => 'javascript:alert(1)']));
+        $this->assertSame([], $errors(['out' => 'url', 'goto' => '/ofertas/']));
+    }
+
     public function test_blank_row_is_recognised(): void
     {
+        $this->assertFalse(Agenda::isBlank(Agenda::normalize(['what' => 'page', 'page' => '7'])));
         $this->assertTrue(Agenda::isBlank(Agenda::normalize(['what' => 'banner', 'on' => '1', 'color' => '#000000'])));
         $this->assertFalse(Agenda::isBlank(Agenda::normalize(self::SALE)));
     }

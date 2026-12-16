@@ -45,7 +45,8 @@ final class WordPressTemplatesTest extends TestCase
                     $this->assertCount(count(array_filter($template['pieces'], static fn (array $p): bool => empty($p['off']))), $rows);
                     foreach ($rows as $row) {
                         $label = "$country $hemisphere {$row['tpl']}";
-                        $this->assertSame([], Agenda::errors($row), $label);
+                        // La página la elige el administrador: sin ella, no se puede guardar.
+                        $this->assertSame(Agenda::isPage($row) ? ['agenda_page'] : [], Agenda::errors($row), $label);
                         $this->assertStringStartsWith("$id:", $row['tpl'], $label);
                         $this->assertStringNotContainsString('{', $row['text'] . $row['detail'], $label);
                         $rule = Agenda::rule($row, $registry);
@@ -104,6 +105,19 @@ final class WordPressTemplatesTest extends TestCase
 
         $this->assertSame(['MARZO', '12.5', true], [$rows[0]['code'], $rows[0]['amount'], $rows[0]['nosale']]);
         $this->assertSame('MARZO: 12,5 %', $rows[1]['text']);
+    }
+
+    public function test_page_with_dates(): void
+    {
+        $template = tempora_templates('ES', 'north', new \DateTimeImmutable('2026-12-16'))['own-page'];
+        $rows = Templates::rows('own-page', $template, [
+            'from' => '2027-03-01', 'to' => '2027-03-08', 'color' => '#112233',
+            'p' => ['page' => ['on' => '1', 'page' => '42'], 'notice' => ['on' => '1', 'text' => 'Entra']],
+        ], true, self::day(...));
+
+        $this->assertSame(['page', 42, '#112233', 'message'], [$rows[0]['what'], $rows[0]['page'], $rows[0]['outcolor'], $rows[0]['out']]);
+        $this->assertSame([], Agenda::errors($rows[0]));
+        $this->assertSame('page.open', Agenda::message($rows[0])->action);
     }
 
     public function test_closed_in_christmas_starts_with_the_current_season(): void

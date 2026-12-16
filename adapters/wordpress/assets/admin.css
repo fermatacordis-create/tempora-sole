@@ -217,3 +217,13 @@
 .tw-money{display:flex;flex:1 0 100%;flex-wrap:wrap;gap:8px 20px;color:#3f4b63;font-size:13px;font-weight:600}
 .tp .tw-money input[type=text]{flex:none;width:150px;margin-left:6px}
 .tp .tw-money input[data-k=amount]{width:64px}
+
+/* Páginas con fecha */
+.tp-mock-page i{inset:14% 24%;border-radius:6px;background:linear-gradient(#4a86e8 0 0) 50% 14%/70% 26% no-repeat,linear-gradient(#cdd8e8 0 0) 50% 58%/70% 7% no-repeat,linear-gradient(#cdd8e8 0 0) 50% 76%/70% 7% no-repeat,#fff;box-shadow:0 3px 10px rgba(20,33,61,.22)}
+.tp-mock-page::before{content:none}
+.tp-body:has(.tp-tile-page :checked) .tp-for-content,.tp-body:not(:has(.tp-tile-page :checked)) .tp-for-page,
+.tp-body:has([name$="[out]"][value=url]:checked) .tp-only-message,.tp-body:not(:has([name$="[out]"][value=url]:checked)) .tp-only-goto{display:none}
+.tp-field-page{grid-column:1/-1;max-width:560px}
+.tw-scene .is-page{inset:30px 30% 0;border-radius:7px 7px 0 0;background:linear-gradient(var(--c) 0 0) 50% 12px/76% 24px no-repeat,linear-gradient(#cdd8e8 0 0) 50% 46px/76% 6px no-repeat,linear-gradient(#cdd8e8 0 0) 50% 60px/76% 6px no-repeat,#fff;box-shadow:0 5px 16px rgba(20,33,61,.25)}
+.tp .tw-pieces select{flex:1 0 100%;max-width:none;min-height:40px;border:1px solid #b4bfd1;border-radius:9px}
+.tw-pieces .tp-help{flex:1 0 100%}

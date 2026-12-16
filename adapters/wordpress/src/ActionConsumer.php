@@ -12,6 +12,7 @@ final class ActionConsumer
     public const EFFECTS = ['snow', 'rain', 'leaves', 'petals', 'hearts', 'confetti', 'fireworks', 'lights', 'lanterns', 'lensflare'];
     public const CONTENT = ['banner', 'countdown', 'popup'];
     public const COMMERCE = ['discount', 'coupon'];
+    public const PAGES = ['page'];
     public const MAX_MICRO_MS = 10000;
 
     /** @var list<ActionMessage> */
@@ -32,6 +33,7 @@ final class ActionConsumer
         return match ($family) {
             'content' => $endless && in_array($name, self::CONTENT, true),
             'commerce' => $endless && in_array($name, self::COMMERCE, true),
+            'page' => $endless && $name === 'open',
             'effect' => in_array($name, self::EFFECTS, true)
                 && ($endless || ($message->mode === 'micro' && $message->durationMs > 0 && $message->durationMs <= self::MAX_MICRO_MS)),
             default => false,

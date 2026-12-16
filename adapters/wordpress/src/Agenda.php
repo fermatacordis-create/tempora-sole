@@ -40,7 +40,7 @@ final class Agenda
             'on' => !empty($row['on']),
             // Plantilla y pieza del asistente de la que salió.
             'tpl' => preg_match('/^[a-z0-9-]+:[a-z0-9-]+$/D', $text('tpl')) === 1 ? $text('tpl') : '',
-            'what' => in_array($what, [...ActionConsumer::CONTENT, ...ActionConsumer::EFFECTS, ...ActionConsumer::COMMERCE], true) ? $what : 'banner',
+            'what' => in_array($what, [...ActionConsumer::CONTENT, ...ActionConsumer::EFFECTS, ...ActionConsumer::COMMERCE, ...ActionConsumer::PAGES], true) ? $what : 'banner',
             'when' => $text('when'),
             'from' => $text('from'),
             'to' => $text('to'),
@@ -53,6 +53,14 @@ final class Agenda
             'url' => $text('url'),
             'link' => $text('link'),
             'look' => $text('look') === 'card' ? 'card' : 'bar',
+            // Página que se abre y se cierra; fuera de sus fechas, un mensaje u otra dirección.
+            'page' => max(0, (int) $text('page')),
+            'home' => !empty($row['home']),
+            'out' => $text('out') === 'url' ? 'url' : 'message',
+            'goto' => $text('goto'),
+            'soon' => $text('soon'),
+            'ended' => $text('ended'),
+            'outcolor' => self::color($text('outcolor')),
             'amount' => self::decimal($text('amount')),
             'unit' => $what === 'coupon' && $text('unit') === 'fixed' ? 'fixed' : 'percent',
             'code' => $text('code'),
@@ -62,7 +70,7 @@ final class Agenda
                 static fn (mixed $id): int => is_scalar($id) ? max(0, (int) $id) : 0,
                 is_array($row['cats'] ?? null) ? $row['cats'] : []
             )))),
-            'color' => preg_match('/^#[0-9a-f]{6}$/iD', $text('color')) === 1 ? strtolower($text('color')) : '#14213d',
+            'color' => self::color($text('color')),
         ];
     }
 
@@ -76,6 +84,11 @@ final class Agenda
         return in_array($row['what'], ActionConsumer::COMMERCE, true);
     }
 
+    public static function isPage(array $row): bool
+    {
+        return in_array($row['what'], ActionConsumer::PAGES, true);
+    }
+
     /** «10 %» o «5», sin moneda. */
     public static function amountText(array $row): string
     {
@@ -84,7 +97,7 @@ final class Agenda
 
     public static function isBlank(array $row): bool
     {
-        return $row['when'] . $row['from'] . $row['to'] . $row['text'] . $row['detail'] . $row['url'] . $row['amount'] . $row['code'] === '';
+        return $row['when'] . $row['from'] . $row['to'] . $row['text'] . $row['detail'] . $row['url'] . $row['amount'] . $row['code'] . ($row['page'] ?: '') === '';
     }
 
     /** @return list<string> códigos de error; vacío si se puede guardar */
@@ -105,7 +118,14 @@ final class Agenda
             }
         }
 
-        if (self::isCommerce($row)) {
+        if (self::isPage($row)) {
+            if ($row['page'] === 0) {
+                $errors[] = 'agenda_page';
+            }
+            if ($row['out'] === 'url' && !self::isAddress($row['goto'])) {
+                $errors[] = 'agenda_goto';
+            }
+        } elseif (self::isCommerce($row)) {
             $amount = (float) $row['amount'];
             if ($amount <= 0 || ($row['unit'] === 'percent' && $amount > self::MAX_PERCENT)) {
                 $errors[] = 'agenda_amount';
@@ -117,7 +137,7 @@ final class Agenda
             if ($row['text'] === '') {
                 $errors[] = 'agenda_text';
             }
-            if ($row['url'] !== '' && preg_match('#^(https?://[^\s/]|/(?!/))\S*$#iD', $row['url']) !== 1) {
+            if ($row['url'] !== '' && !self::isAddress($row['url'])) {
                 $errors[] = 'agenda_url';
             }
         }
@@ -133,10 +153,16 @@ final class Agenda
     public static function message(array $row): ActionMessage
     {
         $micro = self::isEffect($row) && $row['mode'] === 'micro';
+        $action = match (true) {
+            self::isEffect($row) => 'effect.' . $row['what'],
+            self::isCommerce($row) => 'commerce.' . $row['what'],
+            self::isPage($row) => 'page.open',
+            default => 'content.' . $row['what'],
+        };
 
         return new ActionMessage(
             self::eventId($row),
-            (self::isEffect($row) ? 'effect.' : (self::isCommerce($row) ? 'commerce.' : 'content.')) . $row['what'],
+            $action,
             $micro ? 'micro' : 'persistent',
             $micro ? self::MICRO_MS : 0,
             []
@@ -180,6 +206,16 @@ final class Agenda
             'type' => 'relative', 'relative' => 'offset_days', 'offset_days' => $side,
             'base' => $side > 0 ? ['type' => 'fixed', 'month' => 2, 'day' => 28] : ['type' => 'fixed', 'month' => 3, 'day' => 1],
         ];
+    }
+
+    private static function isAddress(string $url): bool
+    {
+        return preg_match('#^(https?://[^\s/]|/(?!/))\S*$#iD', $url) === 1;
+    }
+
+    private static function color(string $value): string
+    {
+        return preg_match('/^#[0-9a-f]{6}$/iD', $value) === 1 ? strtolower($value) : '#14213d';
     }
 
     /** «12,50» -> «12.5». Lo que no es un número queda vacío. */

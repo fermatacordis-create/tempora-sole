@@ -32,6 +32,9 @@ final class WordPressActionConsumerTest extends TestCase
             yield $content => [true, "content.$content", 'persistent', 0];
             yield "$content breve" => [false, "content.$content", 'micro', 3000];
         }
+        yield 'página' => [true, 'page.open', 'persistent', 0];
+        yield 'página breve' => [false, 'page.open', 'micro', 3000];
+        yield 'página, otra cosa' => [false, 'page.close', 'persistent', 0];
         foreach (ActionConsumer::COMMERCE as $commerce) {
             yield $commerce => [true, "commerce.$commerce", 'persistent', 0];
             yield "$commerce breve" => [false, "commerce.$commerce", 'micro', 3000];

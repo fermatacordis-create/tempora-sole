@@ -16,9 +16,11 @@ Tempora es un producto independiente. No forma parte de otro plugin ni lo necesi
 
 - **Descuentos y cupones con fecha:** cerrado el 16 de diciembre de 2026 (0.5.0). Detalle y límites en `docs/MILESTONES/CUPONES.md`.
 
+- **Páginas con fecha:** cerrado el 16 de diciembre de 2026 (0.6.0). Es la «landing temporal» del PRD. Detalle y límites en `docs/MILESTONES/PAGINAS.md`.
+
 - **Moodle, avisos de exámenes y entregas:** cerrado el 16 de diciembre de 2026 (extensión 0.2.0). Detalle y límites en `docs/MILESTONES/MOODLE.md`.
 
-`vendor/bin/phpunit`: 135 tests, 5864 assertions, OK (PHP 8.5.4).
+`vendor/bin/phpunit`: 140 tests, 6074 assertions, OK (PHP 8.5.4).
 
 ## Más adelante (no implementado)
 
@@ -26,7 +28,7 @@ Tempora es un producto independiente. No forma parte de otro plugin ni lo necesi
 - **Otros CMS** (PrestaShop, Drupal, Joomla). Antes de cada conector hay que comprobar su versión de PHP: el núcleo pide 8.2.
 - **Tempora Context.** No crea una v2 ni toca Resolver, Scheduler ni Action Bus. Solo rellenará `context`; las ampliaciones futuras solo podrán añadir claves opcionales, y ninguna clave existente cambiará de significado.
 - **Calendarios:** Losar y fiestas propias de Tailandia, Birmania y Sri Lanka; más países y regiones.
-- **Tienda:** páginas temporales y cupones con límite de usos.
+- **Tienda:** cupones con límite de usos.
 - **Avisos fuera de la web:** correo, push, webhook y cola.
 - **Para desarrolladores:** REST, GraphQL, SDK de PHP y JavaScript, móvil y SOLΞ.
 - **Perfiles culturales** y `theme.class`.
@@ -35,6 +37,7 @@ Tempora es un producto independiente. No forma parte de otro plugin ni lo necesi
 
 - **Caché de página:** el fin se cumple siempre. El inicio puede retrasarse si una caché guardó la página más de 48 horas antes y no se ha renovado.
 - **Descuentos y caché:** una página guardada puede enseñar el precio anterior hasta que se vacía; el carrito y el pago, nunca.
+- **Páginas con fecha:** al desactivar el plugin, o al apagar o borrar su línea, la página vuelve a verse siempre.
 - **Reloj del visitante:** las fechas se comparan con el reloj de su dispositivo.
 - **Horas en la pantalla:** la agenda trabaja por días enteros. El motor ya admite horas (`once`).
 - **Idiomas:** cada texto es uno solo para todo el sitio.

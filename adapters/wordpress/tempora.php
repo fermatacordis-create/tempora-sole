@@ -2,8 +2,8 @@
 /**
  * Plugin Name:       Tempora
  * Plugin URI:        https://opnv.systems/tempora
- * Description:       Cuando el tiempo activa la experiencia. Avisos, cuentas atrás y efectos que aparecen y se van solos en su fecha.
- * Version:           0.5.0
+ * Description:       Cuando el tiempo activa la experiencia. Avisos, efectos, descuentos y páginas que aparecen y se van solos en su fecha.
+ * Version:           0.6.0
  * Requires PHP:      8.2
  * Author:            Notorius Vision · OPNV Systems
  * License:           GPL-2.0-or-later
@@ -18,7 +18,7 @@ if (!defined('ABSPATH')) {
     exit;
 }
 
-define('TEMPORA_VERSION', '0.5.0');
+define('TEMPORA_VERSION', '0.6.0');
 define('TEMPORA_PLUGIN_FILE', __FILE__);
 
 // En el ZIP este archivo está en la raíz; en el repositorio, en adapters/wordpress/.
@@ -53,11 +53,11 @@ register_activation_hook(__FILE__, static function (): void {
             'bindings_json' => '',
         ]);
     }
-    tempora_schedule_price_change();
+    tempora_schedule_change();
 });
 
 register_deactivation_hook(__FILE__, static function (): void {
-    wp_clear_scheduled_hook('tempora_price_change');
+    wp_clear_scheduled_hook('tempora_change');
 });
 
 add_action('init', static function (): void {
@@ -139,5 +139,34 @@ function tempora_purge_page_cache(): void
     do_action('tempora_settings_saved');
 }
 
+/**
+ * Las páginas guardadas en caché llevan escritos los precios, los menús y la portada: se vacían cuando
+ * empieza o acaba un descuento o una página. Lo que se cobra y si una página está abierta no dependen de esto.
+ */
+function tempora_schedule_change(): void
+{
+    wp_clear_scheduled_hook('tempora_change');
+    $settings = tempora_get_settings();
+    $timezone = tempora_resolve_timezone($settings);
+    $now = new \DateTimeImmutable('now', new \DateTimeZone($timezone));
+    $runtime = tempora_runtime();
+    $registry = $runtime->registry($settings);
+    $changes = [];
+    foreach (\Tempora\Adapters\WordPress\Agenda::rows($settings) as $row) {
+        $matters = \Tempora\Adapters\WordPress\Agenda::isPage($row) || ($row['what'] === 'discount' && tempora_has_shop());
+        $rule = $row['on'] && $matters ? \Tempora\Adapters\WordPress\Agenda::rule($row, $registry) : null;
+        $next = $rule === null ? null : $runtime->next($rule, $timezone, $now);
+        if ($next !== null) {
+            $changes[] = $next->start > $now ? $next->start->getTimestamp() : $next->end->getTimestamp() + 1;
+        }
+    }
+    if ($changes !== []) {
+        wp_schedule_single_event(min($changes), 'tempora_change');
+    }
+}
+add_action('tempora_settings_saved', 'tempora_schedule_change');
+add_action('tempora_change', 'tempora_purge_page_cache');
+
 require_once TEMPORA_ROOT . '/adapters/wordpress/includes/commerce.php';
+require_once TEMPORA_ROOT . '/adapters/wordpress/includes/pages.php';
 require_once TEMPORA_ROOT . '/adapters/wordpress/includes/' . (is_admin() ? 'admin' : 'front') . '.php';

@@ -1,0 +1,43 @@
+# 0.6.0 — Páginas con fecha
+
+La «landing temporal» del PRD. El contrato del Action Bus no cambia: el núcleo emite `page.open` mientras la página debe estar abierta; qué página es vive en el adaptador.
+
+## Qué hace
+
+- Una página de WordPress se abre y se cierra sola, entre dos fechas o con un día del calendario.
+- No se cambia la página ni su estado: se decide en cada visita. No depende de las tareas programadas.
+- Cerrada, no sale en la visita directa, los menús, las listas de páginas, el buscador, el mapa del sitio de WordPress y de Yoast, la API ni al incrustarla. Quien puede editarla la sigue viendo, con un aviso en la barra de arriba.
+- Opción de ponerla como portada esos días. Los ajustes de lectura de WordPress no se tocan.
+- Fuera de fecha: una pantalla con el día en que abre y cuenta atrás (al llegar a cero se abre sola), o que ya ha terminado; textos y color editables. O bien lleva a otra dirección, con redirección temporal (302).
+- Códigos: 404 antes de abrir y 410 si ha terminado y no se repite.
+- Una página puede tener varias fechas, en varias líneas.
+
+## Seguridad al equivocarse
+
+- No se pueden cerrar la portada, la página del blog, la de privacidad ni las de la tienda.
+- Si algo falla al calcular las fechas, la página queda cerrada.
+- Si la página está en borrador, la agenda dice «Falta publicar la página», y la portada no cambia.
+- Al apagar o borrar la línea, la página vuelve a verse: el plugin lo avisa con un enlace para editarla.
+
+## Asistente
+
+Plantilla «Página con fecha», con un aviso que enlaza con ella. Black Friday también la ofrece, sin marcar.
+
+## Caché de página
+
+La página no se guarda nunca en caché. Las demás (menús y portada) se vacían al empezar y al acabar (evento `tempora_change`, el mismo que usan los descuentos).
+
+## Límites
+
+- Solo páginas; no entradas ni productos.
+- Solo la página elegida: las que cuelgan de ella se siguen viendo.
+- Las imágenes y los archivos de la página tienen su propia dirección y no se esconden.
+- Un enlace escrito a mano dentro de un texto no se quita: lleva a la pantalla de «todavía no».
+- Con un plugin de varios idiomas, cada traducción es otra página y se programa aparte. Sin probar como portada.
+- Los mapas del sitio de otros plugins de SEO, salvo Yoast, pueden seguir listando la dirección.
+- Si una caché no se vacía a tiempo, la portada o un menú pueden cambiar tarde; la página, no.
+- Si coinciden dos páginas como portada, sale la primera de la agenda.
+
+## Cierre
+
+Comprobado el 16 de diciembre de 2026 con WordPress 6.7, PHP 8.2, un tema de bloques y uno clásico: antes, durante y después en diez sitios distintos, portada, redirección, destino a sí misma, página en borrador, menú con submenú, asistente, móvil y un cambio de día real con el visitante delante. La tienda, sin cambios. Sin errores de JavaScript ni avisos de PHP. Sin probar con Yoast ni con una caché de página real.

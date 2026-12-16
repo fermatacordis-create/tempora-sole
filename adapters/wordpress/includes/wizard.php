@@ -250,13 +250,19 @@ function tempora_render_wizard_edit(array $card, array $in, array $errors, array
     foreach ($card['pieces'] as $key => $piece) {
         $edited = is_array($in['p'][$key] ?? null) ? $in['p'][$key] : [];
         $field = static fn (string $k): string => $name('[p][' . $key . '][' . $k . ']');
-        echo '<li data-what="' . esc_attr($piece['what']) . '" data-look="' . esc_attr($piece['look'] ?? 'bar') . '"><label class="tp-check"><input type="checkbox" name="' . $field('on') . '" value="1"' . checked($in === [] ? empty($piece['off']) : !empty($edited['on']), true, false) . ' /> <strong>' . esc_html((tempora_content_names() + $effects + tempora_commerce_names())[$piece['what']]) . '</strong></label><span class="tw-when">' . esc_html($card['when'][$key][1]) . '</span>';
+        echo '<li data-what="' . esc_attr($piece['what']) . '" data-look="' . esc_attr($piece['look'] ?? 'bar') . '"><label class="tp-check"><input type="checkbox" name="' . $field('on') . '" value="1"' . checked($in === [] ? empty($piece['off']) : !empty($edited['on']), true, false) . ' /> <strong>' . esc_html((tempora_content_names() + $effects + tempora_commerce_names() + tempora_page_names())[$piece['what']]) . '</strong></label><span class="tw-when">' . esc_html($card['when'][$key][1]) . '</span>';
         if (isset($piece['amount'])) {
             echo '<span class="tw-money">';
             if ($piece['what'] === 'coupon') {
                 echo '<label>' . esc_html__('Código', 'tempora') . ' <input type="text" maxlength="30" autocomplete="off" data-k="code" name="' . $field('code') . '" value="' . esc_attr((string) ($edited['code'] ?? $piece['code'])) . '" /></label>';
             }
             echo '<label>' . esc_html__('Descuento', 'tempora') . ' <input type="text" inputmode="decimal" maxlength="5" data-k="amount" name="' . $field('amount') . '" value="' . esc_attr((string) ($edited['amount'] ?? $piece['amount'])) . '" /> %</label></span>';
+        } elseif ($piece['what'] === 'page') {
+            echo '<select data-k="page" name="' . $field('page') . '" aria-label="' . esc_attr__('Página', 'tempora') . '"><option value="">' . esc_html__('Elige una página', 'tempora') . '</option>';
+            foreach (tempora_page_options() as $value => $title) {
+                echo '<option value="' . esc_attr((string) $value) . '"' . selected((string) ($edited['page'] ?? ''), (string) $value, false) . '>' . esc_html($title) . '</option>';
+            }
+            echo '</select><p class="tp-help">' . esc_html__('Fuera de esas fechas los visitantes no la ven: se les explica que aún no está abierta o que ya terminó. El aviso enlaza solo con ella.', 'tempora') . ' <a href="' . esc_url(admin_url('post-new.php?post_type=page')) . '" target="_blank">' . esc_html__('Crear una página', 'tempora') . '</a></p>';
         } elseif (!isset($effects[$piece['what']])) {
             $hasText = true;
             $hasBack = $hasBack || str_contains($piece['text'] . ($piece['detail'] ?? ''), Templates::BACK);
@@ -314,7 +320,13 @@ add_action('admin_post_tempora_wizard', static function (): void {
         $input[$id]['p'] = is_array($input[$id]['p'] ?? null) ? $input[$id]['p'] : [];
 
         $new = Templates::rows($id, $template, $input[$id], $post('encender') !== '0', static fn (\DateTimeImmutable $d): string => tempora_date($d, 'j \d\e F'));
+        // Sin otro enlace, el aviso lleva a la página que se abre.
+        $page = max([0, ...array_column($new, 'page')]);
+        $link = $page > 0 ? wp_make_link_relative((string) get_permalink($page)) : '';
         foreach ($new as $row) {
+            if ($row['url'] === '' && in_array($row['what'], \Tempora\Adapters\WordPress\ActionConsumer::CONTENT, true)) {
+                $row['url'] = $link;
+            }
             $row['text'] = wp_html_excerpt($row['text'], 200);
             $row['detail'] = wp_html_excerpt($row['detail'], 400);
             $errors[$id] = array_values(array_unique([...($errors[$id] ?? []), ...tempora_row_errors($row)]));

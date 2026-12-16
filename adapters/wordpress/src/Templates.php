@@ -55,6 +55,8 @@ final class Templates
 
             if (Agenda::isCommerce($row)) {
                 $row = Agenda::normalize(['amount' => $get($edited, 'amount', $row['amount']), 'code' => $get($edited, 'code', $row['code'])] + $row);
+            } elseif (Agenda::isPage($row)) {
+                $row = Agenda::normalize(['page' => $get($edited, 'page'), 'outcolor' => $row['color']] + $row);
             } elseif (!Agenda::isEffect($row)) {
                 $row['text'] = strtr($get($edited, 'text', $row['text']), $tokens);
                 $row['detail'] = strtr($get($edited, 'detail', $row['detail']), $tokens);

@@ -197,34 +197,3 @@ add_filter('woocommerce_coupon_error', static function (mixed $error, mixed $err
         default => esc_html__('Este cupón ya ha terminado.', 'tempora'),
     };
 }, 20, 3);
-
-/**
- * Las páginas guardadas en caché llevan el precio escrito: se vacían al empezar y al acabar cada descuento.
- * El carrito y el pago nunca dependen de esto.
- */
-function tempora_schedule_price_change(): void
-{
-    wp_clear_scheduled_hook('tempora_price_change');
-    if (!tempora_has_shop()) {
-        return;
-    }
-
-    $settings = tempora_get_settings();
-    $timezone = tempora_resolve_timezone($settings);
-    $now = new \DateTimeImmutable('now', new \DateTimeZone($timezone));
-    $runtime = tempora_runtime();
-    $registry = $runtime->registry($settings);
-    $changes = [];
-    foreach (Agenda::rows($settings) as $row) {
-        $rule = $row['on'] && $row['what'] === 'discount' ? Agenda::rule($row, $registry) : null;
-        $next = $rule === null ? null : $runtime->next($rule, $timezone, $now);
-        if ($next !== null) {
-            $changes[] = $next->start > $now ? $next->start->getTimestamp() : $next->end->getTimestamp() + 1;
-        }
-    }
-    if ($changes !== []) {
-        wp_schedule_single_event(min($changes), 'tempora_price_change');
-    }
-}
-add_action('tempora_settings_saved', 'tempora_schedule_price_change');
-add_action('tempora_price_change', 'tempora_purge_page_cache');

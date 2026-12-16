@@ -41,6 +41,8 @@ function tempora_templates(string $country, string $hemisphere, \DateTimeImmutab
     $popup = static fn (string $when, string $text, string $detail, int $before = 0): array => ['what' => 'popup'] + compact('when', 'text', 'detail', 'before');
     $count = static fn (string $when, string $text, int $before): array => ['what' => 'countdown', 'look' => 'card'] + compact('when', 'text', 'before');
 
+    // La página la escribe y la elige el administrador.
+    $page = static fn (string $when, bool $off = true, int $before = 0): array => ['what' => 'page'] + compact('when', 'off', 'before');
     $discount = static fn (string $when, string $amount, bool $off = true): array => ['what' => 'discount'] + compact('when', 'amount', 'off');
 
     // Las fiestas de Navidad en curso o, si ya han pasado, las siguientes.
@@ -57,6 +59,7 @@ function tempora_templates(string $country, string $hemisphere, \DateTimeImmutab
                 'window' => $popup('black-friday', __('Llega el Black Friday', 'tempora'), __('Echa un vistazo a las ofertas antes de que se agoten.', 'tempora'), 2),
                 'party' => $effect('confetti', 'black-friday'),
                 'price' => $discount('black-friday', '20'),
+                'page' => $page('black-friday'),
             ],
         ],
         'cyber-monday' => [
@@ -98,6 +101,14 @@ function tempora_templates(string $country, string $hemisphere, \DateTimeImmutab
             'pieces' => [
                 'coupon' => ['what' => 'coupon', 'when' => '', 'amount' => '10', 'code' => __('GRACIAS10', 'tempora'), 'nosale' => '1'],
                 'notice' => $banner('', __('Con el código {codigo} tienes un {descuento} de descuento', 'tempora')),
+            ],
+        ],
+        'own-page' => [
+            'group' => 'sales', 'name' => __('Página con fecha', 'tempora'), 'for' => ['shop', 'food', 'services', 'community'], 'color' => '#1d3fbf', 'packs' => [], 'dates' => ['', ''], 'repeat' => true,
+            'help' => __('Una página que se abre y se cierra sola, y el aviso que lleva a ella. Para una oferta, un evento o una inscripción.', 'tempora'),
+            'pieces' => [
+                'page' => $page('', false),
+                'notice' => $banner('', __('Ya está abierta: entra a verla', 'tempora')),
             ],
         ],
         'own-offer' => [

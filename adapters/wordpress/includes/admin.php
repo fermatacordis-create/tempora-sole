@@ -111,6 +111,35 @@ function tempora_commerce_names(): array
     ];
 }
 
+/** @return array<string, string> */
+function tempora_page_names(): array
+{
+    return ['page' => __('Página con fecha', 'tempora')];
+}
+
+/**
+ * Páginas que se pueden abrir y cerrar, con las de ahora aunque ya no estén.
+ *
+ * @return array<int, string>
+ */
+function tempora_page_options(int $current = 0): array
+{
+    static $pages = null;
+    if ($pages === null) {
+        $pages = [];
+        $fixed = tempora_fixed_pages();
+        foreach (get_pages(['post_status' => ['publish', 'draft', 'pending', 'future', 'private'], 'sort_column' => 'post_title']) ?: [] as $page) {
+            if (!in_array($page->ID, $fixed, true)) {
+                $title = $page->post_title !== '' ? $page->post_title : '#' . $page->ID;
+                /* translators: %s: page title */
+                $pages[$page->ID] = $page->post_status === 'publish' ? $title : sprintf(__('%s (sin publicar)', 'tempora'), $title);
+            }
+        }
+    }
+
+    return $pages + ($current > 0 ? [$current => '#' . $current] : []);
+}
+
 /** Cómo se llama una línea en la agenda. */
 function tempora_row_title(array $row): string
 {
@@ -121,6 +150,8 @@ function tempora_row_title(array $row): string
         $row['what'] === 'discount' => sprintf(__('Descuento del %s', 'tempora'), $amount),
         /* translators: 1: coupon code, 2: discount */
         $row['what'] === 'coupon' => sprintf(__('Cupón %1$s: %2$s', 'tempora'), $row['code'], $amount),
+        /* translators: %s: page title */
+        $row['what'] === 'page' => sprintf(__('Página: %s', 'tempora'), $row['page'] > 0 ? (get_the_title($row['page']) ?: '#' . $row['page']) : '—'),
         \Tempora\Adapters\WordPress\Agenda::isEffect($row) || $row['text'] === '' => (tempora_content_names() + tempora_effect_names())[$row['what']],
         default => $row['text'],
     };
@@ -137,6 +168,15 @@ function tempora_row_errors(array $row): array
     // Un cupón guardado en WooCommerce con el mismo código quedaría tapado.
     if ($row['what'] === 'coupon' && $row['code'] !== '' && tempora_has_shop() && wc_get_coupon_id_by_code($row['code']) > 0) {
         $errors[] = 'agenda_code_used';
+    }
+    if ($row['what'] === 'page' && $row['page'] > 0) {
+        if (get_post_type($row['page']) !== 'page') {
+            $errors[] = 'agenda_page';
+        } elseif (in_array($row['page'], tempora_fixed_pages(), true)) {
+            $errors[] = 'agenda_page_fixed';
+        } elseif ($row['out'] === 'url' && $row['goto'] !== '' && url_to_postid($row['goto']) === $row['page']) {
+            $errors[] = 'agenda_goto_same';
+        }
     }
 
     return $errors;
@@ -196,11 +236,16 @@ function tempora_agenda_status(array $row, ?\Tempora\Rules\Rule $rule, ?\Tempora
         $dates = $from === $to ? $from : $from . ' – ' . $to;
     }
 
+    $page = \Tempora\Adapters\WordPress\Agenda::isPage($row) ? (get_post_status($row['page']) ?: 'gone') : '';
+
     return match (true) {
+        !$row['on'] && $page === 'publish' => ['state' => 'off', 'label' => __('Apagado: se ve siempre', 'tempora'), 'dates' => $dates],
         !$row['on'] => ['state' => 'off', 'label' => __('Apagado', 'tempora'), 'dates' => $dates],
         \Tempora\Adapters\WordPress\Agenda::isCommerce($row) && !tempora_has_shop() => ['state' => 'error', 'label' => __('Necesita WooCommerce', 'tempora'), 'dates' => $dates],
+        in_array($page, ['gone', 'trash'], true) => ['state' => 'error', 'label' => __('La página ya no existe', 'tempora'), 'dates' => $dates],
         $rule === null => ['state' => 'error', 'label' => __('Falta su calendario', 'tempora'), 'dates' => __('Márcalo en la pestaña Calendarios', 'tempora')],
         $next === null => ['state' => 'done', 'label' => __('Terminado', 'tempora'), 'dates' => $dates],
+        !in_array($page, ['', 'publish'], true) => ['state' => 'error', 'label' => __('Falta publicar la página', 'tempora'), 'dates' => $dates],
         $next->contains($now) => ['state' => 'live', 'label' => __('Activo ahora', 'tempora'), 'dates' => $dates],
         default => ['state' => 'next', 'label' => __('Programado', 'tempora'), 'dates' => $dates],
     };
@@ -247,6 +292,11 @@ function tempora_render_fields(int $i, array $row, array $errors, array $events,
     $commerce = \Tempora\Adapters\WordPress\Agenda::isCommerce($row) || ($new && tempora_has_shop());
     foreach ($commerce ? tempora_commerce_names() : [] as $value => $text) {
         $radio('what', $value, '<span class="tp-mock tp-mock-' . esc_attr($value) . '" aria-hidden="true"><i></i></span><span>' . esc_html($text) . '</span>', 'tp-tile tp-tile-commerce');
+    }
+    // Igual con las páginas: convertir un aviso en página la escondería sin querer.
+    $page = \Tempora\Adapters\WordPress\Agenda::isPage($row) || $new;
+    foreach ($page ? tempora_page_names() : [] as $value => $text) {
+        $radio('what', $value, '<span class="tp-mock tp-mock-' . esc_attr($value) . '" aria-hidden="true"><i></i></span><span>' . esc_html($text) . '</span>', 'tp-tile tp-tile-page');
     }
     echo '</div></fieldset>';
 
@@ -317,6 +367,27 @@ function tempora_render_fields(int $i, array $row, array $errors, array $events,
         echo '<p class="tp-help tp-only-discount">' . esc_html__('En la Unión Europea, el precio tachado debe ser el más bajo de los 30 días anteriores. Revísalo si has hecho otra rebaja hace poco.', 'tempora') . '</p></fieldset>';
     }
 
+    if ($page) {
+        echo '<fieldset class="tp-for-page"><legend>' . esc_html__('Qué página', 'tempora') . '</legend><div class="tp-grid"><div class="tp-field tp-field-page">';
+        $label('page', __('Se abre y se cierra sola en sus fechas', 'tempora'));
+        echo '<select id="' . $id('page') . '" name="' . $name('page') . '"><option value="">' . esc_html__('Elige una página', 'tempora') . '</option>';
+        foreach (tempora_page_options($row['page']) as $value => $text) {
+            echo '<option value="' . esc_attr((string) $value) . '"' . selected($row['page'], $value, false) . '>' . esc_html($text) . '</option>';
+        }
+        echo '</select><p class="tp-help">' . esc_html__('Escríbela y publícala en WordPress como cualquier otra. Antes y después de sus fechas solo la ve quien puede editarla.', 'tempora') . ' <a href="' . esc_url($row['page'] > 0 ? (string) get_edit_post_link($row['page']) : admin_url('post-new.php?post_type=page')) . '">' . esc_html($row['page'] > 0 ? __('Editar la página', 'tempora') : __('Crear una página', 'tempora')) . '</a></p></div></div><div class="tp-gap">';
+        $check('home', __('Ponerla también como portada esos días', 'tempora'), $row['home']);
+        echo '</div></fieldset><fieldset class="tp-for-page"><legend>' . esc_html__('Si alguien entra antes o después', 'tempora') . '</legend><div class="tp-choice">';
+        $radio('out', 'message', '<span>' . esc_html__('Explicarle que no está abierta', 'tempora') . '</span>', 'tp-pill');
+        $radio('out', 'url', '<span>' . esc_html__('Llevarle a otra dirección', 'tempora') . '</span>', 'tp-pill');
+        echo '</div><div class="tp-grid tp-gap tp-only-message">';
+        $input('soon', __('Antes de abrir', 'tempora'), 'text', 'maxlength="200" placeholder="' . esc_attr__('Todavía no está abierta', 'tempora') . '"');
+        $input('ended', __('Cuando ha terminado', 'tempora'), 'text', 'maxlength="200" placeholder="' . esc_attr__('Esta página ya ha terminado', 'tempora') . '"');
+        $input('outcolor', __('Color de fondo', 'tempora'), 'color');
+        echo '</div><p class="tp-help tp-only-message">' . esc_html__('Antes de abrir se añaden solos el día en que abre y una cuenta atrás.', 'tempora') . '</p><div class="tp-grid tp-gap tp-only-goto">';
+        $input('goto', __('Dirección', 'tempora'), 'text', 'placeholder="/ofertas/"');
+        echo '</div></fieldset>';
+    }
+
     echo '<fieldset class="tp-for-effect"><legend>' . esc_html__('Cuánto dura en pantalla', 'tempora') . '</legend><div class="tp-choice">';
     $radio('mode', 'micro', '<span>' . esc_html__('Un momento: 3 segundos, una vez por visita', 'tempora') . '</span>', 'tp-pill');
     $radio('mode', 'persistent', '<span>' . esc_html__('Todo el rato, con botón para pararlo', 'tempora') . '</span>', 'tp-pill');
@@ -379,7 +450,7 @@ function tempora_render_admin_page(): void
 
     $items = [];
     $live = 0;
-    $titles = tempora_content_names() + tempora_effect_names() + tempora_commerce_names();
+    $titles = tempora_content_names() + tempora_effect_names() + tempora_commerce_names() + tempora_page_names();
     foreach (\Tempora\Adapters\WordPress\Agenda::rows(isset($draft['agenda']) ? $draft : $settings) as $row) {
         $rule = \Tempora\Adapters\WordPress\Agenda::rule($row, $registry);
         $next = $rule === null ? null : $runtime->next($rule, $timezone, $now);
@@ -393,6 +464,7 @@ function tempora_render_admin_page(): void
             'color' => match (true) {
                 $effect => '#f2a541',
                 \Tempora\Adapters\WordPress\Agenda::isCommerce($row) => '#2f9e69',
+                \Tempora\Adapters\WordPress\Agenda::isPage($row) => '#4a86e8',
                 default => $row['color'],
             },
             'spans' => $rule === null || !$row['on'] ? [] : $runtime->between($rule, $timezone, $from, $to),
@@ -418,6 +490,12 @@ function tempora_render_admin_page(): void
         /* translators: %d: number of agenda items */
         echo '<div class="notice notice-success is-dismissible"><p>' . esc_html(sprintf(_n('Añadido %d elemento a tu agenda.', 'Añadidos %d elementos a tu agenda.', $added, 'tempora'), $added)) . '</p></div>';
     }
+    $freedKey = 'tempora_freed_' . get_current_user_id();
+    foreach ((array) (get_transient($freedKey) ?: []) as $freed) {
+        /* translators: %s: page title */
+        echo '<div class="notice notice-warning"><p>' . esc_html(sprintf(__('«%s» ya no depende de Tempora: ahora la puede ver todo el mundo. Si no quieres, pásala a borrador.', 'tempora'), get_the_title((int) $freed))) . ' <a href="' . esc_url((string) get_edit_post_link((int) $freed)) . '">' . esc_html__('Editar la página', 'tempora') . '</a></p></div>';
+    }
+    delete_transient($freedKey);
     if (isset($_GET['cut'])) {
         echo '<div class="notice notice-error"><p>' . esc_html__('No se ha guardado nada: tu servidor no admite un formulario tan grande. Pide a tu alojamiento que suba «max_input_vars», o borra de la agenda lo que ya ha terminado.', 'tempora') . '</p></div>';
     }
@@ -491,7 +569,7 @@ function tempora_render_admin_page(): void
         tempora_render_fields($i, $item['row'], $agendaErrors[$i] ?? [], $events, false);
         echo '</div></details>';
     }
-    echo '<details class="tp-item tp-new"><summary><span class="tp-plus" aria-hidden="true">+</span><span class="tp-name"><strong>' . esc_html__('Añadir a la agenda', 'tempora') . '</strong><small>' . esc_html(tempora_has_shop() ? __('Un aviso, una cuenta atrás, una ventana, un efecto, un descuento o un cupón', 'tempora') : __('Un aviso, una cuenta atrás, una ventana o un efecto', 'tempora')) . '</small></span></summary><div class="tp-body">';
+    echo '<details class="tp-item tp-new"><summary><span class="tp-plus" aria-hidden="true">+</span><span class="tp-name"><strong>' . esc_html__('Añadir a la agenda', 'tempora') . '</strong><small>' . esc_html(tempora_has_shop() ? __('Un aviso, una cuenta atrás, una ventana, un efecto, una página, un descuento o un cupón', 'tempora') : __('Un aviso, una cuenta atrás, una ventana, un efecto o una página', 'tempora')) . '</small></span></summary><div class="tp-body">';
     tempora_render_fields(count($items), \Tempora\Adapters\WordPress\Agenda::normalize(['on' => '1', 'mode' => 'micro', 'nosale' => '1']), [], $events, true);
     echo '</div></details></section>';
 
@@ -602,6 +680,10 @@ function tempora_error_text(array $error): string
         'agenda_amount' => __('Escribe cuánto se descuenta: un número mayor que 0 y, en porcentaje, hasta 90.', 'tempora'),
         'agenda_code' => __('El código del cupón lleva de 3 a 30 letras, números o guiones, sin espacios.', 'tempora'),
         'agenda_code_used' => __('Ya tienes en WooCommerce un cupón con ese código. Usa otro.', 'tempora'),
+        'agenda_page' => __('Elige la página que se abre y se cierra.', 'tempora'),
+        'agenda_page_fixed' => __('Esa página no se puede cerrar: es la portada, la del blog, la de privacidad o una de la tienda. Elige otra.', 'tempora'),
+        'agenda_goto' => __('Escribe a qué dirección llevar a quien entre antes o después. Empieza por https:// o por /.', 'tempora'),
+        'agenda_goto_same' => __('No puedes llevar a la gente a la misma página que está cerrada. Pon otra dirección.', 'tempora'),
         'agenda_url' => __('El enlace debe empezar por https:// o por /.', 'tempora'),
         default => __('Hay un dato que no se ha podido guardar.', 'tempora'),
     };
@@ -656,12 +738,15 @@ add_action('admin_post_tempora_save_settings', static function (): void {
         ));
         // sanitize_text_field borraría los «%20» de una dirección.
         $row['url'] = is_string($raw['url'] ?? null) ? trim(wp_strip_all_tags($raw['url'])) : '';
+        $row['goto'] = is_string($raw['goto'] ?? null) ? trim(wp_strip_all_tags($raw['goto'])) : '';
         if (\Tempora\Adapters\WordPress\Agenda::isBlank($row)) {
             continue;
         }
         $row['text'] = wp_html_excerpt($row['text'], 200);
         $row['link'] = wp_html_excerpt($row['link'], 40);
         $row['detail'] = wp_html_excerpt($row['detail'], 400);
+        $row['soon'] = wp_html_excerpt($row['soon'], 200);
+        $row['ended'] = wp_html_excerpt($row['ended'], 200);
         $errors = tempora_row_errors($row);
         if ($errors !== []) {
             $rowErrors[count($rows)] = $errors;
@@ -681,6 +766,15 @@ add_action('admin_post_tempora_save_settings', static function (): void {
     }
 
     if ($rowErrors === []) {
+        // Una página que deja de estar en la agenda vuelve a verse: se avisa.
+        $pages = static fn (array $list): array => array_column(array_filter($list, static fn (array $row): bool => $row['on'] && \Tempora\Adapters\WordPress\Agenda::isPage($row)), 'page');
+        $freed = array_filter(
+            array_unique(array_diff($pages(\Tempora\Adapters\WordPress\Agenda::rows($settings)), $pages($rows))),
+            static fn (int $page): bool => get_post_status($page) === 'publish'
+        );
+        if ($freed !== []) {
+            set_transient('tempora_freed_' . get_current_user_id(), array_values($freed), 5 * MINUTE_IN_SECONDS);
+        }
         $settings['agenda'] = $rows;
     } else {
         $draft['agenda'] = $rows;

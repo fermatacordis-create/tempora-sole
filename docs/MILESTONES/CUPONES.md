@@ -22,7 +22,7 @@ Plantillas «Descuento en la tienda» y «Cupón con fecha». Black Friday, Cybe
 
 ## Caché de página
 
-Al empezar y al acabar cada descuento se vacían las cachés conocidas (evento `tempora_price_change`). Al vaciarse queda programado el cambio siguiente.
+Al empezar y al acabar cada descuento se vacían las cachés conocidas (evento `tempora_change`). Al vaciarse queda programado el cambio siguiente.
 
 ## Límites
 
