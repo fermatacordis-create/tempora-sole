@@ -6,7 +6,7 @@
     "es_MX": "Estaciones del año",
     "en_US": "Seasons"
   },
-  "note": "Trimestres meteorológicos. Elige el hemisferio en Ajustes para ver el nombre que toca.",
+  "note": {"es": "Trimestres meteorológicos. Elige el hemisferio en Ajustes para ver el nombre que toca.", "en": "Meteorological quarters. Choose the hemisphere in Settings to see the right name."},
   "sources": [
     "https://wmo.int/ — definición de estaciones meteorológicas"
   ],

@@ -14,7 +14,7 @@ if (!defined('ABSPATH')) {
 
 function tempora_hours(array $settings): array
 {
-    return Hours::normalize($settings['hours'] ?? ['note' => __('Déjanos un mensaje y te contestamos al abrir.', 'tempora')]);
+    return Hours::normalize($settings['hours'] ?? ['note' => __('Leave us a message and we will reply when we open.', 'tempora')]);
 }
 
 /**
@@ -55,16 +55,22 @@ function tempora_at(\DateTimeImmutable $at): string
 {
     $time = tempora_time($at->format('H:i'));
 
-    /* translators: %s: time of day */
-    return sprintf(str_starts_with($time, '1:') ? __('la %s', 'tempora') : __('las %s', 'tempora'), $time);
+    return strtr(
+        str_starts_with($time, '1:')
+            /* translators: {time}: time of day starting at one, "1:30". Some languages need a singular article. */
+            ? _x('{time}', 'time at one o\'clock', 'tempora')
+            /* translators: {time}: any other time of day, "9:30" */
+            : _x('{time}', 'time of day', 'tempora'),
+        ['{time}' => $time]
+    );
 }
 
 /** @param list<array{string,string}> $slots */
 function tempora_slots_text(array $slots): string
 {
     return $slots === []
-        ? __('Cerrado', 'tempora')
-        : implode(', ', array_map(static fn (array $s): string => $s[0] === $s[1] ? __('24 horas', 'tempora') : tempora_time($s[0]) . ' – ' . tempora_time($s[1]), $slots));
+        ? __('Closed', 'tempora')
+        : implode(', ', array_map(static fn (array $s): string => $s[0] === $s[1] ? __('24 hours', 'tempora') : str_replace([' ', '–'], ["\u{A0}", "–\u{2060}"], tempora_time($s[0]) . ' – ' . tempora_time($s[1])), $slots)); // Sin cortes por dentro: cada tramo, entero en su línea.
 }
 
 /** @return array<int, string> de lunes (1) a domingo (7) */
@@ -78,7 +84,7 @@ function tempora_weekdays(): array
     return $names;
 }
 
-/** El horario. Flotante, plegado en una esquina; si no, abierto donde se ponga [tempora_horario]. */
+/** El horario. Flotante, plegado en una esquina; si no, abierto donde se ponga [tempora_hours]. */
 function tempora_hours_html(array $settings, bool $floating): string
 {
     $hours = tempora_hours($settings);
@@ -104,21 +110,21 @@ function tempora_hours_html(array $settings, bool $floating): string
         'opens' => array_map(static fn (array $o): array => [$o['start']->getTimestamp(), $o['end']->getTimestamp(), tempora_at($o['start']), tempora_at($o['end']), $o['day'], tempora_day($o['start'])], Hours::opens($hours, $closed, $now)),
         'names' => array_values($names),
         'text' => [
-            'open' => __('Abierto', 'tempora'),
-            /* translators: %s: closing time, "las 20:00" */
-            'until' => __('Abierto hasta %s', 'tempora'),
-            'closed' => __('Cerrado', 'tempora'),
-            /* translators: 1: "hoy", "mañana" or "el lunes"; 2: opening time, "las 9:30" */
-            'next' => __('Cerrado. Abrimos %1$s a %2$s', 'tempora'),
-            'today' => __('hoy', 'tempora'),
-            'tomorrow' => __('mañana', 'tempora'),
+            'open' => __('Open', 'tempora'),
+            /* translators: %s: closing time, "8:00 pm" */
+            'until' => __('Open until %s', 'tempora'),
+            'closed' => __('Closed', 'tempora'),
+            /* translators: 1: "today", "tomorrow" or "on Monday"; 2: opening time, "9:30 am" */
+            'next' => __('Closed. We open %1$s at %2$s', 'tempora'),
+            'today' => __('today', 'tempora'),
+            'tomorrow' => __('tomorrow', 'tempora'),
             /* translators: %s: weekday or date */
-            'on' => __('el %s', 'tempora'),
+            'on' => __('on %s', 'tempora'),
         ],
     ];
 
-    $state = '<span class="tempora-dot" aria-hidden="true"></span><span data-now>' . esc_html__('Horario', 'tempora') . '</span>';
-    $html = '<table><caption>' . esc_html__('Horario', 'tempora') . '</caption><tbody>';
+    $state = '<span class="tempora-dot" aria-hidden="true"></span><span data-now>' . esc_html__('Opening hours', 'tempora') . '</span>';
+    $html = '<table><caption>' . esc_html__('Opening hours', 'tempora') . '</caption><tbody>';
     foreach ($names as $day => $name) {
         $html .= '<tr data-day="' . $day . '"><th scope="row">' . esc_html($name) . '</th><td>' . esc_html(tempora_slots_text($hours['week'][$day])) . '</td></tr>';
     }
@@ -126,12 +132,12 @@ function tempora_hours_html(array $settings, bool $floating): string
 
     $changes = Hours::changes($hours, $closed, $now);
     if ($changes !== []) {
-        $html .= '<div class="tempora-changes"><p><strong>' . esc_html__('Próximos días distintos', 'tempora') . '</strong></p><ul>';
+        $html .= '<div class="tempora-changes"><p><strong>' . esc_html__('Special days coming up', 'tempora') . '</strong></p><ul>';
         foreach (array_slice($changes, 0, 6) as $c) {
             $dates = $c['from'] == $c['to'] ? tempora_day($c['from'])
                 /* translators: 1: first day, 2: last day */
-                : sprintf(__('Del %1$s al %2$s', 'tempora'), tempora_day($c['from']), tempora_day($c['to']));
-            $html .= '<li data-until="' . $c['to']->modify('+1 day')->getTimestamp() . '">' . esc_html($dates . ': ' . ($c['slots'] === [] ? __('cerrado', 'tempora') : tempora_slots_text($c['slots']))) . '</li>';
+                : sprintf(__('From %1$s to %2$s', 'tempora'), tempora_day($c['from']), tempora_day($c['to']));
+            $html .= '<li data-until="' . $c['to']->modify('+1 day')->getTimestamp() . '">' . esc_html($dates . ': ' . ($c['slots'] === [] ? __('closed', 'tempora') : tempora_slots_text($c['slots']))) . '</li>';
         }
         $html .= '</ul></div>';
     }
@@ -139,9 +145,9 @@ function tempora_hours_html(array $settings, bool $floating): string
     $link = Hours::link($hours);
     if ($link !== '') {
         $label = match ($hours['via']) {
-            'whatsapp' => __('Escríbenos por WhatsApp', 'tempora'),
-            'mail' => __('Mándanos un correo', 'tempora'),
-            default => __('Mándanos un mensaje', 'tempora'),
+            'whatsapp' => __('Message us on WhatsApp', 'tempora'),
+            'mail' => __('Email us', 'tempora'),
+            default => __('Send us a message', 'tempora'),
         };
         $html .= ($hours['note'] === '' ? '' : '<p class="tempora-note" hidden>' . esc_html($hours['note']) . '</p>')
             . '<a class="tempora-write" href="' . esc_url($link, ['http', 'https', 'mailto']) . '"' . ($hours['via'] === 'whatsapp' ? ' target="_blank" rel="noopener"' : '') . '>' . esc_html($label) . '</a>';
@@ -160,7 +166,7 @@ function tempora_hours_assets(): void
     wp_enqueue_script('tempora-hours', tempora_asset('hours.js'), [], TEMPORA_VERSION, ['in_footer' => true, 'strategy' => 'defer']);
 }
 
-add_shortcode('tempora_horario', static function (): string {
+$tempora_hours_shortcode = static function (): string {
     $settings = tempora_get_settings();
     if (!tempora_hours($settings)['on']) {
         return '';
@@ -171,7 +177,10 @@ add_shortcode('tempora_horario', static function (): string {
     } catch (\Throwable) {
         return '';
     }
-});
+};
+add_shortcode('tempora_hours', $tempora_hours_shortcode);
+// El mismo, con nombre en español.
+add_shortcode('tempora_horario', $tempora_hours_shortcode);
 
 function tempora_floats_hours(): bool
 {
@@ -211,9 +220,9 @@ function tempora_render_hours_tab(array $hours, array $errors, array $settings, 
     };
     $slots = static function (string $name, string $who, array $list): void {
         foreach ([0, 1] as $n) {
-            echo '<span class="tp-slot">' . ($n === 1 ? '<em>' . esc_html__('y', 'tempora') . '</em>' : '');
-            foreach ([__('abre', 'tempora'), __('cierra', 'tempora')] as $side => $text) {
-                echo ($side === 1 ? '<em>–</em>' : '') . '<input type="time" name="' . esc_attr($name . '[' . $n . '][' . $side . ']') . '" value="' . esc_attr($list[$n][$side] ?? '') . '" aria-label="' . esc_attr($who . ', ' . ($n === 0 ? __('primer turno', 'tempora') : __('segundo turno', 'tempora')) . ', ' . $text) . '" />';
+            echo '<span class="tp-slot">' . ($n === 1 ? '<em>' . esc_html__('and', 'tempora') . '</em>' : '');
+            foreach ([__('opens', 'tempora'), __('closes', 'tempora')] as $side => $text) {
+                echo ($side === 1 ? '<em>–</em>' : '') . '<input type="time" name="' . esc_attr($name . '[' . $n . '][' . $side . ']') . '" value="' . esc_attr($list[$n][$side] ?? '') . '" aria-label="' . esc_attr($who . ', ' . ($n === 0 ? __('first shift', 'tempora') : __('second shift', 'tempora')) . ', ' . $text) . '" />';
             }
             echo '</span>';
         }
@@ -226,48 +235,48 @@ function tempora_render_hours_tab(array $hours, array $errors, array $settings, 
         echo '</div>';
     };
 
-    echo '<p class="tp-lead">' . esc_html__('Di a qué hora abres y tu web avisará sola: «Abierto hasta las 20:00» o «Cerrado. Abrimos mañana a las 9:30», con el horario y un botón para escribirte.', 'tempora') . '</p>';
+    echo '<p class="tp-lead">' . esc_html__('Say when you open and your site will tell visitors by itself: “Open until 8:00 pm” or “Closed. We open tomorrow at 9:30 am”, with your hours and a button to write to you.', 'tempora') . '</p>';
     $error('');
-    echo '<div class="tp-hours"><div><div class="tp-box"><label class="tp-check tp-big"><input type="checkbox" name="tempora_hours[on]" value="1"' . checked($hours['on'], true, false) . ' /> ' . esc_html__('Enseñar el horario en la web', 'tempora') . '</label></div>';
+    echo '<div class="tp-hours"><div><div class="tp-box"><label class="tp-check tp-big"><input type="checkbox" name="tempora_hours[on]" value="1"' . checked($hours['on'], true, false) . ' /> ' . esc_html__('Show the opening hours on the site', 'tempora') . '</label></div>';
 
-    echo '<div class="tp-box"><h2>' . esc_html__('Tu semana', 'tempora') . '</h2>';
+    echo '<div class="tp-box"><h2>' . esc_html__('Your week', 'tempora') . '</h2>';
     foreach (tempora_weekdays() as $day => $name) {
         $error((string) $day);
         echo '<div class="tp-day" data-day="' . (int) $day . '"><strong>' . esc_html($name) . '</strong>';
         $slots('tempora_hours[week][' . $day . ']', $name, $hours['week'][$day]);
         echo '</div>';
     }
-    echo '<button type="button" class="button" data-copy hidden>' . esc_html__('Copiar el lunes de martes a viernes', 'tempora') . '</button><p class="tp-help">' . esc_html__('Deja vacío el día que cierras. Usa las cuatro casillas si cierras a mediodía. Si cierras de madrugada, pon la hora tal cual: de 20:00 a 02:00. Para 24 horas, de 00:00 a 00:00.', 'tempora') . '</p></div>';
+    echo '<button type="button" class="button" data-copy hidden>' . esc_html__('Copy Monday to Tuesday through Friday', 'tempora') . '</button><p class="tp-help">' . esc_html__('Leave the days you close empty. Use all four boxes if you close at midday. If you close after midnight, enter the time as it is: from 8:00 pm to 2:00 am. For 24 hours, from midnight to midnight.', 'tempora') . '</p></div>';
 
-    echo '<div class="tp-box"><h2>' . esc_html__('Días con otro horario', 'tempora') . '</h2><div data-specials>';
+    echo '<div class="tp-box"><h2>' . esc_html__('Days with different hours', 'tempora') . '</h2><div data-specials>';
     foreach ([...$hours['special'], ['from' => '', 'to' => '', 'slots' => []]] as $i => $row) {
         $error('s' . $i);
         $name = 'tempora_hours[special][' . $i . ']';
-        echo '<div class="tp-special"><label>' . esc_html__('Desde', 'tempora') . ' <input type="date" name="' . esc_attr($name) . '[from]" value="' . esc_attr($row['from']) . '" /></label><label>' . esc_html__('Hasta', 'tempora') . ' <input type="date" name="' . esc_attr($name) . '[to]" value="' . esc_attr($row['to']) . '" /></label>';
-        $slots($name . '[slots]', __('Día con otro horario', 'tempora'), $row['slots']);
+        echo '<div class="tp-special"><label>' . esc_html__('From', 'tempora') . ' <input type="date" name="' . esc_attr($name) . '[from]" value="' . esc_attr($row['from']) . '" /></label><label>' . esc_html__('To', 'tempora') . ' <input type="date" name="' . esc_attr($name) . '[to]" value="' . esc_attr($row['to']) . '" /></label>';
+        $slots($name . '[slots]', __('Day with different hours', 'tempora'), $row['slots']);
         echo '</div>';
     }
-    echo '</div><button type="button" class="button" data-more hidden>' . esc_html__('Añadir otro', 'tempora') . '</button><p class="tp-help">' . esc_html__('Para un solo día basta con «Desde». Sin horas, ese día cierras. Para quitarlo, vacía sus casillas.', 'tempora') . '</p>';
-    echo '<p class="tp-help">' . esc_html__('Los festivos y las vacaciones no hace falta repetirlos: en la agenda, marca en su aviso «Esos días estoy cerrado». Los del asistente ya vienen marcados.', 'tempora') . '</p></div>';
+    echo '</div><button type="button" class="button" data-more hidden>' . esc_html__('Add another', 'tempora') . '</button><p class="tp-help">' . esc_html__('For a single day, “From” is enough. With no hours, you are closed that day. To remove it, empty its boxes.', 'tempora') . '</p>';
+    echo '<p class="tp-help">' . esc_html__('There is no need to repeat holidays and vacations: in the schedule, tick “I am closed on those days” in their notice. The ones from the assistant are already ticked.', 'tempora') . '</p></div>';
 
-    echo '<div class="tp-box"><h2>' . esc_html__('Cómo te escriben', 'tempora') . '</h2>';
+    echo '<div class="tp-box"><h2>' . esc_html__('How people write to you', 'tempora') . '</h2>';
     $error('to');
-    $pills('via', ['none' => __('Sin botón', 'tempora'), 'whatsapp' => 'WhatsApp', 'mail' => __('Correo', 'tempora'), 'url' => __('Mi página de contacto', 'tempora')]);
-    echo '<div class="tp-grid tp-gap tp-contact"><div class="tp-field"><label for="tp-h-to"><span data-for="whatsapp">' . esc_html__('Número con prefijo', 'tempora') . '</span><span data-for="mail">' . esc_html__('Tu correo', 'tempora') . '</span><span data-for="url">' . esc_html__('Dirección de la página', 'tempora') . '</span></label><input type="text" id="tp-h-to" name="tempora_hours[to]" maxlength="200" value="' . esc_attr($hours['to']) . '" data-whatsapp="+34 600 000 000" data-mail="hola@ejemplo.com" data-url="/contacto/" /></div>';
-    echo '<div class="tp-field" data-not="url"><label for="tp-h-message">' . esc_html__('Mensaje ya escrito, si quieres', 'tempora') . '</label><input type="text" id="tp-h-message" name="tempora_hours[message]" maxlength="200" value="' . esc_attr($hours['message']) . '" placeholder="' . esc_attr__('Hola, quería preguntar por…', 'tempora') . '" /></div>';
-    echo '<div class="tp-field"><label for="tp-h-note">' . esc_html__('Qué decir cuando está cerrado', 'tempora') . '</label><input type="text" id="tp-h-note" name="tempora_hours[note]" maxlength="200" value="' . esc_attr($hours['note']) . '" /></div></div><p class="tp-help tp-contact">' . esc_html__('El número o el correo quedan a la vista de cualquiera que entre en tu web.', 'tempora') . '</p></div>';
+    $pills('via', ['none' => __('No button', 'tempora'), 'whatsapp' => 'WhatsApp', 'mail' => __('Email', 'tempora'), 'url' => __('My contact page', 'tempora')]);
+    echo '<div class="tp-grid tp-gap tp-contact"><div class="tp-field"><label for="tp-h-to"><span data-for="whatsapp">' . esc_html__('Number with country code', 'tempora') . '</span><span data-for="mail">' . esc_html__('Your email address', 'tempora') . '</span><span data-for="url">' . esc_html__('Address of the page', 'tempora') . '</span></label><input type="text" id="tp-h-to" name="tempora_hours[to]" maxlength="200" value="' . esc_attr($hours['to']) . '" data-whatsapp="+34 600 000 000" data-mail="hello@example.com" data-url="/contact/" /></div>';
+    echo '<div class="tp-field" data-not="url"><label for="tp-h-message">' . esc_html__('Message already written, if you want one', 'tempora') . '</label><input type="text" id="tp-h-message" name="tempora_hours[message]" maxlength="200" value="' . esc_attr($hours['message']) . '" placeholder="' . esc_attr__('Hello, I would like to ask about…', 'tempora') . '" /></div>';
+    echo '<div class="tp-field"><label for="tp-h-note">' . esc_html__('What to say when you are closed', 'tempora') . '</label><input type="text" id="tp-h-note" name="tempora_hours[note]" maxlength="200" value="' . esc_attr($hours['note']) . '" /></div></div><p class="tp-help tp-contact">' . esc_html__('Anyone who visits your site will be able to see the number or the email address.', 'tempora') . '</p></div>';
 
-    echo '<div class="tp-box"><h2>' . esc_html__('Dónde sale', 'tempora') . '</h2>';
-    $pills('place', ['left' => __('Abajo a la izquierda', 'tempora'), 'right' => __('Abajo a la derecha', 'tempora'), 'none' => __('Solo donde yo lo ponga', 'tempora')]);
+    echo '<div class="tp-box"><h2>' . esc_html__('Where it appears', 'tempora') . '</h2>';
+    $pills('place', ['left' => __('Bottom left', 'tempora'), 'right' => __('Bottom right', 'tempora'), 'none' => __('Only where I put it', 'tempora')]);
     /* translators: %s: shortcode */
-    echo '<p class="tp-help">' . wp_kses(sprintf(__('Para ponerlo entero en una página, como la de contacto, escribe %s en ella.', 'tempora'), '<code>[tempora_horario]</code>'), ['code' => []]) . '</p><div class="tp-field tp-gap"><label for="tp-h-color">' . esc_html__('Color del botón', 'tempora') . '</label><input type="color" id="tp-h-color" name="tempora_hours[color]" value="' . esc_attr($hours['color']) . '" /></div></div></div>';
+    echo '<p class="tp-help">' . wp_kses(sprintf(__('To show it in full on a page, such as your contact page, write %s in it.', 'tempora'), '<code>[tempora_hours]</code>'), ['code' => []]) . '</p><div class="tp-field tp-gap"><label for="tp-h-color">' . esc_html__('Button color', 'tempora') . '</label><input type="color" id="tp-h-color" name="tempora_hours[color]" value="' . esc_attr($hours['color']) . '" /></div></div></div>';
 
-    echo '<aside class="tp-box tp-hours-now"><h2>' . esc_html__('Así se ve ahora', 'tempora') . '</h2>';
+    echo '<aside class="tp-box tp-hours-now"><h2>' . esc_html__('How it looks now', 'tempora') . '</h2>';
     if ($draft || (array_filter($hours['week']) === [] && $hours['special'] === [])) {
-        echo '<p class="tp-help">' . esc_html__('Guarda tu horario y lo verás aquí.', 'tempora') . '</p>';
+        echo '<p class="tp-help">' . esc_html__('Save your opening hours and you will see them here.', 'tempora') . '</p>';
     } else {
         echo tempora_hours_html($settings, false); // phpcs:ignore -- cada dato se escapa al montarlo
-        echo '<p class="tp-help">' . esc_html__('Es lo último que has guardado.', 'tempora') . ($hours['on'] ? '' : ' <strong>' . esc_html__('Está apagado: en la web no sale.', 'tempora') . '</strong>') . '</p>';
+        echo '<p class="tp-help">' . esc_html__('This is what you last saved.', 'tempora') . ($hours['on'] ? '' : ' <strong>' . esc_html__('It is off: it does not appear on the site.', 'tempora') . '</strong>') . '</p>';
     }
     echo '</aside></div>';
 }
@@ -275,8 +284,10 @@ function tempora_render_hours_tab(array $hours, array $errors, array $settings, 
 /** @return array<string, mixed> lo enviado, limpio */
 function tempora_hours_from_post(): array
 {
+    // phpcs:disable WordPress.Security.NonceVerification.Missing, WordPress.Security.ValidatedSanitizedInput -- The nonce is checked before calling; every field is cleaned here.
     $raw = is_array($_POST['tempora_hours'] ?? null) ? map_deep(wp_unslash($_POST['tempora_hours']), static fn (mixed $v): string => sanitize_text_field((string) $v)) : [];
     $url = $_POST['tempora_hours']['to'] ?? null;
+    // phpcs:enable
     if (($raw['via'] ?? '') === 'url' && is_string($url)) {
         // sanitize_text_field borraría los «%20» de una dirección.
         $raw['to'] = trim(wp_strip_all_tags(wp_unslash($url)));

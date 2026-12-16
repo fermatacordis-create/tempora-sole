@@ -9,7 +9,7 @@ Tempora hace que una web cambie sola en sus fechas: avisos, efectos, campañas, 
 | Parte | Dónde | Estado |
 |---|---|---|
 | Núcleo: fechas, calendarios y Action Bus. No depende de ningún sistema | `src/`, `packs/`, `data/` | En uso |
-| WordPress y WooCommerce | `adapters/wordpress/` | 0.10.0, sin publicar |
+| WordPress y WooCommerce | `adapters/wordpress/` | 0.11.0, sin publicar |
 | Moodle: exámenes y entregas | `adapters/moodle/` | 0.2.1, sin publicar |
 | PrestaShop, Drupal, Joomla | — | Previsto |
 

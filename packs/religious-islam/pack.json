@@ -6,7 +6,7 @@
     "es_MX": "Islam",
     "en_US": "Islam"
   },
-  "note": "Puede variar un día según el país y el avistamiento de la luna.",
+  "note": {"es": "Puede variar un día según el país y el avistamiento de la luna.", "en": "It may vary by a day depending on the country and the sighting of the moon."},
   "sources": [
     "Calendario Umm al-Qura"
   ],

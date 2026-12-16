@@ -6,7 +6,7 @@
     "es_MX": "Festivos de Japón",
     "en_US": "Public holidays in Japan"
   },
-  "note": "Cuando un festivo cae en domingo, en Japón también se libra el siguiente día laborable.",
+  "note": {"es": "Cuando un festivo cae en domingo, en Japón también se libra el siguiente día laborable.", "en": "When a public holiday falls on a Sunday, the next working day is also a holiday in Japan."},
   "sources": ["Ley de festivos nacionales de Japón", "Observatorio Astronómico Nacional de Japón"],
   "rules": [
     {"id": "jp-new-year", "type": "fixed", "month": 1, "day": 1, "titles": {"es": "Año Nuevo", "en": "New Year's Day"}},

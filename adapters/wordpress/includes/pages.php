@@ -119,8 +119,8 @@ function tempora_closed_page(int $page): array
 /** Que ninguna caché guarde la respuesta: la página abre y cierra a su hora. */
 function tempora_do_not_cache(): void
 {
-    defined('DONOTCACHEPAGE') || define('DONOTCACHEPAGE', true);
-    do_action('litespeed_control_set_nocache', 'tempora');
+    defined('DONOTCACHEPAGE') || define('DONOTCACHEPAGE', true); // phpcs:ignore WordPress.NamingConventions.PrefixAllGlobals -- Name set by the caching plugins.
+    do_action('litespeed_control_set_nocache', 'tempora'); // phpcs:ignore WordPress.NamingConventions.PrefixAllGlobals -- Name set by the caching plugins.
     nocache_headers();
 }
 
@@ -209,7 +209,7 @@ add_filter('rest_request_before_callbacks', static function (mixed $response, mi
     if (!is_wp_error($response) && $request instanceof \WP_REST_Request
         && preg_match('#^/wp/v2/pages/(\d+)#', $request->get_route(), $found) === 1
         && in_array((int) $found[1], tempora_closed_pages(), true) && !current_user_can('edit_post', (int) $found[1])) {
-        return new \WP_Error('rest_post_invalid_id', __('Esta página no está disponible ahora.', 'tempora'), ['status' => 404]);
+        return new \WP_Error('rest_post_invalid_id', __('This page is not available right now.', 'tempora'), ['status' => 404]);
     }
 
     return $response;
@@ -242,6 +242,7 @@ add_action('template_redirect', static function (): void {
     $row = $closed['row'];
     // Si el destino también está cerrado (o es ella misma), se explica en lugar de dar vueltas.
     if ($row['out'] === 'url' && $row['goto'] !== '' && !in_array(url_to_postid($row['goto']), tempora_closed_pages(), true)) {
+        // phpcs:ignore WordPress.Security.SafeRedirect.wp_redirect_wp_redirect -- The administrator can choose an address on another site.
         wp_redirect($row['goto'], 302, 'Tempora');
         exit;
     }
@@ -254,9 +255,9 @@ function tempora_render_closed_page(array $closed): void
 {
     ['row' => $row, 'start' => $start, 'ended' => $ended] = $closed;
     $title = match (true) {
-        $ended => $row['ended'] ?: __('Esta página ya ha terminado', 'tempora'),
-        $start !== null => $row['soon'] ?: __('Todavía no está abierta', 'tempora'),
-        default => __('Esta página no está disponible ahora', 'tempora'),
+        $ended => $row['ended'] ?: __('This page has ended', 'tempora'),
+        $start !== null => $row['soon'] ?: __('Not open yet', 'tempora'),
+        default => __('This page is not available right now', 'tempora'),
     };
     $left = $ended || $start === null ? 0 : $start->getTimestamp() - time();
     $name = (string) get_bloginfo('name');
@@ -265,29 +266,31 @@ function tempora_render_closed_page(array $closed): void
 
     status_header($ended && $start === null ? 410 : 404);
     header('Content-Type: text/html; charset=' . get_option('blog_charset'));
+    // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- WordPress prepares the language attributes.
     echo '<!DOCTYPE html><html ' . get_language_attributes() . '><head><meta charset="' . esc_attr((string) get_option('blog_charset')) . '"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><title>' . esc_html($title . ' – ' . $name) . '</title>';
-    echo '<link rel="stylesheet" href="' . esc_url(add_query_arg('ver', TEMPORA_VERSION, tempora_asset('front.css'))) . '">';
+    wp_enqueue_style('tempora-closed', tempora_asset('front.css'), [], TEMPORA_VERSION);
+    wp_styles()->do_items('tempora-closed');
     echo '<style>body{margin:0;background:' . esc_attr($color) . ';color:' . esc_attr(tempora_text_color($color)) . ';font:18px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}'
         . 'main{box-sizing:border-box;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:24px;min-height:100vh;padding:48px 24px;text-align:center}'
         . 'h1{max-width:18ch;margin:0;font-size:clamp(34px,7vw,64px);font-weight:600;line-height:1.1;letter-spacing:-.02em;text-wrap:balance}p{margin:0}'
         . '.site{font-weight:600}.site img{display:block;width:auto;max-width:220px;height:auto;max-height:80px}'
         . '.tempora-count{gap:10px}.tempora-count[hidden]{display:none}.tempora-count span{box-sizing:border-box;min-width:min(88px,20vw);padding:12px 6px 9px;border-radius:12px;font-size:14px}.tempora-count b{font-size:34px}.tempora-go{--tp-bg:' . esc_attr($color) . ';--tp-ink:' . esc_attr(tempora_text_color($color)) . ';padding:10px 24px;font-size:17px}</style></head><body><main>';
     $image = $logo > 0 ? wp_get_attachment_image($logo, 'medium', false, ['alt' => $name]) : '';
-    echo '<div class="site">' . ($image !== '' ? $image : esc_html($name)) . '</div><h1>' . esc_html($title) . '</h1>';
+    echo '<div class="site">' . ($image !== '' ? wp_kses_post($image) : esc_html($name)) . '</div><h1>' . esc_html($title) . '</h1>';
     if ($left > 0) {
-        $format = $start->format('Y') === wp_date('Y', null, $start->getTimezone()) ? 'j \d\e F' : 'j \d\e F \d\e Y';
+        $format = $start->format('Y') === wp_date('Y', null, $start->getTimezone()) ? 'day' : 'date';
         /* translators: %s: date */
-        echo '<p>' . esc_html(sprintf(__('Abre el %s.', 'tempora'), wp_date($format, $start->getTimestamp(), $start->getTimezone()))) . '</p>';
+        echo '<p>' . esc_html(sprintf(__('Opens on %s.', 'tempora'), wp_date(tempora_format($format), $start->getTimestamp(), $start->getTimezone()))) . '</p>';
         if ($left < 90 * DAY_IN_SECONDS) {
             echo '<div class="tempora-count" role="timer" data-left="' . esc_attr((string) $left) . '" hidden>';
-            foreach ([__('días', 'tempora'), __('horas', 'tempora'), __('min', 'tempora'), __('seg', 'tempora')] as $unit) {
+            foreach ([__('days', 'tempora'), __('hours', 'tempora'), __('min', 'tempora'), __('sec', 'tempora')] as $unit) {
                 echo '<span><b></b>' . esc_html($unit) . '</span>';
             }
             // Cuenta desde la hora del servidor; al llegar a cero, la página se abre sola.
             echo '</div><script>(function(){var c=document.querySelector(".tempora-count"),b=c.querySelectorAll("b"),z=performance.now()+c.dataset.left*1000,done;function t(){var s=Math.max(0,Math.ceil((z-performance.now())/1000));[Math.floor(s/86400),Math.floor(s/3600)%24,Math.floor(s/60)%60,s%60].forEach(function(v,i){b[i].textContent=i?("0"+v).slice(-2):v});c.hidden=false;if(!s&&!done){done=1;setTimeout(function(){location.reload()},1500)}}t();setInterval(t,1000)})()</script>';
         }
     }
-    echo '<a class="tempora-go" href="' . esc_url(home_url('/')) . '">' . esc_html__('Ir a la portada', 'tempora') . '</a></main></body></html>';
+    echo '<a class="tempora-go" href="' . esc_url(home_url('/')) . '">' . esc_html__('Go to the home page', 'tempora') . '</a></main></body></html>';
 }
 
 /** Cómo está una página, en una frase. Vacía si Tempora no la lleva. */
@@ -298,14 +301,14 @@ function tempora_page_note(int $page): string
         return '';
     }
     if (isset($now['open'][$page])) {
-        return __('Tempora: abierta ahora', 'tempora');
+        return __('Tempora: open now', 'tempora');
     }
     $closed = tempora_closed_page($page);
 
     return $closed['start'] === null
-        ? __('Tempora: cerrada', 'tempora')
+        ? __('Tempora: closed', 'tempora')
         /* translators: %s: date */
-        : sprintf(__('Tempora: cerrada hasta el %s', 'tempora'), wp_date('j M Y', $closed['start']->getTimestamp(), $closed['start']->getTimezone()));
+        : sprintf(__('Tempora: closed until %s', 'tempora'), wp_date(tempora_format('full'), $closed['start']->getTimestamp(), $closed['start']->getTimezone()));
 }
 
 add_filter('display_post_states', static function (mixed $states, mixed $post): mixed {
@@ -320,7 +323,7 @@ add_action('admin_bar_menu', static function (\WP_Admin_Bar $bar): void {
     if ($page > 0 && in_array($page, tempora_closed_pages(), true)) {
         $bar->add_node([
             'id' => 'tempora-page',
-            'title' => esc_html(tempora_page_note($page) . '. ' . __('Los visitantes no la ven', 'tempora')),
+            'title' => esc_html(tempora_page_note($page) . '. ' . __('Visitors cannot see it', 'tempora')),
             'href' => current_user_can('manage_options') ? admin_url('admin.php?page=tempora') : false,
         ]);
     }

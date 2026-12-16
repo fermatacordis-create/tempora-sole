@@ -42,13 +42,13 @@ function tempora_tokens(array $row, array $rows, ?\DateTimeImmutable $end): arra
 
 function tempora_day(\DateTimeImmutable $day): string
 {
-    return (string) wp_date('j \d\e F', $day->getTimestamp(), $day->getTimezone());
+    return (string) wp_date(tempora_format('day'), $day->getTimestamp(), $day->getTimezone());
 }
 
 /** @param array<string, string> $tokens */
 function tempora_fill(string $text, array $tokens): string
 {
-    return strtr($text, array_diff_key($tokens, ['left_id' => '']));
+    return strtr(Templates::canon($text), array_diff_key($tokens, ['left_id' => '']));
 }
 
 /** Igual, para la web: «{quedan}» lo rellena el navegador con el número de ese momento. */
@@ -88,7 +88,7 @@ function tempora_token_errors(array $rows): array
 {
     $wrong = [];
     foreach ($rows as $i => $row) {
-        $text = in_array($row['what'], \Tempora\Adapters\WordPress\ActionConsumer::CONTENT, true) && $row['camp'] !== '' ? $row['text'] . $row['detail'] : '';
+        $text = in_array($row['what'], \Tempora\Adapters\WordPress\ActionConsumer::CONTENT, true) && $row['camp'] !== '' ? Templates::canon($row['text'] . $row['detail']) : '';
         $has = tempora_tokens($row, $rows, null);
         foreach ([Templates::AMOUNT, Templates::CODE, Templates::FIRST, Templates::LEFT] as $token) {
             if (str_contains($text, $token) && !isset($has[$token])) {
@@ -100,10 +100,11 @@ function tempora_token_errors(array $rows): array
     return array_values($wrong);
 }
 
-/** Campaña que el administrador quiere ver antes de su fecha (?tempora_ver=…). */
+/** Campaña que el administrador quiere ver antes de su fecha (?tempora_preview=…). */
 function tempora_preview(): string
 {
-    $id = is_string($_GET['tempora_ver'] ?? null) ? sanitize_key(wp_unslash($_GET['tempora_ver'])) : '';
+    // phpcs:ignore WordPress.Security.NonceVerification.Recommended -- A link to look at a campaign; it changes nothing and needs permission.
+    $id = is_string($_GET['tempora_preview'] ?? null) ? sanitize_key(wp_unslash($_GET['tempora_preview'])) : '';
 
     return $id !== '' && current_user_can('manage_options') ? $id : '';
 }

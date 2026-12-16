@@ -6,7 +6,7 @@
     "es_MX": "Fiestas de regiones de España",
     "en_US": "Regional celebrations in Spain"
   },
-  "note": "La Feria de Abril la fija cada año el Ayuntamiento de Sevilla: la del año siguiente llega con la versión nueva del plugin.",
+  "note": {"es": "La Feria de Abril la fija cada año el Ayuntamiento de Sevilla: la del año siguiente llega con la versión nueva del plugin.", "en": "The April Fair is set every year by the City Council of Seville: the next one arrives with the new version of the plugin."},
   "sources": [
     "Fechas tradicionales y estatutos de autonomía"
   ],

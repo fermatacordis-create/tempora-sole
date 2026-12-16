@@ -23,7 +23,7 @@
     function field(box, key) { return box.querySelector('[name$="][' + key + ']"]'); }
     function day(value, plus, opts) {
         var t = Date.parse(value + 'T00:00:00Z');
-        return isNaN(t) ? '…' : new Date(t + (plus || 0) * 864e5).toLocaleDateString(d.documentElement.lang || 'es', Object.assign({ timeZone: 'UTC', day: 'numeric', month: 'long' }, opts));
+        return isNaN(t) ? '…' : new Date(t + (plus || 0) * 864e5).toLocaleDateString(d.documentElement.lang || 'en', Object.assign({ timeZone: 'UTC', day: 'numeric', month: 'long' }, opts));
     }
 
     function draw() {
@@ -52,9 +52,12 @@
 
     function fill(box, text) {
         var to = field(box, 'to'), code = box.querySelector('[data-k=code]'), amount = box.querySelector('[data-k=amount]'), max = box.querySelector('[data-k=max]');
-        return text.replace('{vuelta}', to && to.value ? day(to.value, 1) : '…')
-            .replace('{codigo}', code ? code.value : '').replace('{descuento}', amount ? amount.value + ' %' : '')
-            .replace('{compras}', max ? max.value : '').replace('{quedan}', max ? max.value : '');
+        var many = max ? max.value : '';
+        // Las llaves valen en inglés y en español.
+        [[/\{(back|vuelta)\}/g, to && to.value ? day(to.value, 1) : '…'], [/\{(code|codigo)\}/g, code ? code.value : ''], [/\{(discount|descuento)\}/g, amount ? L.percent.replace('%s', amount.value) : ''], [/\{(orders|compras|left|quedan)\}/g, many]].forEach(function (x) {
+            text = text.replace(x[0], function () { return x[1]; });
+        });
+        return text;
     }
 
     function preview(box, li) {
@@ -109,7 +112,7 @@
             rows.forEach(function (row) {
                 var dates = row.querySelector('.tw-when').textContent, t = row.querySelector('[data-k=text]'), money = all('[data-k=code],[data-k=amount]', row).map(function (f) { return f.value; }).join(', '), page = row.querySelector('[data-k=page]'), tag = row.querySelector('[data-k=tag]'), item = node('li');
                 if (from) { dates = day(from.value, 0, { month: 'short', year: 'numeric' }) + ' – ' + day(field(box, 'to').value, 0, { month: 'short', year: 'numeric' }) + (field(box, 'yearly').checked ? ', ' + L.yearly : ''); }
-                item.appendChild(node('span', '', row.querySelector('strong').textContent + (t ? ': ' + fill(box, t.value) : money ? ': ' + money + ' %' : page ? ': ' + page.selectedOptions[0].textContent : tag ? ': ' + tag.value : '')));
+                item.appendChild(node('span', '', row.querySelector('strong').textContent + (t ? ': ' + fill(box, t.value) : money ? ': ' + L.percent.replace('%s', money) : page ? ': ' + page.selectedOptions[0].textContent : tag ? ': ' + tag.value : '')));
                 item.appendChild(node('span', 'tw-when', dates));
                 inner.appendChild(item);
             });

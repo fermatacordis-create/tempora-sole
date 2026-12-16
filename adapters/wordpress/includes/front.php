@@ -161,9 +161,9 @@ add_action('wp_enqueue_scripts', static function (): void {
     wp_enqueue_script('tempora', tempora_asset('front.js'), $needs, TEMPORA_VERSION, ['in_footer' => true, 'strategy' => 'defer']);
     wp_add_inline_script('tempora', 'window.TemporaData=' . wp_json_encode([
         'effects' => $today['effects'],
-        'text' => ['pause' => __('Parar la animación', 'tempora'), 'resume' => __('Volver a animar', 'tempora'),
+        'text' => ['pause' => __('Stop the animation', 'tempora'), 'resume' => __('Resume the animation', 'tempora'),
             /* translators: %d: number of purchases left */
-            'one' => __('Queda 1.', 'tempora'), 'many' => __('Quedan %d.', 'tempora')],
+            'one' => __('1 left.', 'tempora'), 'many' => __('%d left.', 'tempora')],
         'left' => rest_url('tempora/v1/left'),
         'preview' => tempora_preview() !== '',
     ]) . ';', 'before');
@@ -178,6 +178,7 @@ function tempora_print_content(): void
     }
     $printed = true;
 
+    // phpcs:disable WordPress.Security.EscapeOutput.OutputNotEscaped -- $html, $attributes, $link, $close and $count are built and escaped in this function.
     echo '<div class="tempora-slot"' . (doing_action('wp_footer') ? ' data-late="1"' : '') . '>';
     foreach ($items as $item) {
         // Si cambian el texto o las fechas, es otro aviso: vuelve a salir a quien lo cerró.
@@ -192,8 +193,8 @@ function tempora_print_content(): void
             esc_attr($item['color']),
             esc_attr(tempora_text_color($item['color']))
         );
-        $link = $item['url'] === '' ? '' : '<a class="tempora-go" href="' . esc_url($item['url']) . '">' . esc_html($item['link'] !== '' ? $item['link'] : __('Ver más', 'tempora')) . '</a>';
-        $close = '<button type="button" class="tempora-close" aria-label="' . esc_attr__('Cerrar', 'tempora') . '">&times;</button>';
+        $link = $item['url'] === '' ? '' : '<a class="tempora-go" href="' . esc_url($item['url']) . '">' . esc_html($item['link'] !== '' ? $item['link'] : __('See more', 'tempora')) . '</a>';
+        $close = '<button type="button" class="tempora-close" aria-label="' . esc_attr__('Close', 'tempora') . '">&times;</button>';
 
         if ($item['what'] === 'popup') {
             echo '<dialog class="tempora-popup" aria-labelledby="tempora-' . esc_attr($item['id']) . '"' . $attributes . '><h2 id="tempora-' . esc_attr($item['id']) . '">' . $html('text') . '</h2>'
@@ -204,15 +205,16 @@ function tempora_print_content(): void
         $count = '';
         if ($item['what'] === 'countdown') {
             $count = '<div class="tempora-count" role="timer">';
-            foreach ([__('días', 'tempora'), __('horas', 'tempora'), __('min', 'tempora'), __('seg', 'tempora')] as $unit) {
+            foreach ([__('days', 'tempora'), __('hours', 'tempora'), __('min', 'tempora'), __('sec', 'tempora')] as $unit) {
                 $count .= '<span><b>–</b>' . esc_html($unit) . '</span>';
             }
             $count .= '</div>';
         }
-        echo '<div class="tempora-notice is-' . esc_attr($item['look']) . '" role="region" aria-label="' . esc_attr__('Aviso', 'tempora') . '"' . $attributes
+        echo '<div class="tempora-notice is-' . esc_attr($item['look']) . '" role="region" aria-label="' . esc_attr__('Notice', 'tempora') . '"' . $attributes
             . ($item['active'] && ($item['camp'] === '' || $item['what'] === 'popup') ? '' : ' hidden') . '><p>' . $html('text') . '</p>' . $count . $link . $close . '</div>';
     }
     echo '</div>';
+    // phpcs:enable
 }
 add_action('wp_body_open', 'tempora_print_content', 5);
 add_action('wp_footer', 'tempora_print_content', 5);

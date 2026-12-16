@@ -46,29 +46,23 @@ function tempora_uses(string $key, ?array $customer = null, array $except = []):
     $minutes = (int) get_option('woocommerce_hold_stock_minutes') ?: 60;
     $except = implode(',', array_map('intval', [0, ...$except]));
 
-    $sql = $wpdb->prepare(
-        "SELECT COUNT(DISTINCT o.$id) FROM $orders o JOIN $meta m ON m.$of = o.$id AND m.meta_key = %s AND m.meta_value = %s
+    $sql = "SELECT COUNT(DISTINCT o.$id) FROM $orders o JOIN $meta m ON m.$of = o.$id AND m.meta_key = %s AND m.meta_value = %s
         WHERE (o.$status NOT IN ('wc-cancelled', 'wc-failed', 'wc-pending', 'wc-checkout-draft', 'trash', 'auto-draft')
-            OR (o.$status = 'wc-pending' AND o.$changed > %s AND o.$id NOT IN ($except)))",
-        TEMPORA_USE_META,
-        $key,
-        gmdate('Y-m-d H:i:s', time() - $minutes * MINUTE_IN_SECONDS)
-    );
+            OR (o.$status = 'wc-pending' AND o.$changed > %s AND o.$id NOT IN ($except)))";
+    $values = [TEMPORA_USE_META, $key, gmdate('Y-m-d H:i:s', time() - $minutes * MINUTE_IN_SECONDS)];
     if ($customer !== null) {
         $emails = $customer['emails'] ?: [''];
         $in = implode(',', array_fill(0, count($emails), '%s'));
         // Sin identificar a nadie no hay nada que contar.
         $sql .= $hpos
-            ? $wpdb->prepare(" AND ((o.customer_id > 0 AND o.customer_id = %d) OR (o.billing_email <> '' AND o.billing_email IN ($in)))", $customer['user'], ...$emails)
-            : $wpdb->prepare(
-                " AND EXISTS (SELECT 1 FROM $meta c WHERE c.$of = o.$id AND c.meta_value NOT IN ('', '0')
-                    AND ((c.meta_key = '_customer_user' AND c.meta_value = %s) OR (c.meta_key = '_billing_email' AND c.meta_value IN ($in))))",
-                (string) $customer['user'],
-                ...$emails
-            );
+            ? " AND ((o.customer_id > 0 AND o.customer_id = %d) OR (o.billing_email <> '' AND o.billing_email IN ($in)))"
+            : " AND EXISTS (SELECT 1 FROM $meta c WHERE c.$of = o.$id AND c.meta_value NOT IN ('', '0')
+                    AND ((c.meta_key = '_customer_user' AND c.meta_value = %s) OR (c.meta_key = '_billing_email' AND c.meta_value IN ($in))))";
+        array_push($values, $customer['user'], ...$emails);
     }
 
-    return (int) $wpdb->get_var($sql);
+    // phpcs:ignore WordPress.DB, PluginCheck.Security.DirectDB.UnescapedDBParameter -- Table and column names come from the list above; every value goes through prepare(). It must be the count right now, so no cache.
+    return (int) $wpdb->get_var($wpdb->prepare($sql, $values));
 }
 
 /** El cliente, con su cuenta y sus correos, también si compra sin entrar en ella. @return array{user:int,emails:list<string>} */
@@ -94,11 +88,11 @@ function tempora_use_problem(array $row, array $customer, array $except = []): s
 
     return match (true) {
         $row['max'] !== '' && tempora_uses($row['key'], null, $except) >= (int) $row['max'] => $coupon
-            ? __('Este cupón ya se ha agotado.', 'tempora')
-            : __('La oferta de tu carrito ya se ha agotado.', 'tempora'),
+            ? __('This coupon has run out.', 'tempora')
+            : __('The offer in your cart has run out.', 'tempora'),
         $row['each'] !== '' && tempora_uses($row['key'], $customer, $except) >= (int) $row['each'] => $coupon
-            ? __('Ya has usado este cupón.', 'tempora')
-            : __('Ya has usado la oferta de tu carrito.', 'tempora'),
+            ? __('You have already used this coupon.', 'tempora')
+            : __('You have already used the offer in your cart.', 'tempora'),
         default => '',
     };
 }
@@ -131,7 +125,7 @@ add_filter('woocommerce_coupon_is_valid', static function (mixed $valid, mixed $
 
     $problem = tempora_cart_problem($row);
     if ($problem !== '') {
-        throw new \Exception(esc_html($problem), \WC_Coupon::E_WC_COUPON_INVALID_FILTERED);
+        throw new \Exception(esc_html($problem), \WC_Coupon::E_WC_COUPON_INVALID_FILTERED); // phpcs:ignore WordPress.Security.EscapeOutput.ExceptionNotEscaped -- The other argument is a number.
     }
 
     return $valid;
@@ -154,8 +148,12 @@ function tempora_cart_offers(): array
 /** ¿Está pagando? Entonces lo que vale es lo último que vio, no lo que se calcule ahora. */
 function tempora_is_paying(): bool
 {
+    $method = sanitize_key(wp_unslash((string) ($_SERVER['REQUEST_METHOD'] ?? '')));
+    $uri = rawurldecode(esc_url_raw(wp_unslash((string) ($_SERVER['REQUEST_URI'] ?? ''))));
+
+    // phpcs:ignore WordPress.Security.NonceVerification.Missing -- WooCommerce checks it; here we only need to know that it is there.
     return isset($_POST['woocommerce-process-checkout-nonce'])
-        || (($_SERVER['REQUEST_METHOD'] ?? '') === 'POST' && preg_match('#wc/store(/v\d+)?/checkout#', rawurldecode((string) ($_SERVER['REQUEST_URI'] ?? ''))) === 1);
+        || ($method === 'post' && preg_match('#wc/store(/v\d+)?/checkout#', $uri) === 1);
 }
 
 add_action('woocommerce_after_calculate_totals', static function (): void {
@@ -174,15 +172,15 @@ function tempora_use_turn(array $keys = []): void
     static $held = [];
 
     foreach ($held as $name) {
-        $wpdb->query($wpdb->prepare('SELECT RELEASE_LOCK(%s)', $name));
+        $wpdb->query($wpdb->prepare('SELECT RELEASE_LOCK(%s)', $name)); // phpcs:ignore WordPress.DB.DirectDatabaseQuery -- A lock cannot be cached.
     }
     $held = [];
     sort($keys);
     foreach ($keys as $key) {
         $name = 'tempora_' . md5(DB_NAME . $wpdb->prefix . $key);
-        if ($wpdb->get_var($wpdb->prepare('SELECT GET_LOCK(%s, 10)', $name)) === '0') {
+        if ($wpdb->get_var($wpdb->prepare('SELECT GET_LOCK(%s, 10)', $name)) === '0') { // phpcs:ignore WordPress.DB.DirectDatabaseQuery -- A lock cannot be cached.
             tempora_use_turn();
-            throw new \Exception(esc_html__('Hay mucha gente comprando ahora mismo. Vuelve a intentarlo.', 'tempora'));
+            throw new \Exception(esc_html__('A lot of people are buying right now. Please try again.', 'tempora'));
         }
         $held[] = $name;
     }
@@ -201,8 +199,8 @@ function tempora_stop_order(string $problem, ?string $coupon = null): never
     WC()->session->set('refresh_totals', true);
 
     throw new \Exception(esc_html($problem . ' ' . ($coupon !== null
-        ? __('Lo hemos quitado del carrito: revisa el total antes de pagar.', 'tempora')
-        : __('El precio vuelve a ser el normal: revisa el total antes de pagar.', 'tempora'))));
+        ? __('We have removed it from the cart: check the total before paying.', 'tempora')
+        : __('The price is back to normal: check the total before paying.', 'tempora'))));
 }
 
 /** Apunta en el pedido los cupones y descuentos que usa. Si alguno ya no se puede usar, no deja seguir. */
@@ -214,7 +212,7 @@ function tempora_take_uses(\WC_Order $order): void
     // El precio no puede subir sin avisar entre lo que vio y lo que paga.
     foreach (array_diff((array) (WC()->session?->get('tempora_offers') ?: []), array_keys($offers)) as $lost) {
         $row = array_values(array_filter(tempora_commerce_now()['discount'], static fn (array $row): bool => $row['key'] === $lost))[0] ?? null;
-        tempora_stop_order(($row === null ? '' : tempora_cart_problem($row)) ?: __('La oferta de tu carrito ya ha terminado.', 'tempora'));
+        tempora_stop_order(($row === null ? '' : tempora_cart_problem($row)) ?: __('The offer in your cart has ended.', 'tempora'));
     }
 
     $rows = [...array_filter(array_map('tempora_coupon_now', array_values($order->get_coupon_codes()))), ...array_values($offers)];
@@ -254,7 +252,7 @@ add_action('woocommerce_store_api_checkout_order_processed', static function (\W
         tempora_use_turn();
     } catch (\Exception $e) {
         tempora_use_turn();
-        throw new \Automattic\WooCommerce\StoreApi\Exceptions\RouteException('tempora_offer', $e->getMessage(), 409);
+        throw new \Automattic\WooCommerce\StoreApi\Exceptions\RouteException('tempora_offer', esc_html($e->getMessage()), 409);
     }
 }, 1);
 
@@ -273,7 +271,7 @@ function tempora_offers_left(bool $shown = false): array
     $left = [];
     $rows = Agenda::rows($settings);
     // Campañas con un texto que dice cuántas quedan.
-    $told = array_column(array_filter($rows, static fn (array $row): bool => $row['camp'] !== '' && str_contains($row['text'] . $row['detail'], \Tempora\Adapters\WordPress\Templates::LEFT)), 'camp');
+    $told = array_column(array_filter($rows, static fn (array $row): bool => $row['camp'] !== '' && str_contains(\Tempora\Adapters\WordPress\Templates::canon($row['text'] . $row['detail']), \Tempora\Adapters\WordPress\Templates::LEFT)), 'camp');
     foreach ($rows as $row) {
         if (!$row['on'] || !in_array($row['what'], ['discount', 'coupon'], true) || $row['max'] === ''
             || ($shown && !($row['what'] === 'discount' && $row['show']) && !in_array($row['camp'], $told, true))) {
@@ -313,7 +311,7 @@ add_action('rest_api_init', static function (): void {
         'callback' => static function (): \WP_REST_Response {
             $response = new \WP_REST_Response((object) (tempora_has_shop() ? tempora_offers_left(true) : []));
             $response->header('Cache-Control', 'no-store');
-            do_action('litespeed_control_set_nocache', 'tempora');
+            do_action('litespeed_control_set_nocache', 'tempora'); // phpcs:ignore WordPress.NamingConventions.PrefixAllGlobals -- Name set by the caching plugins.
 
             return $response;
         },

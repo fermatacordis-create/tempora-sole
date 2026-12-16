@@ -6,7 +6,7 @@
     "es_MX": "Pueblos mayas",
     "en_US": "Maya peoples"
   },
-  "note": "Según la cuenta de las comunidades de Guatemala. Otras comunidades empiezan el año solar en otra fecha.",
+  "note": {"es": "Según la cuenta de las comunidades de Guatemala. Otras comunidades empiezan el año solar en otra fecha.", "en": "According to the count of the communities of Guatemala. Other communities start the solar year on another date."},
   "sources": ["Cuentas de 260 y 365 días, correlación 584283"],
   "rules": [
     {"id": "maya-ab-new-year", "type": "authority", "provider": "mayan", "key": "ab-new-year", "titles": {"es": "Año nuevo solar (Ab’)", "en": "Solar New Year (Ab’)"}},

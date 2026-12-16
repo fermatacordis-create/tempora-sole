@@ -6,7 +6,7 @@
     "es_MX": "Budismo",
     "en_US": "Buddhism"
   },
-  "note": "Cada país budista usa su propio calendario. No están Losar (Tíbet) ni las fiestas propias de Tailandia, Birmania y Sri Lanka.",
+  "note": {"es": "Cada país budista usa su propio calendario. No están Losar (Tíbet) ni las fiestas propias de Tailandia, Birmania y Sri Lanka.", "en": "Each Buddhist country uses its own calendar. Losar (Tibet) and the festivals specific to Thailand, Myanmar and Sri Lanka are not included."},
   "sources": ["Cálculo lunar (Vesak y Asia oriental)", "Fechas fijas de las escuelas japonesas"],
   "rules": [
     {"id": "nirvana-day", "type": "fixed", "month": 2, "day": 15, "titles": {"es": "Día del Nirvana (Japón)", "en": "Nirvana Day (Japan)"}},
