@@ -1068,7 +1068,7 @@ msgid "on %s"
 msgstr "el %s"
 
 #: includes/hours.php:135
-msgid "Upcoming different days"
+msgid "Special days coming up"
 msgstr "Próximos días distintos"
 
 #. translators: 1: first day, 2: last day
@@ -1130,7 +1130,7 @@ msgid "Copy Monday to Tuesday through Friday"
 msgstr "Copiar el lunes de martes a viernes"
 
 #: includes/hours.php:249
-msgid "Leave the days you close empty. Use all four boxes if you close at midday. If you close after midnight, enter the time as it is: from 20:00 to 02:00. For 24 hours, from 00:00 to 00:00."
+msgid "Leave the days you close empty. Use all four boxes if you close at midday. If you close after midnight, enter the time as it is: from 8:00 pm to 2:00 am. For 24 hours, from midnight to midnight."
 msgstr "Deja vacío el día que cierras. Usa las cuatro casillas si cierras a mediodía. Si cierras de madrugada, pon la hora tal cual: de 20:00 a 02:00. Para 24 horas, de 00:00 a 00:00."
 
 #: includes/hours.php:251

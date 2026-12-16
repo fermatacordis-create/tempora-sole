@@ -9,7 +9,7 @@ msgstr ""
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"POT-Creation-Date: 2026-12-16T21:12:12+00:00\n"
+"POT-Creation-Date: 2026-12-16T21:23:50+00:00\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "X-Generator: WP-CLI 2.12.0\n"
 "X-Domain: tempora\n"
@@ -1109,7 +1109,7 @@ msgid "on %s"
 msgstr ""
 
 #: includes/hours.php:135
-msgid "Upcoming different days"
+msgid "Special days coming up"
 msgstr ""
 
 #. translators: 1: first day, 2: last day
@@ -1171,7 +1171,7 @@ msgid "Copy Monday to Tuesday through Friday"
 msgstr ""
 
 #: includes/hours.php:249
-msgid "Leave the days you close empty. Use all four boxes if you close at midday. If you close after midnight, enter the time as it is: from 20:00 to 02:00. For 24 hours, from 00:00 to 00:00."
+msgid "Leave the days you close empty. Use all four boxes if you close at midday. If you close after midnight, enter the time as it is: from 8:00 pm to 2:00 am. For 24 hours, from midnight to midnight."
 msgstr ""
 
 #: includes/hours.php:251

@@ -70,7 +70,7 @@ function tempora_slots_text(array $slots): string
 {
     return $slots === []
         ? __('Closed', 'tempora')
-        : implode(', ', array_map(static fn (array $s): string => $s[0] === $s[1] ? __('24 hours', 'tempora') : tempora_time($s[0]) . ' – ' . tempora_time($s[1]), $slots));
+        : implode(', ', array_map(static fn (array $s): string => $s[0] === $s[1] ? __('24 hours', 'tempora') : str_replace([' ', '–'], ["\u{A0}", "–\u{2060}"], tempora_time($s[0]) . ' – ' . tempora_time($s[1])), $slots)); // Sin cortes por dentro: cada tramo, entero en su línea.
 }
 
 /** @return array<int, string> de lunes (1) a domingo (7) */
@@ -132,7 +132,7 @@ function tempora_hours_html(array $settings, bool $floating): string
 
     $changes = Hours::changes($hours, $closed, $now);
     if ($changes !== []) {
-        $html .= '<div class="tempora-changes"><p><strong>' . esc_html__('Upcoming different days', 'tempora') . '</strong></p><ul>';
+        $html .= '<div class="tempora-changes"><p><strong>' . esc_html__('Special days coming up', 'tempora') . '</strong></p><ul>';
         foreach (array_slice($changes, 0, 6) as $c) {
             $dates = $c['from'] == $c['to'] ? tempora_day($c['from'])
                 /* translators: 1: first day, 2: last day */
@@ -246,7 +246,7 @@ function tempora_render_hours_tab(array $hours, array $errors, array $settings, 
         $slots('tempora_hours[week][' . $day . ']', $name, $hours['week'][$day]);
         echo '</div>';
     }
-    echo '<button type="button" class="button" data-copy hidden>' . esc_html__('Copy Monday to Tuesday through Friday', 'tempora') . '</button><p class="tp-help">' . esc_html__('Leave the days you close empty. Use all four boxes if you close at midday. If you close after midnight, enter the time as it is: from 20:00 to 02:00. For 24 hours, from 00:00 to 00:00.', 'tempora') . '</p></div>';
+    echo '<button type="button" class="button" data-copy hidden>' . esc_html__('Copy Monday to Tuesday through Friday', 'tempora') . '</button><p class="tp-help">' . esc_html__('Leave the days you close empty. Use all four boxes if you close at midday. If you close after midnight, enter the time as it is: from 8:00 pm to 2:00 am. For 24 hours, from midnight to midnight.', 'tempora') . '</p></div>';
 
     echo '<div class="tp-box"><h2>' . esc_html__('Days with different hours', 'tempora') . '</h2><div data-specials>';
     foreach ([...$hours['special'], ['from' => '', 'to' => '', 'slots' => []]] as $i => $row) {
