@@ -8,7 +8,7 @@
 namespace local_tempora;
 
 /**
- * Los avisos, dentro del propio formulario del cuestionario.
+ * Los avisos, dentro del propio formulario del cuestionario o de la tarea.
  *
  * @package   local_tempora
  * @license   http://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
@@ -18,18 +18,19 @@ final class exam_form {
      * Añade los campos.
      *
      * @param \MoodleQuickForm $mform
-     * @param int $cmid 0 si el cuestionario es nuevo
+     * @param string $type quiz o assign
+     * @param int $cmid 0 si es nueva
      */
-    public static function add(\MoodleQuickForm $mform, int $cmid): void {
+    public static function add(\MoodleQuickForm $mform, string $type, int $cmid): void {
         global $DB;
 
         $saved = $cmid > 0 ? $DB->get_record('local_tempora_exam', ['cmid' => $cmid]) : false;
         $chosen = $saved ? explode(',', $saved->reminders) : schedule::DEFAULTS;
 
-        $mform->addElement('header', 'local_tempora_header', get_string('form_header', 'local_tempora'));
-        $mform->addElement('advcheckbox', 'local_tempora_on', get_string('form_on', 'local_tempora'), get_string('form_on_label', 'local_tempora'));
+        $mform->addElement('header', 'local_tempora_header', get_string('form_header_' . $type, 'local_tempora'));
+        $mform->addElement('advcheckbox', 'local_tempora_on', get_string('form_on_' . $type, 'local_tempora'), get_string('form_on_label_' . $type, 'local_tempora'));
         $mform->setDefault('local_tempora_on', $saved ? 1 : 0);
-        $mform->addHelpButton('local_tempora_on', 'form_on', 'local_tempora');
+        $mform->addHelpButton('local_tempora_on', 'form_on_' . $type, 'local_tempora');
 
         $boxes = [];
         foreach (array_keys(schedule::REMINDERS) as $key) {
@@ -39,11 +40,11 @@ final class exam_form {
         $mform->addGroup($boxes, 'local_tempora_reminders', get_string('form_reminders', 'local_tempora'), '<span class="px-2"></span>', false);
         $mform->hideIf('local_tempora_reminders', 'local_tempora_on', 'notchecked');
 
-        $mform->addElement('advcheckbox', 'local_tempora_banner', get_string('form_banner', 'local_tempora'), get_string('form_banner_label', 'local_tempora'));
+        $mform->addElement('advcheckbox', 'local_tempora_banner', get_string('form_banner', 'local_tempora'), get_string('form_banner_label_' . $type, 'local_tempora'));
         $mform->setDefault('local_tempora_banner', $saved ? (int) $saved->banner : 1);
         $mform->hideIf('local_tempora_banner', 'local_tempora_on', 'notchecked');
 
-        $status = $saved ? self::status($cmid, $chosen) : '';
+        $status = $saved ? self::status($type, $cmid, $chosen) : '';
         if ($status !== '') {
             $mform->addElement('static', 'local_tempora_status', get_string('form_status', 'local_tempora'), $status);
             $mform->hideIf('local_tempora_status', 'local_tempora_on', 'notchecked');
@@ -60,8 +61,8 @@ final class exam_form {
         if (empty($data['local_tempora_on'])) {
             return [];
         }
-        if (empty($data['timeopen']) && empty($data['timeclose'])) {
-            return ['local_tempora_on' => get_string('error_nodate', 'local_tempora')];
+        if (activity::of($data['modulename'])->date((object) $data) === null) {
+            return ['local_tempora_on' => get_string('error_nodate_' . $data['modulename'], 'local_tempora')];
         }
         if (empty($data['local_tempora_banner']) && self::chosen($data) === []) {
             return ['local_tempora_reminders' => get_string('error_nothing', 'local_tempora')];
@@ -77,7 +78,7 @@ final class exam_form {
     public static function save(\stdClass $data): void {
         global $DB;
 
-        // Un cuestionario creado por otra vía no trae estos campos: no se toca.
+        // Una actividad creada por otra vía no trae estos campos: no se toca.
         if (!isset($data->local_tempora_on) || empty($data->coursemodule)) {
             return;
         }
@@ -115,18 +116,17 @@ final class exam_form {
     /**
      * Cuándo sale cada recordatorio y a cuántos ha llegado.
      *
+     * @param string $type
      * @param int $cmid
      * @param string[] $keys
      * @return string
      */
-    private static function status(int $cmid, array $keys): string {
+    private static function status(string $type, int $cmid, array $keys): string {
         global $DB;
 
-        $quiz = $DB->get_record_sql(
-            'SELECT q.id, q.timeopen, q.timeclose FROM {quiz} q JOIN {course_modules} cm ON cm.instance = q.id WHERE cm.id = ?',
-            [$cmid]
-        );
-        $date = $quiz ? exams::date((int) $quiz->timeopen, (int) $quiz->timeclose) : null;
+        $activity = activity::of($type);
+        $row = $DB->get_record_sql("SELECT a.* FROM {{$type}} a JOIN {course_modules} cm ON cm.instance = a.id WHERE cm.id = ?", [$cmid]);
+        $date = $row ? $activity->date($row) : null;
         if ($date === null) {
             return '';
         }
@@ -149,8 +149,8 @@ final class exam_form {
             };
             $lines[] = \html_writer::tag('li', s(get_string('status_line', 'local_tempora', wording::parts($time, $timezone))) . ' · ' . $state);
         }
-        $students = count_enrolled_users(\context_module::instance($cmid), 'mod/quiz:attempt', 0, true);
+        $students = count_enrolled_users(\context_module::instance($cmid), $activity->capability(), 0, true);
         return \html_writer::tag('ul', implode('', $lines), ['class' => 'list-unstyled mb-1'])
-            . \html_writer::tag('small', get_string('status_students', 'local_tempora', $students), ['class' => 'text-muted']);
+            . \html_writer::tag('small', get_string('status_students_' . $type, 'local_tempora', $students), ['class' => 'text-muted']);
     }
 }

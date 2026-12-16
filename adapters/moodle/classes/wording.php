@@ -15,20 +15,34 @@ namespace local_tempora;
  */
 final class wording {
     /**
-     * Cuándo empieza o termina.
+     * Cuándo empieza, termina o se entrega.
      *
-     * @param array $date de exams::date()
+     * @param array $date de activity::date()
      * @param int $now
      * @param string $timezone
      * @return string
      */
     public static function when(array $date, int $now, string $timezone): string {
-        $key = match (self::days($now, $date['time'], $timezone)) {
-            0 => 'today',
-            1 => 'tomorrow',
+        $time = self::shown($date, $timezone);
+        $days = self::days($now, $time, $timezone);
+        $key = match (true) {
+            $days <= 0 => 'today',
+            $days === 1 => 'tomorrow',
             default => 'day',
         };
-        return get_string($date['kind'] . '_' . $key, 'local_tempora', self::parts($date['time'], $timezone));
+        return get_string($date['kind'] . '_' . $key, 'local_tempora', self::parts($time, $timezone));
+    }
+
+    /**
+     * La hora que se escribe. Un plazo que acaba a las 00:00 se dice «a las 23:59» del día anterior, para que nadie lo lea un día tarde.
+     *
+     * @param array $date
+     * @param string $timezone
+     * @return int
+     */
+    public static function shown(array $date, string $timezone): int {
+        $midnight = $date['kind'] !== 'opens' && usergetmidnight($date['time'], $timezone) === $date['time'];
+        return $midnight ? $date['time'] - 1 : $date['time'];
     }
 
     /**

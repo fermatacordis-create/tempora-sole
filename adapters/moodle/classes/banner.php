@@ -15,20 +15,38 @@ namespace local_tempora;
  */
 final class banner {
     /**
-     * Sus próximos exámenes, del más cercano al más lejano.
+     * Sus próximos exámenes y entregas, del más cercano al más lejano.
      *
      * @param int $userid
      * @param int $now
      * @return array[]
      */
     public static function exams(int $userid, int $now): array {
-        $cache = \cache::make('local_tempora', 'banner');
+        $cache = self::cache();
         $exams = $cache->get('u' . $userid);
         if ($exams === false) {
             $exams = self::find($userid, $now);
             $cache->set('u' . $userid, $exams);
         }
         return array_values(array_filter($exams, static fn(array $exam): bool => $now >= $exam['from'] && $now < $exam['until']));
+    }
+
+    /**
+     * Vuelve a buscar: quien acaba de entregar no debe seguir viendo el plazo.
+     *
+     * @param int $userid
+     */
+    public static function refresh(int $userid): void {
+        self::cache()->delete('u' . $userid);
+    }
+
+    /**
+     * Lo ya buscado en esta sesión.
+     *
+     * @return \cache
+     */
+    private static function cache(): \cache {
+        return \cache::make('local_tempora', 'banner');
     }
 
     /**
@@ -42,23 +60,25 @@ final class banner {
         $courses = array_map('intval', array_keys(enrol_get_users_courses($userid, true, 'id')));
         $schedule = exams::schedule();
         $exams = [];
-        foreach (exams::upcoming($now, 'banner', $courses) as $quiz) {
-            $date = exams::dates($quiz, [$userid])[$userid] ?? null;
+        foreach (exams::upcoming($now, 'banner', $courses) as $row) {
+            $activity = activity::of($row->type);
+            $date = $activity->dates($row, [$userid])[$userid] ?? null;
             if ($date === null) {
                 continue;
             }
             // Ya abierto, se sigue viendo un día como mucho.
             $until = $date['kind'] === 'opens' ? $date['time'] + DAYSECS : $date['time'];
             $until = $date['close'] > 0 ? min($until, $date['close']) : $until;
-            $context = \context_module::instance($quiz->cmid);
-            if ($now >= $until || !has_capability('mod/quiz:attempt', $context, $userid, false) || !exams::concerns($quiz, $userid)) {
+            $context = \context_module::instance($row->cmid);
+            if ($now >= $until || !has_capability($activity->capability(), $context, $userid, false) || !exams::concerns($row, $userid)) {
                 continue;
             }
             $exams[] = $date + [
-                'cmid' => (int) $quiz->cmid,
-                'courseid' => (int) $quiz->course,
-                'name' => $quiz->name,
-                'from' => $schedule->banner_from($date['time'], explode(',', $quiz->reminders)),
+                'type' => $row->type,
+                'cmid' => (int) $row->cmid,
+                'courseid' => (int) $row->course,
+                'name' => $row->name,
+                'from' => $schedule->banner_from($date['time'], explode(',', $row->reminders)),
                 'until' => $until,
             ];
         }
@@ -101,7 +121,8 @@ final class banner {
             $open = $exam['close'] > 0
                 ? wording::when(['time' => $exam['close'], 'kind' => 'closes', 'close' => 0], max($now, $exam['time']), $timezone)
                 : '';
-            $parts = wording::parts($exam['time'], $timezone);
+            $shown = wording::shown($exam, $timezone);
+            $parts = wording::parts($shown, $timezone);
             $items[] = [
                 'id' => $exam['cmid'] . '-' . $exam['time'],
                 'name' => format_string($exam['name'], true, ['context' => $context]),
@@ -111,12 +132,13 @@ final class banner {
                 'started' => $started,
                 'opens' => $exam['kind'] === 'opens',
                 'until' => $exam['time'],
-                'midnight' => usergetmidnight($exam['time'], $timezone),
-                'today' => wording::when($exam, $exam['time'], $timezone),
+                'midnight' => usergetmidnight($shown, $timezone),
+                'today' => wording::when($exam, $shown, $timezone),
                 'left' => $started ? '' : wording::left($exam['time'] - $now),
+                'see' => get_string('see_' . $exam['type'], 'local_tempora'),
                 'day' => $parts->number,
                 'month' => $parts->month,
-                'url' => $exam['cmid'] === $currentcm ? '' : (new \moodle_url('/mod/quiz/view.php', ['id' => $exam['cmid']]))->out(false),
+                'url' => $exam['cmid'] === $currentcm ? '' : (new \moodle_url("/mod/{$exam['type']}/view.php", ['id' => $exam['cmid']]))->out(false),
             ];
         }
         $colour = (string) get_config('local_tempora', 'colour');

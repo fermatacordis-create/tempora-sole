@@ -8,14 +8,15 @@
 defined('MOODLE_INTERNAL') || die();
 
 /**
- * Añade los avisos al formulario del cuestionario.
+ * Añade los avisos al formulario del cuestionario y de la tarea.
  *
  * @param moodleform_mod $formwrapper
  * @param MoodleQuickForm $mform
  */
 function local_tempora_coursemodule_standard_elements($formwrapper, $mform): void {
-    if (($formwrapper->get_current()->modulename ?? '') === 'quiz') {
-        \local_tempora\exam_form::add($mform, (int) ($formwrapper->get_current()->coursemodule ?? 0));
+    $type = $formwrapper->get_current()->modulename ?? '';
+    if (\local_tempora\activity::of($type) !== null) {
+        \local_tempora\exam_form::add($mform, $type, (int) ($formwrapper->get_current()->coursemodule ?? 0));
     }
 }
 
@@ -27,7 +28,7 @@ function local_tempora_coursemodule_standard_elements($formwrapper, $mform): voi
  * @return array
  */
 function local_tempora_coursemodule_validation($formwrapper, $data): array {
-    return ($data['modulename'] ?? '') === 'quiz' ? \local_tempora\exam_form::validate($data) : [];
+    return \local_tempora\activity::of($data['modulename'] ?? '') !== null ? \local_tempora\exam_form::validate($data) : [];
 }
 
 /**
@@ -38,7 +39,7 @@ function local_tempora_coursemodule_validation($formwrapper, $data): array {
  * @return stdClass
  */
 function local_tempora_coursemodule_edit_post_actions($data, $course) {
-    if (($data->modulename ?? '') === 'quiz') {
+    if (\local_tempora\activity::of($data->modulename ?? '') !== null) {
         \local_tempora\exam_form::save($data);
     }
     return $data;

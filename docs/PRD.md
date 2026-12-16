@@ -75,7 +75,7 @@ Calendarios vacíos producen cero ocurrencias.
 - **0.3.0:** 20 calendarios, fechas móviles, diez efectos, aviso, cuenta atrás, ventana, fases y revisión anual. Detalle en `docs/MILESTONES/CATALOGO.md`.
 - **0.4.0:** asistente con plantillas y 27 calendarios. Detalle en `docs/MILESTONES/ASISTENTE.md`.
 - **0.5.0:** descuentos y cupones con fecha para WooCommerce. Detalle en `docs/MILESTONES/CUPONES.md`.
-- **Moodle 0.1.0:** avisos de examen. Detalle en `docs/MILESTONES/MOODLE.md`.
+- **Moodle 0.2.0:** avisos de exámenes y de entregas de tareas. Detalle en `docs/MILESTONES/MOODLE.md`.
 
 ## No objetivos de este corte
 

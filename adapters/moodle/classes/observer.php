@@ -24,6 +24,15 @@ final class observer {
     }
 
     /**
+     * Alguien ha empezado el examen o ha entregado la tarea.
+     *
+     * @param \core\event\base $event
+     */
+    public static function activity_done(\core\event\base $event): void {
+        banner::refresh((int) ($event->relateduserid ?: $event->userid));
+    }
+
+    /**
      * Curso borrado: Moodle no avisa actividad por actividad.
      *
      * @param \core\event\course_deleted $event

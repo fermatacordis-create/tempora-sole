@@ -16,13 +16,13 @@ Tempora es un producto independiente. No forma parte de otro plugin ni lo necesi
 
 - **Descuentos y cupones con fecha:** cerrado el 16 de diciembre de 2026 (0.5.0). Detalle y límites en `docs/MILESTONES/CUPONES.md`.
 
-- **Moodle, avisos de examen:** cerrado el 16 de diciembre de 2026 (extensión 0.1.0). Detalle y límites en `docs/MILESTONES/MOODLE.md`.
+- **Moodle, avisos de exámenes y entregas:** cerrado el 16 de diciembre de 2026 (extensión 0.2.0). Detalle y límites en `docs/MILESTONES/MOODLE.md`.
 
 `vendor/bin/phpunit`: 135 tests, 5864 assertions, OK (PHP 8.5.4).
 
 ## Más adelante (no implementado)
 
-- **Moodle:** tareas y exámenes presenciales; publicación en el directorio de Moodle.
+- **Moodle:** exámenes presenciales; publicación en el directorio de Moodle.
 - **Otros CMS** (PrestaShop, Drupal, Joomla). Antes de cada conector hay que comprobar su versión de PHP: el núcleo pide 8.2.
 - **Tempora Context.** No crea una v2 ni toca Resolver, Scheduler ni Action Bus. Solo rellenará `context`; las ampliaciones futuras solo podrán añadir claves opcionales, y ninguna clave existente cambiará de significado.
 - **Calendarios:** Losar y fiestas propias de Tailandia, Birmania y Sri Lanka; más países y regiones.
