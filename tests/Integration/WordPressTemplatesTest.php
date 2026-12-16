@@ -39,7 +39,7 @@ final class WordPressTemplatesTest extends TestCase
             foreach (['north', 'south'] as $hemisphere) {
                 foreach (tempora_templates($country, $hemisphere, $now, true) as $id => $template) {
                     $this->assertArrayHasKey($template['group'], tempora_template_groups());
-                    $input = ($template['dates'][0] ?? null) === '' ? ['from' => '2027-08-01', 'to' => '2027-08-31'] : [];
+                    $input = (($template['dates'][0] ?? null) === '' ? ['from' => '2027-08-01', 'to' => '2027-08-31'] : []) + (empty($template['products']) ? [] : ['products' => ['5']]);
                     $registry = $runtime->registry(['packs' => $template['packs']]);
                     $rows = Templates::rows($id, $template, $input, true, self::day(...));
                     $this->assertCount(count(array_filter($template['pieces'], static fn (array $p): bool => empty($p['off']))), $rows);

@@ -3,7 +3,7 @@
  * Plugin Name:       Tempora
  * Plugin URI:        https://opnv.systems/tempora
  * Description:       Cuando el tiempo activa la experiencia. Avisos, efectos, descuentos y páginas que aparecen y se van solos en su fecha.
- * Version:           0.7.0
+ * Version:           0.8.0
  * Requires PHP:      8.2
  * Author:            Notorius Vision · OPNV Systems
  * License:           GPL-2.0-or-later
@@ -18,7 +18,7 @@ if (!defined('ABSPATH')) {
     exit;
 }
 
-define('TEMPORA_VERSION', '0.7.0');
+define('TEMPORA_VERSION', '0.8.0');
 define('TEMPORA_PLUGIN_FILE', __FILE__);
 
 // En el ZIP este archivo está en la raíz; en el repositorio, en adapters/wordpress/.
@@ -141,7 +141,7 @@ function tempora_purge_page_cache(): void
 
 /**
  * Las páginas guardadas en caché llevan escritos los precios, los menús y la portada: se vacían cuando
- * empieza o acaba un descuento o una página. Lo que se cobra y si una página está abierta no dependen de esto.
+ * empieza o acaba un descuento, una etiqueta o una página. Lo que se cobra y si una página está abierta no dependen de esto.
  */
 function tempora_schedule_change(): void
 {
@@ -153,7 +153,7 @@ function tempora_schedule_change(): void
     $registry = $runtime->registry($settings);
     $changes = [];
     foreach (\Tempora\Adapters\WordPress\Agenda::rows($settings) as $row) {
-        $matters = \Tempora\Adapters\WordPress\Agenda::isPage($row) || ($row['what'] === 'discount' && tempora_has_shop());
+        $matters = \Tempora\Adapters\WordPress\Agenda::isPage($row) || (in_array($row['what'], ['discount', 'label'], true) && tempora_has_shop());
         $rule = $row['on'] && $matters ? \Tempora\Adapters\WordPress\Agenda::rule($row, $registry) : null;
         $next = $rule === null ? null : $runtime->next($rule, $timezone, $now);
         if ($next !== null) {
@@ -168,6 +168,7 @@ add_action('tempora_settings_saved', 'tempora_schedule_change');
 add_action('tempora_change', 'tempora_purge_page_cache');
 
 require_once TEMPORA_ROOT . '/adapters/wordpress/includes/commerce.php';
-require_once TEMPORA_ROOT . '/adapters/wordpress/includes/coupons.php';
+require_once TEMPORA_ROOT . '/adapters/wordpress/includes/uses.php';
+require_once TEMPORA_ROOT . '/adapters/wordpress/includes/labels.php';
 require_once TEMPORA_ROOT . '/adapters/wordpress/includes/pages.php';
 require_once TEMPORA_ROOT . '/adapters/wordpress/includes/' . (is_admin() ? 'admin' : 'front') . '.php';

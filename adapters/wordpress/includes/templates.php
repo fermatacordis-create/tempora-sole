@@ -25,6 +25,7 @@ function tempora_template_groups(): array
  * - packs: calendarios que hay que marcar para que funcione.
  * - for: tipos de web a los que se recomienda.
  * - off (en una pieza): viene desmarcada; los descuentos nunca se ofrecen ya puestos en plantillas de fiesta.
+ * - products: se eligen productos; true si hace falta alguno.
  * - repeat: se puede añadir más de una vez.
  *
  * @return array<string, array<string, mixed>>
@@ -88,15 +89,24 @@ function tempora_templates(string $country, string $hemisphere, \DateTimeImmutab
             'pieces' => ['notice' => $banner('back-to-school', __('Todo listo para la vuelta al cole', 'tempora'), 14, 14)],
         ],
         'own-discount' => [
-            'group' => 'sales', 'name' => __('Descuento en la tienda', 'tempora'), 'for' => ['shop'], 'color' => '#b3261e', 'packs' => [], 'dates' => ['', ''], 'repeat' => true,
-            'help' => __('Los precios bajan solos entre dos fechas y después vuelven a su sitio.', 'tempora'),
+            'group' => 'sales', 'name' => __('Descuento con fecha', 'tempora'), 'for' => ['shop'], 'color' => '#b3261e', 'packs' => [], 'products' => false, 'dates' => ['', ''], 'repeat' => true,
+            'help' => __('Los precios bajan solos en los productos que elijas, o en toda la tienda, y después vuelven a su sitio. También para las primeras compras.', 'tempora'),
             'pieces' => [
                 'price' => $discount('', '10', false),
-                'notice' => $banner('', __('Toda la tienda con un {descuento} de descuento', 'tempora')),
+                'notice' => $banner('', __('{descuento} de descuento por tiempo limitado', 'tempora')),
+            ],
+        ],
+        'own-new' => [
+            'group' => 'sales', 'name' => __('Producto nuevo', 'tempora'), 'for' => ['shop'], 'color' => '#7a3e9d', 'packs' => [], 'products' => true, 'dates' => ['', ''], 'repeat' => true,
+            'help' => __('La etiqueta «Novedad» en los productos que elijas y un aviso que lleva a ellos. Con descuento para las primeras compras, si quieres.', 'tempora'),
+            'pieces' => [
+                'tag' => ['what' => 'label', 'when' => '', 'tag' => __('Novedad', 'tempora')],
+                'notice' => $banner('', __('Ya está aquí nuestra novedad', 'tempora')),
+                'price' => ['show' => '1'] + $discount('', '10'),
             ],
         ],
         'own-coupon' => [
-            'group' => 'sales', 'name' => __('Cupón con fecha', 'tempora'), 'for' => ['shop'], 'color' => '#1f5f4a', 'packs' => [], 'dates' => ['', ''], 'repeat' => true,
+            'group' => 'sales', 'name' => __('Cupón con fecha', 'tempora'), 'for' => ['shop'], 'color' => '#1f5f4a', 'packs' => [], 'products' => false, 'dates' => ['', ''], 'repeat' => true,
             'help' => __('Un código que solo funciona entre dos fechas, con límite de usos si quieres, y el aviso que lo anuncia.', 'tempora'),
             'pieces' => [
                 'coupon' => ['what' => 'coupon', 'when' => '', 'amount' => '10', 'code' => __('GRACIAS10', 'tempora'), 'nosale' => '1'],
@@ -241,7 +251,7 @@ function tempora_templates(string $country, string $hemisphere, \DateTimeImmutab
     }
 
     if (!$shop) {
-        unset($list['own-discount'], $list['own-coupon']);
+        unset($list['own-discount'], $list['own-coupon'], $list['own-new']);
         foreach ($list as $id => $template) {
             $list[$id]['pieces'] = array_filter($template['pieces'], static fn (array $piece): bool => $piece['what'] !== 'discount');
         }

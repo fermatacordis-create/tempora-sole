@@ -25,16 +25,30 @@ final class Discounts
     }
 
     /**
-     * Porcentajes que tocan a un producto. Una línea sin categorías vale para toda la tienda.
+     * ¿Le toca esta línea al producto? Sin productos ni categorías, vale para toda la tienda.
+     *
+     * @param list<int> $categories las del producto y las que las contienen
+     */
+    public static function covers(array $row, int $product, array $categories): bool
+    {
+        return ($row['products'] === [] && $row['cats'] === [])
+            || in_array($product, $row['products'], true)
+            || array_intersect($row['cats'], $categories) !== [];
+    }
+
+    /**
+     * El descuento que se queda un producto: el mayor. A igualdad, uno sin límite, para no gastar los que lo tienen.
      *
      * @param list<array<string, mixed>> $rows líneas de la agenda
-     * @param list<int> $categories las del producto y las que las contienen
-     * @return list<float>
+     * @param list<int> $categories
+     * @return array<string, mixed>|null
      */
-    public static function percents(array $rows, array $categories): array
+    public static function pick(array $rows, int $product, array $categories): ?array
     {
-        $rows = array_filter($rows, static fn (array $row): bool => $row['cats'] === [] || array_intersect($row['cats'], $categories) !== []);
+        $rows = array_values(array_filter($rows, static fn (array $row): bool => self::covers($row, $product, $categories)));
+        $rank = static fn (array $row): array => [(float) $row['amount'], $row['max'] . $row['each'] === '' ? 1 : 0];
+        usort($rows, static fn (array $a, array $b): int => $rank($b) <=> $rank($a));
 
-        return array_values(array_map(static fn (array $row): float => (float) $row['amount'], $rows));
+        return $rows[0] ?? null;
     }
 }

@@ -26,6 +26,7 @@ final class Templates
         $own = is_array($template['dates'] ?? null);
         $to = $own ? \DateTimeImmutable::createFromFormat('!Y-m-d', $get($input, 'to', $template['dates'][1]), new \DateTimeZone('UTC')) : false;
         $back = $to === false ? '' : $day($to->modify('+1 day'));
+        $products = is_array($input['products'] ?? null) ? $input['products'] : [];
         $rows = [];
         $tokens = [self::BACK => $back];
         foreach ($template['pieces'] as $key => $piece) {
@@ -53,8 +54,10 @@ final class Templates
                 'color' => $get($input, 'color', $template['color']),
             ] + $piece);
 
-            if (Agenda::isCommerce($row)) {
-                $row = Agenda::normalize(['amount' => $get($edited, 'amount', $row['amount']), 'code' => $get($edited, 'code', $row['code']), 'max' => $get($edited, 'max'), 'each' => $get($edited, 'each')] + $row);
+            if ($row['what'] === 'label') {
+                $row = Agenda::normalize(['tag' => $get($edited, 'tag', $row['tag']), 'tagcolor' => $row['color'], 'products' => $products] + $row);
+            } elseif (Agenda::isCommerce($row)) {
+                $row = Agenda::normalize(['products' => $products, 'amount' => $get($edited, 'amount', $row['amount']), 'code' => $get($edited, 'code', $row['code']), 'max' => $get($edited, 'max'), 'each' => $get($edited, 'each')] + $row);
             } elseif (Agenda::isPage($row)) {
                 $row = Agenda::normalize(['page' => $get($edited, 'page'), 'outcolor' => $row['color']] + $row);
             } elseif (!Agenda::isEffect($row)) {

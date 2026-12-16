@@ -245,6 +245,12 @@ function tempora_render_wizard_edit(array $card, array $in, array $errors, array
         echo '<label class="tp-check"><input type="checkbox" name="' . $name('[yearly]') . '" value="1"' . checked($in === [] ? !empty($card['yearly']) : !empty($in['yearly']), true, false) . ' /> ' . esc_html__('Repetir cada año', 'tempora') . '</label></div>';
     }
 
+    if (isset($card['products'])) {
+        echo '<div class="tp-field tw-products"><label for="' . $id('products') . '">' . esc_html($card['products'] ? __('En qué productos', 'tempora') : __('En qué productos (vacío, toda la tienda)', 'tempora')) . '</label>';
+        tempora_product_picker('tw[' . $card['id'] . '][products]', 'tw-' . $card['id'] . '-products', array_map('absint', (array) ($in['products'] ?? [])));
+        echo '</div>';
+    }
+
     $hasText = false;
     $hasBack = false;
     echo '<ul class="tw-pieces">';
@@ -258,10 +264,12 @@ function tempora_render_wizard_edit(array $card, array $in, array $errors, array
                 echo '<label>' . esc_html__('Código', 'tempora') . ' <input type="text" maxlength="30" autocomplete="off" data-k="code" name="' . $field('code') . '" value="' . esc_attr((string) ($edited['code'] ?? $piece['code'])) . '" /></label>';
             }
             echo '<label>' . esc_html__('Descuento', 'tempora') . ' <input type="text" inputmode="decimal" maxlength="5" data-k="amount" name="' . $field('amount') . '" value="' . esc_attr((string) ($edited['amount'] ?? $piece['amount'])) . '" /> %</label>';
-            foreach ($piece['what'] === 'coupon' ? ['max' => __('Usos en total', 'tempora'), 'each' => __('Usos por cliente', 'tempora')] : [] as $limit => $label) {
+            foreach (isset($card['products']) ? tempora_limit_names() : [] as $limit => $label) {
                 echo '<label>' . esc_html($label) . ' <input type="number" min="1" max="9999999" placeholder="' . esc_attr__('Sin límite', 'tempora') . '" data-k="' . esc_attr($limit) . '" name="' . $field($limit) . '" value="' . esc_attr((string) ($edited[$limit] ?? '')) . '" /></label>';
             }
             echo '</span>';
+        } elseif ($piece['what'] === 'label') {
+            echo '<input type="text" maxlength="20" data-k="tag" name="' . $field('tag') . '" aria-label="' . esc_attr__('Texto de la etiqueta', 'tempora') . '" value="' . esc_attr((string) ($edited['tag'] ?? $piece['tag'])) . '" />';
         } elseif ($piece['what'] === 'page') {
             echo '<select data-k="page" name="' . $field('page') . '" aria-label="' . esc_attr__('Página', 'tempora') . '"><option value="">' . esc_html__('Elige una página', 'tempora') . '</option>';
             foreach (tempora_page_options() as $value => $title) {
@@ -280,7 +288,7 @@ function tempora_render_wizard_edit(array $card, array $in, array $errors, array
     }
     echo '</ul>';
     if (array_filter($card['pieces'], static fn (array $piece): bool => $piece['what'] === 'discount') !== []) {
-        echo '<p class="tp-help">' . esc_html__('El descuento vale para toda la tienda y baja los precios de verdad. Para limitarlo a unas categorías, ábrelo después en la agenda.', 'tempora') . '</p>';
+        echo '<p class="tp-help">' . esc_html(isset($card['products']) ? __('El descuento baja los precios de verdad. Para elegir categorías, ábrelo después en la agenda.', 'tempora') : __('El descuento vale para toda la tienda y baja los precios de verdad. Para limitarlo a unos productos o categorías, ábrelo después en la agenda.', 'tempora')) . '</p>';
     }
     if ($hasBack) {
         echo '<p class="tp-help">' . esc_html__('{vuelta} se cambia solo por el día en que vuelves: el siguiente al último.', 'tempora') . '</p>';
@@ -325,15 +333,18 @@ add_action('admin_post_tempora_wizard', static function (): void {
         $input[$id]['p'] = is_array($input[$id]['p'] ?? null) ? $input[$id]['p'] : [];
 
         $new = Templates::rows($id, $template, $input[$id], $post('encender') !== '0', static fn (\DateTimeImmutable $d): string => tempora_date($d, 'j \d\e F'));
-        // Sin otro enlace, el aviso lleva a la página que se abre.
+        // Sin otro enlace, el aviso lleva a la página que se abre o al producto, si es uno solo.
         $page = max([0, ...array_column($new, 'page')]);
-        $link = $page > 0 ? wp_make_link_relative((string) get_permalink($page)) : '';
+        $chosen = array_filter(array_map('absint', (array) ($input[$id]['products'] ?? [])));
+        $target = $page > 0 ? $page : (count($chosen) === 1 ? reset($chosen) : 0);
+        $link = $target > 0 ? wp_make_link_relative((string) get_permalink($target)) : '';
         foreach ($new as $row) {
             if ($row['url'] === '' && in_array($row['what'], \Tempora\Adapters\WordPress\ActionConsumer::CONTENT, true)) {
                 $row['url'] = $link;
             }
             $row['text'] = wp_html_excerpt($row['text'], 200);
             $row['detail'] = wp_html_excerpt($row['detail'], 400);
+            $row['tag'] = wp_html_excerpt($row['tag'], 20);
             $errors[$id] = array_values(array_unique([...($errors[$id] ?? []), ...tempora_row_errors($row)]));
             $rows[] = $row;
         }

@@ -106,9 +106,9 @@
             var li = node('li'), inner = node('ul');
             li.appendChild(node('strong', '', box.querySelector('legend').textContent));
             rows.forEach(function (row) {
-                var dates = row.querySelector('.tw-when').textContent, t = row.querySelector('[data-k=text]'), money = all('[data-k=code],[data-k=amount]', row).map(function (f) { return f.value; }).join(', '), page = row.querySelector('[data-k=page]'), item = node('li');
+                var dates = row.querySelector('.tw-when').textContent, t = row.querySelector('[data-k=text]'), money = all('[data-k=code],[data-k=amount]', row).map(function (f) { return f.value; }).join(', '), page = row.querySelector('[data-k=page]'), tag = row.querySelector('[data-k=tag]'), item = node('li');
                 if (from) { dates = day(from.value, 0, { month: 'short', year: 'numeric' }) + ' – ' + day(field(box, 'to').value, 0, { month: 'short', year: 'numeric' }) + (field(box, 'yearly').checked ? ', ' + L.yearly : ''); }
-                item.appendChild(node('span', '', row.querySelector('strong').textContent + (t ? ': ' + fill(box, t.value) : money ? ': ' + money + ' %' : page ? ': ' + page.selectedOptions[0].textContent : '')));
+                item.appendChild(node('span', '', row.querySelector('strong').textContent + (t ? ': ' + fill(box, t.value) : money ? ': ' + money + ' %' : page ? ': ' + page.selectedOptions[0].textContent : tag ? ': ' + tag.value : '')));
                 item.appendChild(node('span', 'tw-when', dates));
                 inner.appendChild(item);
             });

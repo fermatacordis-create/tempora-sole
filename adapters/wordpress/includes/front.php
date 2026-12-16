@@ -106,7 +106,8 @@ function tempora_today(): array
 
 add_action('wp_enqueue_scripts', static function (): void {
     $today = tempora_today();
-    if ($today['content'] === [] && $today['effects'] === []) {
+    $marks = tempora_has_shop() && !tempora_is_excluded_request() && tempora_marks_products();
+    if ($today['content'] === [] && $today['effects'] === [] && !$marks) {
         return;
     }
 
@@ -119,7 +120,10 @@ add_action('wp_enqueue_scripts', static function (): void {
     wp_enqueue_script('tempora', tempora_asset('front.js'), $needs, TEMPORA_VERSION, ['in_footer' => true, 'strategy' => 'defer']);
     wp_add_inline_script('tempora', 'window.TemporaData=' . wp_json_encode([
         'effects' => $today['effects'],
-        'text' => ['pause' => __('Parar la animación', 'tempora'), 'resume' => __('Volver a animar', 'tempora')],
+        'text' => ['pause' => __('Parar la animación', 'tempora'), 'resume' => __('Volver a animar', 'tempora'),
+            /* translators: %d: number of purchases left */
+            'one' => __('Queda 1.', 'tempora'), 'many' => __('Quedan %d.', 'tempora')],
+        'left' => $marks ? rest_url('tempora/v1/left') : '',
     ]) . ';', 'before');
 });
 

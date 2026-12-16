@@ -69,10 +69,13 @@ final class Agenda
             'max' => self::count($text('max')),
             'each' => self::count($text('each')),
             'nosale' => !empty($row['nosale']),
-            'cats' => array_values(array_unique(array_filter(array_map(
-                static fn (mixed $id): int => is_scalar($id) ? max(0, (int) $id) : 0,
-                is_array($row['cats'] ?? null) ? $row['cats'] : []
-            )))),
+            'cats' => self::ids($row['cats'] ?? null),
+            'products' => self::ids($row['products'] ?? null),
+            // Enseñar cuántas compras quedan.
+            'show' => !empty($row['show']),
+            // Etiqueta sobre la foto del producto.
+            'tag' => $text('tag'),
+            'tagcolor' => self::color($text('tagcolor')),
             'color' => self::color($text('color')),
         ];
     }
@@ -100,7 +103,7 @@ final class Agenda
 
     public static function isBlank(array $row): bool
     {
-        return $row['when'] . $row['from'] . $row['to'] . $row['text'] . $row['detail'] . $row['url'] . $row['amount'] . $row['code'] . ($row['page'] ?: '') === '';
+        return $row['when'] . $row['from'] . $row['to'] . $row['text'] . $row['detail'] . $row['url'] . $row['amount'] . $row['code'] . $row['tag'] . ($row['page'] ?: '') === '';
     }
 
     /** @return list<string> códigos de error; vacío si se puede guardar */
@@ -127,6 +130,13 @@ final class Agenda
             }
             if ($row['out'] === 'url' && !self::isAddress($row['goto'])) {
                 $errors[] = 'agenda_goto';
+            }
+        } elseif ($row['what'] === 'label') {
+            if ($row['tag'] === '') {
+                $errors[] = 'agenda_tag';
+            }
+            if ($row['products'] === [] && $row['cats'] === []) {
+                $errors[] = 'agenda_products';
             }
         } elseif (self::isCommerce($row)) {
             $amount = (float) $row['amount'];
@@ -233,6 +243,15 @@ final class Agenda
         $value = str_replace(',', '.', $value);
 
         return preg_match('/^\d{1,6}(\.\d{1,2})?$/D', $value) === 1 ? (string) (float) $value : '';
+    }
+
+    /** @return list<int> */
+    private static function ids(mixed $list): array
+    {
+        return array_values(array_unique(array_filter(array_map(
+            static fn (mixed $id): int => is_scalar($id) ? max(0, (int) $id) : 0,
+            is_array($list) ? $list : []
+        ))));
     }
 
     private static function count(string $value): string

@@ -20,9 +20,16 @@ Tempora es un producto independiente. No forma parte de otro plugin ni lo necesi
 
 - **Cupones con límite de usos:** cerrado el 16 de diciembre de 2026 (0.7.0). Detalle y límites en `docs/MILESTONES/CUPONES.md`.
 
+- **Ofertas de productos concretos, primeras compras y etiquetas:** cerrado el 16 de diciembre de 2026 (0.8.0). Detalle y límites en `docs/MILESTONES/OFERTAS.md`.
+
 - **Moodle, avisos de exámenes y entregas:** cerrado el 16 de diciembre de 2026 (extensión 0.2.1). Detalle y límites en `docs/MILESTONES/MOODLE.md`.
 
-`vendor/bin/phpunit`: 141 tests, 6079 assertions, OK (PHP 8.5.4).
+`vendor/bin/phpunit`: 145 tests, 6279 assertions, OK (PHP 8.5.4).
+
+## Siguiente (propuesto al dueño el 16 de diciembre de 2026, sin empezar)
+
+- **Campañas:** una sola línea con varias acciones en orden (confeti, después el cartel, después una barra).
+- **Preventa:** comprar con descuento antes de que el producto esté disponible, cobrando todo al reservar; y la plantilla «Lanzamiento de un producto».
 
 ## Más adelante (no implementado)
 

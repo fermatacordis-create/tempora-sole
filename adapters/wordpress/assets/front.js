@@ -90,6 +90,18 @@
         effects();
     }
 
+    /* Compras que quedan: se pregunta siempre, porque la página puede venir de una caché. */
+    var left = [].slice.call(d.querySelectorAll('[data-tempora-left]'));
+    if (left.length && w.fetch) {
+        w.fetch(data.left, { cache: 'no-store' }).then(function (r) { return r.json(); }).then(function (all) {
+            left.forEach(function (n) {
+                var many = all[n.dataset.temporaLeft];
+                if (many === 0 || many === undefined) { n.parentNode.hidden = true; return; }
+                n.textContent = many === 1 ? data.text.one : data.text.many.replace('%d', many);
+            });
+        }).catch(function () { /* sin el número, el resto de la frase sigue siendo verdad */ });
+    }
+
     update();
     setInterval(update, 1000);
 })(window, document);

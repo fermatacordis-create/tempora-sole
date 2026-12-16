@@ -51,7 +51,7 @@ function tempora_is_shopping_request(): bool
 /**
  * Lo que está en curso ahora mismo, según el Action Bus.
  *
- * @return array{discount:list<array<string, mixed>>,coupon:list<array<string, mixed>>}
+ * @return array{discount:list<array<string, mixed>>,coupon:list<array<string, mixed>>,label:list<array<string, mixed>>}
  */
 function tempora_commerce_now(): array
 {
@@ -60,7 +60,7 @@ function tempora_commerce_now(): array
         return $active;
     }
 
-    $active = ['discount' => [], 'coupon' => []];
+    $active = ['discount' => [], 'coupon' => [], 'label' => []];
     if (!tempora_is_shopping_request()) {
         return $active;
     }
@@ -83,7 +83,7 @@ function tempora_commerce_now(): array
         $bus->subscribe($consumer = new \Tempora\Adapters\WordPress\ActionConsumer());
         $windows = tempora_runtime()->run($settings, $timezone, new \DateTimeImmutable('now', new \DateTimeZone($timezone)), $bus);
 
-        $found = ['discount' => [], 'coupon' => []];
+        $found = ['discount' => [], 'coupon' => [], 'label' => []];
         foreach ($consumer->messages('commerce') as $message) {
             if (isset($rows[$message->eventId])) {
                 $row = $rows[$message->eventId];
@@ -98,12 +98,30 @@ function tempora_commerce_now(): array
     return $active;
 }
 
-/** Precio rebajado de un producto, o null si se queda como está. */
-function tempora_sale_price(\WC_Product $product, string $current): ?string
+/** Categorías de un producto y las que las contienen. @return list<int> */
+function tempora_product_categories(\WC_Product $product): array
 {
-    $rows = tempora_commerce_now()['discount'];
+    static $categories = [];
+    $id = $product->get_parent_id() ?: $product->get_id();
+
+    return $categories[$id] ??= array_map('intval', wc_get_product_cat_ids($id));
+}
+
+/** Descuentos en curso que puede usar quien mira: los agotados y los que ya ha gastado no cuentan. @return list<array<string, mixed>> */
+function tempora_offers(): array
+{
+    return array_values(array_filter(tempora_commerce_now()['discount'], static fn (array $row): bool => tempora_cart_problem($row) === ''));
+}
+
+/**
+ * Descuento que le toca a un producto, o null si se queda como está.
+ *
+ * @return array{price:string,row:array<string, mixed>}|null
+ */
+function tempora_offer(\WC_Product $product, string $current): ?array
+{
     $regular = (string) $product->get_regular_price();
-    if ($rows === [] || $current === '' || $regular === '') {
+    if (tempora_commerce_now()['discount'] === [] || $current === '' || $regular === '') {
         return null;
     }
 
@@ -113,12 +131,16 @@ function tempora_sale_price(\WC_Product $product, string $current): ?string
         return null;
     }
 
-    static $categories = [];
-    $id = $product->get_parent_id() ?: $product->get_id();
-    $categories[$id] ??= array_map('intval', wc_get_product_cat_ids($id));
-    $best = Discounts::best((float) $regular, (float) $current, Discounts::percents($rows, $categories[$id]), wc_get_price_decimals());
+    $row = Discounts::pick(tempora_offers(), $product->get_parent_id() ?: $product->get_id(), tempora_product_categories($product));
+    $best = $row === null ? null : Discounts::best((float) $regular, (float) $current, [(float) $row['amount']], wc_get_price_decimals());
 
-    return $best === null ? null : (string) wc_format_decimal($best, wc_get_price_decimals());
+    return $best === null ? null : ['price' => (string) wc_format_decimal($best, wc_get_price_decimals()), 'row' => $row];
+}
+
+/** Precio rebajado de un producto, o null si se queda como está. */
+function tempora_sale_price(\WC_Product $product, string $current): ?string
+{
+    return tempora_offer($product, $current)['price'] ?? null;
 }
 
 function tempora_filter_price(mixed $price, mixed $product): mixed
@@ -144,7 +166,7 @@ add_filter('woocommerce_product_is_on_sale', static fn (mixed $on, mixed $produc
 // WooCommerce guarda los precios de las variaciones: cada combinación de descuentos tiene los suyos.
 add_filter('woocommerce_get_variation_prices_hash', static function (mixed $hash): mixed {
     $hash = (array) $hash;
-    $hash['tempora'] = array_map(static fn (array $row): array => [$row['amount'], $row['cats']], tempora_commerce_now()['discount']);
+    $hash['tempora'] = array_map(static fn (array $row): array => [$row['amount'], $row['cats'], $row['products'], $row['key']], tempora_offers());
 
     return $hash;
 }, 20);
@@ -155,11 +177,24 @@ add_filter('woocommerce_get_shop_coupon_data', static function (mixed $data, mix
     }
     $row = tempora_coupon_now($code);
 
-    return $row === null ? $data : [
+    if ($row === null) {
+        return $data;
+    }
+    // WooCommerce pediría un producto de la lista y, además, otro de la categoría: se juntan en una sola lista.
+    static $lists = [];
+    if ($row['products'] !== [] && $row['cats'] !== []) {
+        $lists[$row['id']] ??= array_values(array_unique([...$row['products'], ...array_map('intval', (array) get_objects_in_term(
+            array_merge($row['cats'], ...array_map(static fn (int $cat): array => (array) get_term_children($cat, 'product_cat'), $row['cats'])),
+            'product_cat'
+        ))]));
+    }
+
+    return [
         'discount_type' => $row['unit'] === 'fixed' ? 'fixed_cart' : 'percent',
         'amount' => $row['amount'],
         'minimum_amount' => $row['min'],
-        'product_categories' => $row['cats'],
+        'product_ids' => $lists[$row['id']] ?? $row['products'],
+        'product_categories' => isset($lists[$row['id']]) ? [] : $row['cats'],
         'exclude_sale_items' => $row['nosale'],
     ];
 }, 20, 2);
@@ -171,7 +206,7 @@ add_filter('woocommerce_coupon_error', static function (mixed $error, mixed $err
     }
     $row = tempora_coupon_now($coupon->get_code());
     if ($row !== null) {
-        return esc_html(tempora_coupon_cart_problem($row)) ?: $error;
+        return esc_html(tempora_cart_problem($row)) ?: $error;
     }
 
     $settings = tempora_get_settings();

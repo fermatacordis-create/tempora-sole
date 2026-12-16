@@ -11,7 +11,7 @@ final class ActionConsumer
 {
     public const EFFECTS = ['snow', 'rain', 'leaves', 'petals', 'hearts', 'confetti', 'fireworks', 'lights', 'lanterns', 'lensflare'];
     public const CONTENT = ['banner', 'countdown', 'popup'];
-    public const COMMERCE = ['discount', 'coupon'];
+    public const COMMERCE = ['discount', 'coupon', 'label'];
     public const PAGES = ['page'];
     public const MAX_MICRO_MS = 10000;
 

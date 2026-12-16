@@ -30,11 +30,15 @@ final class DiscountsTest extends TestCase
         yield 'sin descuentos' => [null, 100.0, 100.0, []];
     }
 
-    public function test_categories(): void
+    public function test_pick(): void
     {
-        $rows = [['amount' => '10', 'cats' => []], ['amount' => '25', 'cats' => [7, 8]]];
-        $this->assertSame([10.0, 25.0], Discounts::percents($rows, [3, 7]));
-        $this->assertSame([10.0], Discounts::percents($rows, [3]));
+        $row = static fn (array $change): array => Agenda::normalize($change + ['what' => 'discount', 'when' => 'x']);
+        $rows = [$row(['amount' => '10']), $row(['amount' => '25', 'cats' => [7, 8]]), $row(['amount' => '40', 'products' => ['99']]), $row(['amount' => '40', 'products' => [99], 'max' => '50'])];
+        $pick = static fn (int $product, array $cats): ?string => Discounts::pick($rows, $product, $cats)['amount'] ?? null;
+        $this->assertSame(['10', '25', '40', '40'], [$pick(1, [3]), $pick(1, [3, 7]), $pick(99, [3]), $pick(99, [7])]);
+        $this->assertSame('', Discounts::pick(array_reverse($rows), 99, [])['max'], 'a igualdad, el que no tiene límite');
+        $this->assertNull(Discounts::pick([$rows[2]], 1, [7]));
+        $this->assertTrue(Discounts::covers($row(['products' => [1], 'cats' => [7]]), 5, [7]), 'en la lista o en la categoría');
     }
 
     #[DataProvider('rows')]
@@ -51,6 +55,8 @@ final class DiscountsTest extends TestCase
         yield 'negativo' => [['agenda_amount'], ['what' => 'discount', 'amount' => '-5']];
         yield 'casi gratis' => [['agenda_amount'], ['what' => 'discount', 'amount' => '100']];
         yield 'un descuento nunca es fijo' => [['agenda_amount'], ['what' => 'discount', 'amount' => '95', 'unit' => 'fixed']];
+        yield 'etiqueta' => [[], ['what' => 'label', 'tag' => 'Novedad', 'products' => ['5']]];
+        yield 'etiqueta vacía' => [['agenda_tag', 'agenda_products'], ['what' => 'label']];
         yield 'cupón fijo' => [[], ['what' => 'coupon', 'amount' => '95', 'unit' => 'fixed', 'code' => 'ADIÓS-95']];
         yield 'cupón sin código' => [['agenda_code'], ['what' => 'coupon', 'amount' => '10']];
         yield 'código con espacio' => [['agenda_code'], ['what' => 'coupon', 'amount' => '10', 'code' => 'DOS PALABRAS']];
