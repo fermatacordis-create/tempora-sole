@@ -24,11 +24,12 @@ function tempora_template_groups(): array
  * - dates: las pone el administrador (valores de partida); sin ellas, las fechas salen de un calendario.
  * - packs: calendarios que hay que marcar para que funcione.
  * - for: tipos de web a los que se recomienda.
+ * - off (en una pieza): viene desmarcada; los descuentos nunca se ofrecen ya puestos en plantillas de fiesta.
  * - repeat: se puede añadir más de una vez.
  *
  * @return array<string, array<string, mixed>>
  */
-function tempora_templates(string $country, string $hemisphere, \DateTimeImmutable $now): array
+function tempora_templates(string $country, string $hemisphere, \DateTimeImmutable $now, bool $shop = false): array
 {
     $south = $hemisphere === 'south';
     $civic = ['ES' => 'civic-es', 'MX' => 'civic-mx', 'FR' => 'civic-fr', 'DE' => 'civic-de', 'US' => 'civic-us', 'CN' => 'civic-cn', 'JP' => 'civic-jp'][$country] ?? '';
@@ -39,6 +40,8 @@ function tempora_templates(string $country, string $hemisphere, \DateTimeImmutab
     $banner = static fn (string $when, string $text, int $before = 0, int $after = 0): array => ['what' => 'banner'] + compact('when', 'text', 'before', 'after');
     $popup = static fn (string $when, string $text, string $detail, int $before = 0): array => ['what' => 'popup'] + compact('when', 'text', 'detail', 'before');
     $count = static fn (string $when, string $text, int $before): array => ['what' => 'countdown', 'look' => 'card'] + compact('when', 'text', 'before');
+
+    $discount = static fn (string $when, string $amount, bool $off = true): array => ['what' => 'discount'] + compact('when', 'amount', 'off');
 
     // Las fiestas de Navidad en curso o, si ya han pasado, las siguientes.
     $christmas = (int) $now->format('Y') - ($now->format('m-d') > '01-06' ? 0 : 1);
@@ -53,12 +56,13 @@ function tempora_templates(string $country, string $hemisphere, \DateTimeImmutab
                 'notice' => $banner('black-friday', __('Black Friday: descuentos en toda la web', 'tempora'), 7),
                 'window' => $popup('black-friday', __('Llega el Black Friday', 'tempora'), __('Echa un vistazo a las ofertas antes de que se agoten.', 'tempora'), 2),
                 'party' => $effect('confetti', 'black-friday'),
+                'price' => $discount('black-friday', '20'),
             ],
         ],
         'cyber-monday' => [
             'group' => 'sales', 'name' => __('Cyber Monday', 'tempora'), 'for' => ['shop'], 'color' => '#1d3fbf', 'packs' => ['commercial'],
             'help' => __('Un aviso el fin de semana anterior y el propio lunes.', 'tempora'),
-            'pieces' => ['notice' => $banner('cyber-monday', __('Cyber Monday: últimas ofertas', 'tempora'), 2)],
+            'pieces' => ['notice' => $banner('cyber-monday', __('Cyber Monday: últimas ofertas', 'tempora'), 2), 'price' => $discount('cyber-monday', '20')],
         ],
         'christmas-orders' => [
             'group' => 'sales', 'name' => __('Pedidos para Navidad', 'tempora'), 'for' => ['shop'], 'color' => '#8a1c2c', 'packs' => ['religious-christian'],
@@ -68,17 +72,33 @@ function tempora_templates(string $country, string $hemisphere, \DateTimeImmutab
         'winter-sales' => [
             'group' => 'sales', 'name' => __('Rebajas de enero', 'tempora'), 'for' => ['shop'], 'color' => '#b3261e', 'packs' => ['commercial'],
             'help' => __('Un aviso del 7 de enero al 28 de febrero.', 'tempora'),
-            'pieces' => ['notice' => $banner('winter-sales', __('Rebajas de enero', 'tempora'))],
+            'pieces' => ['notice' => $banner('winter-sales', __('Rebajas de enero', 'tempora')), 'price' => $discount('winter-sales', '20')],
         ],
         'summer-sales' => [
             'group' => 'sales', 'name' => __('Rebajas de verano', 'tempora'), 'for' => ['shop'], 'color' => '#b5460f', 'packs' => ['commercial'],
             'help' => __('Un aviso en julio y agosto.', 'tempora'),
-            'pieces' => ['notice' => $banner('summer-sales', __('Rebajas de verano', 'tempora'))],
+            'pieces' => ['notice' => $banner('summer-sales', __('Rebajas de verano', 'tempora')), 'price' => $discount('summer-sales', '20')],
         ],
         'back-to-school' => [
             'group' => 'sales', 'name' => __('Vuelta al cole', 'tempora'), 'for' => ['shop'], 'color' => '#1f5f4a', 'packs' => ['commercial'],
             'help' => __('Un aviso desde dos semanas antes del 1 de septiembre hasta dos semanas después.', 'tempora'),
             'pieces' => ['notice' => $banner('back-to-school', __('Todo listo para la vuelta al cole', 'tempora'), 14, 14)],
+        ],
+        'own-discount' => [
+            'group' => 'sales', 'name' => __('Descuento en la tienda', 'tempora'), 'for' => ['shop'], 'color' => '#b3261e', 'packs' => [], 'dates' => ['', ''], 'repeat' => true,
+            'help' => __('Los precios bajan solos entre dos fechas y después vuelven a su sitio.', 'tempora'),
+            'pieces' => [
+                'price' => $discount('', '10', false),
+                'notice' => $banner('', __('Toda la tienda con un {descuento} de descuento', 'tempora')),
+            ],
+        ],
+        'own-coupon' => [
+            'group' => 'sales', 'name' => __('Cupón con fecha', 'tempora'), 'for' => ['shop'], 'color' => '#1f5f4a', 'packs' => [], 'dates' => ['', ''], 'repeat' => true,
+            'help' => __('Un código que solo funciona entre dos fechas, y el aviso que lo anuncia.', 'tempora'),
+            'pieces' => [
+                'coupon' => ['what' => 'coupon', 'when' => '', 'amount' => '10', 'code' => __('GRACIAS10', 'tempora'), 'nosale' => '1'],
+                'notice' => $banner('', __('Con el código {codigo} tienes un {descuento} de descuento', 'tempora')),
+            ],
         ],
         'own-offer' => [
             'group' => 'sales', 'name' => __('Mi propia oferta', 'tempora'), 'for' => ['shop', 'food'], 'color' => '#14213d', 'packs' => [], 'dates' => ['', ''], 'repeat' => true,
@@ -209,6 +229,12 @@ function tempora_templates(string $country, string $hemisphere, \DateTimeImmutab
         ];
     }
 
+    if (!$shop) {
+        unset($list['own-discount'], $list['own-coupon']);
+        foreach ($list as $id => $template) {
+            $list[$id]['pieces'] = array_filter($template['pieces'], static fn (array $piece): bool => $piece['what'] !== 'discount');
+        }
+    }
     if ($mother === '') {
         unset($list['mothers-day']);
     }

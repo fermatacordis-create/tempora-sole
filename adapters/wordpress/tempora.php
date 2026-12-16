@@ -3,7 +3,7 @@
  * Plugin Name:       Tempora
  * Plugin URI:        https://opnv.systems/tempora
  * Description:       Cuando el tiempo activa la experiencia. Avisos, cuentas atrás y efectos que aparecen y se van solos en su fecha.
- * Version:           0.4.0
+ * Version:           0.5.0
  * Requires PHP:      8.2
  * Author:            Notorius Vision · OPNV Systems
  * License:           GPL-2.0-or-later
@@ -18,7 +18,7 @@ if (!defined('ABSPATH')) {
     exit;
 }
 
-define('TEMPORA_VERSION', '0.4.0');
+define('TEMPORA_VERSION', '0.5.0');
 define('TEMPORA_PLUGIN_FILE', __FILE__);
 
 // En el ZIP este archivo está en la raíz; en el repositorio, en adapters/wordpress/.
@@ -53,6 +53,11 @@ register_activation_hook(__FILE__, static function (): void {
             'bindings_json' => '',
         ]);
     }
+    tempora_schedule_price_change();
+});
+
+register_deactivation_hook(__FILE__, static function (): void {
+    wp_clear_scheduled_hook('tempora_price_change');
 });
 
 add_action('init', static function (): void {
@@ -120,4 +125,19 @@ function tempora_text_color(string $background): string
     return $luminance > 0.179 ? '#000000' : '#ffffff';
 }
 
+/** Al guardar, las cachés de página conocidas se vacían. Cada llamada es inocua si el plugin no está. */
+function tempora_purge_page_cache(): void
+{
+    do_action('litespeed_purge_all');
+    foreach (['rocket_clean_domain', 'w3tc_flush_all', 'wp_cache_clear_cache', 'sg_cachepress_purge_cache'] as $purge) {
+        if (function_exists($purge)) {
+            $purge();
+        }
+    }
+
+    // Para cualquier otra caché.
+    do_action('tempora_settings_saved');
+}
+
+require_once TEMPORA_ROOT . '/adapters/wordpress/includes/commerce.php';
 require_once TEMPORA_ROOT . '/adapters/wordpress/includes/' . (is_admin() ? 'admin' : 'front') . '.php';

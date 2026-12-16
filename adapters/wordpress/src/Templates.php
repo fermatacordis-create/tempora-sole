@@ -10,6 +10,10 @@ final class Templates
     /** Se cambia por el día siguiente al último: «Volvemos el 1 de septiembre». */
     public const BACK = '{vuelta}';
 
+    /** Se cambian por los del descuento o cupón de la misma plantilla. */
+    public const CODE = '{codigo}';
+    public const AMOUNT = '{descuento}';
+
     /**
      * @param array<string, mixed> $template
      * @param array<string, mixed> $input lo que el administrador ha dejado en el asistente; sin «p», todas las piezas
@@ -23,10 +27,19 @@ final class Templates
         $to = $own ? \DateTimeImmutable::createFromFormat('!Y-m-d', $get($input, 'to', $template['dates'][1]), new \DateTimeZone('UTC')) : false;
         $back = $to === false ? '' : $day($to->modify('+1 day'));
         $rows = [];
+        $tokens = [self::BACK => $back];
+        foreach ($template['pieces'] as $key => $piece) {
+            if (isset($piece['amount'])) {
+                $edited = is_array($input['p'][$key] ?? null) ? $input['p'][$key] : [];
+                $row = Agenda::normalize(['amount' => $get($edited, 'amount', $piece['amount']), 'code' => $get($edited, 'code', $piece['code'] ?? '')] + $piece);
+                $tokens += [self::CODE => $row['code'], self::AMOUNT => Agenda::amountText($row)];
+            }
+        }
 
         foreach ($template['pieces'] as $key => $piece) {
             $edited = $input['p'][$key] ?? null;
-            if (is_array($input['p'] ?? null) && (!is_array($edited) || empty($edited['on']))) {
+            if ((is_array($input['p'] ?? null) && (!is_array($edited) || empty($edited['on'])))
+                || (!isset($input['p']) && !empty($piece['off']))) {
                 continue;
             }
             $edited = is_array($edited) ? $edited : [];
@@ -40,9 +53,11 @@ final class Templates
                 'color' => $get($input, 'color', $template['color']),
             ] + $piece);
 
-            if (!Agenda::isEffect($row)) {
-                $row['text'] = str_replace(self::BACK, $back, $get($edited, 'text', $row['text']));
-                $row['detail'] = str_replace(self::BACK, $back, $get($edited, 'detail', $row['detail']));
+            if (Agenda::isCommerce($row)) {
+                $row = Agenda::normalize(['amount' => $get($edited, 'amount', $row['amount']), 'code' => $get($edited, 'code', $row['code'])] + $row);
+            } elseif (!Agenda::isEffect($row)) {
+                $row['text'] = strtr($get($edited, 'text', $row['text']), $tokens);
+                $row['detail'] = strtr($get($edited, 'detail', $row['detail']), $tokens);
                 $row['url'] = $get($input, 'url');
             }
             $rows[] = $row;

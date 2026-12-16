@@ -201,3 +201,19 @@
 .tp .tw-nav .button-hero:disabled{background:#c5cddb!important;color:#3f4b63!important}
 @media (max-width:782px){.tp-start{flex-wrap:wrap}.tp-start p{flex-basis:100%}.tw-cards{grid-template-columns:1fr}.tw-steps li:not([aria-current]){gap:0;padding-right:6px;font-size:0}.tw-steps b{font-size:14px}.tp .tw-nav .button-hero{padding:0 22px}}
 .tp-preview .tempora-notice.is-card,.tp-preview .tempora-popup{max-width:calc(100% - 32px)}
+
+/* Descuentos y cupones */
+.tp-mock-discount i,.tp-mock-coupon i{display:grid;place-items:center;inset:24% 22%;border-radius:7px;background:#1f7a4f;color:#fff;font-style:normal;font-size:17px;font-weight:700}
+.tp-mock-discount i::before,.tp-mock-coupon i::before{content:"−%"}
+.tp-mock-coupon i{border:2px dashed #fff;outline:2px solid #1f7a4f}
+.tp-body:has(.tp-tile-commerce :checked) .tp-for-content,.tp-body:not(:has(.tp-tile-commerce :checked)) .tp-for-commerce,
+.tp-body:not(:has([value=coupon]:checked)) .tp-only-coupon,.tp-body:has([value=coupon]:checked) .tp-only-discount{display:none}
+.tp-gap{margin-top:16px}
+.tp .tp-field-cats select{height:auto;padding:6px}
+.tp .tp-field-cats option{padding:4px 8px;border-radius:5px}
+.tw-scene .is-discount,.tw-scene .is-coupon{display:grid;place-items:center;inset:40px 34% 18px;border-radius:8px;background:var(--c);color:#fff;font-style:normal;font-size:22px;font-weight:700;box-shadow:0 5px 16px rgba(20,33,61,.25)}
+.tw-scene .is-discount::before,.tw-scene .is-coupon::before{content:"−%"}
+.tw-scene .is-coupon{outline:2px solid var(--c);border:2px dashed #fff}
+.tw-money{display:flex;flex:1 0 100%;flex-wrap:wrap;gap:8px 20px;color:#3f4b63;font-size:13px;font-weight:600}
+.tp .tw-money input[type=text]{flex:none;width:150px;margin-left:6px}
+.tp .tw-money input[data-k=amount]{width:64px}

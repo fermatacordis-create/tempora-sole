@@ -50,14 +50,20 @@
         return all('.tw-pieces li', box).filter(function (li) { return li.querySelector('[type=checkbox]').checked; });
     }
 
+    function fill(box, text) {
+        var to = field(box, 'to'), code = box.querySelector('[data-k=code]'), amount = box.querySelector('[data-k=amount]');
+        return text.replace('{vuelta}', to && to.value ? day(to.value, 1) : '…')
+            .replace('{codigo}', code ? code.value : '').replace('{descuento}', amount ? amount.value + ' %' : '');
+    }
+
     function preview(box, li) {
         var area = box.querySelector('.tp-preview');
         if (!area) { return; }
         var texts = pieces(box).filter(function (x) { return x.querySelector('[data-k=text]'); });
         li = li && texts.indexOf(li) >= 0 ? li : texts[0];
         if (!li) { area.replaceChildren(); return; }
-        var what = li.dataset.what, popup = what === 'popup', color = field(box, 'color').value, to = field(box, 'to');
-        function text(key) { var f = li.querySelector('[data-k=' + key + ']'); return f ? f.value.replace('{vuelta}', to && to.value ? day(to.value, 1) : '…') : ''; }
+        var what = li.dataset.what, popup = what === 'popup', color = field(box, 'color').value;
+        function text(key) { var f = li.querySelector('[data-k=' + key + ']'); return f ? fill(box, f.value) : ''; }
         var n = node('div', popup ? 'tempora-popup' : 'tempora-notice is-' + li.dataset.look);
         n.style.setProperty('--tp-bg', color); n.style.setProperty('--tp-ink', window.TemporaEffects.ink(color));
         n.appendChild(node(popup ? 'h2' : 'p', '', text('text')));
@@ -81,7 +87,7 @@
         all('.tw-pieces li', box).forEach(function (li) {
             var on = li.querySelector('[type=checkbox]').checked;
             li.classList.toggle('is-off', !on);
-            all('[data-k]', li).forEach(function (f) { f.disabled = !on; f.required = f.dataset.k === 'text'; });
+            all('[data-k]', li).forEach(function (f) { f.disabled = !on; f.required = f.dataset.k !== 'detail'; });
         });
     }
 
@@ -100,9 +106,9 @@
             var li = node('li'), inner = node('ul');
             li.appendChild(node('strong', '', box.querySelector('legend').textContent));
             rows.forEach(function (row) {
-                var dates = row.querySelector('.tw-when').textContent, t = row.querySelector('[data-k=text]'), item = node('li');
+                var dates = row.querySelector('.tw-when').textContent, t = row.querySelector('[data-k=text]'), money = all('[data-k=code],[data-k=amount]', row).map(function (f) { return f.value; }).join(', '), item = node('li');
                 if (from) { dates = day(from.value, 0, { month: 'short', year: 'numeric' }) + ' – ' + day(field(box, 'to').value, 0, { month: 'short', year: 'numeric' }) + (field(box, 'yearly').checked ? ', ' + L.yearly : ''); }
-                item.appendChild(node('span', '', row.querySelector('strong').textContent + (t ? ': ' + t.value.replace('{vuelta}', from ? day(field(box, 'to').value, 1) : '') : '')));
+                item.appendChild(node('span', '', row.querySelector('strong').textContent + (t ? ': ' + fill(box, t.value) : money ? ': ' + money + ' %' : '')));
                 item.appendChild(node('span', 'tw-when', dates));
                 inner.appendChild(item);
             });

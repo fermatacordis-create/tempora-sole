@@ -32,6 +32,10 @@ final class WordPressActionConsumerTest extends TestCase
             yield $content => [true, "content.$content", 'persistent', 0];
             yield "$content breve" => [false, "content.$content", 'micro', 3000];
         }
+        foreach (ActionConsumer::COMMERCE as $commerce) {
+            yield $commerce => [true, "commerce.$commerce", 'persistent', 0];
+            yield "$commerce breve" => [false, "commerce.$commerce", 'micro', 3000];
+        }
         yield 'breve sin duración' => [false, 'effect.snow', 'micro', 0];
         yield 'breve demasiado largo' => [false, 'effect.snow', 'micro', 60000];
         yield 'continuo con tope' => [false, 'effect.snow', 'persistent', 10];

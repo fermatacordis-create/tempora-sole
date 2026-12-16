@@ -123,7 +123,7 @@ function tempora_render_wizard_choose(array $settings, string $kind, string $cou
     delete_transient($draftKey);
 
     $cards = [];
-    foreach (tempora_templates($country, $hemisphere, $now) as $id => $template) {
+    foreach (tempora_templates($country, $hemisphere, $now, tempora_has_shop()) as $id => $template) {
         $registry = [];
         foreach ($template['packs'] as $pack) {
             $registry += $packs->load($pack);
@@ -193,6 +193,9 @@ function tempora_render_wizard_card(array $card, bool $picked, \DateTimeImmutabl
     $shapes = [];
     $effect = '';
     foreach ($card['pieces'] as $piece) {
+        if (!empty($piece['off'])) {
+            continue;
+        }
         if (isset(tempora_effect_names()[$piece['what']])) {
             $effect = '<canvas data-effect="' . esc_attr($piece['what']) . '"></canvas>';
         } else {
@@ -247,8 +250,14 @@ function tempora_render_wizard_edit(array $card, array $in, array $errors, array
     foreach ($card['pieces'] as $key => $piece) {
         $edited = is_array($in['p'][$key] ?? null) ? $in['p'][$key] : [];
         $field = static fn (string $k): string => $name('[p][' . $key . '][' . $k . ']');
-        echo '<li data-what="' . esc_attr($piece['what']) . '" data-look="' . esc_attr($piece['look'] ?? 'bar') . '"><label class="tp-check"><input type="checkbox" name="' . $field('on') . '" value="1"' . checked($in === [] || !empty($edited['on']), true, false) . ' /> <strong>' . esc_html((tempora_content_names() + $effects)[$piece['what']]) . '</strong></label><span class="tw-when">' . esc_html($card['when'][$key][1]) . '</span>';
-        if (!isset($effects[$piece['what']])) {
+        echo '<li data-what="' . esc_attr($piece['what']) . '" data-look="' . esc_attr($piece['look'] ?? 'bar') . '"><label class="tp-check"><input type="checkbox" name="' . $field('on') . '" value="1"' . checked($in === [] ? empty($piece['off']) : !empty($edited['on']), true, false) . ' /> <strong>' . esc_html((tempora_content_names() + $effects + tempora_commerce_names())[$piece['what']]) . '</strong></label><span class="tw-when">' . esc_html($card['when'][$key][1]) . '</span>';
+        if (isset($piece['amount'])) {
+            echo '<span class="tw-money">';
+            if ($piece['what'] === 'coupon') {
+                echo '<label>' . esc_html__('Código', 'tempora') . ' <input type="text" maxlength="30" autocomplete="off" data-k="code" name="' . $field('code') . '" value="' . esc_attr((string) ($edited['code'] ?? $piece['code'])) . '" /></label>';
+            }
+            echo '<label>' . esc_html__('Descuento', 'tempora') . ' <input type="text" inputmode="decimal" maxlength="5" data-k="amount" name="' . $field('amount') . '" value="' . esc_attr((string) ($edited['amount'] ?? $piece['amount'])) . '" /> %</label></span>';
+        } elseif (!isset($effects[$piece['what']])) {
             $hasText = true;
             $hasBack = $hasBack || str_contains($piece['text'] . ($piece['detail'] ?? ''), Templates::BACK);
             echo '<input type="text" maxlength="200" data-k="text" name="' . $field('text') . '" aria-label="' . esc_attr__('Texto', 'tempora') . '" value="' . esc_attr((string) ($edited['text'] ?? $piece['text'])) . '" />';
@@ -259,6 +268,9 @@ function tempora_render_wizard_edit(array $card, array $in, array $errors, array
         echo '</li>';
     }
     echo '</ul>';
+    if (array_filter($card['pieces'], static fn (array $piece): bool => $piece['what'] === 'discount') !== []) {
+        echo '<p class="tp-help">' . esc_html__('El descuento vale para toda la tienda y baja los precios de verdad. Para limitarlo a unas categorías, ábrelo después en la agenda.', 'tempora') . '</p>';
+    }
     if ($hasBack) {
         echo '<p class="tp-help">' . esc_html__('{vuelta} se cambia solo por el día en que vuelves: el siguiente al último.', 'tempora') . '</p>';
     }
@@ -292,7 +304,7 @@ add_action('admin_post_tempora_wizard', static function (): void {
     $errors = [];
     $rows = [];
     $enable = [];
-    foreach (tempora_templates($country, $hemisphere, $now) as $id => $template) {
+    foreach (tempora_templates($country, $hemisphere, $now, tempora_has_shop()) as $id => $template) {
         if (!is_array($raw[$id] ?? null) || empty($raw[$id]['pick']) || (empty($template['repeat']) && in_array($id, $used, true))) {
             continue;
         }
@@ -305,7 +317,7 @@ add_action('admin_post_tempora_wizard', static function (): void {
         foreach ($new as $row) {
             $row['text'] = wp_html_excerpt($row['text'], 200);
             $row['detail'] = wp_html_excerpt($row['detail'], 400);
-            $errors[$id] = array_values(array_unique([...($errors[$id] ?? []), ...Agenda::errors($row)]));
+            $errors[$id] = array_values(array_unique([...($errors[$id] ?? []), ...tempora_row_errors($row)]));
             $rows[] = $row;
         }
         if ($new !== []) {

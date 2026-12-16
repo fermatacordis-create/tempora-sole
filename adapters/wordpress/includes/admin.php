@@ -103,6 +103,46 @@ function tempora_content_names(): array
 }
 
 /** @return array<string, string> */
+function tempora_commerce_names(): array
+{
+    return [
+        'discount' => __('Descuento', 'tempora'),
+        'coupon' => __('Cupón', 'tempora'),
+    ];
+}
+
+/** Cómo se llama una línea en la agenda. */
+function tempora_row_title(array $row): string
+{
+    $amount = \Tempora\Adapters\WordPress\Agenda::amountText($row) . ($row['unit'] === 'fixed' && tempora_has_shop() ? ' ' . html_entity_decode(get_woocommerce_currency_symbol()) : '');
+
+    return match (true) {
+        /* translators: %s: discount, such as «20 %» */
+        $row['what'] === 'discount' => sprintf(__('Descuento del %s', 'tempora'), $amount),
+        /* translators: 1: coupon code, 2: discount */
+        $row['what'] === 'coupon' => sprintf(__('Cupón %1$s: %2$s', 'tempora'), $row['code'], $amount),
+        \Tempora\Adapters\WordPress\Agenda::isEffect($row) || $row['text'] === '' => (tempora_content_names() + tempora_effect_names())[$row['what']],
+        default => $row['text'],
+    };
+}
+
+/**
+ * Errores de una línea, también los que solo puede ver WordPress.
+ *
+ * @return list<string>
+ */
+function tempora_row_errors(array $row): array
+{
+    $errors = \Tempora\Adapters\WordPress\Agenda::errors($row);
+    // Un cupón guardado en WooCommerce con el mismo código quedaría tapado.
+    if ($row['what'] === 'coupon' && $row['code'] !== '' && tempora_has_shop() && wc_get_coupon_id_by_code($row['code']) > 0) {
+        $errors[] = 'agenda_code_used';
+    }
+
+    return $errors;
+}
+
+/** @return array<string, string> */
 function tempora_effect_names(): array
 {
     return [
@@ -150,12 +190,17 @@ function tempora_agenda_status(array $row, ?\Tempora\Rules\Rule $rule, ?\Tempora
         $from = tempora_date($next->start);
         $to = tempora_date($next->end);
         $dates = $from === $to ? $from : $from . ' – ' . $to;
+    } elseif ($row['when'] === '' && $row['from'] !== '' && $row['to'] !== '') {
+        $from = tempora_date(new \DateTimeImmutable($row['from'], $now->getTimezone()));
+        $to = tempora_date(new \DateTimeImmutable($row['to'], $now->getTimezone()));
+        $dates = $from === $to ? $from : $from . ' – ' . $to;
     }
 
     return match (true) {
         !$row['on'] => ['state' => 'off', 'label' => __('Apagado', 'tempora'), 'dates' => $dates],
+        \Tempora\Adapters\WordPress\Agenda::isCommerce($row) && !tempora_has_shop() => ['state' => 'error', 'label' => __('Necesita WooCommerce', 'tempora'), 'dates' => $dates],
         $rule === null => ['state' => 'error', 'label' => __('Falta su calendario', 'tempora'), 'dates' => __('Márcalo en la pestaña Calendarios', 'tempora')],
-        $next === null => ['state' => 'done', 'label' => __('Terminado', 'tempora'), 'dates' => ''],
+        $next === null => ['state' => 'done', 'label' => __('Terminado', 'tempora'), 'dates' => $dates],
         $next->contains($now) => ['state' => 'live', 'label' => __('Activo ahora', 'tempora'), 'dates' => $dates],
         default => ['state' => 'next', 'label' => __('Programado', 'tempora'), 'dates' => $dates],
     };
@@ -197,6 +242,11 @@ function tempora_render_fields(int $i, array $row, array $errors, array $events,
     }
     foreach (tempora_effect_names() as $value => $text) {
         $radio('what', $value, '<canvas data-effect="' . esc_attr($value) . '" aria-hidden="true"></canvas><span>' . esc_html($text) . '</span>', 'tp-tile tp-tile-effect');
+    }
+    // Una línea ya creada no se convierte en descuento por un clic: los precios solo se ofrecen al añadir.
+    $commerce = \Tempora\Adapters\WordPress\Agenda::isCommerce($row) || ($new && tempora_has_shop());
+    foreach ($commerce ? tempora_commerce_names() : [] as $value => $text) {
+        $radio('what', $value, '<span class="tp-mock tp-mock-' . esc_attr($value) . '" aria-hidden="true"><i></i></span><span>' . esc_html($text) . '</span>', 'tp-tile tp-tile-commerce');
     }
     echo '</div></fieldset>';
 
@@ -240,6 +290,32 @@ function tempora_render_fields(int $i, array $row, array $errors, array $events,
     $radio('look', 'bar', '<span>' . esc_html__('Barra arriba', 'tempora') . '</span>', 'tp-pill');
     $radio('look', 'card', '<span>' . esc_html__('Tarjeta en la esquina', 'tempora') . '</span>', 'tp-pill');
     echo '</div></div></div><p class="tp-label">' . esc_html__('Así se verá', 'tempora') . '</p><div class="tp-preview" aria-hidden="true"></div></fieldset>';
+
+    if ($commerce) {
+        echo '<fieldset class="tp-for-commerce"><legend>' . esc_html__('Cuánto se descuenta', 'tempora') . '</legend><div class="tp-grid">';
+        echo '<div class="tp-only-coupon">';
+        $input('code', __('Código', 'tempora'), 'text', 'maxlength="30" placeholder="GRACIAS10" autocomplete="off"');
+        echo '</div>';
+        $input('amount', __('Descuento', 'tempora'), 'text', 'inputmode="decimal" maxlength="9" placeholder="10"');
+        echo '<div class="tp-field tp-only-coupon"><span class="tp-label">' . esc_html__('En', 'tempora') . '</span><div class="tp-choice">';
+        $radio('unit', 'percent', '<span>%</span>', 'tp-pill');
+        $radio('unit', 'fixed', '<span>' . esc_html(tempora_has_shop() ? html_entity_decode(get_woocommerce_currency_symbol()) : '€') . '</span>', 'tp-pill');
+        echo '</div></div><div class="tp-only-coupon">';
+        $input('min', __('Compra mínima, si quieres', 'tempora'), 'text', 'inputmode="decimal" maxlength="9"');
+        echo '</div>';
+        $terms = tempora_has_shop() ? get_terms(['taxonomy' => 'product_cat', 'hide_empty' => false, 'fields' => 'id=>name']) : [];
+        echo '<div class="tp-field tp-field-cats">';
+        $label('cats', __('Solo en estas categorías', 'tempora'));
+        echo '<select multiple size="4" id="' . $id('cats') . '" name="' . $name('cats') . '[]">';
+        foreach ((is_array($terms) ? $terms : []) + array_combine($row['cats'], array_map(static fn (int $c): string => '#' . $c, $row['cats'])) as $term => $text) {
+            echo '<option value="' . esc_attr((string) $term) . '"' . selected(in_array($term, $row['cats'], true), true, false) . '>' . esc_html($text) . '</option>';
+        }
+        echo '</select><p class="tp-help">' . esc_html__('Sin marcar ninguna, vale para toda la tienda. Con Ctrl o Cmd marcas varias.', 'tempora') . '</p></div></div>';
+        echo '<div class="tp-only-coupon tp-gap">';
+        $check('nosale', __('No vale para productos que ya están rebajados', 'tempora'), $row['nosale']);
+        echo '</div><p class="tp-help tp-only-discount">' . esc_html__('El precio nuevo sale en la tienda con el anterior tachado. No se cambia ningún producto: al acabar, todo vuelve a su precio. Si un producto ya está rebajado, se queda el precio más bajo; no se suman.', 'tempora') . '</p>';
+        echo '<p class="tp-help tp-only-discount">' . esc_html__('En la Unión Europea, el precio tachado debe ser el más bajo de los 30 días anteriores. Revísalo si has hecho otra rebaja hace poco.', 'tempora') . '</p></fieldset>';
+    }
 
     echo '<fieldset class="tp-for-effect"><legend>' . esc_html__('Cuánto dura en pantalla', 'tempora') . '</legend><div class="tp-choice">';
     $radio('mode', 'micro', '<span>' . esc_html__('Un momento: 3 segundos, una vez por visita', 'tempora') . '</span>', 'tp-pill');
@@ -303,7 +379,7 @@ function tempora_render_admin_page(): void
 
     $items = [];
     $live = 0;
-    $titles = tempora_content_names() + tempora_effect_names();
+    $titles = tempora_content_names() + tempora_effect_names() + tempora_commerce_names();
     foreach (\Tempora\Adapters\WordPress\Agenda::rows(isset($draft['agenda']) ? $draft : $settings) as $row) {
         $rule = \Tempora\Adapters\WordPress\Agenda::rule($row, $registry);
         $next = $rule === null ? null : $runtime->next($rule, $timezone, $now);
@@ -312,9 +388,13 @@ function tempora_render_admin_page(): void
         $effect = \Tempora\Adapters\WordPress\Agenda::isEffect($row);
         $items[] = [
             'row' => $row, 'status' => $status, 'kind' => $titles[$row['what']],
-            'title' => $effect || $row['text'] === '' ? $titles[$row['what']] : $row['text'],
+            'title' => tempora_row_title($row),
             'when' => $row['when'] === '' ? '' : ($names[$row['when']] ?? $row['when']),
-            'color' => $effect ? '#f2a541' : $row['color'],
+            'color' => match (true) {
+                $effect => '#f2a541',
+                \Tempora\Adapters\WordPress\Agenda::isCommerce($row) => '#2f9e69',
+                default => $row['color'],
+            },
             'spans' => $rule === null || !$row['on'] ? [] : $runtime->between($rule, $timezone, $from, $to),
             'order' => [(int) array_search($status['state'], ['error', 'live', 'next', 'off', 'done'], true), $next === null ? 0 : $next->start->getTimestamp()],
         ];
@@ -411,8 +491,8 @@ function tempora_render_admin_page(): void
         tempora_render_fields($i, $item['row'], $agendaErrors[$i] ?? [], $events, false);
         echo '</div></details>';
     }
-    echo '<details class="tp-item tp-new"><summary><span class="tp-plus" aria-hidden="true">+</span><span class="tp-name"><strong>' . esc_html__('Añadir a la agenda', 'tempora') . '</strong><small>' . esc_html__('Un aviso, una cuenta atrás, una ventana o un efecto', 'tempora') . '</small></span></summary><div class="tp-body">';
-    tempora_render_fields(count($items), \Tempora\Adapters\WordPress\Agenda::normalize(['on' => '1', 'mode' => 'micro']), [], $events, true);
+    echo '<details class="tp-item tp-new"><summary><span class="tp-plus" aria-hidden="true">+</span><span class="tp-name"><strong>' . esc_html__('Añadir a la agenda', 'tempora') . '</strong><small>' . esc_html(tempora_has_shop() ? __('Un aviso, una cuenta atrás, una ventana, un efecto, un descuento o un cupón', 'tempora') : __('Un aviso, una cuenta atrás, una ventana o un efecto', 'tempora')) . '</small></span></summary><div class="tp-body">';
+    tempora_render_fields(count($items), \Tempora\Adapters\WordPress\Agenda::normalize(['on' => '1', 'mode' => 'micro', 'nosale' => '1']), [], $events, true);
     echo '</div></details></section>';
 
     // Calendarios.
@@ -519,6 +599,9 @@ function tempora_error_text(array $error): string
         'agenda_order' => __('La fecha «hasta» es anterior a «desde».', 'tempora'),
         'agenda_long' => __('No puede durar un año o más.', 'tempora'),
         'agenda_text' => __('Escribe el texto del aviso.', 'tempora'),
+        'agenda_amount' => __('Escribe cuánto se descuenta: un número mayor que 0 y, en porcentaje, hasta 90.', 'tempora'),
+        'agenda_code' => __('El código del cupón lleva de 3 a 30 letras, números o guiones, sin espacios.', 'tempora'),
+        'agenda_code_used' => __('Ya tienes en WooCommerce un cupón con ese código. Usa otro.', 'tempora'),
         'agenda_url' => __('El enlace debe empezar por https:// o por /.', 'tempora'),
         default => __('Hay un dato que no se ha podido guardar.', 'tempora'),
     };
@@ -531,20 +614,6 @@ function tempora_require_whole_form(): void
         wp_safe_redirect(admin_url('admin.php?page=tempora&cut=1'));
         exit;
     }
-}
-
-/** Al guardar, las cachés de página conocidas se vacían. Cada llamada es inocua si el plugin no está. */
-function tempora_purge_page_cache(): void
-{
-    do_action('litespeed_purge_all');
-    foreach (['rocket_clean_domain', 'w3tc_flush_all', 'wp_cache_clear_cache', 'sg_cachepress_purge_cache'] as $purge) {
-        if (function_exists($purge)) {
-            $purge();
-        }
-    }
-
-    // Para cualquier otra caché.
-    do_action('tempora_settings_saved');
 }
 
 add_action('admin_post_tempora_save_settings', static function (): void {
@@ -582,7 +651,7 @@ add_action('admin_post_tempora_save_settings', static function (): void {
             continue;
         }
         $row = \Tempora\Adapters\WordPress\Agenda::normalize(array_map(
-            static fn (mixed $v): string => is_string($v) ? sanitize_text_field($v) : '',
+            static fn (mixed $v): string|array => is_string($v) ? sanitize_text_field($v) : (is_array($v) ? array_map('absint', array_filter($v, 'is_scalar')) : ''),
             $raw
         ));
         // sanitize_text_field borraría los «%20» de una dirección.
@@ -593,7 +662,7 @@ add_action('admin_post_tempora_save_settings', static function (): void {
         $row['text'] = wp_html_excerpt($row['text'], 200);
         $row['link'] = wp_html_excerpt($row['link'], 40);
         $row['detail'] = wp_html_excerpt($row['detail'], 400);
-        $errors = \Tempora\Adapters\WordPress\Agenda::errors($row);
+        $errors = tempora_row_errors($row);
         if ($errors !== []) {
             $rowErrors[count($rows)] = $errors;
         }

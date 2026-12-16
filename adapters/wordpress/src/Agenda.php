@@ -18,6 +18,8 @@ final class Agenda
     public const MICRO_MS = 3000;
     private const MAX_DAYS = 365;
     private const MAX_MARGIN = 90;
+    /** Por encima, casi siempre es un error al teclear. */
+    private const MAX_PERCENT = 90;
 
     /** @return list<array<string, mixed>> */
     public static function rows(array $settings): array
@@ -38,7 +40,7 @@ final class Agenda
             'on' => !empty($row['on']),
             // Plantilla y pieza del asistente de la que salió.
             'tpl' => preg_match('/^[a-z0-9-]+:[a-z0-9-]+$/D', $text('tpl')) === 1 ? $text('tpl') : '',
-            'what' => in_array($what, [...ActionConsumer::CONTENT, ...ActionConsumer::EFFECTS], true) ? $what : 'banner',
+            'what' => in_array($what, [...ActionConsumer::CONTENT, ...ActionConsumer::EFFECTS, ...ActionConsumer::COMMERCE], true) ? $what : 'banner',
             'when' => $text('when'),
             'from' => $text('from'),
             'to' => $text('to'),
@@ -51,6 +53,15 @@ final class Agenda
             'url' => $text('url'),
             'link' => $text('link'),
             'look' => $text('look') === 'card' ? 'card' : 'bar',
+            'amount' => self::decimal($text('amount')),
+            'unit' => $what === 'coupon' && $text('unit') === 'fixed' ? 'fixed' : 'percent',
+            'code' => $text('code'),
+            'min' => self::decimal($text('min')),
+            'nosale' => !empty($row['nosale']),
+            'cats' => array_values(array_unique(array_filter(array_map(
+                static fn (mixed $id): int => is_scalar($id) ? max(0, (int) $id) : 0,
+                is_array($row['cats'] ?? null) ? $row['cats'] : []
+            )))),
             'color' => preg_match('/^#[0-9a-f]{6}$/iD', $text('color')) === 1 ? strtolower($text('color')) : '#14213d',
         ];
     }
@@ -60,9 +71,20 @@ final class Agenda
         return in_array($row['what'], ActionConsumer::EFFECTS, true);
     }
 
+    public static function isCommerce(array $row): bool
+    {
+        return in_array($row['what'], ActionConsumer::COMMERCE, true);
+    }
+
+    /** «10 %» o «5», sin moneda. */
+    public static function amountText(array $row): string
+    {
+        return str_replace('.', ',', $row['amount']) . ($row['unit'] === 'percent' ? ' %' : '');
+    }
+
     public static function isBlank(array $row): bool
     {
-        return $row['when'] . $row['from'] . $row['to'] . $row['text'] . $row['detail'] . $row['url'] === '';
+        return $row['when'] . $row['from'] . $row['to'] . $row['text'] . $row['detail'] . $row['url'] . $row['amount'] . $row['code'] === '';
     }
 
     /** @return list<string> códigos de error; vacío si se puede guardar */
@@ -83,7 +105,15 @@ final class Agenda
             }
         }
 
-        if (!self::isEffect($row)) {
+        if (self::isCommerce($row)) {
+            $amount = (float) $row['amount'];
+            if ($amount <= 0 || ($row['unit'] === 'percent' && $amount > self::MAX_PERCENT)) {
+                $errors[] = 'agenda_amount';
+            }
+            if ($row['what'] === 'coupon' && preg_match('/^[\p{L}\p{N}_-]{3,30}$/uD', $row['code']) !== 1) {
+                $errors[] = 'agenda_code';
+            }
+        } elseif (!self::isEffect($row)) {
             if ($row['text'] === '') {
                 $errors[] = 'agenda_text';
             }
@@ -106,7 +136,7 @@ final class Agenda
 
         return new ActionMessage(
             self::eventId($row),
-            (self::isEffect($row) ? 'effect.' : 'content.') . $row['what'],
+            (self::isEffect($row) ? 'effect.' : (self::isCommerce($row) ? 'commerce.' : 'content.')) . $row['what'],
             $micro ? 'micro' : 'persistent',
             $micro ? self::MICRO_MS : 0,
             []
@@ -150,6 +180,14 @@ final class Agenda
             'type' => 'relative', 'relative' => 'offset_days', 'offset_days' => $side,
             'base' => $side > 0 ? ['type' => 'fixed', 'month' => 2, 'day' => 28] : ['type' => 'fixed', 'month' => 3, 'day' => 1],
         ];
+    }
+
+    /** «12,50» -> «12.5». Lo que no es un número queda vacío. */
+    private static function decimal(string $value): string
+    {
+        $value = str_replace(',', '.', $value);
+
+        return preg_match('/^\d{1,6}(\.\d{1,2})?$/D', $value) === 1 ? (string) (float) $value : '';
     }
 
     private static function date(string $value): ?\DateTimeImmutable

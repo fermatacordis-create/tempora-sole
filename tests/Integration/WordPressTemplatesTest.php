@@ -37,12 +37,12 @@ final class WordPressTemplatesTest extends TestCase
 
         foreach (['', 'ES', 'MX', 'FR', 'DE', 'US', 'CN', 'JP'] as $country) {
             foreach (['north', 'south'] as $hemisphere) {
-                foreach (tempora_templates($country, $hemisphere, $now) as $id => $template) {
+                foreach (tempora_templates($country, $hemisphere, $now, true) as $id => $template) {
                     $this->assertArrayHasKey($template['group'], tempora_template_groups());
                     $input = ($template['dates'][0] ?? null) === '' ? ['from' => '2027-08-01', 'to' => '2027-08-31'] : [];
                     $registry = $runtime->registry(['packs' => $template['packs']]);
                     $rows = Templates::rows($id, $template, $input, true, self::day(...));
-                    $this->assertCount(count($template['pieces']), $rows);
+                    $this->assertCount(count(array_filter($template['pieces'], static fn (array $p): bool => empty($p['off']))), $rows);
                     foreach ($rows as $row) {
                         $label = "$country $hemisphere {$row['tpl']}";
                         $this->assertSame([], Agenda::errors($row), $label);
@@ -79,6 +79,31 @@ final class WordPressTemplatesTest extends TestCase
         );
         $this->assertSame(['holidays'], Templates::used($rows));
         $this->assertContains('agenda_dates', Agenda::errors(Templates::rows('holidays', $template, [], true, self::day(...))[0]));
+    }
+
+    public function test_discounts_need_a_shop_and_come_unticked(): void
+    {
+        $now = new \DateTimeImmutable('2026-12-16');
+        foreach (tempora_templates('ES', 'north', $now) as $id => $template) {
+            $this->assertSame([], array_filter($template['pieces'], static fn (array $p): bool => isset($p['amount'])), $id);
+        }
+
+        $friday = tempora_templates('ES', 'north', $now, true)['black-friday'];
+        $kinds = static fn (array $input): array => array_column(Templates::rows('black-friday', $friday, $input, true, self::day(...)), 'what');
+        $this->assertNotContains('discount', $kinds([]));
+        $this->assertSame(['discount'], $kinds(['p' => ['price' => ['on' => '1', 'amount' => '30']]]));
+    }
+
+    public function test_coupon_notice_says_its_code(): void
+    {
+        $template = tempora_templates('ES', 'north', new \DateTimeImmutable('2026-12-16'), true)['own-coupon'];
+        $rows = Templates::rows('own-coupon', $template, [
+            'from' => '2027-03-01', 'to' => '2027-03-08',
+            'p' => ['coupon' => ['on' => '1', 'code' => 'MARZO', 'amount' => '12,5'], 'notice' => ['on' => '1', 'text' => '{codigo}: {descuento}']],
+        ], true, self::day(...));
+
+        $this->assertSame(['MARZO', '12.5', true], [$rows[0]['code'], $rows[0]['amount'], $rows[0]['nosale']]);
+        $this->assertSame('MARZO: 12,5 %', $rows[1]['text']);
     }
 
     public function test_closed_in_christmas_starts_with_the_current_season(): void
