@@ -1,0 +1,21 @@
+{
+  "id": "civic-mx",
+  "titles": {
+    "es_ES": "Días festivos oficiales de México",
+    "es_MX": "Días festivos oficiales de México",
+    "en_US": "Mexico official holidays"
+  },
+  "sources": [
+    "https://www.diputados.gob.mx/LeyesBiblio/pdf/LFT.pdf — Ley Federal del Trabajo, art. 74",
+    "https://www.gob.mx/"
+  ],
+  "rules": [
+    { "id": "mx-new-year", "type": "fixed", "month": 1, "day": 1, "title": "Año Nuevo" },
+    { "id": "mx-constitution", "type": "relative", "relative": "nth_weekday", "month": 2, "weekday": 1, "nth": 1, "title": "Día de la Constitución (primer lunes de febrero)" },
+    { "id": "mx-juarez", "type": "relative", "relative": "nth_weekday", "month": 3, "weekday": 1, "nth": 3, "title": "Natalicio de Benito Juárez (tercer lunes de marzo)" },
+    { "id": "mx-labour", "type": "fixed", "month": 5, "day": 1, "title": "Día del Trabajo" },
+    { "id": "mx-independence", "type": "fixed", "month": 9, "day": 16, "title": "Día de la Independencia" },
+    { "id": "mx-revolution", "type": "relative", "relative": "nth_weekday", "month": 11, "weekday": 1, "nth": 3, "title": "Día de la Revolución (tercer lunes de noviembre)" },
+    { "id": "mx-christmas", "type": "fixed", "month": 12, "day": 25, "title": "Navidad" }
+  ]
+}

@@ -1,0 +1,22 @@
+{
+  "id": "civic-es",
+  "titles": {
+    "es_ES": "Festivos nacionales de España",
+    "es_MX": "Días festivos nacionales de España",
+    "en_US": "Spain national holidays"
+  },
+  "sources": [
+    "https://www.boe.es/ — calendario laboral, festivos nacionales"
+  ],
+  "rules": [
+    { "id": "es-new-year", "type": "fixed", "month": 1, "day": 1, "title": "Año Nuevo" },
+    { "id": "es-epiphany", "type": "fixed", "month": 1, "day": 6, "title": "Epifanía del Señor" },
+    { "id": "es-labour", "type": "fixed", "month": 5, "day": 1, "title": "Fiesta del Trabajo" },
+    { "id": "es-assumption", "type": "fixed", "month": 8, "day": 15, "title": "Asunción de la Virgen" },
+    { "id": "es-national", "type": "fixed", "month": 10, "day": 12, "title": "Fiesta Nacional de España" },
+    { "id": "es-all-saints", "type": "fixed", "month": 11, "day": 1, "title": "Todos los Santos" },
+    { "id": "es-constitution", "type": "fixed", "month": 12, "day": 6, "title": "Día de la Constitución" },
+    { "id": "es-immaculate", "type": "fixed", "month": 12, "day": 8, "title": "Inmaculada Concepción" },
+    { "id": "es-christmas", "type": "fixed", "month": 12, "day": 25, "title": "Navidad" }
+  ]
+}

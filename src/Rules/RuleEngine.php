@@ -1,0 +1,91 @@
+<?php
+
+declare(strict_types=1);
+
+namespace Tempora\Rules;
+
+use Tempora\Resolver\Occurrence;
+
+final class RuleEngine
+{
+    /** @return list<Occurrence> */
+    public function resolve(Rule $rule, int $year, string $timezone): array
+    {
+        if ($rule instanceof FixedRule) {
+            return [$this->window($year, $rule->month, $rule->day, $timezone, 'computed')];
+        }
+
+        if ($rule instanceof NthWeekdayRule) {
+            return $this->resolveNthWeekday($rule, $year, $timezone);
+        }
+
+        if ($rule instanceof OffsetDaysRule) {
+            return $this->resolveOffsetDays($rule, $year, $timezone);
+        }
+
+        return [];
+    }
+
+    /** @return list<Occurrence> */
+    private function resolveNthWeekday(NthWeekdayRule $rule, int $year, string $timezone): array
+    {
+        $tz = new \DateTimeZone($timezone);
+        $first = new \DateTimeImmutable(
+            sprintf('%04d-%02d-01 00:00:00', $year, $rule->month),
+            $tz
+        );
+
+        $daysInMonth = (int) $first->format('t');
+        $firstDow = (int) $first->format('N');
+
+        if ($rule->nth === -1) {
+            $lastDow = (int) $first->modify('last day of this month')->format('N');
+            $day = $daysInMonth - (($lastDow - $rule->weekday + 7) % 7);
+        } else {
+            $day = 1 + (($rule->weekday - $firstDow + 7) % 7) + ($rule->nth - 1) * 7;
+            if ($day > $daysInMonth) {
+                return [];
+            }
+        }
+
+        $start = $first->setDate($year, $rule->month, $day);
+
+        if ($rule->offsetDays !== 0) {
+            $start = $start->modify(sprintf('%+d days', $rule->offsetDays));
+        }
+
+        return [new Occurrence($start, $start->setTime(23, 59, 59), $timezone, 'computed')];
+    }
+
+    /** @return list<Occurrence> */
+    private function resolveOffsetDays(OffsetDaysRule $rule, int $year, string $timezone): array
+    {
+        $occurrences = [];
+
+        foreach ($this->resolve($rule->base, $year, $timezone) as $base) {
+            $shifted = $base->start->modify(sprintf('%+d days', $rule->offsetDays));
+
+            $occurrences[] = $this->window(
+                (int) $shifted->format('Y'),
+                (int) $shifted->format('n'),
+                (int) $shifted->format('j'),
+                $timezone,
+                'computed'
+            );
+        }
+
+        return $occurrences;
+    }
+
+    private function window(int $year, int $month, int $day, string $timezone, string $source): Occurrence
+    {
+        $tz = new \DateTimeZone($timezone);
+        $start = new \DateTimeImmutable(
+            sprintf('%04d-%02d-%02d 00:00:00', $year, $month, $day),
+            $tz
+        );
+        $end = $start->setTime(23, 59, 59);
+
+        return new Occurrence($start, $end, $timezone, $source);
+    }
+}

@@ -1,0 +1,22 @@
+{
+  "id": "seasonal-hemisphere",
+  "titles": {
+    "es_ES": "Estaciones meteorológicas (hemisferio)",
+    "es_MX": "Estaciones meteorológicas (hemisferio)",
+    "en_US": "Meteorological seasons (hemisphere)"
+  },
+  "sources": [
+    "https://wmo.int/ — definición de estaciones meteorológicas"
+  ],
+  "hemisphere_invert": true,
+  "hemisphere_labels": {
+    "north": { "3": "Primavera", "6": "Verano", "9": "Otoño", "12": "Invierno" },
+    "south": { "3": "Otoño", "6": "Invierno", "9": "Primavera", "12": "Verano" }
+  },
+  "rules": [
+    { "id": "season-march", "type": "fixed", "month": 3, "day": 1, "title": "Inicio de estación (marzo)" },
+    { "id": "season-june", "type": "fixed", "month": 6, "day": 1, "title": "Inicio de estación (junio)" },
+    { "id": "season-september", "type": "fixed", "month": 9, "day": 1, "title": "Inicio de estación (septiembre)" },
+    { "id": "season-december", "type": "fixed", "month": 12, "day": 1, "title": "Inicio de estación (diciembre)" }
+  ]
+}

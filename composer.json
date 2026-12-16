@@ -1,0 +1,29 @@
+{
+  "name": "notoriusvision/tempora",
+  "description": "Motor temporal. Cuando el tiempo activa la experiencia.",
+  "type": "library",
+  "license": "GPL-2.0-or-later",
+  "authors": [
+    { "name": "Notorius Vision · OPNV Systems" }
+  ],
+  "require": {
+    "php": "^8.2"
+  },
+  "require-dev": {
+    "phpunit/phpunit": "^10.5"
+  },
+  "autoload": {
+    "psr-4": {
+      "Tempora\\": "src/",
+      "Tempora\\Adapters\\WordPress\\": "adapters/wordpress/src/"
+    }
+  },
+  "autoload-dev": {
+    "psr-4": {
+      "Tempora\\Tests\\": "tests/"
+    }
+  },
+  "scripts": {
+    "test": "phpunit"
+  }
+}
