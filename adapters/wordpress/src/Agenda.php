@@ -102,6 +102,8 @@ final class Agenda
             'detail' => $text('detail'),
             'url' => $text('url'),
             'link' => $text('link'),
+            // Esos días el comercio está cerrado. Los cierres del asistente lo están de serie.
+            'shut' => isset($row['shut']) ? !empty($row['shut']) : preg_match('/^(closed-[a-z-]+|holidays|public-holidays-[a-z]+):/', $text('tpl')) === 1,
             'look' => $text('look') === 'card' ? 'card' : 'bar',
             // Página que se abre y se cierra; fuera de sus fechas, un mensaje u otra dirección.
             'page' => max(0, (int) $text('page')),

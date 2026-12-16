@@ -25,3 +25,40 @@
 .wp-block-woocommerce-product-image,.wc-block-components-product-image{position:relative}
 .tempora-left{margin:8px 0;font-size:16px;line-height:1.5}
 .tempora-left[hidden]{display:none}
+
+/* Horario */
+.tempora-hours{--ok:#1f8f4d;--no:#b3261e;color:#14213d;font-size:15px;line-height:1.45}
+.tempora-dot{flex:none;display:inline-block;width:10px;height:10px;border-radius:50%;background:#8292b3}
+.tempora-hours.is-open .tempora-dot{background:var(--ok)}
+.tempora-hours.is-closed .tempora-dot{background:var(--no)}
+.tempora-hours.is-float{position:fixed;bottom:16px;z-index:99990;max-width:calc(100vw - 32px)}
+.tempora-hours.is-left{left:16px}
+.tempora-hours.is-right{right:16px}
+.tempora-hours>summary{display:flex;align-items:center;gap:10px;box-sizing:border-box;width:fit-content;max-width:100%;min-height:44px;padding:9px 18px;border:1px solid rgba(20,33,61,.18);border-radius:99px;background:#fff;box-shadow:0 6px 24px rgba(10,16,30,.18);font-weight:600;cursor:pointer;list-style:none}
+.tempora-hours.is-right>summary{margin-left:auto}
+.tempora-hours>summary::-webkit-details-marker{display:none}
+.tempora-hours :is(summary,.tempora-write):focus-visible{outline:2px solid #2f6fde;outline-offset:2px}
+.tempora-sheet{position:absolute;bottom:calc(100% + 10px);left:0;box-sizing:border-box;width:min(340px,calc(100vw - 32px));max-height:calc(100vh - 110px);overflow:auto;padding:20px 22px;border-radius:16px;background:#fff;box-shadow:0 18px 50px rgba(10,16,30,.28)}
+.is-right>.tempora-sheet{left:auto;right:0}
+.tempora-hours.is-inline{box-sizing:border-box;max-width:420px;padding:22px 24px;border:1px solid #dde2ea;border-radius:16px;background:#fff}
+.tempora-hours .tempora-state{display:flex;align-items:center;gap:10px;margin:0 0 14px;font-size:18px;font-weight:600}
+.tempora-hours table{width:100%;margin:0;border:0;border-collapse:collapse;background:none;color:inherit;font-size:inherit}
+.tempora-hours caption{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+.tempora-hours :is(th,td){padding:6px 0;border:0;background:none;color:inherit;font-weight:400;vertical-align:top}
+.tempora-hours th{padding-right:14px;text-align:left;text-transform:none}
+.tempora-hours th::first-letter{text-transform:uppercase}
+.tempora-hours td{text-align:right;font-variant-numeric:tabular-nums}
+.tempora-hours .is-today :is(th,td){font-weight:700}
+.tempora-changes{margin-top:12px;padding-top:12px;border-top:1px solid #dde2ea}
+.tempora-changes[hidden],.tempora-changes li[hidden],.tempora-note[hidden]{display:none}
+.tempora-hours .tempora-changes :is(p,ul){margin:0;padding:0;list-style:none}
+.tempora-hours .tempora-changes li{margin:4px 0 0}
+.tempora-hours .tempora-note{margin:14px 0 0}
+.tempora-hours .tempora-write{display:block;margin-top:14px;padding:11px 18px;border-radius:99px;background:var(--tp-bg);color:var(--tp-ink);font-weight:600;text-align:center;text-decoration:none}
+.tempora-hours .tempora-write:hover{box-shadow:inset 0 0 0 99px color-mix(in srgb,var(--tp-ink) 14%,transparent)}
+/* Nada se tapa: lo demás de la misma esquina sube. */
+body:has(.tempora-hours.is-float.is-left) .tempora-pause,body:has(.tempora-hours.is-float.is-right) .tempora-notice.is-card{bottom:74px}
+@media (max-width:600px){body:has(.tempora-hours.is-float) .tempora-notice.is-card{bottom:72px}}
+/* Donde ya está entero, no hace falta el flotante. */
+body:has(.tempora-hours.is-inline) .tempora-hours.is-float{display:none}
+@media print{.tempora-hours.is-float{display:none}}

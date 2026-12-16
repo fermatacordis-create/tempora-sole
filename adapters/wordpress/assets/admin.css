@@ -266,3 +266,25 @@
 .tp-stack i{position:absolute;left:22%;right:22%;height:24%;border-radius:4px;background:#e86a92}
 .tp-stack i:nth-child(1){top:16%;right:44%}.tp-stack i:nth-child(2){top:40%;background:var(--ink)}.tp-stack i:nth-child(3){top:64%;left:40%;background:var(--sun)}
 @media (max-width:782px){.tp-camp-body{padding:8px 14px 18px}.tp-pieces>li{padding:0 0 40px 30px}.tp-move{top:auto;bottom:10px;right:0;display:flex}.tp-move[hidden]{display:none}}
+
+/* Horario */
+.tp-hours{display:grid;grid-template-columns:minmax(0,1fr) 360px;gap:16px;align-items:start;margin-top:16px}
+.tp-hours .tp-box h2{margin:0 0 14px}
+.tp-hours-now{position:sticky;top:48px}
+.tp-hours-now .tempora-hours{padding:16px 18px}
+.tp .tp-hours-now p.tempora-state{margin-bottom:12px}
+.tp .tp-hours-now .tempora-note{margin-top:14px}
+.tp-big{font-size:16px;font-weight:600}
+.tp-day,.tp-special{display:flex;flex-wrap:wrap;align-items:center;gap:8px 18px;padding:8px 0;border-top:1px solid var(--line)}
+.tp h2+.tp-day,.tp-special:first-child{border-top:0}
+.tp-day strong{width:88px;font-weight:600}
+.tp-day strong::first-letter{text-transform:uppercase}
+.tp-slot{display:inline-flex;align-items:center;gap:6px}
+.tp-slot em{color:var(--soft);font-style:normal}
+.tp :is(.tp-slot,.tp-special) input{min-height:38px;padding:4px 8px;border:1px solid #b4bfd1;border-radius:9px;color:var(--ink);font-size:14px}
+.tp-hours .tp-box>.button{margin-top:10px}
+.tp-contact [data-for]{display:none}
+.tp-hours:has([value=whatsapp]:checked) [data-for=whatsapp],.tp-hours:has([value=mail]:checked) [data-for=mail],.tp-hours:has([value=url]:checked) [data-for=url]{display:inline}
+.tp-hours:has([name$="[via]"][value=none]:checked) .tp-contact,.tp-hours:has([value=url]:checked) [data-not=url]{display:none}
+@media (max-width:1180px){.tp-hours{grid-template-columns:minmax(0,1fr)}.tp-hours-now{position:static}}
+@media (max-width:782px){.tp-day strong{width:100%}.tp-tabs{flex-wrap:wrap}}

@@ -28,6 +28,7 @@ add_action('admin_enqueue_scripts', static function (string $hook): void {
     wp_enqueue_style('tempora-admin', tempora_asset('admin.css'), ['tempora-front'], TEMPORA_VERSION);
     wp_enqueue_script('tempora-effects', tempora_asset('effects.js'), [], TEMPORA_VERSION, true);
     if (!$wizard) {
+        wp_enqueue_script('tempora-hours', tempora_asset('hours.js'), [], TEMPORA_VERSION, true);
         wp_enqueue_script('tempora-admin', tempora_asset('admin.js'), ['tempora-effects'], TEMPORA_VERSION, true);
 
         return;
@@ -368,7 +369,9 @@ function tempora_render_fields(int $i, array $row, array $errors, array $events,
         echo '</div>';
     }
     tempora_render_dates('tempora_agenda[' . $i . ']', 'tp-' . $i, $row, $events, true);
-    echo '</fieldset>';
+    echo '<input type="hidden" name="' . $name('shut') . '" value="0" /><div class="tp-for-content tp-gap">';
+    $check('shut', __('Esos días estoy cerrado (para la pestaña Horario)', 'tempora'), $row['shut']);
+    echo '</div></fieldset>';
 
     echo '<fieldset class="tp-for-content"><legend>' . esc_html__('Qué dice', 'tempora') . '</legend><div class="tp-grid">';
     $input('text', __('Texto', 'tempora'), 'text', 'maxlength="200" placeholder="' . esc_attr__('Rebajas de otoño: hasta un 30 %', 'tempora') . '"');
@@ -658,6 +661,9 @@ function tempora_render_admin_page(): void
     if ($agendaErrors !== [] || $campErrors !== []) {
         echo '<div class="notice notice-error"><p>' . esc_html__('La agenda no se ha guardado: corrige lo marcado en rojo.', 'tempora') . '</p></div>';
     }
+    if (isset($draft['hours'])) {
+        echo '<div class="notice notice-error"><p>' . esc_html__('El horario no se ha guardado: corrige lo marcado en rojo en su pestaña.', 'tempora') . '</p></div>';
+    }
     foreach ($draft['errors'] ?? [] as $error) {
         echo '<div class="notice notice-error"><p>' . esc_html(tempora_error_text($error)) . '</p></div>';
     }
@@ -721,7 +727,7 @@ function tempora_render_admin_page(): void
     echo '</div><span class="tp-now" style="left:' . esc_attr((string) $place($now->getTimestamp())) . '%"></span></div></div></header>';
 
     echo '<nav class="tp-tabs" role="tablist" aria-label="Tempora">';
-    foreach (['agenda' => __('Agenda', 'tempora'), 'calendars' => __('Calendarios', 'tempora'), 'settings' => __('Ajustes', 'tempora')] as $tab => $text) {
+    foreach (['agenda' => __('Agenda', 'tempora'), 'hours' => __('Horario', 'tempora'), 'calendars' => __('Calendarios', 'tempora'), 'settings' => __('Ajustes', 'tempora')] as $tab => $text) {
         echo '<button type="button" role="tab" id="tp-tab-' . esc_attr($tab) . '" aria-controls="tp-' . esc_attr($tab) . '" aria-selected="false">' . esc_html($text);
         if ($tab === 'calendars' && $enabled !== []) {
             echo ' <span class="tp-badge">' . count($enabled) . '</span>';
@@ -751,6 +757,11 @@ function tempora_render_admin_page(): void
     echo '<details class="tp-item tp-new tp-campaign" data-camp="' . esc_attr($blank['id']) . '"><summary><span class="tp-plus" aria-hidden="true">+</span><span class="tp-name"><strong>' . esc_html__('Nueva campaña', 'tempora') . '</strong><small>' . esc_html__('Varias cosas con las mismas fechas que salen en orden: confeti, después el cartel, después una barra', 'tempora') . '</small></span></summary><div class="tp-camp-body">';
     tempora_render_campaign_fields($blank, [], $events, true);
     echo '</div></details></section>';
+
+    // Horario.
+    echo '<section class="tp-panel" id="tp-hours" role="tabpanel" aria-labelledby="tp-tab-hours">';
+    tempora_render_hours_tab($draft['hours'] ?? tempora_hours($settings), $draft['hours_errors'] ?? [], $settings, isset($draft['hours']));
+    echo '</section>';
 
     // Calendarios.
     echo '<section class="tp-panel" id="tp-calendars" role="tabpanel" aria-labelledby="tp-tab-calendars"><p class="tp-lead">' . esc_html__('Marca los que representan a tu público. Ninguno se activa solo, y marcar uno no pone nada en la web: solo te deja elegir sus días en la agenda.', 'tempora') . '</p>';
@@ -874,6 +885,13 @@ function tempora_error_text(array $error): string
         'agenda_tag' => __('Escribe el texto de la etiqueta.', 'tempora'),
         'agenda_products' => __('Elige en qué productos o categorías.', 'tempora'),
         'agenda_code' => __('El código del cupón lleva de 3 a 30 letras, números o guiones, sin espacios.', 'tempora'),
+        'hours_empty' => __('Pon las horas de algún día antes de enseñarlo en la web.', 'tempora'),
+        'hours_half' => __('Falta una hora: pon a qué hora abres y a qué hora cierras.', 'tempora'),
+        'hours_overlap' => __('El segundo turno tiene que empezar cuando ya ha acabado el primero, y el primero no puede pasar de medianoche.', 'tempora'),
+        'hours_date' => __('Pon el día de ese horario.', 'tempora'),
+        'hours_whatsapp' => __('Escribe el número con el prefijo del país. Ejemplo: +34 600 000 000.', 'tempora'),
+        'hours_mail' => __('Ese correo no parece correcto.', 'tempora'),
+        'hours_url' => __('La dirección debe empezar por https:// o por /.', 'tempora'),
         'campaign_name' => __('Ponle un nombre a la campaña.', 'tempora'),
         'agenda_tokens' => __('El texto usa algo entre llaves que esta campaña no tiene. {descuento} necesita un descuento o un cupón; {codigo}, un cupón; {compras} y {quedan}, uno con límite de compras.', 'tempora'),
         'agenda_code_used' => __('Ya tienes en WooCommerce un cupón con ese código. Usa otro.', 'tempora'),
@@ -996,6 +1014,15 @@ add_action('admin_post_tempora_save_settings', static function (): void {
         }
     }
 
+    $hours = tempora_hours_from_post();
+    $hoursErrors = \Tempora\Adapters\WordPress\Hours::errors($hours);
+    if ($hoursErrors === []) {
+        $settings['hours'] = $hours;
+    } else {
+        $draft['hours'] = $hours;
+        $draft['hours_errors'] = $hoursErrors;
+    }
+
     if ($rowErrors === [] && $campErrors === []) {
         $saved = ['agenda' => $rows, 'campaigns' => array_values($campaigns)];
         // Una página que deja de estar en la agenda vuelve a verse: se avisa.
@@ -1017,7 +1044,7 @@ add_action('admin_post_tempora_save_settings', static function (): void {
 
     update_option('tempora_settings', $settings);
     tempora_purge_page_cache();
-    if ($draft['errors'] !== [] || $rowErrors !== [] || $campErrors !== []) {
+    if ($draft['errors'] !== [] || $rowErrors !== [] || $campErrors !== [] || $hoursErrors !== []) {
         set_transient('tempora_draft_' . get_current_user_id(), $draft, 5 * MINUTE_IN_SECONDS);
     }
 

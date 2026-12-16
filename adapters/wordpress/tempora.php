@@ -3,7 +3,7 @@
  * Plugin Name:       Tempora
  * Plugin URI:        https://opnv.systems/tempora
  * Description:       Cuando el tiempo activa la experiencia. Avisos, efectos, descuentos y páginas que aparecen y se van solos en su fecha.
- * Version:           0.9.0
+ * Version:           0.10.0
  * Requires PHP:      8.2
  * Author:            Notorius Vision · OPNV Systems
  * License:           GPL-2.0-or-later
@@ -18,7 +18,7 @@ if (!defined('ABSPATH')) {
     exit;
 }
 
-define('TEMPORA_VERSION', '0.9.0');
+define('TEMPORA_VERSION', '0.10.0');
 define('TEMPORA_PLUGIN_FILE', __FILE__);
 
 // En el ZIP este archivo está en la raíz; en el repositorio, en adapters/wordpress/.
@@ -173,4 +173,5 @@ require_once TEMPORA_ROOT . '/adapters/wordpress/includes/campaigns.php';
 require_once TEMPORA_ROOT . '/adapters/wordpress/includes/uses.php';
 require_once TEMPORA_ROOT . '/adapters/wordpress/includes/labels.php';
 require_once TEMPORA_ROOT . '/adapters/wordpress/includes/pages.php';
+require_once TEMPORA_ROOT . '/adapters/wordpress/includes/hours.php';
 require_once TEMPORA_ROOT . '/adapters/wordpress/includes/' . (is_admin() ? 'admin' : 'front') . '.php';

@@ -24,14 +24,15 @@ Tempora es un producto independiente. No forma parte de otro plugin ni lo necesi
 
 - **Campañas:** cerrado el 16 de diciembre de 2026 (0.9.0). Detalle y límites en `docs/MILESTONES/CAMPANAS.md`.
 
+- **Horario del comercio:** cerrado el 16 de diciembre de 2026 (0.10.0). Detalle y límites en `docs/MILESTONES/HORARIO.md`.
+
 - **Moodle, avisos de exámenes y entregas:** cerrado el 16 de diciembre de 2026 (extensión 0.2.1). Detalle y límites en `docs/MILESTONES/MOODLE.md`.
 
-`vendor/bin/phpunit`: 146 tests, 6640 assertions, OK (PHP 8.5.4).
+`vendor/bin/phpunit`: 155 tests, 6667 assertions, OK (PHP 8.5.4).
 
 ## Siguiente (propuesto al dueño el 16 de diciembre de 2026, sin empezar)
 
 - **Preventa:** comprar con descuento antes de que el producto esté disponible, cobrando todo al reservar; y la plantilla «Lanzamiento de un producto».
-- **Horario del comercio** (idea del dueño): «Abierto hasta las 20:00» o «Cerrado, abrimos mañana a las 9:30», con el horario de la semana y un botón para mandar un mensaje. Los festivos y vacaciones de la agenda cuentan como cerrado.
 
 ## Más adelante (no implementado)
 

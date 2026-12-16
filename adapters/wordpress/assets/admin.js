@@ -87,6 +87,25 @@
         show();
     });
 
+    /* Horario */
+    var copy = root.querySelector('[data-copy]'), more = root.querySelector('[data-more]');
+    if (copy) {
+        copy.hidden = more.hidden = false;
+        copy.addEventListener('click', function () {
+            var from = all('.tp-day[data-day="1"] input');
+            [2, 3, 4, 5].forEach(function (day) { all('.tp-day[data-day="' + day + '"] input').forEach(function (x, i) { x.value = from[i].value; }); });
+        });
+        more.addEventListener('click', function () {
+            var list = root.querySelector('[data-specials]'), rows = all('.tp-special', list), n = rows[rows.length - 1].cloneNode(true);
+            all('input', n).forEach(function (x) { x.value = ''; x.name = x.name.replace(/\[special\]\[\d+\]/, '[special][' + rows.length + ']'); });
+            list.appendChild(n);
+            n.querySelector('input').focus();
+        });
+        var to = d.getElementById('tp-h-to'), hint = function () { to.placeholder = to.dataset[root.querySelector('[name="tempora_hours[via]"]:checked').value] || ''; };
+        all('[name="tempora_hours[via]"]').forEach(function (x) { x.addEventListener('change', hint); });
+        hint();
+    }
+
     /* Campañas: el orden de la pantalla es el orden en que se guarda */
     all('.tp-pieces').forEach(function (list) {
         function ends() {
@@ -118,5 +137,6 @@
 
     var last = null;
     try { last = d.getElementById(sessionStorage.getItem('tempora-tab')); } catch (e) { /* sin almacenamiento */ }
-    open(root.querySelector('.tp-error') || !last || /[?&]added=/.test(location.search) ? tabs[0] : last);
+    var wrong = root.querySelector('.tp-error');
+    open(wrong ? d.getElementById(wrong.closest('.tp-panel').getAttribute('aria-labelledby')) : !last || /[?&]added=/.test(location.search) ? tabs[0] : last);
 })(document);
