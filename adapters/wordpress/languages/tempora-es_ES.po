@@ -2012,8 +2012,8 @@ msgid "Delete everything from Tempora when the plugin is deleted"
 msgstr "Borrar todo lo de Tempora al eliminar el plugin"
 
 #: includes/admin.php:834
-msgid "If it is not ticked, your schedule is kept in case you come back."
-msgstr "Si no está marcado, tu agenda se conserva por si vuelves."
+msgid "If it is not ticked, your schedule is kept in case you come back. Past orders are never touched."
+msgstr "Si no está marcado, tu agenda se conserva por si vuelves. Los pedidos ya hechos no se tocan."
 
 #. Plugin Name of the plugin
 #: tempora.php

@@ -445,7 +445,7 @@ function tempora_render_fields(int $i, array $row, array $errors, array $events,
         $input('ended', __('When it has ended', 'tempora'), 'text', 'maxlength="200" placeholder="' . esc_attr__('This page has ended', 'tempora') . '"');
         $input('outcolor', __('Background color', 'tempora'), 'color');
         echo '</div><p class="tp-help tp-only-message">' . esc_html__('Before it opens, the opening day and a countdown are added automatically.', 'tempora') . '</p><div class="tp-grid tp-gap tp-only-goto">';
-        $input('goto', __('Address', 'tempora'), 'text', 'placeholder="/ofertas/"');
+        $input('goto', __('Address', 'tempora'), 'text', 'placeholder="/sale/"');
         echo '</div></fieldset>';
     }
 
@@ -831,12 +831,12 @@ function tempora_render_admin_page(): void
     }
     echo '</div></div>';
 
-    echo '<div class="tp-box"><label class="tp-check"><input type="checkbox" name="tempora_wipe" value="1"' . checked(!empty($settings['wipe']), true, false) . ' /> ' . esc_html__('Delete everything from Tempora when the plugin is deleted', 'tempora') . '</label><p class="tp-help">' . esc_html__('If it is not ticked, your schedule is kept in case you come back.', 'tempora') . '</p></div>';
+    echo '<div class="tp-box"><label class="tp-check"><input type="checkbox" name="tempora_wipe" value="1"' . checked(!empty($settings['wipe']), true, false) . ' /> ' . esc_html__('Delete everything from Tempora when the plugin is deleted', 'tempora') . '</label><p class="tp-help">' . esc_html__('If it is not ticked, your schedule is kept in case you come back. Past orders are never touched.', 'tempora') . '</p></div>';
 
     $advanced = $unknown !== [] || isset($draft['values']['events_json']) || isset($draft['values']['bindings_json']);
     echo '<details class="tp-box tp-advanced"' . ($advanced ? ' open' : '') . '><summary>' . esc_html__('For developers: events and links in JSON', 'tempora') . '</summary>';
-    echo '<div class="tp-field"><label for="tempora_events">' . esc_html__('Custom events', 'tempora') . '</label><textarea id="tempora_events" name="tempora_events" rows="4">' . esc_textarea(esc_attr($field('events_json'))) . '</textarea><p class="tp-help"><code>{"aniversario": {"type": "fixed", "month": 6, "day": 24}}</code></p></div>';
-    echo '<div class="tp-field"><label for="tempora_bindings">' . esc_html__('Links event -> action', 'tempora') . '</label><textarea id="tempora_bindings" name="tempora_bindings" rows="4">' . esc_textarea(esc_attr($field('bindings_json'))) . '</textarea><p class="tp-help"><code>[{"event_id": "aniversario", "action": "effect.snow", "mode": "persistent", "duration_ms": 0}]</code></p></div>';
+    echo '<div class="tp-field"><label for="tempora_events">' . esc_html__('Custom events', 'tempora') . '</label><textarea id="tempora_events" name="tempora_events" rows="4">' . esc_textarea(esc_attr($field('events_json'))) . '</textarea><p class="tp-help"><code>{"anniversary": {"type": "fixed", "month": 6, "day": 24}}</code></p></div>';
+    echo '<div class="tp-field"><label for="tempora_bindings">' . esc_html__('Links event -> action', 'tempora') . '</label><textarea id="tempora_bindings" name="tempora_bindings" rows="4">' . esc_textarea(esc_attr($field('bindings_json'))) . '</textarea><p class="tp-help"><code>[{"event_id": "anniversary", "action": "effect.snow", "mode": "persistent", "duration_ms": 0}]</code></p></div>';
     if ($names !== []) {
         echo '<p class="tp-label">event_id</p><p class="tp-ids">';
         foreach ($names as $eventId => $text) {
