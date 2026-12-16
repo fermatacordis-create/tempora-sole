@@ -1,0 +1,15 @@
+{
+  "id": "people-inuit",
+  "class": "people",
+  "titles": {
+    "es_ES": "Pueblo inuit",
+    "es_MX": "Pueblo inuit",
+    "en_US": "Inuit people"
+  },
+  "sources": [
+    "Inuit Circumpolar Council"
+  ],
+  "rules": [
+    {"id": "inuit-day", "type": "fixed", "month": 11, "day": 7, "titles": {"es": "Día Internacional de los Inuit", "en": "International Inuit Day"}}
+  ]
+}

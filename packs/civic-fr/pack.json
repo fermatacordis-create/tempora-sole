@@ -1,0 +1,25 @@
+{
+  "id": "civic-fr",
+  "class": "civic",
+  "titles": {
+    "es_ES": "Festivos nacionales de Francia",
+    "es_MX": "Festivos nacionales de Francia",
+    "en_US": "France national holidays"
+  },
+  "sources": [
+    "Code du travail, art. L3133-1"
+  ],
+  "rules": [
+    {"id": "fr-new-year", "type": "fixed", "month": 1, "day": 1, "titles": {"es": "Año Nuevo", "en": "New Year's Day"}},
+    {"id": "fr-easter-monday", "type": "relative", "relative": "offset_days", "offset_days": 1, "base": {"type": "easter", "rite": "western"}, "titles": {"es": "Lunes de Pascua", "en": "Easter Monday"}},
+    {"id": "fr-labour", "type": "fixed", "month": 5, "day": 1, "titles": {"es": "Fiesta del Trabajo", "en": "Labour Day"}},
+    {"id": "fr-victory", "type": "fixed", "month": 5, "day": 8, "titles": {"es": "Victoria de 1945", "en": "Victory Day"}},
+    {"id": "fr-ascension", "type": "relative", "relative": "offset_days", "offset_days": 39, "base": {"type": "easter", "rite": "western"}, "titles": {"es": "Ascensión", "en": "Ascension Day"}},
+    {"id": "fr-whit-monday", "type": "relative", "relative": "offset_days", "offset_days": 50, "base": {"type": "easter", "rite": "western"}, "titles": {"es": "Lunes de Pentecostés", "en": "Whit Monday"}},
+    {"id": "fr-national", "type": "fixed", "month": 7, "day": 14, "titles": {"es": "Fiesta Nacional", "en": "Bastille Day"}},
+    {"id": "fr-assumption", "type": "fixed", "month": 8, "day": 15, "titles": {"es": "Asunción", "en": "Assumption"}},
+    {"id": "fr-all-saints", "type": "fixed", "month": 11, "day": 1, "titles": {"es": "Todos los Santos", "en": "All Saints' Day"}},
+    {"id": "fr-armistice", "type": "fixed", "month": 11, "day": 11, "titles": {"es": "Armisticio de 1918", "en": "Armistice Day"}},
+    {"id": "fr-christmas", "type": "fixed", "month": 12, "day": 25, "titles": {"es": "Navidad", "en": "Christmas Day"}}
+  ]
+}

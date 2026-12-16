@@ -1,22 +1,58 @@
 {
   "id": "seasonal-hemisphere",
+  "class": "season",
   "titles": {
-    "es_ES": "Estaciones meteorológicas (hemisferio)",
-    "es_MX": "Estaciones meteorológicas (hemisferio)",
-    "en_US": "Meteorological seasons (hemisphere)"
+    "es_ES": "Estaciones del año",
+    "es_MX": "Estaciones del año",
+    "en_US": "Seasons"
   },
+  "note": "Trimestres meteorológicos. Elige el hemisferio en Ajustes para ver el nombre que toca.",
   "sources": [
     "https://wmo.int/ — definición de estaciones meteorológicas"
   ],
   "hemisphere_invert": true,
   "hemisphere_labels": {
-    "north": { "3": "Primavera", "6": "Verano", "9": "Otoño", "12": "Invierno" },
-    "south": { "3": "Otoño", "6": "Invierno", "9": "Primavera", "12": "Verano" }
+    "north": {
+      "3": {
+        "es": "Primavera",
+        "en": "Spring"
+      },
+      "6": {
+        "es": "Verano",
+        "en": "Summer"
+      },
+      "9": {
+        "es": "Otoño",
+        "en": "Autumn"
+      },
+      "12": {
+        "es": "Invierno",
+        "en": "Winter"
+      }
+    },
+    "south": {
+      "3": {
+        "es": "Otoño",
+        "en": "Autumn"
+      },
+      "6": {
+        "es": "Invierno",
+        "en": "Winter"
+      },
+      "9": {
+        "es": "Primavera",
+        "en": "Spring"
+      },
+      "12": {
+        "es": "Verano",
+        "en": "Summer"
+      }
+    }
   },
   "rules": [
-    { "id": "season-march", "type": "fixed", "month": 3, "day": 1, "title": "Inicio de estación (marzo)" },
-    { "id": "season-june", "type": "fixed", "month": 6, "day": 1, "title": "Inicio de estación (junio)" },
-    { "id": "season-september", "type": "fixed", "month": 9, "day": 1, "title": "Inicio de estación (septiembre)" },
-    { "id": "season-december", "type": "fixed", "month": 12, "day": 1, "title": "Inicio de estación (diciembre)" }
+    {"id": "season-march", "type": "period", "from": {"type": "fixed", "month": 3, "day": 1}, "to": {"type": "fixed", "month": 5, "day": 31}, "month": 3, "titles": {"es": "Estación de marzo", "en": "March season"}},
+    {"id": "season-june", "type": "period", "from": {"type": "fixed", "month": 6, "day": 1}, "to": {"type": "fixed", "month": 8, "day": 31}, "month": 6, "titles": {"es": "Estación de junio", "en": "June season"}},
+    {"id": "season-september", "type": "period", "from": {"type": "fixed", "month": 9, "day": 1}, "to": {"type": "fixed", "month": 11, "day": 30}, "month": 9, "titles": {"es": "Estación de septiembre", "en": "September season"}},
+    {"id": "season-december", "type": "period", "from": {"type": "fixed", "month": 12, "day": 1}, "to": {"type": "relative", "relative": "offset_days", "offset_days": -1, "base": {"type": "fixed", "month": 3, "day": 1}}, "month": 12, "titles": {"es": "Estación de diciembre", "en": "December season"}}
   ]
 }

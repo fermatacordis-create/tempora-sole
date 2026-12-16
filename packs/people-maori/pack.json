@@ -1,0 +1,16 @@
+{
+  "id": "people-maori",
+  "class": "people",
+  "titles": {
+    "es_ES": "Pueblo maorí",
+    "es_MX": "Pueblo maorí",
+    "en_US": "Māori people"
+  },
+  "sources": [
+    "Te Kāhui o Matariki Public Holiday Act 2022"
+  ],
+  "rules": [
+    {"id": "waitangi", "type": "fixed", "month": 2, "day": 6, "titles": {"es": "Día de Waitangi", "en": "Waitangi Day"}},
+    {"id": "matariki", "type": "authority", "provider": "matariki", "key": "matariki", "titles": {"es": "Matariki", "en": "Matariki"}}
+  ]
+}

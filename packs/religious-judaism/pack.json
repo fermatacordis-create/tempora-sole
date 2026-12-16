@@ -1,0 +1,22 @@
+{
+  "id": "religious-judaism",
+  "class": "religious",
+  "titles": {
+    "es_ES": "Judaísmo",
+    "es_MX": "Judaísmo",
+    "en_US": "Judaism"
+  },
+  "note": "Cada fiesta empieza al anochecer del día anterior.",
+  "sources": [
+    "Calendario hebreo"
+  ],
+  "rules": [
+    {"id": "purim", "type": "authority", "provider": "hebrew", "key": "purim", "titles": {"es": "Purim", "en": "Purim"}},
+    {"id": "passover", "type": "authority", "provider": "hebrew", "key": "passover", "titles": {"es": "Pésaj", "en": "Passover"}},
+    {"id": "shavuot", "type": "authority", "provider": "hebrew", "key": "shavuot", "titles": {"es": "Shavuot", "en": "Shavuot"}},
+    {"id": "rosh-hashanah", "type": "authority", "provider": "hebrew", "key": "rosh-hashanah", "titles": {"es": "Rosh Hashaná", "en": "Rosh Hashanah"}},
+    {"id": "yom-kippur", "type": "authority", "provider": "hebrew", "key": "yom-kippur", "titles": {"es": "Yom Kipur", "en": "Yom Kippur"}},
+    {"id": "sukkot", "type": "authority", "provider": "hebrew", "key": "sukkot", "titles": {"es": "Sucot", "en": "Sukkot"}},
+    {"id": "hanukkah", "type": "authority", "provider": "hebrew", "key": "hanukkah", "titles": {"es": "Janucá", "en": "Hanukkah"}}
+  ]
+}

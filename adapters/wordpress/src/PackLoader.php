@@ -28,36 +28,30 @@ final class PackLoader
         return $rules;
     }
 
-    /** Nombre del paquete en el idioma del sitio. */
-    public function title(string $packId, string $locale): string
-    {
-        $titles = $this->read($packId)['titles'] ?? [];
-        $fallback = str_starts_with($locale, 'es') ? 'es_ES' : 'en_US';
-
-        return (string) ($titles[$locale] ?? $titles[$fallback] ?? $packId);
-    }
-
-    /**
-     * Nombre de cada evento. Con hemisferio, las estaciones llevan el nombre que les toca allí.
-     *
-     * @return array<string, string>
-     */
-    public function eventTitles(string $packId, string $hemisphere = ''): array
+    /** @return array{id:string,title:string,class:string,note:string,events:array<string,string>} */
+    public function describe(string $packId, string $locale, string $hemisphere = ''): array
     {
         $data = $this->read($packId);
-        $labels = ($data['hemisphere_invert'] ?? false) === true
-            ? ($data['hemisphere_labels'][$hemisphere] ?? [])
-            : [];
-        $titles = [];
+        $lang = str_starts_with($locale, 'es') ? 'es' : 'en';
+        $titles = $data['titles'] ?? [];
+        // Con hemisferio, las estaciones llevan el nombre que les toca allí.
+        $labels = ($data['hemisphere_invert'] ?? false) === true ? ($data['hemisphere_labels'][$hemisphere] ?? []) : [];
+        $events = [];
 
-        foreach ($data['rules'] ?? [] as $ruleData) {
-            $eventId = (string) ($ruleData['id'] ?? '');
+        foreach ($data['rules'] ?? [] as $rule) {
+            $eventId = (string) ($rule['id'] ?? '');
             if ($eventId !== '') {
-                $titles[$eventId] = (string) ($labels[(string) ($ruleData['month'] ?? '')] ?? $ruleData['title'] ?? $eventId);
+                $events[$eventId] = (string) ($labels[(string) ($rule['month'] ?? '')][$lang] ?? $rule['titles'][$lang] ?? $eventId);
             }
         }
 
-        return $titles;
+        return [
+            'id' => $packId,
+            'title' => (string) ($titles[$locale] ?? $titles[$lang === 'es' ? 'es_ES' : 'en_US'] ?? $packId),
+            'class' => (string) ($data['class'] ?? ''),
+            'note' => $lang === 'es' ? (string) ($data['note'] ?? '') : '',
+            'events' => $events,
+        ];
     }
 
     /** @return list<string> */

@@ -1,0 +1,26 @@
+{
+  "id": "religious-christian",
+  "class": "religious",
+  "titles": {
+    "es_ES": "Cristianismo (occidental)",
+    "es_MX": "Cristianismo (occidental)",
+    "en_US": "Christianity (Western)"
+  },
+  "sources": [
+    "Cómputo gregoriano de Pascua"
+  ],
+  "rules": [
+    {"id": "epiphany", "type": "fixed", "month": 1, "day": 6, "titles": {"es": "Epifanía", "en": "Epiphany"}},
+    {"id": "ash-wednesday", "type": "relative", "relative": "offset_days", "offset_days": -46, "base": {"type": "easter", "rite": "western"}, "titles": {"es": "Miércoles de Ceniza", "en": "Ash Wednesday"}},
+    {"id": "palm-sunday", "type": "relative", "relative": "offset_days", "offset_days": -7, "base": {"type": "easter", "rite": "western"}, "titles": {"es": "Domingo de Ramos", "en": "Palm Sunday"}},
+    {"id": "holy-week", "type": "period", "from": {"type": "relative", "relative": "offset_days", "offset_days": -7, "base": {"type": "easter", "rite": "western"}}, "to": {"type": "easter", "rite": "western"}, "titles": {"es": "Semana Santa", "en": "Holy Week"}},
+    {"id": "good-friday", "type": "relative", "relative": "offset_days", "offset_days": -2, "base": {"type": "easter", "rite": "western"}, "titles": {"es": "Viernes Santo", "en": "Good Friday"}},
+    {"id": "easter", "type": "easter", "rite": "western", "titles": {"es": "Domingo de Pascua", "en": "Easter Sunday"}},
+    {"id": "ascension", "type": "relative", "relative": "offset_days", "offset_days": 39, "base": {"type": "easter", "rite": "western"}, "titles": {"es": "Ascensión", "en": "Ascension"}},
+    {"id": "pentecost", "type": "relative", "relative": "offset_days", "offset_days": 49, "base": {"type": "easter", "rite": "western"}, "titles": {"es": "Pentecostés", "en": "Pentecost"}},
+    {"id": "all-saints", "type": "fixed", "month": 11, "day": 1, "titles": {"es": "Todos los Santos", "en": "All Saints' Day"}},
+    {"id": "advent", "type": "relative", "relative": "nth_weekday", "month": 11, "weekday": 4, "nth": 4, "offset_days": 3, "titles": {"es": "Primer domingo de Adviento", "en": "First Sunday of Advent"}},
+    {"id": "christmas-eve", "type": "fixed", "month": 12, "day": 24, "titles": {"es": "Nochebuena", "en": "Christmas Eve"}},
+    {"id": "christmas", "type": "fixed", "month": 12, "day": 25, "titles": {"es": "Navidad", "en": "Christmas"}}
+  ]
+}

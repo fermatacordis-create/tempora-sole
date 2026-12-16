@@ -1,0 +1,22 @@
+{
+  "id": "regional-world",
+  "class": "regional",
+  "titles": {
+    "es_ES": "Tradiciones del mundo",
+    "es_MX": "Tradiciones del mundo",
+    "en_US": "World traditions"
+  },
+  "sources": [
+    "Fechas tradicionales"
+  ],
+  "rules": [
+    {"id": "burns-night", "type": "fixed", "month": 1, "day": 25, "titles": {"es": "Noche de Burns (Escocia)", "en": "Burns Night (Scotland)"}},
+    {"id": "st-patrick", "type": "fixed", "month": 3, "day": 17, "titles": {"es": "San Patricio (Irlanda)", "en": "St Patrick's Day"}},
+    {"id": "songkran", "type": "period", "from": {"type": "fixed", "month": 4, "day": 13}, "to": {"type": "fixed", "month": 4, "day": 15}, "titles": {"es": "Songkran (Tailandia)", "en": "Songkran (Thailand)"}},
+    {"id": "quebec", "type": "fixed", "month": 6, "day": 24, "titles": {"es": "Fiesta Nacional de Quebec", "en": "Quebec National Day"}},
+    {"id": "obon", "type": "period", "from": {"type": "fixed", "month": 8, "day": 13}, "to": {"type": "fixed", "month": 8, "day": 16}, "titles": {"es": "Obon (Japón)", "en": "Obon (Japan)"}},
+    {"id": "day-of-the-dead", "type": "period", "from": {"type": "fixed", "month": 11, "day": 1}, "to": {"type": "fixed", "month": 11, "day": 2}, "titles": {"es": "Día de Muertos (México)", "en": "Day of the Dead (Mexico)"}},
+    {"id": "kwanzaa", "type": "period", "from": {"type": "fixed", "month": 12, "day": 26}, "to": {"type": "fixed", "month": 1, "day": 1}, "titles": {"es": "Kwanzaa", "en": "Kwanzaa"}},
+    {"id": "hogmanay", "type": "fixed", "month": 12, "day": 31, "titles": {"es": "Hogmanay (Escocia)", "en": "Hogmanay (Scotland)"}}
+  ]
+}

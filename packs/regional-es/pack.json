@@ -1,0 +1,23 @@
+{
+  "id": "regional-es",
+  "class": "regional",
+  "titles": {
+    "es_ES": "Fiestas de regiones de España",
+    "es_MX": "Fiestas de regiones de España",
+    "en_US": "Regional celebrations in Spain"
+  },
+  "note": "La Feria de Abril no está: su fecha la fija cada año el Ayuntamiento de Sevilla.",
+  "sources": [
+    "Fechas tradicionales y estatutos de autonomía"
+  ],
+  "rules": [
+    {"id": "es-andalucia", "type": "fixed", "month": 2, "day": 28, "titles": {"es": "Día de Andalucía", "en": "Andalusia Day"}},
+    {"id": "es-balears", "type": "fixed", "month": 3, "day": 1, "titles": {"es": "Día de las Illes Balears", "en": "Balearic Islands Day"}},
+    {"id": "es-fallas", "type": "period", "from": {"type": "fixed", "month": 3, "day": 15}, "to": {"type": "fixed", "month": 3, "day": 19}, "titles": {"es": "Fallas de Valencia", "en": "Fallas of Valencia"}},
+    {"id": "es-sant-jordi", "type": "fixed", "month": 4, "day": 23, "titles": {"es": "Sant Jordi", "en": "Sant Jordi"}},
+    {"id": "es-sant-joan", "type": "period", "from": {"type": "fixed", "month": 6, "day": 23}, "to": {"type": "fixed", "month": 6, "day": 24}, "titles": {"es": "Sant Joan", "en": "Sant Joan"}},
+    {"id": "es-san-fermin", "type": "period", "from": {"type": "fixed", "month": 7, "day": 6}, "to": {"type": "fixed", "month": 7, "day": 14}, "titles": {"es": "San Fermín", "en": "San Fermín"}},
+    {"id": "es-diada", "type": "fixed", "month": 9, "day": 11, "titles": {"es": "Diada de Catalunya", "en": "National Day of Catalonia"}},
+    {"id": "es-valencia", "type": "fixed", "month": 10, "day": 9, "titles": {"es": "Día de la Comunitat Valenciana", "en": "Valencian Community Day"}}
+  ]
+}

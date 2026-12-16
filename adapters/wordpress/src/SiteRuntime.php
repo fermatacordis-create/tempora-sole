@@ -83,6 +83,27 @@ final class SiteRuntime
         return $emitted;
     }
 
+    /**
+     * Veces que ocurre dentro de un plazo, en orden.
+     *
+     * @return list<Occurrence>
+     */
+    public function between(Rule $rule, string $timezone, \DateTimeImmutable $from, \DateTimeImmutable $to): array
+    {
+        $found = [];
+
+        foreach ([$from, $to] as $at) {
+            foreach ($this->around($rule, $timezone, $at) as $o) {
+                if ($o->start < $to && $o->end >= $from) {
+                    $found[$o->start->getTimestamp()] = $o;
+                }
+            }
+        }
+        ksort($found);
+
+        return array_values($found);
+    }
+
     /** Próxima vez que ocurre, o la que está en curso. */
     public function next(Rule $rule, string $timezone, \DateTimeImmutable $now): ?Occurrence
     {

@@ -1,0 +1,19 @@
+{
+  "id": "religious-orthodox",
+  "class": "religious",
+  "titles": {
+    "es_ES": "Cristianismo (ortodoxo)",
+    "es_MX": "Cristianismo (ortodoxo)",
+    "en_US": "Christianity (Orthodox)"
+  },
+  "sources": [
+    "Cómputo juliano de Pascua"
+  ],
+  "rules": [
+    {"id": "orthodox-christmas", "type": "fixed", "month": 1, "day": 7, "titles": {"es": "Navidad ortodoxa (7 de enero)", "en": "Orthodox Christmas (7 January)"}},
+    {"id": "orthodox-palm-sunday", "type": "relative", "relative": "offset_days", "offset_days": -7, "base": {"type": "easter", "rite": "orthodox"}, "titles": {"es": "Domingo de Ramos", "en": "Palm Sunday"}},
+    {"id": "orthodox-good-friday", "type": "relative", "relative": "offset_days", "offset_days": -2, "base": {"type": "easter", "rite": "orthodox"}, "titles": {"es": "Viernes Santo", "en": "Good Friday"}},
+    {"id": "orthodox-easter", "type": "easter", "rite": "orthodox", "titles": {"es": "Pascua ortodoxa", "en": "Orthodox Easter"}},
+    {"id": "orthodox-pentecost", "type": "relative", "relative": "offset_days", "offset_days": 49, "base": {"type": "easter", "rite": "orthodox"}, "titles": {"es": "Pentecostés", "en": "Pentecost"}}
+  ]
+}

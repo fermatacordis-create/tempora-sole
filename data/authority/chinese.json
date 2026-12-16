@@ -1,0 +1,152 @@
+{
+  "source": "Calendario chino: meses de ICU, inicio por la luna nueva en hora de Pekín. Contrastado con el Observatorio de Hong Kong.",
+  "years": {
+    "2025": [
+      {"key":"new-year","month":1,"day":29},
+      {"key":"lanterns","month":2,"day":12},
+      {"key":"dragon-boat","month":5,"day":31},
+      {"key":"qixi","month":8,"day":29},
+      {"key":"mid-autumn","month":10,"day":6}
+    ],
+    "2026": [
+      {"key":"new-year","month":2,"day":17},
+      {"key":"lanterns","month":3,"day":3},
+      {"key":"dragon-boat","month":6,"day":19},
+      {"key":"qixi","month":8,"day":19},
+      {"key":"mid-autumn","month":9,"day":25}
+    ],
+    "2027": [
+      {"key":"new-year","month":2,"day":6},
+      {"key":"lanterns","month":2,"day":20},
+      {"key":"dragon-boat","month":6,"day":9},
+      {"key":"qixi","month":8,"day":8},
+      {"key":"mid-autumn","month":9,"day":15}
+    ],
+    "2028": [
+      {"key":"new-year","month":1,"day":26},
+      {"key":"lanterns","month":2,"day":9},
+      {"key":"dragon-boat","month":5,"day":28},
+      {"key":"qixi","month":8,"day":26},
+      {"key":"mid-autumn","month":10,"day":3}
+    ],
+    "2029": [
+      {"key":"new-year","month":2,"day":13},
+      {"key":"lanterns","month":2,"day":27},
+      {"key":"dragon-boat","month":6,"day":16},
+      {"key":"qixi","month":8,"day":16},
+      {"key":"mid-autumn","month":9,"day":22}
+    ],
+    "2030": [
+      {"key":"new-year","month":2,"day":3},
+      {"key":"lanterns","month":2,"day":17},
+      {"key":"dragon-boat","month":6,"day":5},
+      {"key":"qixi","month":8,"day":5},
+      {"key":"mid-autumn","month":9,"day":12}
+    ],
+    "2031": [
+      {"key":"new-year","month":1,"day":23},
+      {"key":"lanterns","month":2,"day":6},
+      {"key":"dragon-boat","month":6,"day":24},
+      {"key":"qixi","month":8,"day":24},
+      {"key":"mid-autumn","month":10,"day":1}
+    ],
+    "2032": [
+      {"key":"new-year","month":2,"day":11},
+      {"key":"lanterns","month":2,"day":25},
+      {"key":"dragon-boat","month":6,"day":12},
+      {"key":"qixi","month":8,"day":12},
+      {"key":"mid-autumn","month":9,"day":19}
+    ],
+    "2033": [
+      {"key":"new-year","month":1,"day":31},
+      {"key":"lanterns","month":2,"day":14},
+      {"key":"dragon-boat","month":6,"day":1},
+      {"key":"qixi","month":8,"day":1},
+      {"key":"mid-autumn","month":9,"day":8}
+    ],
+    "2034": [
+      {"key":"new-year","month":2,"day":19},
+      {"key":"lanterns","month":3,"day":5},
+      {"key":"dragon-boat","month":6,"day":20},
+      {"key":"qixi","month":8,"day":20},
+      {"key":"mid-autumn","month":9,"day":27}
+    ],
+    "2035": [
+      {"key":"new-year","month":2,"day":8},
+      {"key":"lanterns","month":2,"day":22},
+      {"key":"dragon-boat","month":6,"day":10},
+      {"key":"qixi","month":8,"day":10},
+      {"key":"mid-autumn","month":9,"day":16}
+    ],
+    "2036": [
+      {"key":"new-year","month":1,"day":28},
+      {"key":"lanterns","month":2,"day":11},
+      {"key":"dragon-boat","month":5,"day":30},
+      {"key":"qixi","month":8,"day":28},
+      {"key":"mid-autumn","month":10,"day":4}
+    ],
+    "2037": [
+      {"key":"new-year","month":2,"day":15},
+      {"key":"lanterns","month":3,"day":1},
+      {"key":"dragon-boat","month":6,"day":18},
+      {"key":"qixi","month":8,"day":17},
+      {"key":"mid-autumn","month":9,"day":24}
+    ],
+    "2038": [
+      {"key":"new-year","month":2,"day":4},
+      {"key":"lanterns","month":2,"day":18},
+      {"key":"dragon-boat","month":6,"day":7},
+      {"key":"qixi","month":8,"day":7},
+      {"key":"mid-autumn","month":9,"day":13}
+    ],
+    "2039": [
+      {"key":"new-year","month":1,"day":24},
+      {"key":"lanterns","month":2,"day":7},
+      {"key":"dragon-boat","month":5,"day":27},
+      {"key":"qixi","month":8,"day":26},
+      {"key":"mid-autumn","month":10,"day":2}
+    ],
+    "2040": [
+      {"key":"new-year","month":2,"day":12},
+      {"key":"lanterns","month":2,"day":26},
+      {"key":"dragon-boat","month":6,"day":14},
+      {"key":"qixi","month":8,"day":14},
+      {"key":"mid-autumn","month":9,"day":20}
+    ],
+    "2041": [
+      {"key":"new-year","month":2,"day":1},
+      {"key":"lanterns","month":2,"day":15},
+      {"key":"dragon-boat","month":6,"day":3},
+      {"key":"qixi","month":8,"day":3},
+      {"key":"mid-autumn","month":9,"day":10}
+    ],
+    "2042": [
+      {"key":"new-year","month":1,"day":22},
+      {"key":"lanterns","month":2,"day":5},
+      {"key":"dragon-boat","month":6,"day":22},
+      {"key":"qixi","month":8,"day":22},
+      {"key":"mid-autumn","month":9,"day":28}
+    ],
+    "2043": [
+      {"key":"new-year","month":2,"day":10},
+      {"key":"lanterns","month":2,"day":24},
+      {"key":"dragon-boat","month":6,"day":11},
+      {"key":"qixi","month":8,"day":11},
+      {"key":"mid-autumn","month":9,"day":17}
+    ],
+    "2044": [
+      {"key":"new-year","month":1,"day":30},
+      {"key":"lanterns","month":2,"day":13},
+      {"key":"dragon-boat","month":5,"day":31},
+      {"key":"qixi","month":7,"day":31},
+      {"key":"mid-autumn","month":10,"day":5}
+    ],
+    "2045": [
+      {"key":"new-year","month":2,"day":17},
+      {"key":"lanterns","month":3,"day":3},
+      {"key":"dragon-boat","month":6,"day":19},
+      {"key":"qixi","month":8,"day":19},
+      {"key":"mid-autumn","month":9,"day":25}
+    ]
+  }
+}

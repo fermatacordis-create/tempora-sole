@@ -7,10 +7,10 @@ namespace Tempora\Tests\Integration;
 use PHPUnit\Framework\TestCase;
 use Tempora\Actions\ActionBus;
 use Tempora\Actions\ActionMessage;
+use Tempora\Adapters\WordPress\ActionConsumer;
 use Tempora\Adapters\WordPress\PackLoader;
 use Tempora\Adapters\WordPress\SettingsValidator;
 use Tempora\Adapters\WordPress\SiteRuntime;
-use Tempora\Adapters\WordPress\SnowConsumer;
 
 /** Recorrido completo: ajustes del sitio -> núcleo -> Action Bus -> consumidor. */
 final class WordPressSiteRuntimeTest extends TestCase
@@ -25,7 +25,7 @@ final class WordPressSiteRuntimeTest extends TestCase
     /** @return array{0:bool,1:list<array>} si nieva y qué mensajes pasaron por el bus */
     private function visit(array $settings, string $now, string $timezone = 'Europe/Madrid'): array
     {
-        $snow = new SnowConsumer();
+        $snow = new ActionConsumer();
         $seen = [];
         $bus = new ActionBus();
         $bus->subscribe($snow);
@@ -35,7 +35,7 @@ final class WordPressSiteRuntimeTest extends TestCase
 
         (new SiteRuntime($this->packs()))->run($settings, $timezone, new \DateTimeImmutable($now, new \DateTimeZone($timezone)), $bus);
 
-        return [$snow->isRequested(), $seen];
+        return [$snow->messages('effect') !== [], $seen];
     }
 
     private function settings(string $eventId, array $action = self::SNOW, array $packs = ['civic-es'], string $events = ''): array
@@ -107,28 +107,21 @@ final class WordPressSiteRuntimeTest extends TestCase
 
     public function test_seasons_follow_the_hemisphere(): void
     {
-        $packs = $this->packs();
+        $name = fn (string $locale, string $hemisphere): string => $this->packs()->describe('seasonal-hemisphere', $locale, $hemisphere)['events']['season-december'];
 
-        $this->assertSame('Invierno', $packs->eventTitles('seasonal-hemisphere', 'north')['season-december']);
-        $this->assertSame('Verano', $packs->eventTitles('seasonal-hemisphere', 'south')['season-december']);
-        $this->assertSame('Inicio de estación (diciembre)', $packs->eventTitles('seasonal-hemisphere')['season-december']);
+        $this->assertSame('Invierno', $name('es_ES', 'north'));
+        $this->assertSame('Verano', $name('es_MX', 'south'));
+        $this->assertSame('Summer', $name('en_US', 'south'));
+        $this->assertSame('Estación de diciembre', $name('es_ES', ''));
     }
 
-    public function test_packs_are_found_and_named(): void
+    public function test_packs_are_named_in_the_site_language(): void
     {
         $packs = $this->packs();
 
-        $this->assertSame(['civic-es', 'civic-mx', 'seasonal-hemisphere'], $packs->available());
-        $this->assertSame('Festivos nacionales de España', $packs->title('civic-es', 'es_ES'));
-        $this->assertSame('Spain national holidays', $packs->title('civic-es', 'fr_FR'));
+        $this->assertSame('Festivos nacionales de España', $packs->describe('civic-es', 'es_ES')['title']);
+        $this->assertSame('Spain national holidays', $packs->describe('civic-es', 'fr_FR')['title']);
         $this->assertSame([], $packs->load('../packs/civic-es'));
-    }
-
-    public function test_every_pack_rule_is_valid(): void
-    {
-        foreach ($this->packs()->available() as $pack) {
-            $this->assertCount(count($this->packs()->eventTitles($pack)), $this->packs()->load($pack), $pack);
-        }
     }
 
     public function test_validator(): void

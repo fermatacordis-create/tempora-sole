@@ -1,0 +1,19 @@
+{
+  "id": "culture-chinese",
+  "class": "culture",
+  "titles": {
+    "es_ES": "Cultura china",
+    "es_MX": "Cultura china",
+    "en_US": "Chinese culture"
+  },
+  "sources": [
+    "Observatorio de Hong Kong"
+  ],
+  "rules": [
+    {"id": "chinese-new-year", "type": "authority", "provider": "chinese", "key": "new-year", "titles": {"es": "Año Nuevo chino", "en": "Chinese New Year"}},
+    {"id": "chinese-lanterns", "type": "authority", "provider": "chinese", "key": "lanterns", "titles": {"es": "Fiesta de los Faroles", "en": "Lantern Festival"}},
+    {"id": "dragon-boat", "type": "authority", "provider": "chinese", "key": "dragon-boat", "titles": {"es": "Barcos del Dragón", "en": "Dragon Boat Festival"}},
+    {"id": "qixi", "type": "authority", "provider": "chinese", "key": "qixi", "titles": {"es": "Qixi", "en": "Qixi"}},
+    {"id": "mid-autumn", "type": "authority", "provider": "chinese", "key": "mid-autumn", "titles": {"es": "Medio Otoño", "en": "Mid-Autumn Festival"}}
+  ]
+}

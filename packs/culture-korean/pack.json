@@ -1,0 +1,16 @@
+{
+  "id": "culture-korean",
+  "class": "culture",
+  "titles": {
+    "es_ES": "Cultura coreana",
+    "es_MX": "Cultura coreana",
+    "en_US": "Korean culture"
+  },
+  "sources": [
+    "Calendario lunar en hora de Seúl"
+  ],
+  "rules": [
+    {"id": "seollal", "type": "authority", "provider": "korean", "key": "seollal", "titles": {"es": "Seollal", "en": "Seollal"}},
+    {"id": "chuseok", "type": "authority", "provider": "korean", "key": "chuseok", "titles": {"es": "Chuseok", "en": "Chuseok"}}
+  ]
+}

@@ -53,7 +53,9 @@ El Action Bus pertenece al núcleo desde M0. Ningún adaptador puede definir, mo
 - `relative` (`nth_weekday` y `offset_days`)
 - `period` (cada año, de una regla a otra; puede acabar al año siguiente)
 - `once` (una sola vez, con hora)
-- `authority` (JSON versionado por año; solo un fixture)
+- `easter` (occidental y ortodoxa, con días de diferencia)
+- `astronomical` (solsticios y equinoccios)
+- `authority` (JSON versionado por año: islámico, hebreo, chino, coreano y Matariki)
 
 Toda regla resuelta produce `start`, `end`, `timezone` y `source` (`computed` o `authority`).
 Calendarios vacíos producen cero ocurrencias.
@@ -70,10 +72,12 @@ Calendarios vacíos producen cero ocurrencias.
 
 - **Avisos por fecha:** `content.banner` y agenda sin JSON en WordPress. El texto vive en el adaptador.
 
+- **0.3.0:** 20 calendarios, fechas móviles, diez efectos, aviso, cuenta atrás, ventana, fases y revisión anual. Detalle en `docs/MILESTONES/CATALOGO.md`.
+
 ## No objetivos de este corte
 
 - Tempora Context (no se implementa; no crea una v2 ni toca Resolver, Scheduler ni Action Bus).
-- M3 y M4 (ver `docs/ROADMAP.md`).
+- Lo que falta del plan completo (ver `docs/ROADMAP.md`).
 - Otros CMS, GraphQL, móvil y SOLΞ.
 
 ## Instalación

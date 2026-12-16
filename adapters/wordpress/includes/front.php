@@ -44,9 +44,9 @@ function tempora_is_excluded_request(): bool
 const TEMPORA_AHEAD_SECONDS = 2 * DAY_IN_SECONDS;
 
 /**
- * El núcleo decide y emite; aviso y nieve solo escuchan el Action Bus.
+ * El núcleo decide y emite; WordPress solo escucha el Action Bus.
  *
- * @return array{banners:list<array>,snow:list<array{int,int}>}
+ * @return array{content:list<array>,effects:list<array>}
  */
 function tempora_today(): array
 {
@@ -55,7 +55,7 @@ function tempora_today(): array
         return $today;
     }
 
-    $today = ['banners' => [], 'snow' => []];
+    $today = ['content' => [], 'effects' => []];
     if (tempora_is_excluded_request()) {
         return $today;
     }
@@ -64,189 +64,106 @@ function tempora_today(): array
         $settings = tempora_get_settings();
         $timezone = tempora_resolve_timezone($settings);
         $now = new \DateTimeImmutable('now', new \DateTimeZone($timezone));
-        $banner = new \Tempora\Adapters\WordPress\BannerConsumer();
-        $snow = new \Tempora\Adapters\WordPress\SnowConsumer();
         $bus = new \Tempora\Actions\ActionBus();
-        $bus->subscribe($banner);
-        $bus->subscribe($snow);
+        $bus->subscribe($consumer = new \Tempora\Adapters\WordPress\ActionConsumer());
+        $windows = tempora_runtime()->run($settings, $timezone, $now, $bus, TEMPORA_AHEAD_SECONDS);
 
-        $windows = (new \Tempora\Adapters\WordPress\SiteRuntime(tempora_packs()))->run($settings, $timezone, $now, $bus, TEMPORA_AHEAD_SECONDS);
-        $window = static fn (string $id): array => [$windows[$id]->start->getTimestamp(), $windows[$id]->end->getTimestamp()];
-
+        $rows = [];
         foreach (\Tempora\Adapters\WordPress\Agenda::rows($settings) as $row) {
-            $id = \Tempora\Adapters\WordPress\Agenda::eventId($row);
-            if (in_array($id, $banner->eventIds(), true)) {
-                $today['banners'][] = $row + ['window' => $window($id), 'active' => $windows[$id]->contains($now)];
+            $rows[\Tempora\Adapters\WordPress\Agenda::eventId($row)] = $row;
+        }
+
+        $found = ['content' => [], 'effects' => []];
+        foreach ($consumer->messages('content') as $message) {
+            // Sin texto en la agenda no hay nada que enseñar.
+            if (isset($rows[$message->eventId])) {
+                $window = $windows[$message->eventId];
+                $found['content'][] = $rows[$message->eventId] + [
+                    'start' => $window->start->getTimestamp(),
+                    'end' => $window->end->getTimestamp(),
+                    'active' => $window->contains($now),
+                ];
             }
         }
-        $today['snow'] = array_map($window, $snow->eventIds());
+        foreach ($consumer->messages('effect') as $message) {
+            $window = $windows[$message->eventId];
+            $found['effects'][] = [
+                'id' => $message->eventId,
+                'type' => substr($message->action, strlen('effect.')),
+                'mode' => $message->mode,
+                'duration' => $message->durationMs,
+                'start' => $window->start->getTimestamp(),
+                'end' => $window->end->getTimestamp(),
+            ];
+        }
+        $today = $found;
     } catch (\Throwable) {
         // Un adorno nunca tumba la web.
-        $today = ['banners' => [], 'snow' => []];
     }
 
     return $today;
 }
 
-/** Negro o blanco, lo que mejor se lea sobre el color elegido (contraste WCAG). */
-function tempora_text_color(string $background): string
-{
-    $luminance = 0.0;
-    foreach ([1 => 0.2126, 3 => 0.7152, 5 => 0.0722] as $at => $weight) {
-        $c = hexdec(substr($background, $at, 2)) / 255;
-        $luminance += $weight * ($c <= 0.04045 ? $c / 12.92 : (($c + 0.055) / 1.055) ** 2.4);
+add_action('wp_enqueue_scripts', static function (): void {
+    $today = tempora_today();
+    if ($today['content'] === [] && $today['effects'] === []) {
+        return;
     }
 
-    return $luminance > 0.179 ? '#000000' : '#ffffff';
-}
+    wp_enqueue_style('tempora', tempora_asset('front.css'), [], TEMPORA_VERSION);
+    $needs = [];
+    if ($today['effects'] !== []) {
+        wp_register_script('tempora-effects', tempora_asset('effects.js'), [], TEMPORA_VERSION, ['in_footer' => true, 'strategy' => 'defer']);
+        $needs[] = 'tempora-effects';
+    }
+    wp_enqueue_script('tempora', tempora_asset('front.js'), $needs, TEMPORA_VERSION, ['in_footer' => true, 'strategy' => 'defer']);
+    wp_add_inline_script('tempora', 'window.TemporaData=' . wp_json_encode([
+        'effects' => $today['effects'],
+        'text' => ['pause' => __('Parar la animación', 'tempora'), 'resume' => __('Volver a animar', 'tempora')],
+    ]) . ';', 'before');
+});
 
-function tempora_print_banners(): void
+function tempora_print_content(): void
 {
     static $printed = false;
-    $banners = tempora_today()['banners'];
-    if ($printed || $banners === []) {
+    $items = tempora_today()['content'];
+    if ($printed || $items === []) {
         return;
     }
     $printed = true;
 
-    echo '<style>.tempora-banner{display:flex;gap:12px;align-items:center;justify-content:center;padding:10px 16px;font-size:16px;line-height:1.4;text-align:center}.tempora-banner[hidden]{display:none}.tempora-banner p{margin:0}.tempora-banner a{color:inherit;text-decoration:underline;font-weight:600}.tempora-banner button{background:none;border:0;color:inherit;font-size:22px;line-height:1;min-width:32px;min-height:32px;padding:0;cursor:pointer}</style>';
-
-    foreach ($banners as $b) {
-        printf(
-            '<div class="tempora-banner" role="region" aria-label="%s" data-id="%s" data-start="%d" data-end="%d" style="background:%s;color:%s"%s><p>%s',
-            esc_attr__('Aviso', 'tempora'),
-            // Si cambian el texto o las fechas, es otro aviso: vuelve a salir a quien lo cerró.
-            esc_attr(substr(md5((string) wp_json_encode([$b['id'], $b['text'], $b['window']])), 0, 12)),
-            $b['window'][0],
-            $b['window'][1],
-            esc_attr($b['color']),
-            esc_attr(tempora_text_color($b['color'])),
-            $b['active'] ? '' : ' hidden',
-            esc_html($b['text'])
+    echo '<div class="tempora-slot"' . (doing_action('wp_footer') ? ' data-late="1"' : '') . '>';
+    foreach ($items as $item) {
+        // Si cambian el texto o las fechas, es otro aviso: vuelve a salir a quien lo cerró.
+        $attributes = sprintf(
+            ' data-id="%s" data-start="%d" data-end="%d" style="--tp-bg:%s;--tp-ink:%s"',
+            esc_attr(substr(md5((string) wp_json_encode([$item['id'], $item['text'], $item['detail'], $item['start'], $item['end']])), 0, 12)),
+            $item['start'],
+            $item['end'],
+            esc_attr($item['color']),
+            esc_attr(tempora_text_color($item['color']))
         );
-        if ($b['url'] !== '') {
-            echo ' <a href="' . esc_url($b['url']) . '">' . esc_html($b['link'] !== '' ? $b['link'] : __('Ver más', 'tempora')) . '</a>';
+        $link = $item['url'] === '' ? '' : '<a class="tempora-go" href="' . esc_url($item['url']) . '">' . esc_html($item['link'] !== '' ? $item['link'] : __('Ver más', 'tempora')) . '</a>';
+        $close = '<button type="button" class="tempora-close" aria-label="' . esc_attr__('Cerrar', 'tempora') . '">&times;</button>';
+
+        if ($item['what'] === 'popup') {
+            echo '<dialog class="tempora-popup" aria-label="' . esc_attr($item['text']) . '"' . $attributes . '><h2>' . esc_html($item['text']) . '</h2>'
+                . ($item['detail'] !== '' ? '<p>' . esc_html($item['detail']) . '</p>' : '') . $link . $close . '</dialog>';
+            continue;
         }
-        echo '</p><button type="button" aria-label="' . esc_attr__('Cerrar aviso', 'tempora') . '">&times;</button></div>';
-    }
-    ?>
-    <script>
-    (function () {
-        // Las fechas las pone el núcleo; aquí solo se respetan, por si la página viene de una caché.
-        var banners = [].slice.call(document.querySelectorAll('.tempora-banner'));
-        function closed(id, set) {
-            try {
-                if (set) { sessionStorage.setItem('tempora-' + id, '1'); }
-                return sessionStorage.getItem('tempora-' + id) === '1';
-            } catch (e) { return false; }
-        }
-        function update() {
-            var now = Date.now() / 1000;
-            banners.forEach(function (b) {
-                b.hidden = b.temporaClosed || closed(b.dataset.id) || now < +b.dataset.start || now >= +b.dataset.end + 1;
-            });
-        }
-        banners.slice().reverse().forEach(function (b) {
-            // Temas sin wp_body_open: se imprime al final y se sube al principio.
-            if (<?php echo doing_action('wp_footer') ? 'true' : 'false'; ?>) {
-                document.body.insertBefore(b, document.body.firstChild);
+
+        $count = '';
+        if ($item['what'] === 'countdown') {
+            $count = '<div class="tempora-count" role="timer">';
+            foreach ([__('días', 'tempora'), __('horas', 'tempora'), __('min', 'tempora'), __('seg', 'tempora')] as $unit) {
+                $count .= '<span><b>–</b>' . esc_html($unit) . '</span>';
             }
-            b.querySelector('button').addEventListener('click', function () {
-                b.temporaClosed = true;
-                closed(b.dataset.id, true);
-                update();
-            });
-        });
-        update();
-        setInterval(update, 30000);
-    })();
-    </script>
-    <?php
+            $count .= '</div>';
+        }
+        echo '<div class="tempora-notice is-' . esc_attr($item['look']) . '" role="region" aria-label="' . esc_attr__('Aviso', 'tempora') . '"' . $attributes
+            . ($item['active'] ? '' : ' hidden') . '><p>' . esc_html($item['text']) . '</p>' . $count . $link . $close . '</div>';
+    }
+    echo '</div>';
 }
-add_action('wp_body_open', 'tempora_print_banners', 5);
-add_action('wp_footer', 'tempora_print_banners', 5);
-
-add_action('wp_footer', static function (): void {
-    $windows = tempora_today()['snow'];
-    if ($windows === []) {
-        return;
-    }
-    ?>
-    <script>
-    (function () {
-        if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
-            return;
-        }
-
-        var windows = <?php echo wp_json_encode($windows); ?>;
-        function snowing() {
-            var now = Date.now() / 1000;
-            return windows.some(function (w) { return now >= w[0] && now < w[1] + 1; });
-        }
-
-        // Página guardada antes de tiempo: espera a que llegue la hora.
-        if (!snowing()) {
-            var wait = setInterval(function () {
-                if (snowing()) { clearInterval(wait); start(); }
-            }, 30000);
-            return;
-        }
-        start();
-
-        function start() {
-        var canvas = document.createElement('canvas');
-        canvas.id = 'tempora-snow';
-        canvas.setAttribute('aria-hidden', 'true');
-        canvas.style.cssText = 'position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:9999';
-        document.body.appendChild(canvas);
-
-        var ctx = canvas.getContext('2d');
-        var flakes = [];
-
-        function resize() {
-            canvas.width = window.innerWidth;
-            canvas.height = window.innerHeight;
-        }
-
-        window.addEventListener('resize', resize);
-        resize();
-
-        for (var i = 0; i < 120; i++) {
-            flakes.push({
-                x: Math.random() * canvas.width,
-                y: Math.random() * canvas.height,
-                r: Math.random() * 2 + 1,
-                s: Math.random() * 1 + 0.5
-            });
-        }
-
-        function frame() {
-            ctx.clearRect(0, 0, canvas.width, canvas.height);
-            ctx.fillStyle = 'rgba(255,255,255,0.9)';
-
-            for (var i = 0; i < flakes.length; i++) {
-                var f = flakes[i];
-                ctx.beginPath();
-                ctx.arc(f.x, f.y, f.r, 0, Math.PI * 2);
-                ctx.fill();
-                f.y += f.s;
-                if (f.y > canvas.height) {
-                    f.y = -f.r;
-                    f.x = Math.random() * canvas.width;
-                }
-            }
-
-            if (snowing()) {
-                requestAnimationFrame(frame);
-            } else {
-                window.removeEventListener('resize', resize);
-                canvas.remove();
-            }
-        }
-
-        frame();
-        }
-    })();
-    </script>
-    <?php
-}, 99);
+add_action('wp_body_open', 'tempora_print_content', 5);
+add_action('wp_footer', 'tempora_print_content', 5);

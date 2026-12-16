@@ -1,0 +1,25 @@
+{
+  "id": "civic-us",
+  "class": "civic",
+  "titles": {
+    "es_ES": "Festivos federales de Estados Unidos",
+    "es_MX": "Festivos federales de Estados Unidos",
+    "en_US": "US federal holidays"
+  },
+  "sources": [
+    "5 U.S.C. § 6103"
+  ],
+  "rules": [
+    {"id": "us-new-year", "type": "fixed", "month": 1, "day": 1, "titles": {"es": "Año Nuevo", "en": "New Year's Day"}},
+    {"id": "us-mlk", "type": "relative", "relative": "nth_weekday", "month": 1, "weekday": 1, "nth": 3, "titles": {"es": "Día de Martin Luther King", "en": "Martin Luther King Jr. Day"}},
+    {"id": "us-presidents", "type": "relative", "relative": "nth_weekday", "month": 2, "weekday": 1, "nth": 3, "titles": {"es": "Nacimiento de Washington", "en": "Washington's Birthday"}},
+    {"id": "us-memorial", "type": "relative", "relative": "nth_weekday", "month": 5, "weekday": 1, "nth": -1, "titles": {"es": "Día de los Caídos", "en": "Memorial Day"}},
+    {"id": "us-juneteenth", "type": "fixed", "month": 6, "day": 19, "titles": {"es": "Juneteenth", "en": "Juneteenth"}},
+    {"id": "us-independence", "type": "fixed", "month": 7, "day": 4, "titles": {"es": "Día de la Independencia", "en": "Independence Day"}},
+    {"id": "us-labor", "type": "relative", "relative": "nth_weekday", "month": 9, "weekday": 1, "nth": 1, "titles": {"es": "Día del Trabajo", "en": "Labor Day"}},
+    {"id": "us-columbus", "type": "relative", "relative": "nth_weekday", "month": 10, "weekday": 1, "nth": 2, "titles": {"es": "Día de Colón", "en": "Columbus Day"}},
+    {"id": "us-veterans", "type": "fixed", "month": 11, "day": 11, "titles": {"es": "Día de los Veteranos", "en": "Veterans Day"}},
+    {"id": "us-thanksgiving", "type": "relative", "relative": "nth_weekday", "month": 11, "weekday": 4, "nth": 4, "titles": {"es": "Acción de Gracias", "en": "Thanksgiving"}},
+    {"id": "us-christmas", "type": "fixed", "month": 12, "day": 25, "titles": {"es": "Navidad", "en": "Christmas Day"}}
+  ]
+}

@@ -14,6 +14,10 @@ final class RuleFactory
         return match ($data['type'] ?? null) {
             'fixed' => self::fixed($data),
             'relative' => self::relative($data),
+            'easter' => new EasterRule(($data['rite'] ?? 'western') === 'orthodox'),
+            'astronomical' => in_array($data['event'] ?? null, ['march', 'june', 'september', 'december'], true)
+                ? new AstronomicalRule($data['event'])
+                : null,
             'period' => self::period($data),
             'once' => self::once($data),
             'authority' => self::authority($data),
@@ -55,7 +59,7 @@ final class RuleFactory
         if ($relative === 'offset_days' && is_array($data['base'] ?? null)) {
             $base = self::fromArray($data['base']);
 
-            return $base === null ? null : self::offset($base, $data['offset_days'] ?? null);
+            return $base === null || in_array($base->type(), ['authority', 'period', 'once'], true) ? null : self::offset($base, $data['offset_days'] ?? null);
         }
 
         return null;
@@ -79,7 +83,7 @@ final class RuleFactory
 
         foreach (['from', 'to'] as $key) {
             $rule = is_array($data[$key] ?? null) ? self::fromArray($data[$key]) : null;
-            if (!$rule instanceof FixedRule && !$rule instanceof NthWeekdayRule && !$rule instanceof OffsetDaysRule) {
+            if ($rule === null || in_array($rule->type(), ['authority', 'period', 'once'], true)) {
                 return null;
             }
             $ends[] = $rule;

@@ -1,0 +1,194 @@
+{
+  "source": "Calendario hebreo (ICU). Cada fiesta empieza al anochecer del día anterior. Duración de la diáspora.",
+  "years": {
+    "2025": [
+      {"key":"purim","month":3,"day":14},
+      {"key":"passover","month":4,"day":13,"days":8},
+      {"key":"shavuot","month":6,"day":2,"days":2},
+      {"key":"rosh-hashanah","month":9,"day":23,"days":2},
+      {"key":"yom-kippur","month":10,"day":2},
+      {"key":"sukkot","month":10,"day":7,"days":7},
+      {"key":"hanukkah","month":12,"day":15,"days":8}
+    ],
+    "2026": [
+      {"key":"purim","month":3,"day":3},
+      {"key":"passover","month":4,"day":2,"days":8},
+      {"key":"shavuot","month":5,"day":22,"days":2},
+      {"key":"rosh-hashanah","month":9,"day":12,"days":2},
+      {"key":"yom-kippur","month":9,"day":21},
+      {"key":"sukkot","month":9,"day":26,"days":7},
+      {"key":"hanukkah","month":12,"day":5,"days":8}
+    ],
+    "2027": [
+      {"key":"purim","month":3,"day":23},
+      {"key":"passover","month":4,"day":22,"days":8},
+      {"key":"shavuot","month":6,"day":11,"days":2},
+      {"key":"rosh-hashanah","month":10,"day":2,"days":2},
+      {"key":"yom-kippur","month":10,"day":11},
+      {"key":"sukkot","month":10,"day":16,"days":7},
+      {"key":"hanukkah","month":12,"day":25,"days":8}
+    ],
+    "2028": [
+      {"key":"purim","month":3,"day":12},
+      {"key":"passover","month":4,"day":11,"days":8},
+      {"key":"shavuot","month":5,"day":31,"days":2},
+      {"key":"rosh-hashanah","month":9,"day":21,"days":2},
+      {"key":"yom-kippur","month":9,"day":30},
+      {"key":"sukkot","month":10,"day":5,"days":7},
+      {"key":"hanukkah","month":12,"day":13,"days":8}
+    ],
+    "2029": [
+      {"key":"purim","month":3,"day":1},
+      {"key":"passover","month":3,"day":31,"days":8},
+      {"key":"shavuot","month":5,"day":20,"days":2},
+      {"key":"rosh-hashanah","month":9,"day":10,"days":2},
+      {"key":"yom-kippur","month":9,"day":19},
+      {"key":"sukkot","month":9,"day":24,"days":7},
+      {"key":"hanukkah","month":12,"day":2,"days":8}
+    ],
+    "2030": [
+      {"key":"purim","month":3,"day":19},
+      {"key":"passover","month":4,"day":18,"days":8},
+      {"key":"shavuot","month":6,"day":7,"days":2},
+      {"key":"rosh-hashanah","month":9,"day":28,"days":2},
+      {"key":"yom-kippur","month":10,"day":7},
+      {"key":"sukkot","month":10,"day":12,"days":7},
+      {"key":"hanukkah","month":12,"day":21,"days":8}
+    ],
+    "2031": [
+      {"key":"purim","month":3,"day":9},
+      {"key":"passover","month":4,"day":8,"days":8},
+      {"key":"shavuot","month":5,"day":28,"days":2},
+      {"key":"rosh-hashanah","month":9,"day":18,"days":2},
+      {"key":"yom-kippur","month":9,"day":27},
+      {"key":"sukkot","month":10,"day":2,"days":7},
+      {"key":"hanukkah","month":12,"day":10,"days":8}
+    ],
+    "2032": [
+      {"key":"purim","month":2,"day":26},
+      {"key":"passover","month":3,"day":27,"days":8},
+      {"key":"shavuot","month":5,"day":16,"days":2},
+      {"key":"rosh-hashanah","month":9,"day":6,"days":2},
+      {"key":"yom-kippur","month":9,"day":15},
+      {"key":"sukkot","month":9,"day":20,"days":7},
+      {"key":"hanukkah","month":11,"day":28,"days":8}
+    ],
+    "2033": [
+      {"key":"purim","month":3,"day":15},
+      {"key":"passover","month":4,"day":14,"days":8},
+      {"key":"shavuot","month":6,"day":3,"days":2},
+      {"key":"rosh-hashanah","month":9,"day":24,"days":2},
+      {"key":"yom-kippur","month":10,"day":3},
+      {"key":"sukkot","month":10,"day":8,"days":7},
+      {"key":"hanukkah","month":12,"day":17,"days":8}
+    ],
+    "2034": [
+      {"key":"purim","month":3,"day":5},
+      {"key":"passover","month":4,"day":4,"days":8},
+      {"key":"shavuot","month":5,"day":24,"days":2},
+      {"key":"rosh-hashanah","month":9,"day":14,"days":2},
+      {"key":"yom-kippur","month":9,"day":23},
+      {"key":"sukkot","month":9,"day":28,"days":7},
+      {"key":"hanukkah","month":12,"day":7,"days":8}
+    ],
+    "2035": [
+      {"key":"purim","month":3,"day":25},
+      {"key":"passover","month":4,"day":24,"days":8},
+      {"key":"shavuot","month":6,"day":13,"days":2},
+      {"key":"rosh-hashanah","month":10,"day":4,"days":2},
+      {"key":"yom-kippur","month":10,"day":13},
+      {"key":"sukkot","month":10,"day":18,"days":7},
+      {"key":"hanukkah","month":12,"day":26,"days":8}
+    ],
+    "2036": [
+      {"key":"purim","month":3,"day":13},
+      {"key":"passover","month":4,"day":12,"days":8},
+      {"key":"shavuot","month":6,"day":1,"days":2},
+      {"key":"rosh-hashanah","month":9,"day":22,"days":2},
+      {"key":"yom-kippur","month":10,"day":1},
+      {"key":"sukkot","month":10,"day":6,"days":7},
+      {"key":"hanukkah","month":12,"day":14,"days":8}
+    ],
+    "2037": [
+      {"key":"purim","month":3,"day":1},
+      {"key":"passover","month":3,"day":31,"days":8},
+      {"key":"shavuot","month":5,"day":20,"days":2},
+      {"key":"rosh-hashanah","month":9,"day":10,"days":2},
+      {"key":"yom-kippur","month":9,"day":19},
+      {"key":"sukkot","month":9,"day":24,"days":7},
+      {"key":"hanukkah","month":12,"day":3,"days":8}
+    ],
+    "2038": [
+      {"key":"purim","month":3,"day":21},
+      {"key":"passover","month":4,"day":20,"days":8},
+      {"key":"shavuot","month":6,"day":9,"days":2},
+      {"key":"rosh-hashanah","month":9,"day":30,"days":2},
+      {"key":"yom-kippur","month":10,"day":9},
+      {"key":"sukkot","month":10,"day":14,"days":7},
+      {"key":"hanukkah","month":12,"day":22,"days":8}
+    ],
+    "2039": [
+      {"key":"purim","month":3,"day":10},
+      {"key":"passover","month":4,"day":9,"days":8},
+      {"key":"shavuot","month":5,"day":29,"days":2},
+      {"key":"rosh-hashanah","month":9,"day":19,"days":2},
+      {"key":"yom-kippur","month":9,"day":28},
+      {"key":"sukkot","month":10,"day":3,"days":7},
+      {"key":"hanukkah","month":12,"day":12,"days":8}
+    ],
+    "2040": [
+      {"key":"purim","month":2,"day":28},
+      {"key":"passover","month":3,"day":29,"days":8},
+      {"key":"shavuot","month":5,"day":18,"days":2},
+      {"key":"rosh-hashanah","month":9,"day":8,"days":2},
+      {"key":"yom-kippur","month":9,"day":17},
+      {"key":"sukkot","month":9,"day":22,"days":7},
+      {"key":"hanukkah","month":11,"day":30,"days":8}
+    ],
+    "2041": [
+      {"key":"purim","month":3,"day":17},
+      {"key":"passover","month":4,"day":16,"days":8},
+      {"key":"shavuot","month":6,"day":5,"days":2},
+      {"key":"rosh-hashanah","month":9,"day":26,"days":2},
+      {"key":"yom-kippur","month":10,"day":5},
+      {"key":"sukkot","month":10,"day":10,"days":7},
+      {"key":"hanukkah","month":12,"day":18,"days":8}
+    ],
+    "2042": [
+      {"key":"purim","month":3,"day":6},
+      {"key":"passover","month":4,"day":5,"days":8},
+      {"key":"shavuot","month":5,"day":25,"days":2},
+      {"key":"rosh-hashanah","month":9,"day":15,"days":2},
+      {"key":"yom-kippur","month":9,"day":24},
+      {"key":"sukkot","month":9,"day":29,"days":7},
+      {"key":"hanukkah","month":12,"day":8,"days":8}
+    ],
+    "2043": [
+      {"key":"purim","month":3,"day":26},
+      {"key":"passover","month":4,"day":25,"days":8},
+      {"key":"shavuot","month":6,"day":14,"days":2},
+      {"key":"rosh-hashanah","month":10,"day":5,"days":2},
+      {"key":"yom-kippur","month":10,"day":14},
+      {"key":"sukkot","month":10,"day":19,"days":7},
+      {"key":"hanukkah","month":12,"day":27,"days":8}
+    ],
+    "2044": [
+      {"key":"purim","month":3,"day":13},
+      {"key":"passover","month":4,"day":12,"days":8},
+      {"key":"shavuot","month":6,"day":1,"days":2},
+      {"key":"rosh-hashanah","month":9,"day":22,"days":2},
+      {"key":"yom-kippur","month":10,"day":1},
+      {"key":"sukkot","month":10,"day":6,"days":7},
+      {"key":"hanukkah","month":12,"day":15,"days":8}
+    ],
+    "2045": [
+      {"key":"purim","month":3,"day":3},
+      {"key":"passover","month":4,"day":2,"days":8},
+      {"key":"shavuot","month":5,"day":22,"days":2},
+      {"key":"rosh-hashanah","month":9,"day":12,"days":2},
+      {"key":"yom-kippur","month":9,"day":21},
+      {"key":"sukkot","month":9,"day":26,"days":7},
+      {"key":"hanukkah","month":12,"day":4,"days":8}
+    ]
+  }
+}

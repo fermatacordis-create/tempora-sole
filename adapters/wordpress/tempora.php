@@ -2,8 +2,8 @@
 /**
  * Plugin Name:       Tempora
  * Plugin URI:        https://opnv.systems/tempora
- * Description:       Cuando el tiempo activa la experiencia. Motor temporal; el plugin es solo el primer consumidor.
- * Version:           0.2.0
+ * Description:       Cuando el tiempo activa la experiencia. Avisos, cuentas atrás y efectos que aparecen y se van solos en su fecha.
+ * Version:           0.3.0
  * Requires PHP:      8.2
  * Author:            Notorius Vision · OPNV Systems
  * License:           GPL-2.0-or-later
@@ -18,7 +18,7 @@ if (!defined('ABSPATH')) {
     exit;
 }
 
-define('TEMPORA_VERSION', '0.2.0');
+define('TEMPORA_VERSION', '0.3.0');
 define('TEMPORA_PLUGIN_FILE', __FILE__);
 
 // En el ZIP este archivo está en la raíz; en el repositorio, en adapters/wordpress/.
@@ -90,6 +90,34 @@ function tempora_resolve_timezone(array $settings): string
 function tempora_packs(): \Tempora\Adapters\WordPress\PackLoader
 {
     return new \Tempora\Adapters\WordPress\PackLoader(TEMPORA_ROOT . '/packs');
+}
+
+function tempora_runtime(): \Tempora\Adapters\WordPress\SiteRuntime
+{
+    return new \Tempora\Adapters\WordPress\SiteRuntime(
+        tempora_packs(),
+        new \Tempora\Resolver\Resolver(
+            new \Tempora\Rules\RuleEngine(),
+            \Tempora\Authority\AuthorityProviders::fromDirectory(TEMPORA_ROOT . '/data/authority')
+        )
+    );
+}
+
+function tempora_asset(string $file): string
+{
+    return plugins_url('adapters/wordpress/assets/' . $file, TEMPORA_ROOT . '/tempora.php');
+}
+
+/** Negro o blanco, lo que mejor se lea sobre el color elegido (contraste WCAG). */
+function tempora_text_color(string $background): string
+{
+    $luminance = 0.0;
+    foreach ([1 => 0.2126, 3 => 0.7152, 5 => 0.0722] as $at => $weight) {
+        $c = hexdec(substr($background, $at, 2)) / 255;
+        $luminance += $weight * ($c <= 0.04045 ? $c / 12.92 : (($c + 0.055) / 1.055) ** 2.4);
+    }
+
+    return $luminance > 0.179 ? '#000000' : '#ffffff';
 }
 
 require_once TEMPORA_ROOT . '/adapters/wordpress/includes/' . (is_admin() ? 'admin' : 'front') . '.php';

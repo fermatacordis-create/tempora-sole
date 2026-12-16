@@ -1,0 +1,20 @@
+{
+  "id": "religious-islam",
+  "class": "religious",
+  "titles": {
+    "es_ES": "Islam",
+    "es_MX": "Islam",
+    "en_US": "Islam"
+  },
+  "note": "Puede variar un día según el país y el avistamiento de la luna.",
+  "sources": [
+    "Calendario Umm al-Qura"
+  ],
+  "rules": [
+    {"id": "islamic-new-year", "type": "authority", "provider": "islamic", "key": "new-year", "titles": {"es": "Año Nuevo islámico", "en": "Islamic New Year"}},
+    {"id": "mawlid", "type": "authority", "provider": "islamic", "key": "mawlid", "titles": {"es": "Mawlid", "en": "Mawlid"}},
+    {"id": "ramadan", "type": "authority", "provider": "islamic", "key": "ramadan", "titles": {"es": "Ramadán", "en": "Ramadan"}},
+    {"id": "eid-al-fitr", "type": "authority", "provider": "islamic", "key": "eid-al-fitr", "titles": {"es": "Eid al-Fitr", "en": "Eid al-Fitr"}},
+    {"id": "eid-al-adha", "type": "authority", "provider": "islamic", "key": "eid-al-adha", "titles": {"es": "Eid al-Adha", "en": "Eid al-Adha"}}
+  ]
+}

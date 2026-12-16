@@ -1,0 +1,89 @@
+{
+  "source": "Calendario coreano: meses de ICU, inicio por la luna nueva en hora de Seúl.",
+  "years": {
+    "2025": [
+      {"key":"seollal","month":1,"day":29},
+      {"key":"chuseok","month":10,"day":6}
+    ],
+    "2026": [
+      {"key":"seollal","month":2,"day":17},
+      {"key":"chuseok","month":9,"day":25}
+    ],
+    "2027": [
+      {"key":"seollal","month":2,"day":7},
+      {"key":"chuseok","month":9,"day":15}
+    ],
+    "2028": [
+      {"key":"seollal","month":1,"day":27},
+      {"key":"chuseok","month":10,"day":3}
+    ],
+    "2029": [
+      {"key":"seollal","month":2,"day":13},
+      {"key":"chuseok","month":9,"day":22}
+    ],
+    "2030": [
+      {"key":"seollal","month":2,"day":3},
+      {"key":"chuseok","month":9,"day":12}
+    ],
+    "2031": [
+      {"key":"seollal","month":1,"day":23},
+      {"key":"chuseok","month":10,"day":1}
+    ],
+    "2032": [
+      {"key":"seollal","month":2,"day":11},
+      {"key":"chuseok","month":9,"day":19}
+    ],
+    "2033": [
+      {"key":"seollal","month":1,"day":31},
+      {"key":"chuseok","month":9,"day":8}
+    ],
+    "2034": [
+      {"key":"seollal","month":2,"day":19},
+      {"key":"chuseok","month":9,"day":27}
+    ],
+    "2035": [
+      {"key":"seollal","month":2,"day":8},
+      {"key":"chuseok","month":9,"day":16}
+    ],
+    "2036": [
+      {"key":"seollal","month":1,"day":28},
+      {"key":"chuseok","month":10,"day":4}
+    ],
+    "2037": [
+      {"key":"seollal","month":2,"day":15},
+      {"key":"chuseok","month":9,"day":24}
+    ],
+    "2038": [
+      {"key":"seollal","month":2,"day":4},
+      {"key":"chuseok","month":9,"day":13}
+    ],
+    "2039": [
+      {"key":"seollal","month":1,"day":24},
+      {"key":"chuseok","month":10,"day":2}
+    ],
+    "2040": [
+      {"key":"seollal","month":2,"day":12},
+      {"key":"chuseok","month":9,"day":21}
+    ],
+    "2041": [
+      {"key":"seollal","month":2,"day":1},
+      {"key":"chuseok","month":9,"day":10}
+    ],
+    "2042": [
+      {"key":"seollal","month":1,"day":22},
+      {"key":"chuseok","month":9,"day":28}
+    ],
+    "2043": [
+      {"key":"seollal","month":2,"day":10},
+      {"key":"chuseok","month":9,"day":17}
+    ],
+    "2044": [
+      {"key":"seollal","month":1,"day":30},
+      {"key":"chuseok","month":10,"day":5}
+    ],
+    "2045": [
+      {"key":"seollal","month":2,"day":17},
+      {"key":"chuseok","month":9,"day":25}
+    ]
+  }
+}

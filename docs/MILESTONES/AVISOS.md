@@ -1,5 +1,7 @@
 # Avisos por fecha
 
+> Registro de la versión 0.2.0. Las clases de consumidor que se nombran aquí se sustituyeron por `ActionConsumer` en la 0.3.0; ver `CATALOGO.md`.
+
 **Alcance:** anunciar algo entre dos fechas, sin JSON. Primer caso: las rebajas de otoño.
 
 ## Núcleo

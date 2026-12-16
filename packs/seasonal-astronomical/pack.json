@@ -1,0 +1,18 @@
+{
+  "id": "seasonal-astronomical",
+  "class": "season",
+  "titles": {
+    "es_ES": "Equinoccios y solsticios",
+    "es_MX": "Equinoccios y solsticios",
+    "en_US": "Equinoxes and solstices"
+  },
+  "sources": [
+    "Meeus, Astronomical Algorithms, cap. 27"
+  ],
+  "rules": [
+    {"id": "equinox-march", "type": "astronomical", "event": "march", "titles": {"es": "Equinoccio de marzo", "en": "March equinox"}},
+    {"id": "solstice-june", "type": "astronomical", "event": "june", "titles": {"es": "Solsticio de junio", "en": "June solstice"}},
+    {"id": "equinox-september", "type": "astronomical", "event": "september", "titles": {"es": "Equinoccio de septiembre", "en": "September equinox"}},
+    {"id": "solstice-december", "type": "astronomical", "event": "december", "titles": {"es": "Solsticio de diciembre", "en": "December solstice"}}
+  ]
+}

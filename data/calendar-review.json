@@ -1,0 +1,85 @@
+{
+  "reviewed_on": "2026-12-16",
+  "packs": {
+    "civic-de": {
+      "year": 2027,
+      "how": "timeanddate.com, festivos nacionales de 2027. Sin contrastar con la fuente oficial."
+    },
+    "civic-es": {
+      "year": 2027,
+      "how": "BOE-A-2026-21254, Resolución de 8 de octubre de 2026. El 15 de agosto cae en domingo: varias comunidades lo pasan al lunes 16."
+    },
+    "civic-fr": {
+      "year": 2027,
+      "how": "calendrier.api.gouv.fr, jours-feries/metropole/2027."
+    },
+    "civic-mx": {
+      "year": 2027,
+      "how": "timeanddate.com, festivos nacionales de 2027. Sin contrastar con la fuente oficial."
+    },
+    "civic-us": {
+      "year": 2027,
+      "how": "opm.gov, Federal Holidays 2027. Se guarda la fecha del festivo, no el día libre trasladado."
+    },
+    "commercial": {
+      "year": 2027,
+      "how": "Fechas fijas o de regla, sin cambios."
+    },
+    "culture-chinese": {
+      "year": 2027,
+      "how": "Observatorio de Hong Kong, tabla de conversión de 2027."
+    },
+    "culture-korean": {
+      "year": 2027,
+      "how": "Luna nueva en hora de Seúl. Sin contrastar con KASI."
+    },
+    "people-inuit": {
+      "year": 2027,
+      "how": "Fechas fijas o de regla, sin cambios."
+    },
+    "people-maori": {
+      "year": 2027,
+      "how": "Matariki, 25 de junio de 2027: employment.govt.nz y Wikipedia. Años 2029 a 2035 sin contrastar con la ley."
+    },
+    "people-mapuche": {
+      "year": 2027,
+      "how": "Fechas fijas o de regla, sin cambios."
+    },
+    "people-quechua": {
+      "year": 2027,
+      "how": "Fechas fijas o de regla, sin cambios."
+    },
+    "regional-es": {
+      "year": 2027,
+      "how": "Fechas fijas o de regla, sin cambios."
+    },
+    "regional-world": {
+      "year": 2027,
+      "how": "Fechas fijas o de regla, sin cambios."
+    },
+    "religious-christian": {
+      "year": 2027,
+      "how": "Cálculo de Pascua; Viernes Santo contrastado con el BOE."
+    },
+    "religious-islam": {
+      "year": 2027,
+      "how": "Umm al-Qura. El BOE da para Ceuta y Melilla un día más en 2027: la fecha local depende de la luna."
+    },
+    "religious-judaism": {
+      "year": 2027,
+      "how": "Calendario hebreo aritmético (ICU)."
+    },
+    "religious-orthodox": {
+      "year": 2027,
+      "how": "Cálculo de Pascua juliana, contrastado en 7 años conocidos."
+    },
+    "seasonal-astronomical": {
+      "year": 2027,
+      "how": "Cálculo, contrastado con las horas publicadas de 2024 y 2025."
+    },
+    "seasonal-hemisphere": {
+      "year": 2027,
+      "how": "Fechas fijas o de regla, sin cambios."
+    }
+  }
+}

@@ -1,0 +1,156 @@
+{
+  "source": "Calendario Umm al-Qura (ICU). La fecha real puede variar un día según el avistamiento de la luna.",
+  "years": {
+    "2025": [
+      {"key":"new-year","month":6,"day":26},
+      {"key":"mawlid","month":9,"day":4},
+      {"key":"ramadan","month":3,"day":1,"days":29},
+      {"key":"eid-al-fitr","month":3,"day":30},
+      {"key":"eid-al-adha","month":6,"day":6}
+    ],
+    "2026": [
+      {"key":"new-year","month":6,"day":16},
+      {"key":"mawlid","month":8,"day":25},
+      {"key":"ramadan","month":2,"day":18,"days":30},
+      {"key":"eid-al-fitr","month":3,"day":20},
+      {"key":"eid-al-adha","month":5,"day":27}
+    ],
+    "2027": [
+      {"key":"new-year","month":6,"day":6},
+      {"key":"mawlid","month":8,"day":14},
+      {"key":"ramadan","month":2,"day":8,"days":29},
+      {"key":"eid-al-fitr","month":3,"day":9},
+      {"key":"eid-al-adha","month":5,"day":16}
+    ],
+    "2028": [
+      {"key":"new-year","month":5,"day":25},
+      {"key":"mawlid","month":8,"day":3},
+      {"key":"ramadan","month":1,"day":28,"days":29},
+      {"key":"eid-al-fitr","month":2,"day":26},
+      {"key":"eid-al-adha","month":5,"day":5}
+    ],
+    "2029": [
+      {"key":"new-year","month":5,"day":14},
+      {"key":"mawlid","month":7,"day":24},
+      {"key":"ramadan","month":1,"day":16,"days":29},
+      {"key":"eid-al-fitr","month":2,"day":14},
+      {"key":"eid-al-adha","month":4,"day":24}
+    ],
+    "2030": [
+      {"key":"new-year","month":5,"day":4},
+      {"key":"mawlid","month":7,"day":13},
+      {"key":"ramadan","month":1,"day":5,"days":30},
+      {"key":"ramadan","month":12,"day":26,"days":29},
+      {"key":"eid-al-fitr","month":2,"day":4},
+      {"key":"eid-al-adha","month":4,"day":13}
+    ],
+    "2031": [
+      {"key":"new-year","month":4,"day":23},
+      {"key":"mawlid","month":7,"day":2},
+      {"key":"ramadan","month":12,"day":16,"days":29},
+      {"key":"eid-al-fitr","month":1,"day":24},
+      {"key":"eid-al-adha","month":4,"day":2}
+    ],
+    "2032": [
+      {"key":"new-year","month":4,"day":11},
+      {"key":"mawlid","month":6,"day":20},
+      {"key":"ramadan","month":12,"day":4,"days":30},
+      {"key":"eid-al-fitr","month":1,"day":14},
+      {"key":"eid-al-adha","month":3,"day":22}
+    ],
+    "2033": [
+      {"key":"new-year","month":4,"day":1},
+      {"key":"mawlid","month":6,"day":10},
+      {"key":"ramadan","month":11,"day":23,"days":30},
+      {"key":"eid-al-fitr","month":1,"day":3},
+      {"key":"eid-al-fitr","month":12,"day":23},
+      {"key":"eid-al-adha","month":3,"day":12}
+    ],
+    "2034": [
+      {"key":"new-year","month":3,"day":22},
+      {"key":"mawlid","month":5,"day":30},
+      {"key":"ramadan","month":11,"day":12,"days":30},
+      {"key":"eid-al-fitr","month":12,"day":12},
+      {"key":"eid-al-adha","month":3,"day":1}
+    ],
+    "2035": [
+      {"key":"new-year","month":3,"day":11},
+      {"key":"mawlid","month":5,"day":20},
+      {"key":"ramadan","month":11,"day":1,"days":30},
+      {"key":"eid-al-fitr","month":12,"day":1},
+      {"key":"eid-al-adha","month":2,"day":19}
+    ],
+    "2036": [
+      {"key":"new-year","month":2,"day":29},
+      {"key":"mawlid","month":5,"day":9},
+      {"key":"ramadan","month":10,"day":21,"days":29},
+      {"key":"eid-al-fitr","month":11,"day":19},
+      {"key":"eid-al-adha","month":2,"day":8}
+    ],
+    "2037": [
+      {"key":"new-year","month":2,"day":17},
+      {"key":"mawlid","month":4,"day":28},
+      {"key":"ramadan","month":10,"day":10,"days":30},
+      {"key":"eid-al-fitr","month":11,"day":9},
+      {"key":"eid-al-adha","month":1,"day":27}
+    ],
+    "2038": [
+      {"key":"new-year","month":2,"day":6},
+      {"key":"mawlid","month":4,"day":17},
+      {"key":"ramadan","month":9,"day":30,"days":29},
+      {"key":"eid-al-fitr","month":10,"day":29},
+      {"key":"eid-al-adha","month":1,"day":16}
+    ],
+    "2039": [
+      {"key":"new-year","month":1,"day":26},
+      {"key":"mawlid","month":4,"day":6},
+      {"key":"ramadan","month":9,"day":19,"days":30},
+      {"key":"eid-al-fitr","month":10,"day":19},
+      {"key":"eid-al-adha","month":1,"day":5},
+      {"key":"eid-al-adha","month":12,"day":26}
+    ],
+    "2040": [
+      {"key":"new-year","month":1,"day":15},
+      {"key":"mawlid","month":3,"day":25},
+      {"key":"ramadan","month":9,"day":8,"days":29},
+      {"key":"eid-al-fitr","month":10,"day":7},
+      {"key":"eid-al-adha","month":12,"day":15}
+    ],
+    "2041": [
+      {"key":"new-year","month":1,"day":4},
+      {"key":"new-year","month":12,"day":25},
+      {"key":"mawlid","month":3,"day":15},
+      {"key":"ramadan","month":8,"day":28,"days":30},
+      {"key":"eid-al-fitr","month":9,"day":27},
+      {"key":"eid-al-adha","month":12,"day":4}
+    ],
+    "2042": [
+      {"key":"new-year","month":12,"day":14},
+      {"key":"mawlid","month":3,"day":5},
+      {"key":"ramadan","month":8,"day":17,"days":30},
+      {"key":"eid-al-fitr","month":9,"day":16},
+      {"key":"eid-al-adha","month":11,"day":23}
+    ],
+    "2043": [
+      {"key":"new-year","month":12,"day":3},
+      {"key":"mawlid","month":2,"day":22},
+      {"key":"ramadan","month":8,"day":6,"days":30},
+      {"key":"eid-al-fitr","month":9,"day":5},
+      {"key":"eid-al-adha","month":11,"day":12}
+    ],
+    "2044": [
+      {"key":"new-year","month":11,"day":21},
+      {"key":"mawlid","month":2,"day":12},
+      {"key":"ramadan","month":7,"day":26,"days":29},
+      {"key":"eid-al-fitr","month":8,"day":24},
+      {"key":"eid-al-adha","month":11,"day":1}
+    ],
+    "2045": [
+      {"key":"new-year","month":11,"day":11},
+      {"key":"mawlid","month":1,"day":31},
+      {"key":"ramadan","month":7,"day":16,"days":29},
+      {"key":"eid-al-fitr","month":8,"day":14},
+      {"key":"eid-al-adha","month":10,"day":21}
+    ]
+  }
+}

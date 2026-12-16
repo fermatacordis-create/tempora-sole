@@ -28,6 +28,18 @@ final class RuleEngine
             return $this->resolveOffsetDays($rule, $year, $timezone);
         }
 
+        if ($rule instanceof EasterRule) {
+            [$y, $m, $d] = MovableDates::easter($year, $rule->orthodox);
+
+            return [$this->window($y, $m, $d, $timezone, 'computed')];
+        }
+
+        if ($rule instanceof AstronomicalRule) {
+            $at = MovableDates::season($year, $rule->event)?->setTimezone(new \DateTimeZone($timezone));
+
+            return $at === null ? [] : [$this->window((int) $at->format('Y'), (int) $at->format('n'), (int) $at->format('j'), $timezone, 'computed')];
+        }
+
         if ($rule instanceof PeriodRule) {
             return $this->resolvePeriod($rule, $year, $timezone);
         }

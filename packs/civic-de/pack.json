@@ -1,0 +1,23 @@
+{
+  "id": "civic-de",
+  "class": "civic",
+  "titles": {
+    "es_ES": "Festivos de toda Alemania",
+    "es_MX": "Festivos de toda Alemania",
+    "en_US": "Germany nationwide holidays"
+  },
+  "sources": [
+    "Festivos comunes a los 16 estados federados"
+  ],
+  "rules": [
+    {"id": "de-new-year", "type": "fixed", "month": 1, "day": 1, "titles": {"es": "Año Nuevo", "en": "New Year's Day"}},
+    {"id": "de-good-friday", "type": "relative", "relative": "offset_days", "offset_days": -2, "base": {"type": "easter", "rite": "western"}, "titles": {"es": "Viernes Santo", "en": "Good Friday"}},
+    {"id": "de-easter-monday", "type": "relative", "relative": "offset_days", "offset_days": 1, "base": {"type": "easter", "rite": "western"}, "titles": {"es": "Lunes de Pascua", "en": "Easter Monday"}},
+    {"id": "de-labour", "type": "fixed", "month": 5, "day": 1, "titles": {"es": "Fiesta del Trabajo", "en": "Labour Day"}},
+    {"id": "de-ascension", "type": "relative", "relative": "offset_days", "offset_days": 39, "base": {"type": "easter", "rite": "western"}, "titles": {"es": "Ascensión", "en": "Ascension Day"}},
+    {"id": "de-whit-monday", "type": "relative", "relative": "offset_days", "offset_days": 50, "base": {"type": "easter", "rite": "western"}, "titles": {"es": "Lunes de Pentecostés", "en": "Whit Monday"}},
+    {"id": "de-unity", "type": "fixed", "month": 10, "day": 3, "titles": {"es": "Día de la Unidad Alemana", "en": "German Unity Day"}},
+    {"id": "de-christmas", "type": "fixed", "month": 12, "day": 25, "titles": {"es": "Navidad", "en": "Christmas Day"}},
+    {"id": "de-second-christmas", "type": "fixed", "month": 12, "day": 26, "titles": {"es": "Segundo día de Navidad", "en": "Second Day of Christmas"}}
+  ]
+}

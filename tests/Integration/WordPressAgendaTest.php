@@ -6,11 +6,10 @@ namespace Tempora\Tests\Integration;
 
 use PHPUnit\Framework\TestCase;
 use Tempora\Actions\ActionBus;
+use Tempora\Adapters\WordPress\ActionConsumer;
 use Tempora\Adapters\WordPress\Agenda;
-use Tempora\Adapters\WordPress\BannerConsumer;
 use Tempora\Adapters\WordPress\PackLoader;
 use Tempora\Adapters\WordPress\SiteRuntime;
-use Tempora\Adapters\WordPress\SnowConsumer;
 
 /** Rebajas de otoño: de la pantalla al Action Bus. */
 final class WordPressAgendaTest extends TestCase
@@ -25,8 +24,7 @@ final class WordPressAgendaTest extends TestCase
     {
         $tz = 'Europe/Madrid';
         $bus = new ActionBus();
-        $bus->subscribe($banner = new BannerConsumer());
-        $bus->subscribe($snow = new SnowConsumer());
+        $bus->subscribe($consumer = new ActionConsumer());
         $windows = (new SiteRuntime(new PackLoader(dirname(__DIR__, 2) . '/packs')))->run(
             ['agenda' => [$row], 'packs' => $packs],
             $tz,
@@ -35,7 +33,7 @@ final class WordPressAgendaTest extends TestCase
             $ahead
         );
 
-        return [$banner->eventIds(), $snow->isRequested(), $windows];
+        return [array_map(static fn ($m): string => $m->eventId, $consumer->messages('content')), $consumer->messages('effect') !== [], $windows];
     }
 
     private function shows(array $row, string $now): bool
@@ -97,6 +95,40 @@ final class WordPressAgendaTest extends TestCase
         $this->assertSame([], Agenda::errors(Agenda::normalize($row)));
         $this->assertTrue($this->visit($row, '2026-12-25 12:00:00', 0, ['civic-es'])[1]);
         $this->assertFalse($this->visit($row, '2026-12-25 12:00:00')[1]);
+    }
+
+    public function test_campaign_phases_around_an_event(): void
+    {
+        $row = ['when' => 'black-friday', 'from' => '', 'to' => ''] + self::SALE;
+        $on = fn (array $change, string $now): bool => $this->visit($change + $row, $now, 0, ['commercial'])[0] !== [];
+
+        // Black Friday de 2026: 27 de noviembre.
+        $this->assertFalse($on(['before' => '7'], '2026-11-19 23:59:59'));
+        $this->assertTrue($on(['before' => '7'], '2026-11-20 00:00:00'));
+        $this->assertTrue($on(['before' => '7', 'after' => '3'], '2026-11-30 23:59:59'));
+        $this->assertFalse($on(['before' => '7', 'after' => '3'], '2026-12-01 00:00:00'));
+
+        $countdown = ['what' => 'countdown', 'before' => '15', 'after' => '3'];
+        $this->assertTrue($on($countdown, '2026-11-12 00:00:00'));
+        $this->assertTrue($on($countdown, '2026-11-26 23:59:59'));
+        $this->assertFalse($on($countdown, '2026-11-27 00:00:00'));
+    }
+
+    public function test_short_effect_is_sent_as_micro(): void
+    {
+        $message = Agenda::message(Agenda::normalize(['what' => 'confetti', 'mode' => 'micro'] + self::SALE));
+
+        $this->assertSame(['agenda-aaaaaaaa', 'effect.confetti', 'micro', 3000], [$message->eventId, $message->action, $message->mode, $message->durationMs]);
+    }
+
+    public function test_between_lists_every_occurrence(): void
+    {
+        $runtime = new SiteRuntime(new PackLoader(dirname(__DIR__, 2) . '/packs'));
+        $rule = $runtime->registry(['packs' => ['civic-es']])['es-christmas'];
+        $at = static fn (string $d): \DateTimeImmutable => new \DateTimeImmutable($d, new \DateTimeZone('Europe/Madrid'));
+
+        $this->assertCount(1, $runtime->between($rule, 'Europe/Madrid', $at('2026-12-01'), $at('2027-12-01')));
+        $this->assertCount(2, $runtime->between($rule, 'Europe/Madrid', $at('2026-12-25'), $at('2027-12-26')));
     }
 
     public function test_errors(): void

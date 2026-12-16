@@ -7,15 +7,17 @@ namespace Tempora\Adapters\WordPress;
 use Tempora\Actions\ActionMessage;
 use Tempora\Rules\Rule;
 use Tempora\Rules\RuleFactory;
+use Tempora\Rules\SpanRule;
 
 /**
  * Lo que el administrador programa sin JSON: qué pasa, desde cuándo y hasta cuándo.
- * El texto del aviso vive aquí, en el adaptador; al bus solo llega el event_id.
+ * Los textos viven aquí, en el adaptador; al bus solo llega el event_id.
  */
 final class Agenda
 {
-    public const ACTIONS = ['banner' => 'content.banner', 'snow' => 'effect.snow'];
+    public const MICRO_MS = 3000;
     private const MAX_DAYS = 365;
+    private const MAX_MARGIN = 90;
 
     /** @return list<array<string, mixed>> */
     public static function rows(array $settings): array
@@ -25,29 +27,40 @@ final class Agenda
         return array_map(self::normalize(...), array_values(array_filter($rows, 'is_array')));
     }
 
-    /** @return array{id:string,on:bool,what:string,when:string,from:string,to:string,yearly:bool,text:string,url:string,link:string,color:string} */
     public static function normalize(array $row): array
     {
-        $text = static fn (string $key): string => is_string($row[$key] ?? null) ? trim($row[$key]) : '';
+        $text = static fn (string $key): string => is_scalar($row[$key] ?? null) ? trim((string) $row[$key]) : '';
+        $days = static fn (string $key): int => max(0, min(self::MAX_MARGIN, (int) $text($key)));
+        $what = $text('what');
 
         return [
             'id' => preg_match('/^[a-f0-9]{8}$/D', $text('id')) === 1 ? $text('id') : bin2hex(random_bytes(4)),
             'on' => !empty($row['on']),
-            'what' => isset(self::ACTIONS[$text('what')]) ? $text('what') : 'banner',
+            'what' => in_array($what, [...ActionConsumer::CONTENT, ...ActionConsumer::EFFECTS], true) ? $what : 'banner',
             'when' => $text('when'),
             'from' => $text('from'),
             'to' => $text('to'),
             'yearly' => !empty($row['yearly']),
+            'before' => $days('before'),
+            'after' => $days('after'),
+            'mode' => $text('mode') === 'micro' ? 'micro' : 'persistent',
             'text' => $text('text'),
+            'detail' => $text('detail'),
             'url' => $text('url'),
             'link' => $text('link'),
-            'color' => preg_match('/^#[0-9a-f]{6}$/iD', $text('color')) === 1 ? strtolower($text('color')) : '#1d2327',
+            'look' => $text('look') === 'card' ? 'card' : 'bar',
+            'color' => preg_match('/^#[0-9a-f]{6}$/iD', $text('color')) === 1 ? strtolower($text('color')) : '#14213d',
         ];
+    }
+
+    public static function isEffect(array $row): bool
+    {
+        return in_array($row['what'], ActionConsumer::EFFECTS, true);
     }
 
     public static function isBlank(array $row): bool
     {
-        return $row['when'] . $row['from'] . $row['to'] . $row['text'] . $row['url'] === '';
+        return $row['when'] . $row['from'] . $row['to'] . $row['text'] . $row['detail'] . $row['url'] === '';
     }
 
     /** @return list<string> códigos de error; vacío si se puede guardar */
@@ -68,7 +81,7 @@ final class Agenda
             }
         }
 
-        if ($row['what'] === 'banner') {
+        if (!self::isEffect($row)) {
             if ($row['text'] === '') {
                 $errors[] = 'agenda_text';
             }
@@ -87,14 +100,30 @@ final class Agenda
 
     public static function message(array $row): ActionMessage
     {
-        return new ActionMessage(self::eventId($row), self::ACTIONS[$row['what']], 'persistent', 0, []);
+        $micro = self::isEffect($row) && $row['mode'] === 'micro';
+
+        return new ActionMessage(
+            self::eventId($row),
+            (self::isEffect($row) ? 'effect.' : 'content.') . $row['what'],
+            $micro ? 'micro' : 'persistent',
+            $micro ? self::MICRO_MS : 0,
+            []
+        );
     }
 
     /** @param array<string, Rule> $registry eventos de los calendarios marcados */
     public static function rule(array $row, array $registry): ?Rule
     {
         if ($row['when'] !== '') {
-            return $registry[$row['when']] ?? null;
+            $event = $registry[$row['when']] ?? null;
+
+            return match (true) {
+                $event === null => null,
+                // La cuenta atrás acaba cuando empieza el evento.
+                $row['what'] === 'countdown' => new SpanRule($event, max(1, $row['before']), 0, true),
+                $row['before'] + $row['after'] > 0 => new SpanRule($event, $row['before'], $row['after'], false),
+                default => $event,
+            };
         }
 
         $from = self::date($row['from']);
@@ -104,20 +133,21 @@ final class Agenda
         }
 
         return RuleFactory::fromArray($row['yearly']
-            ? ['type' => 'period', 'from' => self::yearly($from, '+1'), 'to' => self::yearly($to, '-1')]
+            ? ['type' => 'period', 'from' => self::yearly($from, 1), 'to' => self::yearly($to, -1)]
             : ['type' => 'once', 'start' => $row['from'] . ' 00:00:00', 'end' => $row['to'] . ' 23:59:59']);
     }
 
     /** El 29 de febrero no existe todos los años: se empieza el 1 de marzo o se acaba el último de febrero. */
-    private static function yearly(\DateTimeImmutable $date, string $side): array
+    private static function yearly(\DateTimeImmutable $date, int $side): array
     {
         if ($date->format('m-d') !== '02-29') {
             return ['type' => 'fixed', 'month' => (int) $date->format('n'), 'day' => (int) $date->format('j')];
         }
 
-        return $side === '+1'
-            ? ['type' => 'relative', 'relative' => 'offset_days', 'offset_days' => 1, 'base' => ['type' => 'fixed', 'month' => 2, 'day' => 28]]
-            : ['type' => 'relative', 'relative' => 'offset_days', 'offset_days' => -1, 'base' => ['type' => 'fixed', 'month' => 3, 'day' => 1]];
+        return [
+            'type' => 'relative', 'relative' => 'offset_days', 'offset_days' => $side,
+            'base' => $side > 0 ? ['type' => 'fixed', 'month' => 2, 'day' => 28] : ['type' => 'fixed', 'month' => 3, 'day' => 1],
+        ];
     }
 
     private static function date(string $value): ?\DateTimeImmutable

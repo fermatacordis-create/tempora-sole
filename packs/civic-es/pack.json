@@ -1,22 +1,24 @@
 {
   "id": "civic-es",
+  "class": "civic",
   "titles": {
     "es_ES": "Festivos nacionales de España",
-    "es_MX": "Días festivos nacionales de España",
+    "es_MX": "Festivos nacionales de España",
     "en_US": "Spain national holidays"
   },
   "sources": [
     "https://www.boe.es/ — calendario laboral, festivos nacionales"
   ],
   "rules": [
-    { "id": "es-new-year", "type": "fixed", "month": 1, "day": 1, "title": "Año Nuevo" },
-    { "id": "es-epiphany", "type": "fixed", "month": 1, "day": 6, "title": "Epifanía del Señor" },
-    { "id": "es-labour", "type": "fixed", "month": 5, "day": 1, "title": "Fiesta del Trabajo" },
-    { "id": "es-assumption", "type": "fixed", "month": 8, "day": 15, "title": "Asunción de la Virgen" },
-    { "id": "es-national", "type": "fixed", "month": 10, "day": 12, "title": "Fiesta Nacional de España" },
-    { "id": "es-all-saints", "type": "fixed", "month": 11, "day": 1, "title": "Todos los Santos" },
-    { "id": "es-constitution", "type": "fixed", "month": 12, "day": 6, "title": "Día de la Constitución" },
-    { "id": "es-immaculate", "type": "fixed", "month": 12, "day": 8, "title": "Inmaculada Concepción" },
-    { "id": "es-christmas", "type": "fixed", "month": 12, "day": 25, "title": "Navidad" }
+    {"id": "es-new-year", "type": "fixed", "month": 1, "day": 1, "titles": {"es": "Año Nuevo", "en": "New Year's Day"}},
+    {"id": "es-epiphany", "type": "fixed", "month": 1, "day": 6, "titles": {"es": "Epifanía del Señor", "en": "Epiphany"}},
+    {"id": "es-good-friday", "type": "relative", "relative": "offset_days", "offset_days": -2, "base": {"type": "easter", "rite": "western"}, "titles": {"es": "Viernes Santo", "en": "Good Friday"}},
+    {"id": "es-labour", "type": "fixed", "month": 5, "day": 1, "titles": {"es": "Fiesta del Trabajo", "en": "Labour Day"}},
+    {"id": "es-assumption", "type": "fixed", "month": 8, "day": 15, "titles": {"es": "Asunción de la Virgen", "en": "Assumption"}},
+    {"id": "es-national", "type": "fixed", "month": 10, "day": 12, "titles": {"es": "Fiesta Nacional de España", "en": "National Day of Spain"}},
+    {"id": "es-all-saints", "type": "fixed", "month": 11, "day": 1, "titles": {"es": "Todos los Santos", "en": "All Saints' Day"}},
+    {"id": "es-constitution", "type": "fixed", "month": 12, "day": 6, "titles": {"es": "Día de la Constitución", "en": "Constitution Day"}},
+    {"id": "es-immaculate", "type": "fixed", "month": 12, "day": 8, "titles": {"es": "Inmaculada Concepción", "en": "Immaculate Conception"}},
+    {"id": "es-christmas", "type": "fixed", "month": 12, "day": 25, "titles": {"es": "Navidad", "en": "Christmas Day"}}
   ]
 }

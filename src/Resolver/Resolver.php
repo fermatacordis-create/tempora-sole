@@ -8,6 +8,7 @@ use Tempora\Authority\AuthorityProviders;
 use Tempora\Rules\AuthorityRule;
 use Tempora\Rules\Rule;
 use Tempora\Rules\RuleEngine;
+use Tempora\Rules\SpanRule;
 
 final class Resolver
 {
@@ -21,6 +22,15 @@ final class Resolver
     {
         if ($rule instanceof AuthorityRule) {
             return $this->resolveAuthority($rule, $year, $timezone);
+        }
+
+        if ($rule instanceof SpanRule) {
+            return array_map(static fn (Occurrence $o): Occurrence => new Occurrence(
+                $o->start->modify('-' . $rule->before . ' days'),
+                $rule->untilStart ? $o->start->modify('-1 second') : $o->end->modify('+' . $rule->after . ' days'),
+                $o->timezone,
+                $o->source
+            ), $this->resolve($rule->base, $year, $timezone));
         }
 
         return $this->engine->resolve($rule, $year, $timezone);
@@ -66,7 +76,7 @@ final class Resolver
 
             $occurrences[] = new Occurrence(
                 $start,
-                $start->setTime(23, 59, 59),
+                $start->modify('+' . (max(1, (int) ($entry['days'] ?? 1)) - 1) . ' days')->setTime(23, 59, 59),
                 $timezone,
                 'authority'
             );

@@ -1,0 +1,15 @@
+{
+  "id": "people-quechua",
+  "class": "people",
+  "titles": {
+    "es_ES": "Pueblo quechua",
+    "es_MX": "Pueblo quechua",
+    "en_US": "Quechua people"
+  },
+  "sources": [
+    "Fecha oficial del Inti Raymi en Cusco"
+  ],
+  "rules": [
+    {"id": "inti-raymi", "type": "fixed", "month": 6, "day": 24, "titles": {"es": "Inti Raymi", "en": "Inti Raymi"}}
+  ]
+}

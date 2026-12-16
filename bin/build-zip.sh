@@ -1,17 +1,21 @@
 #!/usr/bin/env bash
 # Crea dist/tempora-<versión>.zip, instalable desde Plugins > Añadir > Subir.
+# Si falta la revisión anual de calendarios, el ZIP sale como «borrador»: no se entrega.
 set -euo pipefail
 cd "$(dirname "$0")/.."
 
 version=$(sed -n 's/^ \* Version: *//p' adapters/wordpress/tempora.php)
+name="tempora-$version"
+php bin/check-calendars.php || name="$name-borrador"
+
 stage=$(mktemp -d)
 trap 'rm -rf "$stage"' EXIT
 
 mkdir -p "$stage/tempora/adapters/wordpress" dist
 cp adapters/wordpress/tempora.php "$stage/tempora/"
-cp -r adapters/wordpress/src adapters/wordpress/includes "$stage/tempora/adapters/wordpress/"
-cp -r src packs "$stage/tempora/"
+cp -r adapters/wordpress/{src,includes,assets} "$stage/tempora/adapters/wordpress/"
+cp -r src packs data "$stage/tempora/"
 
-rm -f "dist/tempora-$version.zip"
-(cd "$stage" && zip -qr - tempora) > "dist/tempora-$version.zip"
-echo "dist/tempora-$version.zip"
+rm -f "dist/$name.zip"
+(cd "$stage" && zip -qr - tempora) > "dist/$name.zip"
+echo "dist/$name.zip"

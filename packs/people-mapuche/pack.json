@@ -1,0 +1,16 @@
+{
+  "id": "people-mapuche",
+  "class": "people",
+  "titles": {
+    "es_ES": "Pueblo mapuche",
+    "es_MX": "Pueblo mapuche",
+    "en_US": "Mapuche people"
+  },
+  "note": "Se celebra en torno al solsticio; cada comunidad fija su día.",
+  "sources": [
+    "Solsticio de junio"
+  ],
+  "rules": [
+    {"id": "we-tripantu", "type": "astronomical", "event": "june", "titles": {"es": "We Tripantu", "en": "We Tripantu"}}
+  ]
+}
