@@ -1,0 +1,22 @@
+{{!
+    This file is part of Tempora for Moodle. GNU GPL v3 or later.
+
+    @template local_tempora/exam
+
+    Un examen de la cuenta atrás.
+
+    Example context (json):
+    {"id": "5-1800086400", "name": "Examen final", "course": "Historia", "when": "Empieza mañana a las 10:00", "whenopen": "",
+        "started": false, "opens": true, "until": 1800086400, "midnight": 1800050400, "today": "Empieza hoy a las 10:00", "left": "1 d 0 h", "day": "15", "month": "ene", "url": "#"}
+}}
+<div class="local-tempora-exam{{#started}} is-open{{/started}}" data-id="{{id}}" data-until="{{until}}" data-midnight="{{midnight}}"{{#opens}} data-opens{{/opens}}>
+    <span class="local-tempora-date" aria-hidden="true"><b>{{day}}</b>{{month}}</span>
+    <span class="local-tempora-text">
+        <strong>{{{name}}}</strong>
+        <span><span class="local-tempora-when" data-today="{{today}}" data-open="{{whenopen}}">{{when}}</span><span class="local-tempora-course">{{{course}}}</span></span>
+    </span>
+    <span class="local-tempora-left"><small>{{#str}}left, local_tempora{{/str}}</small><b>{{left}}</b></span>
+    <span class="local-tempora-now">{{#str}}open_now, local_tempora{{/str}}</span>
+    {{#url}}<a class="local-tempora-link" href="{{url}}">{{#str}}see_exam, local_tempora{{/str}}<span class="sr-only visually-hidden">: {{{name}}}</span></a>{{/url}}
+    <button type="button" class="local-tempora-close" hidden aria-label="{{#str}}hide, local_tempora{{/str}}: {{name}}">&times;</button>
+</div>

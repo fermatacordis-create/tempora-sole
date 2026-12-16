@@ -1,0 +1,161 @@
+/* Tempora: cuenta atrás de los exámenes. */
+.local-tempora {
+    margin: 0 0 1.25rem;
+    border-radius: .75rem;
+    background: var(--tempora, #14213d);
+    color: var(--tempora-text, #fff);
+    overflow: hidden;
+}
+
+.local-tempora[hidden],
+.local-tempora [hidden] {
+    display: none !important; /* stylelint-disable-line declaration-no-important */
+}
+
+.local-tempora-exam {
+    display: flex;
+    align-items: center;
+    gap: .5rem 1rem;
+    padding: .75rem 1rem;
+}
+
+.local-tempora-date {
+    flex: none;
+    width: 3rem;
+    padding: .3rem 0;
+    border-radius: .5rem;
+    background: #fff;
+    color: #1d2125;
+    font-size: .75rem;
+    line-height: 1.1;
+    text-align: center;
+}
+
+.local-tempora-date b {
+    display: block;
+    font-size: 1.25rem;
+}
+
+.local-tempora-text {
+    flex: 1 1 14rem;
+    min-width: 0;
+    overflow-wrap: anywhere;
+}
+
+.local-tempora-text strong {
+    display: block;
+    font-size: 1.05rem;
+}
+
+.local-tempora-course::before {
+    content: "·";
+    margin: 0 .4rem;
+}
+
+.local-tempora-when:empty + .local-tempora-course::before {
+    content: none;
+}
+
+.local-tempora-left {
+    flex: none;
+    text-align: right;
+    font-variant-numeric: tabular-nums;
+}
+
+.local-tempora-left small {
+    display: block;
+}
+
+.local-tempora-left b {
+    font-size: 1.25rem;
+    white-space: nowrap;
+}
+
+.local-tempora-now {
+    display: none;
+    flex: none;
+    font-weight: 700;
+}
+
+.local-tempora-exam.is-open .local-tempora-left {
+    display: none;
+}
+
+.local-tempora-exam.is-open .local-tempora-now {
+    display: block;
+}
+
+.local-tempora a.local-tempora-link {
+    flex: none;
+    padding: .45rem 1rem;
+    border-radius: 2rem;
+    background: #fff;
+    color: #1d2125;
+    font-weight: 600;
+    text-decoration: none;
+}
+
+.local-tempora a.local-tempora-link:hover {
+    text-decoration: underline;
+}
+
+.local-tempora-close {
+    flex: none;
+    width: 2.25rem;
+    height: 2.25rem;
+    padding: 0;
+    border: 0;
+    border-radius: 50%;
+    background: transparent;
+    color: inherit;
+    font-size: 1.5rem;
+    line-height: 1;
+}
+
+.local-tempora-close:hover {
+    background: rgba(128, 128, 128, .35);
+}
+
+.local-tempora a:focus-visible,
+.local-tempora button:focus-visible,
+.local-tempora summary:focus-visible {
+    outline: 3px solid #fff;
+    outline-offset: 2px;
+    box-shadow: 0 0 0 2px #1d2125;
+}
+
+.local-tempora-more {
+    border-top: 1px solid rgba(128, 128, 128, .5);
+}
+
+.local-tempora-more summary {
+    padding: .5rem 1rem;
+    cursor: pointer;
+}
+
+@media (max-width: 575.98px) {
+    .local-tempora-exam {
+        position: relative;
+        flex-wrap: wrap;
+        padding-right: 3rem;
+    }
+
+    .local-tempora-text {
+        flex-basis: calc(100% - 4rem);
+    }
+
+    .local-tempora-left {
+        flex: 1;
+        text-align: left;
+    }
+
+    .local-tempora-now {
+        flex: 1;
+    }
+
+    .local-tempora-close {
+        position: absolute;
+        top: .5rem;
+        right: .5rem;
+    }
+}

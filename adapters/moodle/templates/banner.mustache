@@ -1,0 +1,26 @@
+{{!
+    This file is part of Tempora for Moodle. GNU GPL v3 or later.
+
+    @template local_tempora/banner
+
+    Cuenta atrás de los próximos exámenes.
+
+    Example context (json):
+    {
+        "colour": "#14213d", "text": "#ffffff", "now": 1800000000, "hasmore": false, "more": [], "morecount": "",
+        "first": {"id": "5-1800086400", "name": "Examen final", "course": "Historia", "when": "Empieza mañana a las 10:00",
+            "whenopen": "", "started": false, "opens": true, "until": 1800086400, "midnight": 1800050400, "today": "Empieza hoy a las 10:00", "left": "1 d 0 h", "day": "15", "month": "ene", "url": "#"}
+    }
+}}
+<aside class="local-tempora" style="--tempora: {{colour}}; --tempora-text: {{text}}" data-now="{{now}}" aria-label="{{#str}}banner_label, local_tempora{{/str}}"
+    data-days="{{#str}}left_days, local_tempora, {"d": "%d", "h": "%h"}{{/str}}"
+    data-hours="{{#str}}left_hours, local_tempora, {"h": "%h", "m": "%m"}{{/str}}"
+    data-minutes="{{#str}}left_minutes, local_tempora, {"m": "%m"}{{/str}}">
+    {{#first}}{{> local_tempora/exam }}{{/first}}
+    {{#hasmore}}
+    <details class="local-tempora-more">
+        <summary>{{morecount}}</summary>
+        {{#more}}{{> local_tempora/exam }}{{/more}}
+    </details>
+    {{/hasmore}}
+</aside>
