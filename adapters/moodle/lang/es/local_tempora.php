@@ -76,6 +76,7 @@ $string['see_assign'] = 'Ver tarea';
 $string['see_quiz'] = 'Ver examen';
 $string['settings_about'] = 'No se envía nada hasta que un profesor activa los avisos en un cuestionario («Avisos del examen») o en una tarea («Avisos de la entrega»). Moodle tiene además sus propios avisos: uno unas 48 horas antes de que se abra un cuestionario o acabe una entrega, y otro con las entregas de los 7 días siguientes. Si no quieres que se junten, apágalos en Administración del sitio > Mensajería > Ajustes de notificación.';
 $string['settings_colour'] = 'Color de la cuenta atrás';
+$string['settings_licence'] = 'Código abierto (GPL)';
 $string['settings_where'] = 'Dónde se ve la cuenta atrás';
 $string['settings_where_all'] = 'En todo el campus';
 $string['settings_where_course'] = 'Solo dentro del curso';

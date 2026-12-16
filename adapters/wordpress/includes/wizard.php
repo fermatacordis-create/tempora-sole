@@ -59,6 +59,7 @@ function tempora_render_wizard(): void
         $country = strtoupper($query('pais'));
         tempora_render_wizard_choose($settings, $kind, isset(tempora_countries()[$country]) ? $country : '', $query('hemisferio') === 'south' ? 'south' : 'north');
     }
+    tempora_render_foot();
     echo '</div>';
 }
 
@@ -256,7 +257,11 @@ function tempora_render_wizard_edit(array $card, array $in, array $errors, array
             if ($piece['what'] === 'coupon') {
                 echo '<label>' . esc_html__('Código', 'tempora') . ' <input type="text" maxlength="30" autocomplete="off" data-k="code" name="' . $field('code') . '" value="' . esc_attr((string) ($edited['code'] ?? $piece['code'])) . '" /></label>';
             }
-            echo '<label>' . esc_html__('Descuento', 'tempora') . ' <input type="text" inputmode="decimal" maxlength="5" data-k="amount" name="' . $field('amount') . '" value="' . esc_attr((string) ($edited['amount'] ?? $piece['amount'])) . '" /> %</label></span>';
+            echo '<label>' . esc_html__('Descuento', 'tempora') . ' <input type="text" inputmode="decimal" maxlength="5" data-k="amount" name="' . $field('amount') . '" value="' . esc_attr((string) ($edited['amount'] ?? $piece['amount'])) . '" /> %</label>';
+            foreach ($piece['what'] === 'coupon' ? ['max' => __('Usos en total', 'tempora'), 'each' => __('Usos por cliente', 'tempora')] : [] as $limit => $label) {
+                echo '<label>' . esc_html($label) . ' <input type="number" min="1" max="9999999" placeholder="' . esc_attr__('Sin límite', 'tempora') . '" data-k="' . esc_attr($limit) . '" name="' . $field($limit) . '" value="' . esc_attr((string) ($edited[$limit] ?? '')) . '" /></label>';
+            }
+            echo '</span>';
         } elseif ($piece['what'] === 'page') {
             echo '<select data-k="page" name="' . $field('page') . '" aria-label="' . esc_attr__('Página', 'tempora') . '"><option value="">' . esc_html__('Elige una página', 'tempora') . '</option>';
             foreach (tempora_page_options() as $value => $title) {

@@ -65,6 +65,9 @@ final class Agenda
             'unit' => $what === 'coupon' && $text('unit') === 'fixed' ? 'fixed' : 'percent',
             'code' => $text('code'),
             'min' => self::decimal($text('min')),
+            // Usos en total y por cliente; vacío, sin límite.
+            'max' => self::count($text('max')),
+            'each' => self::count($text('each')),
             'nosale' => !empty($row['nosale']),
             'cats' => array_values(array_unique(array_filter(array_map(
                 static fn (mixed $id): int => is_scalar($id) ? max(0, (int) $id) : 0,
@@ -150,6 +153,12 @@ final class Agenda
         return 'agenda-' . $row['id'];
     }
 
+    /** Con qué se cuentan los usos de un cupón: si se repite cada año, cada vez empieza de cero. */
+    public static function useKey(array $row, ?\DateTimeImmutable $start): string
+    {
+        return $row['id'] . ':' . ($start !== null && ($row['when'] !== '' || $row['yearly']) ? $start->format('Y') : '0');
+    }
+
     public static function message(array $row): ActionMessage
     {
         $micro = self::isEffect($row) && $row['mode'] === 'micro';
@@ -224,6 +233,11 @@ final class Agenda
         $value = str_replace(',', '.', $value);
 
         return preg_match('/^\d{1,6}(\.\d{1,2})?$/D', $value) === 1 ? (string) (float) $value : '';
+    }
+
+    private static function count(string $value): string
+    {
+        return preg_match('/^\d{1,7}$/D', $value) === 1 && (int) $value > 0 ? (string) (int) $value : '';
     }
 
     private static function date(string $value): ?\DateTimeImmutable

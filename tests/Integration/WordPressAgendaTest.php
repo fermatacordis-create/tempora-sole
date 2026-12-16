@@ -147,6 +147,17 @@ final class WordPressAgendaTest extends TestCase
         $this->assertSame(['agenda_url'], $errors(['url' => '//otra.test']));
     }
 
+    public function test_coupon_uses(): void
+    {
+        $coupon = static fn (array $change): array => Agenda::normalize($change + ['what' => 'coupon'] + self::SALE);
+        $this->assertSame(['100', '', '', ''], array_map(static fn (string $v): string => $coupon(['max' => $v])['max'], ['100', '0', '-3', 'x']));
+
+        $at = static fn (string $d): \DateTimeImmutable => new \DateTimeImmutable($d);
+        $this->assertSame('aaaaaaaa:0', Agenda::useKey($coupon([]), $at('2026-09-20')), 'cambiar las fechas no pone la cuenta a cero');
+        $this->assertSame('aaaaaaaa:2026', Agenda::useKey($coupon(['yearly' => '1']), $at('2026-09-20')));
+        $this->assertSame('aaaaaaaa:2027', Agenda::useKey($coupon(['when' => 'black-friday']), $at('2027-11-26')));
+    }
+
     public function test_page_opens_and_closes(): void
     {
         $page = ['what' => 'page', 'page' => '7', 'text' => ''] + self::SALE;

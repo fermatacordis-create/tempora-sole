@@ -227,3 +227,6 @@
 .tw-scene .is-page{inset:30px 30% 0;border-radius:7px 7px 0 0;background:linear-gradient(var(--c) 0 0) 50% 12px/76% 24px no-repeat,linear-gradient(#cdd8e8 0 0) 50% 46px/76% 6px no-repeat,linear-gradient(#cdd8e8 0 0) 50% 60px/76% 6px no-repeat,#fff;box-shadow:0 5px 16px rgba(20,33,61,.25)}
 .tp .tw-pieces select{flex:1 0 100%;max-width:none;min-height:40px;border:1px solid #b4bfd1;border-radius:9px}
 .tw-pieces .tp-help{flex:1 0 100%}
+.tp .tw-money input[type=number]{width:120px;min-height:40px;margin-left:6px;padding:6px 12px;border:1px solid #b4bfd1;border-radius:9px;color:var(--ink);font-size:14px}
+.tp .tp-sign{margin:18px 0 8px;color:var(--soft);font-size:12px;text-align:center}
+.tp-sign a{color:inherit}

@@ -76,6 +76,7 @@ $string['see_assign'] = 'View assignment';
 $string['see_quiz'] = 'View exam';
 $string['settings_about'] = 'Nothing is sent until a teacher turns reminders on in a quiz ("Exam reminders") or an assignment ("Due date reminders"). Moodle also has its own notices: one about 48 hours before a quiz opens or an assignment is due, and another listing assignments due in the next 7 days. If you do not want students to get both, turn them off in Site administration > Messaging > Notification settings.';
 $string['settings_colour'] = 'Countdown colour';
+$string['settings_licence'] = 'Open source (GPL)';
 $string['settings_where'] = 'Where the countdown is shown';
 $string['settings_where_all'] = 'Across the whole site';
 $string['settings_where_course'] = 'Only inside the course';

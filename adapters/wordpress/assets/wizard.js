@@ -87,7 +87,7 @@
         all('.tw-pieces li', box).forEach(function (li) {
             var on = li.querySelector('[type=checkbox]').checked;
             li.classList.toggle('is-off', !on);
-            all('[data-k]', li).forEach(function (f) { f.disabled = !on; f.required = f.dataset.k !== 'detail'; });
+            all('[data-k]', li).forEach(function (f) { f.disabled = !on; f.required = ['detail', 'max', 'each'].indexOf(f.dataset.k) < 0; });
         });
     }
 

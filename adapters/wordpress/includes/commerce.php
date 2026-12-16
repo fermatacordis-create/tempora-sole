@@ -81,12 +81,13 @@ function tempora_commerce_now(): array
         $timezone = tempora_resolve_timezone($settings);
         $bus = new \Tempora\Actions\ActionBus();
         $bus->subscribe($consumer = new \Tempora\Adapters\WordPress\ActionConsumer());
-        tempora_runtime()->run($settings, $timezone, new \DateTimeImmutable('now', new \DateTimeZone($timezone)), $bus);
+        $windows = tempora_runtime()->run($settings, $timezone, new \DateTimeImmutable('now', new \DateTimeZone($timezone)), $bus);
 
         $found = ['discount' => [], 'coupon' => []];
         foreach ($consumer->messages('commerce') as $message) {
             if (isset($rows[$message->eventId])) {
-                $found[$rows[$message->eventId]['what']][] = $rows[$message->eventId];
+                $row = $rows[$message->eventId];
+                $found[$row['what']][] = $row + ['key' => Agenda::useKey($row, $windows[$message->eventId]->start)];
             }
         }
         $active = $found;
@@ -152,25 +153,25 @@ add_filter('woocommerce_get_shop_coupon_data', static function (mixed $data, mix
     if ($data !== false || !is_string($code) || $code === '') {
         return $data;
     }
-    foreach (tempora_commerce_now()['coupon'] as $row) {
-        if (wc_format_coupon_code($row['code']) === wc_format_coupon_code($code)) {
-            return [
-                'discount_type' => $row['unit'] === 'fixed' ? 'fixed_cart' : 'percent',
-                'amount' => $row['amount'],
-                'minimum_amount' => $row['min'],
-                'product_categories' => $row['cats'],
-                'exclude_sale_items' => $row['nosale'],
-            ];
-        }
-    }
+    $row = tempora_coupon_now($code);
 
-    return $data;
+    return $row === null ? $data : [
+        'discount_type' => $row['unit'] === 'fixed' ? 'fixed_cart' : 'percent',
+        'amount' => $row['amount'],
+        'minimum_amount' => $row['min'],
+        'product_categories' => $row['cats'],
+        'exclude_sale_items' => $row['nosale'],
+    ];
 }, 20, 2);
 
 /** Fuera de su fecha, el cupón explica por qué no vale en lugar de «no existe». */
 add_filter('woocommerce_coupon_error', static function (mixed $error, mixed $errorCode, mixed $coupon): mixed {
     if (!$coupon instanceof \WC_Coupon || !in_array((int) $errorCode, [\WC_Coupon::E_WC_COUPON_NOT_EXIST, \WC_Coupon::E_WC_COUPON_INVALID_REMOVED], true)) {
         return $error;
+    }
+    $row = tempora_coupon_now($coupon->get_code());
+    if ($row !== null) {
+        return esc_html(tempora_coupon_cart_problem($row)) ?: $error;
     }
 
     $settings = tempora_get_settings();

@@ -54,7 +54,7 @@ final class Templates
             ] + $piece);
 
             if (Agenda::isCommerce($row)) {
-                $row = Agenda::normalize(['amount' => $get($edited, 'amount', $row['amount']), 'code' => $get($edited, 'code', $row['code'])] + $row);
+                $row = Agenda::normalize(['amount' => $get($edited, 'amount', $row['amount']), 'code' => $get($edited, 'code', $row['code']), 'max' => $get($edited, 'max'), 'each' => $get($edited, 'each')] + $row);
             } elseif (Agenda::isPage($row)) {
                 $row = Agenda::normalize(['page' => $get($edited, 'page'), 'outcolor' => $row['color']] + $row);
             } elseif (!Agenda::isEffect($row)) {

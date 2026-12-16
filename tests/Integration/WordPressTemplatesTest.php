@@ -100,10 +100,11 @@ final class WordPressTemplatesTest extends TestCase
         $template = tempora_templates('ES', 'north', new \DateTimeImmutable('2026-12-16'), true)['own-coupon'];
         $rows = Templates::rows('own-coupon', $template, [
             'from' => '2027-03-01', 'to' => '2027-03-08',
-            'p' => ['coupon' => ['on' => '1', 'code' => 'MARZO', 'amount' => '12,5'], 'notice' => ['on' => '1', 'text' => '{codigo}: {descuento}']],
+            'p' => ['coupon' => ['on' => '1', 'code' => 'MARZO', 'amount' => '12,5', 'max' => '100', 'each' => '1'], 'notice' => ['on' => '1', 'text' => '{codigo}: {descuento}']],
         ], true, self::day(...));
 
         $this->assertSame(['MARZO', '12.5', true], [$rows[0]['code'], $rows[0]['amount'], $rows[0]['nosale']]);
+        $this->assertSame(['100', '1'], [$rows[0]['max'], $rows[0]['each']]);
         $this->assertSame('MARZO: 12,5 %', $rows[1]['text']);
     }
 

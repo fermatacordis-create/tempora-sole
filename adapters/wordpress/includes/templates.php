@@ -97,7 +97,7 @@ function tempora_templates(string $country, string $hemisphere, \DateTimeImmutab
         ],
         'own-coupon' => [
             'group' => 'sales', 'name' => __('Cupón con fecha', 'tempora'), 'for' => ['shop'], 'color' => '#1f5f4a', 'packs' => [], 'dates' => ['', ''], 'repeat' => true,
-            'help' => __('Un código que solo funciona entre dos fechas, y el aviso que lo anuncia.', 'tempora'),
+            'help' => __('Un código que solo funciona entre dos fechas, con límite de usos si quieres, y el aviso que lo anuncia.', 'tempora'),
             'pieces' => [
                 'coupon' => ['what' => 'coupon', 'when' => '', 'amount' => '10', 'code' => __('GRACIAS10', 'tempora'), 'nosale' => '1'],
                 'notice' => $banner('', __('Con el código {codigo} tienes un {descuento} de descuento', 'tempora')),

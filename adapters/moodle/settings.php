@@ -33,4 +33,14 @@ if ($hassiteconfig) {
         '',
         '#14213d'
     ));
+
+    if ($ADMIN->fulltree) {
+        $release = core_plugin_manager::instance()->get_plugin_info('local_tempora')->release ?? '';
+        $settings->add(new admin_setting_description(
+            'local_tempora/foot',
+            '',
+            'Tempora <span aria-hidden="true">SOLΞ</span><span class="sr-only visually-hidden">SOLE</span> ' . s($release) . ' · Made in Menorca. · '
+                . html_writer::link('https://www.gnu.org/licenses/gpl-3.0.html', get_string('settings_licence', 'local_tempora'))
+        ));
+    }
 }

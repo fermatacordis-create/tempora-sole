@@ -39,8 +39,8 @@ Lo propio de cada actividad (fecha, excepciones y cuándo está hecha) está en 
 ## Versiones
 
 - **0.1.0:** exámenes (cuestionarios).
-- **0.2.0:** entregas de tareas.
+- **0.2.1:** entregas de tareas.
 
 ## Cierre
 
-Comprobado el 16 de diciembre de 2026 en Moodle 5.3.2 (PHP 8.4, PostgreSQL 17) y 4.5.17 (PHP 8.3, MariaDB 11), con Chromium: fechas propias y de grupo, otra zona horaria, inglés, bajas, examen empezado, oculto o movido, solo fecha de cierre, grupo restringido, prórrogas, borradores, entregas en grupo y reabiertas, entrega real desde el navegador, actualización de 0.1.0 a 0.2.0, copia y borrado de cursos, datos personales, móvil y reloj del equipo mal puesto. Sin probar en la aplicación móvil ni con temas distintos del de serie.
+Comprobado el 16 de diciembre de 2026 en Moodle 5.3.2 (PHP 8.4, PostgreSQL 17) y 4.5.17 (PHP 8.3, MariaDB 11), con Chromium: fechas propias y de grupo, otra zona horaria, inglés, bajas, examen empezado, oculto o movido, solo fecha de cierre, grupo restringido, prórrogas, borradores, entregas en grupo y reabiertas, entrega real desde el navegador, actualización de 0.1.0 a 0.2.1, copia y borrado de cursos, datos personales, móvil y reloj del equipo mal puesto. Sin probar en la aplicación móvil ni con temas distintos del de serie.

@@ -353,6 +353,11 @@ function tempora_render_fields(int $i, array $row, array $errors, array $events,
         echo '</div></div><div class="tp-only-coupon">';
         $input('min', __('Compra mínima, si quieres', 'tempora'), 'text', 'inputmode="decimal" maxlength="9"');
         echo '</div>';
+        foreach (['max' => __('Usos en total', 'tempora'), 'each' => __('Usos por cliente', 'tempora')] as $key => $text) {
+            echo '<div class="tp-only-coupon">';
+            $input($key, $text, 'number', 'min="1" max="9999999" placeholder="' . esc_attr__('Sin límite', 'tempora') . '"');
+            echo '</div>';
+        }
         $terms = tempora_has_shop() ? get_terms(['taxonomy' => 'product_cat', 'hide_empty' => false, 'fields' => 'id=>name']) : [];
         echo '<div class="tp-field tp-field-cats">';
         $label('cats', __('Solo en estas categorías', 'tempora'));
@@ -363,7 +368,8 @@ function tempora_render_fields(int $i, array $row, array $errors, array $events,
         echo '</select><p class="tp-help">' . esc_html__('Sin marcar ninguna, vale para toda la tienda. Con Ctrl o Cmd marcas varias.', 'tempora') . '</p></div></div>';
         echo '<div class="tp-only-coupon tp-gap">';
         $check('nosale', __('No vale para productos que ya están rebajados', 'tempora'), $row['nosale']);
-        echo '</div><p class="tp-help tp-only-discount">' . esc_html__('El precio nuevo sale en la tienda con el anterior tachado. No se cambia ningún producto: al acabar, todo vuelve a su precio. Si un producto ya está rebajado, se queda el precio más bajo; no se suman.', 'tempora') . '</p>';
+        echo '</div><p class="tp-help tp-only-coupon">' . esc_html__('Cada pedido cuenta como un uso; si se cancela, el uso queda libre. Al cliente se le reconoce por su cuenta o por su correo. Si repites el cupón cada año, la cuenta empieza de cero.', 'tempora') . '</p>';
+        echo '<p class="tp-help tp-only-discount">' . esc_html__('El precio nuevo sale en la tienda con el anterior tachado. No se cambia ningún producto: al acabar, todo vuelve a su precio. Si un producto ya está rebajado, se queda el precio más bajo; no se suman.', 'tempora') . '</p>';
         echo '<p class="tp-help tp-only-discount">' . esc_html__('En la Unión Europea, el precio tachado debe ser el más bajo de los 30 días anteriores. Revísalo si has hecho otra rebaja hace poco.', 'tempora') . '</p></fieldset>';
     }
 
@@ -455,11 +461,23 @@ function tempora_render_admin_page(): void
         $rule = \Tempora\Adapters\WordPress\Agenda::rule($row, $registry);
         $next = $rule === null ? null : $runtime->next($rule, $timezone, $now);
         $status = tempora_agenda_status($row, $rule, $next, $now);
+        $uses = '';
+        if ($row['what'] === 'coupon' && tempora_has_shop()) {
+            $used = tempora_coupon_uses(\Tempora\Adapters\WordPress\Agenda::useKey($row, $next?->start));
+            $uses = $row['max'] === ''
+                /* translators: %d: number of uses */
+                ? sprintf(_n('%d uso', '%d usos', $used, 'tempora'), $used)
+                /* translators: 1: number of uses, 2: limit */
+                : sprintf(__('%1$d de %2$d usos', 'tempora'), $used, (int) $row['max']);
+            if ($status['state'] === 'live' && $row['max'] !== '' && $used >= (int) $row['max']) {
+                $status = ['state' => 'done', 'label' => __('Agotado', 'tempora')] + $status;
+            }
+        }
         $live += $status['state'] === 'live' ? 1 : 0;
         $effect = \Tempora\Adapters\WordPress\Agenda::isEffect($row);
         $items[] = [
             'row' => $row, 'status' => $status, 'kind' => $titles[$row['what']],
-            'title' => tempora_row_title($row),
+            'title' => tempora_row_title($row), 'uses' => $uses,
             'when' => $row['when'] === '' ? '' : ($names[$row['when']] ?? $row['when']),
             'color' => match (true) {
                 $effect => '#f2a541',
@@ -564,7 +582,7 @@ function tempora_render_admin_page(): void
             ? '<canvas class="tp-thumb" data-effect="' . esc_attr($item['row']['what']) . '" aria-hidden="true"></canvas>'
             : '<span class="tp-thumb tp-mock tp-mock-' . esc_attr($item['row']['what']) . '" style="--c:' . esc_attr($item['color']) . '" aria-hidden="true"><i></i></span>';
         echo '<details class="tp-item"' . ($bad ? ' open' : '') . '><summary>' . $thumb . '<span class="tp-name"><strong>' . esc_html($item['title']) . '</strong><small>'
-            . esc_html(implode(' · ', array_unique(array_filter([$item['kind'] === $item['title'] ? '' : $item['kind'], $item['when'], $item['status']['dates']])))) . '</small></span><span class="tp-state is-' . esc_attr($bad ? 'error' : $item['status']['state']) . '">'
+            . esc_html(implode(' · ', array_unique(array_filter([$item['kind'] === $item['title'] ? '' : $item['kind'], $item['when'], $item['status']['dates'], $item['uses']])))) . '</small></span><span class="tp-state is-' . esc_attr($bad ? 'error' : $item['status']['state']) . '">'
             . esc_html($bad ? __('Por corregir', 'tempora') : $item['status']['label']) . '</span></summary><div class="tp-body">';
         tempora_render_fields($i, $item['row'], $agendaErrors[$i] ?? [], $events, false);
         echo '</div></details>';
@@ -649,7 +667,15 @@ function tempora_render_admin_page(): void
     }
     echo '</details></section>';
 
-    echo '<div class="tp-save"><button class="button button-primary button-hero">' . esc_html__('Guardar', 'tempora') . '</button></div><input type="hidden" name="tempora_end" value="1" /></form></div>';
+    echo '<div class="tp-save"><button class="button button-primary button-hero">' . esc_html__('Guardar', 'tempora') . '</button></div><input type="hidden" name="tempora_end" value="1" /></form>';
+    tempora_render_foot();
+    echo '</div>';
+}
+
+/** Firma del plugin, al pie de sus pantallas. En la web del cliente no sale. */
+function tempora_render_foot(): void
+{
+    echo '<p class="tp-sign">Tempora <span aria-hidden="true">SOLΞ</span><span class="screen-reader-text">SOLE</span> ' . esc_html(TEMPORA_VERSION) . ' · Made in Menorca. · <a href="https://www.gnu.org/licenses/gpl-2.0.html" target="_blank" rel="noopener">' . esc_html__('Código abierto (GPL)', 'tempora') . '</a></p>';
 }
 
 /** País informado o, si falta, el del idioma del sitio. Solo sugiere: no marca casillas. */
