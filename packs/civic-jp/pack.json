@@ -1,0 +1,29 @@
+{
+  "id": "civic-jp",
+  "class": "civic",
+  "titles": {
+    "es_ES": "Festivos de Japón",
+    "es_MX": "Festivos de Japón",
+    "en_US": "Public holidays in Japan"
+  },
+  "note": "Cuando un festivo cae en domingo, en Japón también se libra el siguiente día laborable.",
+  "sources": ["Ley de festivos nacionales de Japón", "Observatorio Astronómico Nacional de Japón"],
+  "rules": [
+    {"id": "jp-new-year", "type": "fixed", "month": 1, "day": 1, "titles": {"es": "Año Nuevo", "en": "New Year's Day"}},
+    {"id": "jp-coming-of-age", "type": "relative", "relative": "nth_weekday", "month": 1, "weekday": 1, "nth": 2, "titles": {"es": "Mayoría de Edad", "en": "Coming of Age Day"}},
+    {"id": "jp-foundation", "type": "fixed", "month": 2, "day": 11, "titles": {"es": "Fundación Nacional", "en": "National Foundation Day"}},
+    {"id": "jp-emperor", "type": "fixed", "month": 2, "day": 23, "titles": {"es": "Cumpleaños del Emperador", "en": "Emperor's Birthday"}},
+    {"id": "jp-vernal-equinox", "type": "authority", "provider": "japanese", "key": "vernal-equinox", "titles": {"es": "Equinoccio de primavera", "en": "Vernal Equinox Day"}},
+    {"id": "jp-showa", "type": "fixed", "month": 4, "day": 29, "titles": {"es": "Día de Showa", "en": "Showa Day"}},
+    {"id": "jp-constitution", "type": "fixed", "month": 5, "day": 3, "titles": {"es": "Día de la Constitución", "en": "Constitution Memorial Day"}},
+    {"id": "jp-greenery", "type": "fixed", "month": 5, "day": 4, "titles": {"es": "Día del Verdor", "en": "Greenery Day"}},
+    {"id": "jp-children", "type": "fixed", "month": 5, "day": 5, "titles": {"es": "Día de los Niños", "en": "Children's Day"}},
+    {"id": "jp-marine", "type": "relative", "relative": "nth_weekday", "month": 7, "weekday": 1, "nth": 3, "titles": {"es": "Día del Mar", "en": "Marine Day"}},
+    {"id": "jp-mountain", "type": "fixed", "month": 8, "day": 11, "titles": {"es": "Día de la Montaña", "en": "Mountain Day"}},
+    {"id": "jp-respect-aged", "type": "relative", "relative": "nth_weekday", "month": 9, "weekday": 1, "nth": 3, "titles": {"es": "Respeto a los Mayores", "en": "Respect for the Aged Day"}},
+    {"id": "jp-autumnal-equinox", "type": "authority", "provider": "japanese", "key": "autumnal-equinox", "titles": {"es": "Equinoccio de otoño", "en": "Autumnal Equinox Day"}},
+    {"id": "jp-sports", "type": "relative", "relative": "nth_weekday", "month": 10, "weekday": 1, "nth": 2, "titles": {"es": "Día del Deporte", "en": "Sports Day"}},
+    {"id": "jp-culture", "type": "fixed", "month": 11, "day": 3, "titles": {"es": "Día de la Cultura", "en": "Culture Day"}},
+    {"id": "jp-labour-thanksgiving", "type": "fixed", "month": 11, "day": 23, "titles": {"es": "Agradecimiento al Trabajo", "en": "Labour Thanksgiving Day"}}
+  ]
+}

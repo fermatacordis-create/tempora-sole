@@ -1,0 +1,23 @@
+{
+  "id": "religious-hinduism",
+  "class": "religious",
+  "titles": {
+    "es_ES": "Hinduismo",
+    "es_MX": "Hinduismo",
+    "en_US": "Hinduism"
+  },
+  "note": "Fechas para Nueva Delhi. Otras regiones y tradiciones pueden celebrarlo un día antes o después.",
+  "sources": ["Cálculo lunar, contrastado con drikpanchang.com y con los festivos de la India"],
+  "rules": [
+    {"id": "makar-sankranti", "type": "fixed", "month": 1, "day": 14, "titles": {"es": "Makar Sankranti", "en": "Makar Sankranti"}},
+    {"id": "maha-shivaratri", "type": "authority", "provider": "hindu", "key": "shivaratri", "titles": {"es": "Maha Shivaratri", "en": "Maha Shivaratri"}},
+    {"id": "holi", "type": "authority", "provider": "hindu", "key": "holi", "titles": {"es": "Holi", "en": "Holi"}},
+    {"id": "ram-navami", "type": "authority", "provider": "hindu", "key": "ram-navami", "titles": {"es": "Ram Navami", "en": "Ram Navami"}},
+    {"id": "raksha-bandhan", "type": "authority", "provider": "hindu", "key": "raksha-bandhan", "titles": {"es": "Raksha Bandhan", "en": "Raksha Bandhan"}},
+    {"id": "janmashtami", "type": "authority", "provider": "hindu", "key": "janmashtami", "titles": {"es": "Janmashtami", "en": "Janmashtami"}},
+    {"id": "ganesh-chaturthi", "type": "authority", "provider": "hindu", "key": "ganesh-chaturthi", "titles": {"es": "Ganesh Chaturthi", "en": "Ganesh Chaturthi"}},
+    {"id": "navaratri", "type": "authority", "provider": "hindu", "key": "navaratri", "titles": {"es": "Navaratri", "en": "Navaratri"}},
+    {"id": "dussehra", "type": "authority", "provider": "hindu", "key": "dussehra", "titles": {"es": "Dussehra", "en": "Dussehra"}},
+    {"id": "diwali", "type": "authority", "provider": "hindu", "key": "diwali", "titles": {"es": "Diwali", "en": "Diwali"}}
+  ]
+}

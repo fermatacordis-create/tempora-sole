@@ -1,0 +1,20 @@
+{
+  "id": "civic-cn",
+  "class": "civic",
+  "titles": {
+    "es_ES": "Festivos de China",
+    "es_MX": "Festivos de China",
+    "en_US": "Public holidays in China"
+  },
+  "note": "Solo los días festivos por ley. Los puentes y los sábados que se trabajan a cambio los anuncia cada año el Gobierno.",
+  "sources": ["Reglamento de festivos nacionales de China, en vigor desde 2025"],
+  "rules": [
+    {"id": "cn-new-year", "type": "fixed", "month": 1, "day": 1, "titles": {"es": "Año Nuevo", "en": "New Year's Day"}},
+    {"id": "cn-spring-festival", "type": "authority", "provider": "chinese", "key": "spring-festival", "titles": {"es": "Fiesta de la Primavera", "en": "Spring Festival"}},
+    {"id": "cn-qingming", "type": "authority", "provider": "chinese", "key": "qingming", "titles": {"es": "Qingming", "en": "Qingming"}},
+    {"id": "cn-labour", "type": "period", "from": {"type": "fixed", "month": 5, "day": 1}, "to": {"type": "fixed", "month": 5, "day": 2}, "titles": {"es": "Día del Trabajo", "en": "Labour Day"}},
+    {"id": "cn-dragon-boat", "type": "authority", "provider": "chinese", "key": "dragon-boat", "titles": {"es": "Barcos del Dragón", "en": "Dragon Boat Festival"}},
+    {"id": "cn-mid-autumn", "type": "authority", "provider": "chinese", "key": "mid-autumn", "titles": {"es": "Medio Otoño", "en": "Mid-Autumn Festival"}},
+    {"id": "cn-national", "type": "period", "from": {"type": "fixed", "month": 10, "day": 1}, "to": {"type": "fixed", "month": 10, "day": 3}, "titles": {"es": "Día Nacional", "en": "National Day"}}
+  ]
+}

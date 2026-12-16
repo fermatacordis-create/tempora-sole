@@ -1,27 +1,9 @@
 // Genera data/authority/*.json con los calendarios de ICU que trae Node.
 // Se ejecuta al preparar una versión; el plugin solo lee el resultado, sin red ni extensiones.
 import { writeFileSync } from 'node:fs';
+import { DAY, newMoon, sunAt, lunarFestivals, tzolkin, haab } from './lib/astronomy.mjs';
 
-const FROM = 2025, TO = 2045, DAY = 86400000;
-
-/** Luna nueva más cercana a un instante (Meeus, Astronomical Algorithms, cap. 49). Error de segundos. */
-function newMoon(t) {
-  const r = Math.PI / 180, sin = (d) => Math.sin(d * r);
-  const k = Math.round((t / DAY + 2440587.5 - 2451550.09766) / 29.530588861), T = k / 1236.85;
-  const E = 1 - 0.002516 * T - 0.0000074 * T * T;
-  const M = 2.5534 + 29.1053567 * k - 0.0000014 * T * T;
-  const m = 201.5643 + 385.81693528 * k + 0.0107582 * T * T;
-  const F = 160.7108 + 390.67050284 * k - 0.0016118 * T * T;
-  const O = 124.7746 - 1.56375588 * k + 0.0020672 * T * T;
-  let jde = 2451550.09766 + 29.530588861 * k + 0.00015437 * T * T;
-  jde += -0.4072 * sin(m) + 0.17241 * E * sin(M) + 0.01608 * sin(2 * m) + 0.01039 * sin(2 * F) + 0.00739 * E * sin(m - M)
-    - 0.00514 * E * sin(m + M) + 0.00208 * E * E * sin(2 * M) - 0.00111 * sin(m - 2 * F) - 0.00057 * sin(m + 2 * F)
-    + 0.00056 * E * sin(2 * m + M) - 0.00042 * sin(3 * m) + 0.00042 * E * sin(M + 2 * F) + 0.00038 * E * sin(M - 2 * F)
-    - 0.00024 * E * sin(2 * m - M) - 0.00017 * sin(O) - 0.00007 * sin(m + 2 * M);
-  jde += 0.000325 * sin(299.77 + 0.107408 * k) + 0.000165 * sin(251.88 + 0.016321 * k) + 0.000164 * sin(251.83 + 26.651886 * k)
-    + 0.000126 * sin(349.42 + 36.412478 * k) + 0.00011 * sin(84.66 + 18.206239 * k);
-  return (jde - 2440587.5) * DAY - 72000; // ~72 s entre tiempo dinámico y UTC
-}
+const FROM = 2025, TO = 2045;
 
 const calendars = {
   islamic: {
@@ -38,7 +20,7 @@ const calendars = {
     ca: 'chinese',
     zone: 8,
     source: 'Calendario chino: meses de ICU, inicio por la luna nueva en hora de Pekín. Contrastado con el Observatorio de Hong Kong.',
-    events: { 'new-year': ['1/1', 1], lanterns: ['1/15', 1], 'dragon-boat': ['5/5', 1], qixi: ['7/7', 1], 'mid-autumn': ['8/15', 1] },
+    events: { 'new-year': ['1/1', 1], lanterns: ['1/15', 1], 'dragon-boat': ['5/5', 1], qixi: ['7/7', 1], 'mid-autumn': ['8/15', 1], 'buddha-birthday': ['4/8', 1], ullambana: ['7/15', 1] },
   },
   korean: {
     ca: 'dangi',
@@ -76,6 +58,46 @@ for (const [name, cal] of Object.entries(calendars)) {
       (years[d.getUTCFullYear()] ??= []).push({ key, month: d.getUTCMonth() + 1, day: d.getUTCDate(), ...(n > 1 ? { days: n } : {}) });
     });
   }
+  if (name === 'chinese') {
+    for (let y = FROM; y <= TO; y++) {
+      // Festivo legal: la víspera y los tres primeros días del año. Qingming: el sol a 15 grados, en hora de Pekín.
+      const spring = years[y].find((e) => e.key === 'new-year');
+      add(years, 'spring-festival', Date.UTC(y, spring.month - 1, spring.day - 1), 4);
+      add(years, 'qingming', sunAt(15, Date.UTC(y, 3, 5)) + 8 * 3600000);
+    }
+  }
+  save(name, cal.source, years);
+}
+
+// India: cálculo para Nueva Delhi. Donde el Gobierno indio publica otro día, manda el oficial.
+const OFFICIAL = { holi: { 2027: '2027-03-23' } };
+const LENGTH = { navaratri: 9 };
+const hindu = {};
+for (const [key, dates] of Object.entries(lunarFestivals(FROM, TO))) {
+  for (let y = FROM; y <= TO; y++) add(hindu, key, Date.parse(OFFICIAL[key]?.[y] ?? dates[y]), LENGTH[key]);
+}
+save('hindu', 'Cálculo lunar para Nueva Delhi. Contrastado con fechas publicadas de 2025 a 2031. Otras regiones y tradiciones pueden celebrarlo un día antes o después.', hindu);
+
+const japanese = {};
+for (let y = FROM; y <= TO; y++) {
+  add(japanese, 'vernal-equinox', sunAt(0, Date.UTC(y, 2, 20)) + 9 * 3600000);
+  add(japanese, 'autumnal-equinox', sunAt(180, Date.UTC(y, 8, 23)) + 9 * 3600000);
+}
+save('japanese', 'Equinoccios en hora de Tokio. El Gobierno de Japón confirma cada febrero los del año siguiente.', japanese);
+
+const mayan = {};
+for (let t = Date.UTC(FROM, 0, 1); t < Date.UTC(TO + 1, 0, 1); t += DAY) {
+  if (tzolkin(t) === '8/11') add(mayan, 'waqxaqib-batz', t);
+  if (haab(t)) add(mayan, 'ab-new-year', t);
+}
+save('mayan', "Cuentas de 260 y 365 días de las comunidades mayas de Guatemala. Contrastado con las celebraciones de 2025 y 2026.", mayan);
+
+function add(years, key, t, days = 1) {
+  const d = new Date(t);
+  (years[d.getUTCFullYear()] ??= []).push({ key, month: d.getUTCMonth() + 1, day: d.getUTCDate(), ...(days > 1 ? { days } : {}) });
+}
+
+function save(name, source, years) {
   const body = Object.entries(years).map(([y, list]) => `    "${y}": [\n${list.map((e) => '      ' + JSON.stringify(e)).join(',\n')}\n    ]`).join(',\n');
-  writeFileSync(`data/authority/${name}.json`, `{\n  "source": ${JSON.stringify(cal.source)},\n  "years": {\n${body}\n  }\n}\n`);
+  writeFileSync(`data/authority/${name}.json`, `{\n  "source": ${JSON.stringify(source)},\n  "years": {\n${body}\n  }\n}\n`);
 }

@@ -1,0 +1,19 @@
+{
+  "id": "religious-sikhism",
+  "class": "religious",
+  "titles": {
+    "es_ES": "Sijismo",
+    "es_MX": "Sijismo",
+    "en_US": "Sikhism"
+  },
+  "note": "Guru Nanak, Hola Mohalla y Bandi Chhor Divas siguen la luna. Vaisakhi y los martirios siguen el calendario Nanakshahi: algunos templos usan otra fecha.",
+  "sources": ["Calendario Nanakshahi", "Cálculo lunar"],
+  "rules": [
+    {"id": "hola-mohalla", "type": "authority", "provider": "hindu", "key": "holi", "titles": {"es": "Hola Mohalla", "en": "Hola Mohalla"}},
+    {"id": "vaisakhi", "type": "fixed", "month": 4, "day": 14, "titles": {"es": "Vaisakhi", "en": "Vaisakhi"}},
+    {"id": "guru-arjan", "type": "fixed", "month": 6, "day": 16, "titles": {"es": "Martirio de Guru Arjan", "en": "Martyrdom of Guru Arjan"}},
+    {"id": "bandi-chhor", "type": "authority", "provider": "hindu", "key": "diwali", "titles": {"es": "Bandi Chhor Divas", "en": "Bandi Chhor Divas"}},
+    {"id": "guru-nanak", "type": "authority", "provider": "hindu", "key": "guru-nanak", "titles": {"es": "Nacimiento de Guru Nanak", "en": "Guru Nanak Gurpurab"}},
+    {"id": "guru-tegh-bahadur", "type": "fixed", "month": 11, "day": 24, "titles": {"es": "Martirio de Guru Tegh Bahadur", "en": "Martyrdom of Guru Tegh Bahadur"}}
+  ]
+}

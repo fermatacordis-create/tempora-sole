@@ -1,0 +1,98 @@
+{
+  "source": "Cuentas de 260 y 365 días de las comunidades mayas de Guatemala. Contrastado con las celebraciones de 2025 y 2026.",
+  "years": {
+    "2025": [
+      {"key":"waqxaqib-batz","month":1,"day":18},
+      {"key":"ab-new-year","month":2,"day":18},
+      {"key":"waqxaqib-batz","month":10,"day":5}
+    ],
+    "2026": [
+      {"key":"ab-new-year","month":2,"day":18},
+      {"key":"waqxaqib-batz","month":6,"day":22}
+    ],
+    "2027": [
+      {"key":"ab-new-year","month":2,"day":18},
+      {"key":"waqxaqib-batz","month":3,"day":9},
+      {"key":"waqxaqib-batz","month":11,"day":24}
+    ],
+    "2028": [
+      {"key":"ab-new-year","month":2,"day":18},
+      {"key":"waqxaqib-batz","month":8,"day":10}
+    ],
+    "2029": [
+      {"key":"ab-new-year","month":2,"day":17},
+      {"key":"waqxaqib-batz","month":4,"day":27}
+    ],
+    "2030": [
+      {"key":"waqxaqib-batz","month":1,"day":12},
+      {"key":"ab-new-year","month":2,"day":17},
+      {"key":"waqxaqib-batz","month":9,"day":29}
+    ],
+    "2031": [
+      {"key":"ab-new-year","month":2,"day":17},
+      {"key":"waqxaqib-batz","month":6,"day":16}
+    ],
+    "2032": [
+      {"key":"ab-new-year","month":2,"day":17},
+      {"key":"waqxaqib-batz","month":3,"day":2},
+      {"key":"waqxaqib-batz","month":11,"day":17}
+    ],
+    "2033": [
+      {"key":"ab-new-year","month":2,"day":16},
+      {"key":"waqxaqib-batz","month":8,"day":4}
+    ],
+    "2034": [
+      {"key":"ab-new-year","month":2,"day":16},
+      {"key":"waqxaqib-batz","month":4,"day":21}
+    ],
+    "2035": [
+      {"key":"waqxaqib-batz","month":1,"day":6},
+      {"key":"ab-new-year","month":2,"day":16},
+      {"key":"waqxaqib-batz","month":9,"day":23}
+    ],
+    "2036": [
+      {"key":"ab-new-year","month":2,"day":16},
+      {"key":"waqxaqib-batz","month":6,"day":9}
+    ],
+    "2037": [
+      {"key":"ab-new-year","month":2,"day":15},
+      {"key":"waqxaqib-batz","month":2,"day":24},
+      {"key":"waqxaqib-batz","month":11,"day":11}
+    ],
+    "2038": [
+      {"key":"ab-new-year","month":2,"day":15},
+      {"key":"waqxaqib-batz","month":7,"day":29}
+    ],
+    "2039": [
+      {"key":"ab-new-year","month":2,"day":15},
+      {"key":"waqxaqib-batz","month":4,"day":15},
+      {"key":"waqxaqib-batz","month":12,"day":31}
+    ],
+    "2040": [
+      {"key":"ab-new-year","month":2,"day":15},
+      {"key":"waqxaqib-batz","month":9,"day":16}
+    ],
+    "2041": [
+      {"key":"ab-new-year","month":2,"day":14},
+      {"key":"waqxaqib-batz","month":6,"day":3}
+    ],
+    "2042": [
+      {"key":"ab-new-year","month":2,"day":14},
+      {"key":"waqxaqib-batz","month":2,"day":18},
+      {"key":"waqxaqib-batz","month":11,"day":5}
+    ],
+    "2043": [
+      {"key":"ab-new-year","month":2,"day":14},
+      {"key":"waqxaqib-batz","month":7,"day":23}
+    ],
+    "2044": [
+      {"key":"ab-new-year","month":2,"day":14},
+      {"key":"waqxaqib-batz","month":4,"day":8},
+      {"key":"waqxaqib-batz","month":12,"day":24}
+    ],
+    "2045": [
+      {"key":"ab-new-year","month":2,"day":13},
+      {"key":"waqxaqib-batz","month":9,"day":10}
+    ]
+  }
+}

@@ -35,7 +35,8 @@ foreach ($packs as $id) {
         } elseif ($rule instanceof AuthorityRule) {
             $last = $tables->lastYear($rule->provider) ?? 0;
             // Dos años de margen: quien no actualice enseguida no se queda sin fechas.
-            if ($last < $year + 2 || $tables->get($rule->provider, $year, $rule->key) === []) {
+            $margin = $tables->isAnnounced($rule->provider) ? 0 : 2;
+            if ($last < $year + $margin || $tables->get($rule->provider, $year, $rule->key) === []) {
                 $problems[] = "$id: a {$data['id']} se le acaban las fechas (tabla hasta $last)";
             }
         }

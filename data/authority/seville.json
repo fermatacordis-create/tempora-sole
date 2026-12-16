@@ -1,0 +1,9 @@
+{
+  "source": "Feria de Abril, según las fiestas locales que aprueba cada año el Pleno del Ayuntamiento de Sevilla. Se anota a mano.",
+  "announced": true,
+  "years": {
+    "2027": [
+      {"key":"feria","month":4,"day":13,"days":6}
+    ]
+  }
+}

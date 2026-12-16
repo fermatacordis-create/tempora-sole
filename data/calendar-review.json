@@ -1,6 +1,10 @@
 {
   "reviewed_on": "2026-12-16",
   "packs": {
+    "civic-cn": {
+      "year": 2027,
+      "how": "Aviso del Consejo de Estado de 5 de noviembre de 2026 (gov.cn, content_7085101). Se guardan los días legales, sin puentes."
+    },
     "civic-de": {
       "year": 2027,
       "how": "timeanddate.com, festivos nacionales de 2027. Sin contrastar con la fuente oficial."
@@ -12,6 +16,10 @@
     "civic-fr": {
       "year": 2027,
       "how": "calendrier.api.gouv.fr, jours-feries/metropole/2027."
+    },
+    "civic-jp": {
+      "year": 2027,
+      "how": "Observatorio Astronómico Nacional de Japón, calendario de 2027. El 21 de marzo cae en domingo: también se libra el 22."
     },
     "civic-mx": {
       "year": 2027,
@@ -45,21 +53,37 @@
       "year": 2027,
       "how": "Fechas fijas o de regla, sin cambios."
     },
+    "people-maya": {
+      "year": 2027,
+      "how": "9 de marzo de 2027 publicado; 24 de noviembre, 260 días después. Año solar: 18 de febrero, como en 2026."
+    },
+    "people-navajo": {
+      "year": 2027,
+      "how": "Lista de la rama judicial y de personal de la Nación Navajo. El 14 de agosto es conmemoración nacional, no festivo tribal."
+    },
     "people-quechua": {
       "year": 2027,
       "how": "Fechas fijas o de regla, sin cambios."
     },
     "regional-es": {
       "year": 2027,
-      "how": "Fechas fijas o de regla, sin cambios."
+      "how": "Fechas fijas o de regla, sin cambios. Feria de Abril: 13 a 18 de abril de 2027, con el 14 como fiesta local aprobada por el Pleno (prensa; falta el documento municipal)."
     },
     "regional-world": {
       "year": 2027,
       "how": "Fechas fijas o de regla, sin cambios."
     },
+    "religious-buddhism": {
+      "year": 2027,
+      "how": "Vesak 20 de mayo de 2027, igual que Buddha Purnima en la lista de festivos de la India. Asia oriental: calendario chino."
+    },
     "religious-christian": {
       "year": 2027,
       "how": "Cálculo de Pascua; Viernes Santo contrastado con el BOE."
+    },
+    "religious-hinduism": {
+      "year": 2027,
+      "how": "Cálculo contrastado con fechas publicadas de 2025 a 2031 (drikpanchang.com y listas de festivos de la India). Holi 2027: día oficial, 23 de marzo. Makar Sankranti puede ser el 15 de enero."
     },
     "religious-islam": {
       "year": 2027,
@@ -72,6 +96,10 @@
     "religious-orthodox": {
       "year": 2027,
       "how": "Cálculo de Pascua juliana, contrastado en 7 años conocidos."
+    },
+    "religious-sikhism": {
+      "year": 2027,
+      "how": "Guru Nanak 14 de noviembre y Vaisakhi 14 de abril de 2027, lista de festivos de la India (fuente secundaria). Martirios: calendario Nanakshahi, sin contrastar con el SGPC."
     },
     "seasonal-astronomical": {
       "year": 2027,

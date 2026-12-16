@@ -14,6 +14,10 @@ Los calendarios viajan dentro del plugin: una versión nueva de Tempora es la qu
    - **Alemania:** cambios en los festivos federales.
    - **Estados Unidos:** opm.gov, Federal Holidays.
    - **Islam, judaísmo, China, Corea:** `node bin/build-authority.mjs` (subir `TO` cuando queden pocos años) y contrastar China con el Observatorio de Hong Kong.
+   - **China y Japón:** aviso anual del Consejo de Estado (noviembre) y calendario del Observatorio Astronómico Nacional (febrero).
+   - **Hinduismo, budismo y sijismo:** lista de festivos del Gobierno de la India. Si un día oficial no coincide con el cálculo, anotarlo en `OFFICIAL` (`bin/build-authority.mjs`).
+   - **Mayas y navajos:** calendario de la Academia de Lenguas Mayas de Guatemala y web de la Nación Navajo.
+   - **Feria de Abril:** fiestas locales que aprueba el Pleno de Sevilla; se anota a mano en `data/authority/seville.json`.
    - **Matariki:** anexo 1 de la ley neozelandesa. La tabla acaba en 2035.
    - **Regiones, pueblos y comercio:** comprobar que ninguna fecha ha cambiado por ley o por acuerdo.
 3. Anotar en `data/calendar-review.json` el año revisado y la fuente de cada uno.

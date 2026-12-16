@@ -41,6 +41,12 @@ final class CalendarYearTest extends TestCase
         yield 'Francia 2027' => ['civic-fr', 2027, ['01-01', '03-29', '05-01', '05-06', '05-08', '05-17', '07-14', '08-15', '11-01', '11-11', '12-25']];
         yield 'Alemania 2027' => ['civic-de', 2027, ['01-01', '03-26', '03-29', '05-01', '05-06', '05-17', '10-03', '12-25', '12-26']];
         yield 'México 2027' => ['civic-mx', 2027, ['01-01', '02-01', '03-15', '05-01', '09-16', '11-15', '12-25']];
+        yield 'China 2027, aviso del Consejo de Estado' => ['civic-cn', 2027, ['01-01', '02-05', '04-05', '05-01', '06-09', '09-15', '10-01']];
+        yield 'Japón 2027, Observatorio Astronómico Nacional' => ['civic-jp', 2027, ['01-01', '01-11', '02-11', '02-23', '03-21', '04-29', '05-03', '05-04', '05-05', '07-19', '08-11', '09-20', '09-23', '10-11', '11-03', '11-23']];
+        yield 'Hinduismo 2027' => ['religious-hinduism', 2027, ['01-14', '03-06', '03-23', '04-15', '08-17', '08-25', '09-04', '09-30', '10-09', '10-29']];
+        yield 'Hinduismo 2030' => ['religious-hinduism', 2030, ['01-14', '03-02', '03-20', '04-12', '08-13', '08-21', '09-01', '09-28', '10-06', '10-26']];
+        yield 'Sijismo 2027' => ['religious-sikhism', 2027, ['03-23', '04-14', '06-16', '10-29', '11-14', '11-24']];
+        yield 'Mayas 2027' => ['people-maya', 2027, ['02-18', '03-09', '11-24']];
         yield 'Estados Unidos 2027' => ['civic-us', 2027, ['01-01', '01-18', '02-15', '05-31', '06-19', '07-04', '09-06', '10-11', '11-11', '11-25', '12-25']];
     }
 
@@ -48,7 +54,7 @@ final class CalendarYearTest extends TestCase
     {
         $loader = new PackLoader(self::root() . '/packs');
         $resolver = new Resolver(new RuleEngine(), AuthorityProviders::fromDirectory(self::root() . '/data/authority'));
-        $this->assertCount(20, $loader->available());
+        $this->assertCount(27, $loader->available());
 
         foreach ($loader->available() as $pack) {
             $rules = $loader->load($pack);

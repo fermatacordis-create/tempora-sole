@@ -9,6 +9,9 @@ final class AuthorityProviders
     /** @var array<string, array<int, list<array<string, mixed>>>> */
     private array $providers = [];
 
+    /** @var array<string, bool> */
+    private array $announced = [];
+
     /** Lee cada <nombre>.json de una carpeta: {"source": "...", "years": {"2026": [...]}}. */
     public static function fromDirectory(string $dir): self
     {
@@ -18,10 +21,17 @@ final class AuthorityProviders
             $data = json_decode((string) file_get_contents($file), true);
             if (is_array($data['years'] ?? null)) {
                 $providers->register(basename($file, '.json'), $data['years']);
+                $providers->announced[basename($file, '.json')] = ($data['announced'] ?? false) === true;
             }
         }
 
         return $providers;
+    }
+
+    /** Fechas que alguien anuncia año a año: no se pueden adelantar. */
+    public function isAnnounced(string $name): bool
+    {
+        return $this->announced[$name] ?? false;
     }
 
     /** Último año con fechas, o null si no hay tabla. */

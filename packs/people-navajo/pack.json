@@ -1,0 +1,15 @@
+{
+  "id": "people-navajo",
+  "class": "people",
+  "titles": {
+    "es_ES": "Nación Navajo",
+    "es_MX": "Nación Navajo",
+    "en_US": "Navajo Nation"
+  },
+  "sources": ["courts.navajo-nsn.gov", "dpm.navajo-nsn.gov"],
+  "rules": [
+    {"id": "navajo-sovereignty", "type": "relative", "relative": "nth_weekday", "month": 4, "weekday": 1, "nth": 4, "titles": {"es": "Día de la Soberanía Navajo", "en": "Navajo Nation Sovereignty Day"}},
+    {"id": "navajo-memorial", "type": "fixed", "month": 6, "day": 1, "titles": {"es": "Día de la Memoria de la Nación Navajo", "en": "Navajo Nation Memorial Day"}},
+    {"id": "navajo-code-talkers", "type": "fixed", "month": 8, "day": 14, "titles": {"es": "Día de los Codificadores Navajos", "en": "Navajo Code Talkers Day"}}
+  ]
+}

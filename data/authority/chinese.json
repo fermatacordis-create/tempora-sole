@@ -6,147 +6,231 @@
       {"key":"lanterns","month":2,"day":12},
       {"key":"dragon-boat","month":5,"day":31},
       {"key":"qixi","month":8,"day":29},
-      {"key":"mid-autumn","month":10,"day":6}
+      {"key":"mid-autumn","month":10,"day":6},
+      {"key":"buddha-birthday","month":5,"day":5},
+      {"key":"ullambana","month":9,"day":6},
+      {"key":"spring-festival","month":1,"day":28,"days":4},
+      {"key":"qingming","month":4,"day":4}
     ],
     "2026": [
       {"key":"new-year","month":2,"day":17},
       {"key":"lanterns","month":3,"day":3},
       {"key":"dragon-boat","month":6,"day":19},
       {"key":"qixi","month":8,"day":19},
-      {"key":"mid-autumn","month":9,"day":25}
+      {"key":"mid-autumn","month":9,"day":25},
+      {"key":"buddha-birthday","month":5,"day":24},
+      {"key":"ullambana","month":8,"day":27},
+      {"key":"spring-festival","month":2,"day":16,"days":4},
+      {"key":"qingming","month":4,"day":5}
     ],
     "2027": [
       {"key":"new-year","month":2,"day":6},
       {"key":"lanterns","month":2,"day":20},
       {"key":"dragon-boat","month":6,"day":9},
       {"key":"qixi","month":8,"day":8},
-      {"key":"mid-autumn","month":9,"day":15}
+      {"key":"mid-autumn","month":9,"day":15},
+      {"key":"buddha-birthday","month":5,"day":13},
+      {"key":"ullambana","month":8,"day":16},
+      {"key":"spring-festival","month":2,"day":5,"days":4},
+      {"key":"qingming","month":4,"day":5}
     ],
     "2028": [
       {"key":"new-year","month":1,"day":26},
       {"key":"lanterns","month":2,"day":9},
       {"key":"dragon-boat","month":5,"day":28},
       {"key":"qixi","month":8,"day":26},
-      {"key":"mid-autumn","month":10,"day":3}
+      {"key":"mid-autumn","month":10,"day":3},
+      {"key":"buddha-birthday","month":5,"day":2},
+      {"key":"ullambana","month":9,"day":3},
+      {"key":"spring-festival","month":1,"day":25,"days":4},
+      {"key":"qingming","month":4,"day":4}
     ],
     "2029": [
       {"key":"new-year","month":2,"day":13},
       {"key":"lanterns","month":2,"day":27},
       {"key":"dragon-boat","month":6,"day":16},
       {"key":"qixi","month":8,"day":16},
-      {"key":"mid-autumn","month":9,"day":22}
+      {"key":"mid-autumn","month":9,"day":22},
+      {"key":"buddha-birthday","month":5,"day":20},
+      {"key":"ullambana","month":8,"day":24},
+      {"key":"spring-festival","month":2,"day":12,"days":4},
+      {"key":"qingming","month":4,"day":4}
     ],
     "2030": [
       {"key":"new-year","month":2,"day":3},
       {"key":"lanterns","month":2,"day":17},
       {"key":"dragon-boat","month":6,"day":5},
       {"key":"qixi","month":8,"day":5},
-      {"key":"mid-autumn","month":9,"day":12}
+      {"key":"mid-autumn","month":9,"day":12},
+      {"key":"buddha-birthday","month":5,"day":9},
+      {"key":"ullambana","month":8,"day":13},
+      {"key":"spring-festival","month":2,"day":2,"days":4},
+      {"key":"qingming","month":4,"day":5}
     ],
     "2031": [
       {"key":"new-year","month":1,"day":23},
       {"key":"lanterns","month":2,"day":6},
       {"key":"dragon-boat","month":6,"day":24},
       {"key":"qixi","month":8,"day":24},
-      {"key":"mid-autumn","month":10,"day":1}
+      {"key":"mid-autumn","month":10,"day":1},
+      {"key":"buddha-birthday","month":5,"day":28},
+      {"key":"ullambana","month":9,"day":1},
+      {"key":"spring-festival","month":1,"day":22,"days":4},
+      {"key":"qingming","month":4,"day":5}
     ],
     "2032": [
       {"key":"new-year","month":2,"day":11},
       {"key":"lanterns","month":2,"day":25},
       {"key":"dragon-boat","month":6,"day":12},
       {"key":"qixi","month":8,"day":12},
-      {"key":"mid-autumn","month":9,"day":19}
+      {"key":"mid-autumn","month":9,"day":19},
+      {"key":"buddha-birthday","month":5,"day":16},
+      {"key":"ullambana","month":8,"day":20},
+      {"key":"spring-festival","month":2,"day":10,"days":4},
+      {"key":"qingming","month":4,"day":4}
     ],
     "2033": [
       {"key":"new-year","month":1,"day":31},
       {"key":"lanterns","month":2,"day":14},
       {"key":"dragon-boat","month":6,"day":1},
       {"key":"qixi","month":8,"day":1},
-      {"key":"mid-autumn","month":9,"day":8}
+      {"key":"mid-autumn","month":9,"day":8},
+      {"key":"buddha-birthday","month":5,"day":6},
+      {"key":"ullambana","month":8,"day":9},
+      {"key":"spring-festival","month":1,"day":30,"days":4},
+      {"key":"qingming","month":4,"day":4}
     ],
     "2034": [
       {"key":"new-year","month":2,"day":19},
       {"key":"lanterns","month":3,"day":5},
       {"key":"dragon-boat","month":6,"day":20},
       {"key":"qixi","month":8,"day":20},
-      {"key":"mid-autumn","month":9,"day":27}
+      {"key":"mid-autumn","month":9,"day":27},
+      {"key":"buddha-birthday","month":5,"day":25},
+      {"key":"ullambana","month":8,"day":28},
+      {"key":"spring-festival","month":2,"day":18,"days":4},
+      {"key":"qingming","month":4,"day":5}
     ],
     "2035": [
       {"key":"new-year","month":2,"day":8},
       {"key":"lanterns","month":2,"day":22},
       {"key":"dragon-boat","month":6,"day":10},
       {"key":"qixi","month":8,"day":10},
-      {"key":"mid-autumn","month":9,"day":16}
+      {"key":"mid-autumn","month":9,"day":16},
+      {"key":"buddha-birthday","month":5,"day":15},
+      {"key":"ullambana","month":8,"day":18},
+      {"key":"spring-festival","month":2,"day":7,"days":4},
+      {"key":"qingming","month":4,"day":5}
     ],
     "2036": [
       {"key":"new-year","month":1,"day":28},
       {"key":"lanterns","month":2,"day":11},
       {"key":"dragon-boat","month":5,"day":30},
       {"key":"qixi","month":8,"day":28},
-      {"key":"mid-autumn","month":10,"day":4}
+      {"key":"mid-autumn","month":10,"day":4},
+      {"key":"buddha-birthday","month":5,"day":3},
+      {"key":"ullambana","month":9,"day":5},
+      {"key":"spring-festival","month":1,"day":27,"days":4},
+      {"key":"qingming","month":4,"day":4}
     ],
     "2037": [
       {"key":"new-year","month":2,"day":15},
       {"key":"lanterns","month":3,"day":1},
       {"key":"dragon-boat","month":6,"day":18},
       {"key":"qixi","month":8,"day":17},
-      {"key":"mid-autumn","month":9,"day":24}
+      {"key":"mid-autumn","month":9,"day":24},
+      {"key":"buddha-birthday","month":5,"day":22},
+      {"key":"ullambana","month":8,"day":25},
+      {"key":"spring-festival","month":2,"day":14,"days":4},
+      {"key":"qingming","month":4,"day":4}
     ],
     "2038": [
       {"key":"new-year","month":2,"day":4},
       {"key":"lanterns","month":2,"day":18},
       {"key":"dragon-boat","month":6,"day":7},
       {"key":"qixi","month":8,"day":7},
-      {"key":"mid-autumn","month":9,"day":13}
+      {"key":"mid-autumn","month":9,"day":13},
+      {"key":"buddha-birthday","month":5,"day":11},
+      {"key":"ullambana","month":8,"day":15},
+      {"key":"spring-festival","month":2,"day":3,"days":4},
+      {"key":"qingming","month":4,"day":5}
     ],
     "2039": [
       {"key":"new-year","month":1,"day":24},
       {"key":"lanterns","month":2,"day":7},
       {"key":"dragon-boat","month":5,"day":27},
       {"key":"qixi","month":8,"day":26},
-      {"key":"mid-autumn","month":10,"day":2}
+      {"key":"mid-autumn","month":10,"day":2},
+      {"key":"buddha-birthday","month":4,"day":30},
+      {"key":"ullambana","month":9,"day":3},
+      {"key":"spring-festival","month":1,"day":23,"days":4},
+      {"key":"qingming","month":4,"day":5}
     ],
     "2040": [
       {"key":"new-year","month":2,"day":12},
       {"key":"lanterns","month":2,"day":26},
       {"key":"dragon-boat","month":6,"day":14},
       {"key":"qixi","month":8,"day":14},
-      {"key":"mid-autumn","month":9,"day":20}
+      {"key":"mid-autumn","month":9,"day":20},
+      {"key":"buddha-birthday","month":5,"day":18},
+      {"key":"ullambana","month":8,"day":22},
+      {"key":"spring-festival","month":2,"day":11,"days":4},
+      {"key":"qingming","month":4,"day":4}
     ],
     "2041": [
       {"key":"new-year","month":2,"day":1},
       {"key":"lanterns","month":2,"day":15},
       {"key":"dragon-boat","month":6,"day":3},
       {"key":"qixi","month":8,"day":3},
-      {"key":"mid-autumn","month":9,"day":10}
+      {"key":"mid-autumn","month":9,"day":10},
+      {"key":"buddha-birthday","month":5,"day":7},
+      {"key":"ullambana","month":8,"day":11},
+      {"key":"spring-festival","month":1,"day":31,"days":4},
+      {"key":"qingming","month":4,"day":4}
     ],
     "2042": [
       {"key":"new-year","month":1,"day":22},
       {"key":"lanterns","month":2,"day":5},
       {"key":"dragon-boat","month":6,"day":22},
       {"key":"qixi","month":8,"day":22},
-      {"key":"mid-autumn","month":9,"day":28}
+      {"key":"mid-autumn","month":9,"day":28},
+      {"key":"buddha-birthday","month":5,"day":26},
+      {"key":"ullambana","month":8,"day":30},
+      {"key":"spring-festival","month":1,"day":21,"days":4},
+      {"key":"qingming","month":4,"day":4}
     ],
     "2043": [
       {"key":"new-year","month":2,"day":10},
       {"key":"lanterns","month":2,"day":24},
       {"key":"dragon-boat","month":6,"day":11},
       {"key":"qixi","month":8,"day":11},
-      {"key":"mid-autumn","month":9,"day":17}
+      {"key":"mid-autumn","month":9,"day":17},
+      {"key":"buddha-birthday","month":5,"day":16},
+      {"key":"ullambana","month":8,"day":19},
+      {"key":"spring-festival","month":2,"day":9,"days":4},
+      {"key":"qingming","month":4,"day":5}
     ],
     "2044": [
       {"key":"new-year","month":1,"day":30},
       {"key":"lanterns","month":2,"day":13},
       {"key":"dragon-boat","month":5,"day":31},
       {"key":"qixi","month":7,"day":31},
-      {"key":"mid-autumn","month":10,"day":5}
+      {"key":"mid-autumn","month":10,"day":5},
+      {"key":"buddha-birthday","month":5,"day":5},
+      {"key":"ullambana","month":8,"day":8},
+      {"key":"spring-festival","month":1,"day":29,"days":4},
+      {"key":"qingming","month":4,"day":4}
     ],
     "2045": [
       {"key":"new-year","month":2,"day":17},
       {"key":"lanterns","month":3,"day":3},
       {"key":"dragon-boat","month":6,"day":19},
       {"key":"qixi","month":8,"day":19},
-      {"key":"mid-autumn","month":9,"day":25}
+      {"key":"mid-autumn","month":9,"day":25},
+      {"key":"buddha-birthday","month":5,"day":24},
+      {"key":"ullambana","month":8,"day":27},
+      {"key":"spring-festival","month":2,"day":16,"days":4},
+      {"key":"qingming","month":4,"day":4}
     ]
   }
 }

@@ -1,0 +1,89 @@
+{
+  "source": "Equinoccios en hora de Tokio. El Gobierno de Japón confirma cada febrero los del año siguiente.",
+  "years": {
+    "2025": [
+      {"key":"vernal-equinox","month":3,"day":20},
+      {"key":"autumnal-equinox","month":9,"day":23}
+    ],
+    "2026": [
+      {"key":"vernal-equinox","month":3,"day":20},
+      {"key":"autumnal-equinox","month":9,"day":23}
+    ],
+    "2027": [
+      {"key":"vernal-equinox","month":3,"day":21},
+      {"key":"autumnal-equinox","month":9,"day":23}
+    ],
+    "2028": [
+      {"key":"vernal-equinox","month":3,"day":20},
+      {"key":"autumnal-equinox","month":9,"day":22}
+    ],
+    "2029": [
+      {"key":"vernal-equinox","month":3,"day":20},
+      {"key":"autumnal-equinox","month":9,"day":23}
+    ],
+    "2030": [
+      {"key":"vernal-equinox","month":3,"day":20},
+      {"key":"autumnal-equinox","month":9,"day":23}
+    ],
+    "2031": [
+      {"key":"vernal-equinox","month":3,"day":21},
+      {"key":"autumnal-equinox","month":9,"day":23}
+    ],
+    "2032": [
+      {"key":"vernal-equinox","month":3,"day":20},
+      {"key":"autumnal-equinox","month":9,"day":22}
+    ],
+    "2033": [
+      {"key":"vernal-equinox","month":3,"day":20},
+      {"key":"autumnal-equinox","month":9,"day":23}
+    ],
+    "2034": [
+      {"key":"vernal-equinox","month":3,"day":20},
+      {"key":"autumnal-equinox","month":9,"day":23}
+    ],
+    "2035": [
+      {"key":"vernal-equinox","month":3,"day":21},
+      {"key":"autumnal-equinox","month":9,"day":23}
+    ],
+    "2036": [
+      {"key":"vernal-equinox","month":3,"day":20},
+      {"key":"autumnal-equinox","month":9,"day":22}
+    ],
+    "2037": [
+      {"key":"vernal-equinox","month":3,"day":20},
+      {"key":"autumnal-equinox","month":9,"day":23}
+    ],
+    "2038": [
+      {"key":"vernal-equinox","month":3,"day":20},
+      {"key":"autumnal-equinox","month":9,"day":23}
+    ],
+    "2039": [
+      {"key":"vernal-equinox","month":3,"day":21},
+      {"key":"autumnal-equinox","month":9,"day":23}
+    ],
+    "2040": [
+      {"key":"vernal-equinox","month":3,"day":20},
+      {"key":"autumnal-equinox","month":9,"day":22}
+    ],
+    "2041": [
+      {"key":"vernal-equinox","month":3,"day":20},
+      {"key":"autumnal-equinox","month":9,"day":23}
+    ],
+    "2042": [
+      {"key":"vernal-equinox","month":3,"day":20},
+      {"key":"autumnal-equinox","month":9,"day":23}
+    ],
+    "2043": [
+      {"key":"vernal-equinox","month":3,"day":21},
+      {"key":"autumnal-equinox","month":9,"day":23}
+    ],
+    "2044": [
+      {"key":"vernal-equinox","month":3,"day":20},
+      {"key":"autumnal-equinox","month":9,"day":22}
+    ],
+    "2045": [
+      {"key":"vernal-equinox","month":3,"day":20},
+      {"key":"autumnal-equinox","month":9,"day":22}
+    ]
+  }
+}

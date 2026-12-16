@@ -17,6 +17,8 @@
     {"id": "fathers-day-es", "type": "fixed", "month": 3, "day": 19, "titles": {"es": "Día del Padre (España)", "en": "Father's Day (Spain)"}},
     {"id": "mothers-day-es", "type": "relative", "relative": "nth_weekday", "month": 5, "weekday": 7, "nth": 1, "titles": {"es": "Día de la Madre (España)", "en": "Mother's Day (Spain)"}},
     {"id": "mothers-day-mx", "type": "fixed", "month": 5, "day": 10, "titles": {"es": "Día de las Madres (México)", "en": "Mother's Day (Mexico)"}},
+    {"id": "mothers-day-second", "type": "relative", "relative": "nth_weekday", "month": 5, "weekday": 7, "nth": 2, "titles": {"es": "Día de la Madre (Estados Unidos, Alemania, Japón y otros)", "en": "Mother's Day (US, Germany, Japan and others)"}},
+    {"id": "fathers-day-june", "type": "relative", "relative": "nth_weekday", "month": 6, "weekday": 7, "nth": 3, "titles": {"es": "Día del Padre (México, Francia, Estados Unidos y otros)", "en": "Father's Day (Mexico, France, US and others)"}},
     {"id": "summer-sales", "type": "period", "from": {"type": "fixed", "month": 7, "day": 1}, "to": {"type": "fixed", "month": 8, "day": 31}, "titles": {"es": "Rebajas de verano", "en": "Summer sales"}},
     {"id": "back-to-school", "type": "fixed", "month": 9, "day": 1, "titles": {"es": "Vuelta al cole", "en": "Back to school"}},
     {"id": "halloween", "type": "fixed", "month": 10, "day": 31, "titles": {"es": "Halloween", "en": "Halloween"}},

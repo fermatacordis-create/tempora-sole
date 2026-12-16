@@ -1,0 +1,19 @@
+{
+  "id": "religious-buddhism",
+  "class": "religious",
+  "titles": {
+    "es_ES": "Budismo",
+    "es_MX": "Budismo",
+    "en_US": "Buddhism"
+  },
+  "note": "Cada país budista usa su propio calendario. No están Losar (Tíbet) ni las fiestas propias de Tailandia, Birmania y Sri Lanka.",
+  "sources": ["Cálculo lunar (Vesak y Asia oriental)", "Fechas fijas de las escuelas japonesas"],
+  "rules": [
+    {"id": "nirvana-day", "type": "fixed", "month": 2, "day": 15, "titles": {"es": "Día del Nirvana (Japón)", "en": "Nirvana Day (Japan)"}},
+    {"id": "hanamatsuri", "type": "fixed", "month": 4, "day": 8, "titles": {"es": "Hanamatsuri, nacimiento de Buda (Japón)", "en": "Hanamatsuri, Buddha's Birthday (Japan)"}},
+    {"id": "buddha-birthday", "type": "authority", "provider": "chinese", "key": "buddha-birthday", "titles": {"es": "Nacimiento de Buda (Asia oriental)", "en": "Buddha's Birthday (East Asia)"}},
+    {"id": "vesak", "type": "authority", "provider": "hindu", "key": "buddha-purnima", "titles": {"es": "Vesak, luna llena de mayo", "en": "Vesak, full moon of May"}},
+    {"id": "ullambana", "type": "authority", "provider": "chinese", "key": "ullambana", "titles": {"es": "Ullambana", "en": "Ullambana"}},
+    {"id": "bodhi-day", "type": "fixed", "month": 12, "day": 8, "titles": {"es": "Día de Bodhi", "en": "Bodhi Day"}}
+  ]
+}
