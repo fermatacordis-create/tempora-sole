@@ -102,6 +102,38 @@
     }
     function label() { button.textContent = paused ? data.text.resume : data.text.pause; }
 
+    /* Cabeceras fijas (Divi y otras): mientras la barra se ve, bajan lo que ocupa para no taparla. */
+    var bars = notices.filter(function (n) { return n.classList.contains('is-bar'); }), heads = [];
+    if (bars.length) { heads = all(d, '#top-header, #main-header, body header').filter(function (h) { return !h.closest('.tempora-notice, .tempora-popup'); }); }
+    function clear() {
+        if (!heads.length) { return; }
+        var end = 0, top = null, moved = [];
+        bars.forEach(function (n) { if (!n.hidden) { end = Math.max(end, n.getBoundingClientRect().bottom); } });
+        heads.map(function (h) {
+            var place = w.getComputedStyle(h).position, box = h.getBoundingClientRect(), by = h.temporaBy || 0;
+            return { el: h, free: place === 'fixed' || place === 'absolute', top: box.top - by, bottom: box.bottom - by, wide: box.width > w.innerWidth * 0.6 };
+        }).sort(function (a, b) { return a.top - b.top; }).forEach(function (h) {
+            // Una dentro de otra ya baja con ella. Si hay dos seguidas, bajan las dos.
+            if (!h.free || !h.wide || h.top >= end || moved.some(function (m) { return m.contains(h.el); })) { return; }
+            if (top === null) { top = h.top; }
+            end = Math.max(end, h.bottom + 1);
+            moved.push(h.el);
+        });
+        end = 0;
+        bars.forEach(function (n) { if (!n.hidden) { end = Math.max(end, n.getBoundingClientRect().bottom); } });
+        heads.forEach(function (h) {
+            var by = moved.indexOf(h) < 0 ? 0 : Math.max(0, Math.round(end - top));
+            if (by === (h.temporaBy || 0)) { return; }
+            h.temporaBy = by;
+            if (by) { h.style.setProperty('margin-top', by + 'px', 'important'); } else { h.style.removeProperty('margin-top'); }
+        });
+    }
+    if (heads.length) {
+        w.addEventListener('scroll', clear, { passive: true });
+        w.addEventListener('resize', clear);
+        w.addEventListener('load', clear);
+    }
+
     function update() {
         notices.forEach(function (n) {
             n.hidden = seen(n.dataset.id) || !inside(n.dataset.start, n.dataset.end) || known(n) !== 'yes' || !turn(n.dataset.camp, n.dataset.step);
@@ -112,6 +144,7 @@
             if (on && !p.open && turn(p.dataset.camp, p.dataset.step) && !seen(p.dataset.id) && p.showModal && !d.querySelector('dialog[open]')) { p.showModal(); }
             if (!on && p.open) { p.close(); }
         });
+        clear();
         effects();
     }
 

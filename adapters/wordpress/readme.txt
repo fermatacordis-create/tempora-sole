@@ -4,7 +4,7 @@ Tags: scheduled content, opening hours, countdown, announcement bar, woocommerce
 Requires at least: 6.5
 Tested up to: 7.2
 Requires PHP: 8.2
-Stable tag: 0.13.0
+Stable tag: 0.13.1
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -87,6 +87,10 @@ English and Spanish. Each notice has a single text for the whole site.
 
 == Changelog ==
 
+= 0.13.1 =
+* The bar at the top is no longer hidden behind fixed headers, such as the one in Divi.
+* Labels and pre-order details appear next to the price on product pages made with Divi.
+
 = 0.13.0 =
 * Release day of a pre-order: an email and a notice with the orders to deliver.
 * Optional email to the customers who pre-ordered, off by default.
@@ -102,6 +106,9 @@ English and Spanish. Each notice has a single text for the whole site.
 * Option to delete all data when the plugin is removed.
 
 == Upgrade Notice ==
+
+= 0.13.1 =
+Fixes the top bar and the product labels with Divi.
 
 = 0.13.0 =
 Tells you when pre-orders have to be delivered.

@@ -44,7 +44,7 @@ Detalle en [WORDPRESS-ORG.md](MILESTONES/WORDPRESS-ORG.md).
 - [x] Borrar los ajustes al desinstalar, si el administrador quiere.
 - [x] Pasar Plugin Check, la herramienta de revisión de WordPress.org.
 - [x] Probar con una caché de página y con Elementor.
-- [ ] Probar con Divi.
+- [x] Probar con Divi (0.13.1).
 - [x] Crear la página `opnv.systems/tempora`.
 - [ ] Enviarlo a revisión.
 

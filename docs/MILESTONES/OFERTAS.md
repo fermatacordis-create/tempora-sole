@@ -27,7 +27,7 @@ Plantilla nueva «Producto nuevo»: etiqueta, aviso que lleva al producto y desc
 
 - Un solo pedido con muchas unidades cuenta como una compra.
 - Quien aún no ha escrito su correo ve la oferta aunque ya la haya gastado; se le avisa al pagar.
-- Las etiquetas no salen en las fichas hechas con Elementor, Divi u otro constructor, ni en el bloque antiguo «Todos los productos».
+- Con Divi, las etiquetas salen encima del precio, si la ficha lleva el módulo de precio. No salen en las fichas hechas con Elementor u otro constructor, ni en el bloque antiguo «Todos los productos».
 - Un descuento enseña tachado el precio normal. Para un producto nuevo, marcar «precio de lanzamiento» (0.12.0, `PREVENTA.md`).
 - Los límites de la 0.7.0 siguen valiendo (`CUPONES.md`).
 

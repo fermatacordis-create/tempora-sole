@@ -50,8 +50,18 @@ Comprobado con los dos modos de guardar pedidos: tienda y cliente, apagado y enc
 - Sin preventa en suscripciones, productos externos ni agrupados (sí en los productos que forman el grupo: allí el día se ve en el carrito).
 - Las unidades devueltas de un pedido que sigue vivo se siguen contando.
 - El día se guarda en el idioma de la web en ese momento.
-- En las fichas hechas con Divi u otro constructor, el texto de la ficha puede no salir; el botón, el precio, el carrito y el pedido, sí. Sin comprobar con Divi.
+- En las fichas hechas con Divi, la etiqueta y el texto salen junto al precio: hace falta el módulo de precio. Con otros constructores, el texto puede no salir; el botón, el precio, el carrito y el pedido, sí.
+- El módulo Tienda de Divi no pone botones de compra: ahí se ven la etiqueta y el precio, no «Reservar».
 
 ## Cierre
 
-Comprobado el 17 de diciembre de 2026 con WooCommerce 11.3.2 y 9.8.8: ficha, listado, variantes, carrito, pago clásico y con bloques, pedido, correo, recuento, cancelación, descarga cerrada, abierta por fecha y abierta a mano, producto agotado, límites y cupones. Con un tema de bloques y con Storefront, en ordenador y en móvil. Asistente y formulario. Repetidas las pruebas de campañas, ofertas, cupones, horario y páginas. Plugin Check, sin errores ni avisos. Sin probar: Divi y pasarelas de pago externas.
+Comprobado el 17 de diciembre de 2026 con WooCommerce 11.3.2 y 9.8.8: ficha, listado, variantes, carrito, pago clásico y con bloques, pedido, correo, recuento, cancelación, descarga cerrada, abierta por fecha y abierta a mano, producto agotado, límites y cupones. Con un tema de bloques y con Storefront, en ordenador y en móvil. Asistente y formulario. Repetidas las pruebas de campañas, ofertas, cupones, horario y páginas. Plugin Check, sin errores ni avisos. Sin probar: pasarelas de pago externas.
+
+## Divi (0.13.1)
+
+Comprobado el 17 de diciembre de 2026 con Divi 5.20.1: ficha normal, ficha hecha con el constructor, plantilla para todos los productos, módulo Tienda, variantes, carrito, pago, pedido y descargas, en ordenador y en móvil.
+
+- **Corregido:** la cabecera fija de Divi tapaba la barra de aviso. Ahora baja mientras la barra se ve y vuelve a su sitio al bajar la página o al cerrarla, también con la franja superior y con la barra de WordPress.
+- **Corregido:** en las fichas hechas con el constructor, la etiqueta no salía en su sitio y el texto quedaba encima del título.
+- Una ficha con módulos en el formato de Divi 4 se vio repetida en la prueba. Pasa igual con Tempora desactivado.
+- Sin probar: el editor visual de Divi y las cabeceras hechas con su creador de temas.

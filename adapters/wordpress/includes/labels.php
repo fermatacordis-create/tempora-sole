@@ -60,14 +60,24 @@ add_action('woocommerce_before_shop_loop_item_title', static function (): void {
     $product = tempora_classic_product();
     echo $product === null ? '' : tempora_label_html($product); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Escaped where it is built.
 }, 9);
-add_action('woocommerce_single_product_summary', static function (): void {
+
+// En la ficha, con nombre: Divi solo lleva a su sitio las funciones que lo tienen.
+function tempora_print_label(): void
+{
     $product = tempora_classic_product();
     echo $product === null ? '' : str_replace('tempora-tag', 'tempora-tag is-inline', tempora_label_html($product)); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Escaped where it is built.
-}, 4);
-add_action('woocommerce_single_product_summary', static function (): void {
+}
+function tempora_print_notes(): void
+{
     $product = tempora_classic_product();
     echo $product === null ? '' : tempora_left_html($product) . tempora_presale_html($product); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Escaped where it is built.
-}, 11);
+}
+add_action('woocommerce_single_product_summary', 'tempora_print_label', 4);
+add_action('woocommerce_single_product_summary', 'tempora_print_notes', 11);
+
+// En las fichas hechas con su constructor, Divi 5 solo admite añadidos junto al precio: la etiqueta va justo encima.
+add_filter('et_builder_wc_relocate_single_product_summary_module_slug', static fn (mixed $slug, mixed $callback = ''): mixed =>
+    $callback === 'tempora_print_label' && is_string($slug) ? str_replace('title', 'price', $slug) : $slug, 10, 2);
 
 // Temas de bloques.
 add_filter('render_block', static function (mixed $html, mixed $block, mixed $instance = null): mixed {
