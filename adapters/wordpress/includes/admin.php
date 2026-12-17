@@ -421,7 +421,8 @@ function tempora_render_fields(int $i, array $row, array $errors, array $events,
         echo '</div><p class="tp-help">' . esc_html__('It appears on the photo in the shop and next to the name on the product page.', 'tempora') . '</p></fieldset>';
 
         echo '<fieldset class="tp-for-presale"><legend>' . esc_html__('How the pre-order works', 'tempora') . '</legend><p class="tp-help">' . esc_html__('While the dates last, the button says “Pre-order” and the customer pays the full amount. The product comes out the day after the last one: customers see that day before paying, and it is written on their order.', 'tempora') . '</p>';
-        echo '<p class="tp-help">' . esc_html__('The product must be published, with its price and with stock. Downloads open on the release day, or earlier if you complete the order yourself. You deliver the orders: Tempora does not change them or send emails.', 'tempora') . '</p></fieldset>';
+        echo '<p class="tp-help">' . esc_html__('The product must be published, with its price and with stock. Downloads open on the release day, or earlier if you complete the order yourself. You deliver the orders: Tempora does not change them.', 'tempora') . '</p>';
+        echo '<p class="tp-help">' . esc_html__('At 8 am on the release day you get an email with what you have to deliver. Tempora can also write to the customers who pre-ordered: it is off until you switch it on.', 'tempora') . ' <a href="' . esc_url(admin_url('admin.php?page=wc-settings&tab=email&section=tempora_release_customer')) . '">' . esc_html__('Emails for customers', 'tempora') . '</a></p></fieldset>';
 
         echo '<fieldset class="tp-for-commerce"><legend>' . esc_html__('On which products', 'tempora') . '</legend><div class="tp-grid"><div class="tp-field tp-field-products">';
         $label('products', __('These products', 'tempora'));

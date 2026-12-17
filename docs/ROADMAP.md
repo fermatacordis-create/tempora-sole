@@ -30,11 +30,9 @@ Tempora es un producto independiente. No forma parte de otro plugin ni lo necesi
 
 - **Preventa y precio de lanzamiento:** cerrado el 17 de diciembre de 2026 (0.12.0). Detalle y límites en `docs/MILESTONES/PREVENTA.md`.
 
+- **Avisos del día de salida:** cerrado el 17 de diciembre de 2026 (0.13.0). Detalle y límites en `docs/MILESTONES/PREVENTA.md`.
+
 `vendor/bin/phpunit`: 165 tests, 7040 assertions, OK (PHP 8.5.4).
-
-## Siguiente (sin empezar)
-
-- **Preventa, el día de salida:** avisar a la tienda de los pedidos que toca entregar y, si quiere, escribir a quienes reservaron.
 
 ## Publicar en WordPress.org (preparado en 0.11.0, sin enviar)
 

@@ -2,14 +2,14 @@
 # This file is distributed under the GPL-2.0-or-later.
 msgid ""
 msgstr ""
-"Project-Id-Version: Tempora 0.12.0\n"
+"Project-Id-Version: Tempora 0.13.0\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/tempora\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"POT-Creation-Date: 2026-12-17T08:09:31+00:00\n"
+"POT-Creation-Date: 2026-12-17T09:01:41+00:00\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "X-Generator: WP-CLI 2.12.0\n"
 "X-Domain: tempora\n"
@@ -35,7 +35,7 @@ msgid "Notorius Vision · OPNV Systems"
 msgstr ""
 
 #: includes/admin.php:13
-#: includes/admin.php:752
+#: includes/admin.php:753
 msgid "Schedule"
 msgstr ""
 
@@ -92,7 +92,7 @@ msgid "%d chosen"
 msgstr ""
 
 #: includes/admin.php:43
-#: includes/admin.php:905
+#: includes/admin.php:906
 msgid "The “to” date is earlier than the “from” date."
 msgstr ""
 
@@ -143,7 +143,7 @@ msgid "I have already done it"
 msgstr ""
 
 #: includes/admin.php:95
-#: includes/admin.php:942
+#: includes/admin.php:943
 #: includes/wizard.php:317
 msgid "You are not allowed to do this."
 msgstr ""
@@ -516,206 +516,214 @@ msgid "While the dates last, the button says “Pre-order” and the customer pa
 msgstr ""
 
 #: includes/admin.php:424
-msgid "The product must be published, with its price and with stock. Downloads open on the release day, or earlier if you complete the order yourself. You deliver the orders: Tempora does not change them or send emails."
+msgid "The product must be published, with its price and with stock. Downloads open on the release day, or earlier if you complete the order yourself. You deliver the orders: Tempora does not change them."
 msgstr ""
 
-#: includes/admin.php:426
+#: includes/admin.php:425
+msgid "At 8 am on the release day you get an email with what you have to deliver. Tempora can also write to the customers who pre-ordered: it is off until you switch it on."
+msgstr ""
+
+#: includes/admin.php:425
+msgid "Emails for customers"
+msgstr ""
+
+#: includes/admin.php:427
 #: includes/wizard.php:251
 msgid "On which products"
 msgstr ""
 
-#: includes/admin.php:427
+#: includes/admin.php:428
 msgid "These products"
 msgstr ""
 
-#: includes/admin.php:432
+#: includes/admin.php:433
 msgid "And everything in these categories"
 msgstr ""
 
-#: includes/admin.php:437
+#: includes/admin.php:438
 msgid "Hold Ctrl or Cmd to pick several."
 msgstr ""
 
-#: includes/admin.php:437
+#: includes/admin.php:438
 msgid "If you choose nothing, it applies to the whole shop."
 msgstr ""
 
-#: includes/admin.php:441
+#: includes/admin.php:442
 msgid "Which page"
 msgstr ""
 
-#: includes/admin.php:442
+#: includes/admin.php:443
 msgid "It opens and closes by itself on its dates"
 msgstr ""
 
-#: includes/admin.php:443
+#: includes/admin.php:444
 #: includes/wizard.php:281
 msgid "Choose a page"
 msgstr ""
 
-#: includes/admin.php:447
+#: includes/admin.php:448
 msgid "Write it and publish it in WordPress like any other. Before and after its dates, only people who can edit it can see it."
 msgstr ""
 
 #. translators: %s: page title
-#: includes/admin.php:447
-#: includes/admin.php:702
+#: includes/admin.php:448
+#: includes/admin.php:703
 msgid "Edit the page"
 msgstr ""
 
-#: includes/admin.php:447
+#: includes/admin.php:448
 #: includes/wizard.php:285
 msgid "Create a page"
 msgstr ""
 
-#: includes/admin.php:448
+#: includes/admin.php:449
 msgid "Also use it as the home page on those days"
 msgstr ""
 
-#: includes/admin.php:449
+#: includes/admin.php:450
 msgid "If someone visits before or after"
 msgstr ""
 
-#: includes/admin.php:450
+#: includes/admin.php:451
 msgid "Explain that it is not open"
 msgstr ""
 
-#: includes/admin.php:451
+#: includes/admin.php:452
 msgid "Send them to another address"
 msgstr ""
 
-#: includes/admin.php:453
+#: includes/admin.php:454
 msgid "Before it opens"
 msgstr ""
 
-#: includes/admin.php:453
+#: includes/admin.php:454
 #: includes/pages.php:259
 msgid "Not open yet"
 msgstr ""
 
-#: includes/admin.php:454
+#: includes/admin.php:455
 msgid "When it has ended"
 msgstr ""
 
-#: includes/admin.php:454
+#: includes/admin.php:455
 #: includes/pages.php:258
 msgid "This page has ended"
 msgstr ""
 
-#: includes/admin.php:455
+#: includes/admin.php:456
 msgid "Background color"
 msgstr ""
 
-#: includes/admin.php:456
+#: includes/admin.php:457
 msgid "Before it opens, the opening day and a countdown are added automatically."
 msgstr ""
 
-#: includes/admin.php:457
+#: includes/admin.php:458
 msgid "Address"
 msgstr ""
 
-#: includes/admin.php:461
+#: includes/admin.php:462
 msgid "How long it stays on screen"
 msgstr ""
 
-#: includes/admin.php:462
+#: includes/admin.php:463
 msgid "A moment: 3 seconds, once per visit"
 msgstr ""
 
-#: includes/admin.php:463
+#: includes/admin.php:464
 msgid "All the time, with a button to stop it"
 msgstr ""
 
-#: includes/admin.php:470
-#: includes/admin.php:526
+#: includes/admin.php:471
+#: includes/admin.php:527
 msgid "Campaign"
 msgstr ""
 
-#: includes/admin.php:470
+#: includes/admin.php:471
 msgid "None: it goes on its own"
 msgstr ""
 
-#: includes/admin.php:477
+#: includes/admin.php:478
 msgid "On"
 msgstr ""
 
-#: includes/admin.php:479
+#: includes/admin.php:480
 msgid "Delete when saving"
 msgstr ""
 
-#: includes/admin.php:494
-#: includes/admin.php:526
+#: includes/admin.php:495
+#: includes/admin.php:527
 msgid "Needs fixing"
 msgstr ""
 
-#: includes/admin.php:508
+#: includes/admin.php:509
 msgid "Name, only for you"
 msgstr ""
 
-#: includes/admin.php:508
+#: includes/admin.php:509
 msgid "Spring launch"
 msgstr ""
 
-#: includes/admin.php:510
+#: includes/admin.php:511
 msgid "Campaign on"
 msgstr ""
 
-#: includes/admin.php:512
+#: includes/admin.php:513
 msgid "Delete the campaign and everything in it"
 msgstr ""
 
-#: includes/admin.php:514
+#: includes/admin.php:515
 msgid "Save it, and you will be able to add things to it."
 msgstr ""
 
 #. translators: %d: number of things in the campaign
-#: includes/admin.php:524
+#: includes/admin.php:525
 #, php-format
 msgid "%d item"
 msgid_plural "%d items"
 msgstr[0] ""
 msgstr[1] ""
 
-#: includes/admin.php:529
+#: includes/admin.php:530
 msgid "What happens, in this order"
 msgstr ""
 
-#: includes/admin.php:531
+#: includes/admin.php:532
 msgid "View on the site"
 msgstr ""
 
-#: includes/admin.php:533
+#: includes/admin.php:534
 msgid "Whatever comes after a short effect waits for it to finish, and whatever comes after a pop-up waits for it to be closed. Discounts, coupons, badges and pages apply from the start. “View on the site” shows what you last saved, only to you, even outside its dates."
 msgstr ""
 
 #. translators: %s: item
-#: includes/admin.php:538
+#: includes/admin.php:539
 #, php-format
 msgid "Move up: %s"
 msgstr ""
 
 #. translators: %s: item
-#: includes/admin.php:538
+#: includes/admin.php:539
 #, php-format
 msgid "Move down: %s"
 msgstr ""
 
-#: includes/admin.php:540
+#: includes/admin.php:541
 msgid "Add to this campaign"
 msgstr ""
 
-#: includes/admin.php:542
+#: includes/admin.php:543
 msgid "In the texts you can write {discount}, {code}, {orders} (how many the offer is for) and {left}: they are replaced by those of this campaign. {back} is the day after the last one. If the offer sells out, its notices stop appearing."
 msgstr ""
 
-#: includes/admin.php:574
 #: includes/admin.php:575
-#: includes/admin.php:855
+#: includes/admin.php:576
+#: includes/admin.php:856
 msgid "Custom events"
 msgstr ""
 
 #. translators: %d: number of uses
-#: includes/admin.php:609
+#: includes/admin.php:610
 #, php-format
 msgid "%d purchase"
 msgid_plural "%d purchases"
@@ -723,48 +731,48 @@ msgstr[0] ""
 msgstr[1] ""
 
 #. translators: 1: number of uses, 2: limit
-#: includes/admin.php:611
+#: includes/admin.php:612
 #, php-format
 msgid "%1$d of %2$d purchases"
 msgstr ""
 
-#: includes/admin.php:613
-#: includes/admin.php:627
+#: includes/admin.php:614
+#: includes/admin.php:628
 msgid "Sold out"
 msgstr ""
 
 #. translators: %s: release date
-#: includes/admin.php:619
+#: includes/admin.php:620
 #, php-format
 msgid "Available on %s"
 msgstr ""
 
 #. translators: %d: number of units
-#: includes/admin.php:621
+#: includes/admin.php:622
 #, php-format
 msgid "%d unit reserved"
 msgid_plural "%d units reserved"
 msgstr[0] ""
 msgstr[1] ""
 
-#: includes/admin.php:661
+#: includes/admin.php:662
 msgid "There is nothing in it"
 msgstr ""
 
-#: includes/admin.php:682
+#: includes/admin.php:683
 msgid "The schedule has not been saved: fix what is marked in red."
 msgstr ""
 
-#: includes/admin.php:685
+#: includes/admin.php:686
 msgid "The opening hours have not been saved: fix what is marked in red in their tab."
 msgstr ""
 
-#: includes/admin.php:692
+#: includes/admin.php:693
 msgid "Saved."
 msgstr ""
 
 #. translators: %d: number of agenda items
-#: includes/admin.php:697
+#: includes/admin.php:698
 #, php-format
 msgid "%d item added to your schedule."
 msgid_plural "%d items added to your schedule."
@@ -772,296 +780,296 @@ msgstr[0] ""
 msgstr[1] ""
 
 #. translators: %s: page title
-#: includes/admin.php:702
+#: includes/admin.php:703
 #, php-format
 msgid "“%s” no longer depends on Tempora: everyone can see it now. If you do not want that, switch it to draft."
 msgstr ""
 
-#: includes/admin.php:706
+#: includes/admin.php:707
 msgid "Nothing has been saved: your server does not accept such a large form. Ask your host to raise “max_input_vars”, or delete from the schedule what has already ended."
 msgstr ""
 
 #. translators: %s: event name
-#: includes/admin.php:712
+#: includes/admin.php:713
 #, php-format
 msgid "The link with “%s” will do nothing: that event does not exist or its calendar is not ticked."
 msgstr ""
 
 #. translators: %d: number of active items
-#: includes/admin.php:718
+#: includes/admin.php:719
 msgid "Nothing is active today"
 msgstr ""
 
 #. translators: %d: number of active items
-#: includes/admin.php:718
+#: includes/admin.php:719
 #, php-format
 msgid "%d thing active now"
 msgid_plural "%d things active now"
 msgstr[0] ""
 msgstr[1] ""
 
-#: includes/admin.php:740
+#: includes/admin.php:741
 msgid "Your year will appear here. Add something to the schedule and you will see it on its date."
 msgstr ""
 
-#: includes/admin.php:752
+#: includes/admin.php:753
 #: includes/hours.php:126
 #: includes/hours.php:127
 msgid "Opening hours"
 msgstr ""
 
-#: includes/admin.php:752
+#: includes/admin.php:753
 msgid "Calendars"
 msgstr ""
 
-#: includes/admin.php:752
+#: includes/admin.php:753
 msgid "Settings"
 msgstr ""
 
-#: includes/admin.php:767
+#: includes/admin.php:768
 msgid "Start with the assistant"
 msgstr ""
 
-#: includes/admin.php:767
+#: includes/admin.php:768
 msgid "Add dates with the assistant"
 msgstr ""
 
-#: includes/admin.php:767
+#: includes/admin.php:768
 msgid "Templates ready for Christmas, Black Friday, changes of season, vacations and more."
 msgstr ""
 
-#: includes/admin.php:767
+#: includes/admin.php:768
 msgid "Open the assistant"
 msgstr ""
 
-#: includes/admin.php:775
+#: includes/admin.php:776
 msgid "Add to the schedule"
 msgstr ""
 
-#: includes/admin.php:775
+#: includes/admin.php:776
 msgid "A notice, a countdown, a pop-up, an effect, a page, a discount, a coupon, a badge or a pre-order"
 msgstr ""
 
-#: includes/admin.php:775
+#: includes/admin.php:776
 msgid "A notice, a countdown, a pop-up, an effect or a page"
 msgstr ""
 
-#: includes/admin.php:779
+#: includes/admin.php:780
 msgid "New campaign"
 msgstr ""
 
-#: includes/admin.php:779
+#: includes/admin.php:780
 msgid "Several things with the same dates that appear in order: confetti, then the pop-up, then a bar"
 msgstr ""
 
-#: includes/admin.php:789
+#: includes/admin.php:790
 msgid "Tick the ones that represent your audience. None is switched on by itself, and ticking one puts nothing on the site: it only lets you pick its days in the schedule."
 msgstr ""
 
-#: includes/admin.php:808
+#: includes/admin.php:809
 msgid "Suggested for your country or language"
 msgstr ""
 
 #. translators: 1: event name, 2: end date
-#: includes/admin.php:814
+#: includes/admin.php:815
 #, php-format
 msgid "Now: %1$s, until %2$s"
 msgstr ""
 
 #. translators: 1: event name, 2: date
-#: includes/admin.php:816
+#: includes/admin.php:817
 #, php-format
 msgid "Next: %1$s, %2$s"
 msgstr ""
 
 #. translators: %d: number of dates
-#: includes/admin.php:819
+#: includes/admin.php:820
 #, php-format
 msgid "See %d date"
 msgid_plural "See %d dates"
 msgstr[0] ""
 msgstr[1] ""
 
-#: includes/admin.php:833
+#: includes/admin.php:834
 msgid "Time zone"
 msgstr ""
 
-#: includes/admin.php:837
+#: includes/admin.php:838
 msgid "If empty, the WordPress one is used."
 msgstr ""
 
-#: includes/admin.php:839
+#: includes/admin.php:840
 #: includes/wizard.php:82
 msgid "Hemisphere"
 msgstr ""
 
-#: includes/admin.php:839
 #: includes/admin.php:840
+#: includes/admin.php:841
 msgid "Not set"
 msgstr ""
 
-#: includes/admin.php:839
+#: includes/admin.php:840
 msgid "Northern"
 msgstr ""
 
-#: includes/admin.php:839
+#: includes/admin.php:840
 msgid "Southern"
 msgstr ""
 
-#: includes/admin.php:839
+#: includes/admin.php:840
 msgid "It names the seasons."
 msgstr ""
 
-#: includes/admin.php:840
+#: includes/admin.php:841
 #: includes/wizard.php:77
 msgid "Country"
 msgstr ""
 
-#: includes/admin.php:840
+#: includes/admin.php:841
 msgid "Only used to suggest a calendar."
 msgstr ""
 
-#: includes/admin.php:851
+#: includes/admin.php:852
 msgid "Delete everything from Tempora when the plugin is deleted"
 msgstr ""
 
-#: includes/admin.php:851
+#: includes/admin.php:852
 msgid "If it is not ticked, your schedule is kept in case you come back. Past orders are never touched."
 msgstr ""
 
-#: includes/admin.php:854
+#: includes/admin.php:855
 msgid "For developers: events and links in JSON"
 msgstr ""
 
-#: includes/admin.php:856
+#: includes/admin.php:857
 msgid "Links event -> action"
 msgstr ""
 
-#: includes/admin.php:866
+#: includes/admin.php:867
 msgid "Save"
 msgstr ""
 
-#: includes/admin.php:874
+#: includes/admin.php:875
 msgid "Purchase limit"
 msgstr ""
 
-#: includes/admin.php:874
+#: includes/admin.php:875
 msgid "Limit per customer"
 msgstr ""
 
-#: includes/admin.php:880
+#: includes/admin.php:881
 msgid "Open source (GPL)"
 msgstr ""
 
-#: includes/admin.php:898
+#: includes/admin.php:899
 msgid "That time zone does not exist. Example: Europe/Madrid. It has not been changed."
 msgstr ""
 
-#: includes/admin.php:899
+#: includes/admin.php:900
 msgid "The text is not valid JSON: check commas, quotes and braces. It has not been saved."
 msgstr ""
 
 #. translators: %s: event name
-#: includes/admin.php:901
+#: includes/admin.php:902
 #, php-format
 msgid "The event “%s” has no possible date. The custom events have not been saved."
 msgstr ""
 
 #. translators: %s: link position
-#: includes/admin.php:903
+#: includes/admin.php:904
 #, php-format
 msgid "The link “%s” is incomplete: it needs event_id, action, mode and duration_ms. The links have not been saved."
 msgstr ""
 
-#: includes/admin.php:904
+#: includes/admin.php:905
 msgid "Set a “from” date and a “to” date, or choose a date from the calendar."
 msgstr ""
 
-#: includes/admin.php:906
+#: includes/admin.php:907
 msgid "It cannot last a year or more."
 msgstr ""
 
-#: includes/admin.php:907
+#: includes/admin.php:908
 msgid "Write the text of the notice."
 msgstr ""
 
-#: includes/admin.php:908
+#: includes/admin.php:909
 msgid "Write how much is taken off: a number greater than 0 and, for percentages, up to 90."
 msgstr ""
 
-#: includes/admin.php:909
+#: includes/admin.php:910
 msgid "Write the text of the badge."
 msgstr ""
 
-#: includes/admin.php:910
+#: includes/admin.php:911
 msgid "Choose the products or categories."
 msgstr ""
 
-#: includes/admin.php:911
+#: includes/admin.php:912
 msgid "The coupon code must have 3 to 30 letters, numbers or hyphens, with no spaces."
 msgstr ""
 
-#: includes/admin.php:912
+#: includes/admin.php:913
 msgid "Set the hours of at least one day before showing them on the site."
 msgstr ""
 
-#: includes/admin.php:913
+#: includes/admin.php:914
 msgid "A time is missing: set when you open and when you close."
 msgstr ""
 
-#: includes/admin.php:914
+#: includes/admin.php:915
 msgid "The second shift has to start after the first one has ended, and the first one cannot go past midnight."
 msgstr ""
 
-#: includes/admin.php:915
+#: includes/admin.php:916
 msgid "Set the day for those hours."
 msgstr ""
 
-#: includes/admin.php:916
+#: includes/admin.php:917
 msgid "Write the number with its country code. Example: +34 600 000 000."
 msgstr ""
 
-#: includes/admin.php:917
+#: includes/admin.php:918
 msgid "That email address does not look right."
 msgstr ""
 
-#: includes/admin.php:918
+#: includes/admin.php:919
 msgid "The address must start with https:// or /."
 msgstr ""
 
-#: includes/admin.php:919
+#: includes/admin.php:920
 msgid "Give the campaign a name."
 msgstr ""
 
-#: includes/admin.php:920
+#: includes/admin.php:921
 msgid "The text uses something in braces that this campaign does not have. {discount} needs a discount or a coupon; {code}, a coupon; {orders} and {left}, one with a purchase limit."
 msgstr ""
 
-#: includes/admin.php:921
+#: includes/admin.php:922
 msgid "You already have a WooCommerce coupon with that code. Use another one."
 msgstr ""
 
-#: includes/admin.php:922
+#: includes/admin.php:923
 msgid "Choose the page that opens and closes."
 msgstr ""
 
-#: includes/admin.php:923
+#: includes/admin.php:924
 msgid "That page cannot be closed: it is the home page, the blog page, the privacy page or a shop page. Choose another one."
 msgstr ""
 
-#: includes/admin.php:924
+#: includes/admin.php:925
 msgid "Write the address where people who visit before or after should go. It must start with https:// or /."
 msgstr ""
 
-#: includes/admin.php:925
+#: includes/admin.php:926
 msgid "You cannot send people to the same page that is closed. Use another address."
 msgstr ""
 
-#: includes/admin.php:926
+#: includes/admin.php:927
 msgid "The link must start with https:// or /."
 msgstr ""
 
-#: includes/admin.php:927
+#: includes/admin.php:928
 msgid "Something could not be saved."
 msgstr ""
 
@@ -1406,9 +1414,26 @@ msgid "Available on"
 msgstr ""
 
 #. translators: %s: release date
-#: includes/presale.php:150
+#: includes/presale.php:151
 #, php-format
 msgid "You can download it from %s."
+msgstr ""
+
+#. translators: %s: number of orders
+#: includes/release.php:201
+#, php-format
+msgid "%s pre-order to deliver"
+msgid_plural "%s pre-orders to deliver"
+msgstr[0] ""
+msgstr[1] ""
+
+#: includes/release.php:203
+msgid "The product is already out. When you complete each order, it leaves this notice."
+msgstr ""
+
+#: includes/release.php:204
+#: src/ReleaseShopEmail.php:93
+msgid "See the orders"
 msgstr ""
 
 #: includes/templates.php:13
@@ -2106,38 +2131,129 @@ msgctxt "decimal separator"
 msgid "."
 msgstr ""
 
+#: src/ReleaseCustomerEmail.php:14
+msgid "Tempora: your pre-order is out"
+msgstr ""
+
+#: src/ReleaseCustomerEmail.php:15
+msgid "For customers who pre-ordered. At 8 am on the release day, with their order and, if it is a file, the download link. Off until you switch it on."
+msgstr ""
+
+#: src/ReleaseCustomerEmail.php:17
+msgid "Product"
+msgstr ""
+
+#: src/ReleaseCustomerEmail.php:23
+#: src/ReleaseCustomerEmail.php:28
+msgid "{product} is out"
+msgstr ""
+
+#: src/ReleaseCustomerEmail.php:33
+msgid "Thank you for ordering it before anyone else."
+msgstr ""
+
+#. translators: %s: first name of the customer
+#: src/ReleaseCustomerEmail.php:60
+#, php-format
+msgid "Hi, %s:"
+msgstr ""
+
+#. translators: 1: product name, 2: order number
+#: src/ReleaseCustomerEmail.php:62
+#, php-format
+msgid "What you pre-ordered in your order %2$s is out: %1$s."
+msgstr ""
+
+#: src/ReleaseCustomerEmail.php:63
+msgid "You can download it now:"
+msgstr ""
+
+#: src/ReleaseShopEmail.php:21
+msgid "Tempora: pre-orders to deliver"
+msgstr ""
+
+#: src/ReleaseShopEmail.php:22
+msgid "For you. At 8 am on the release day: which products are out and how many orders you have to deliver."
+msgstr ""
+
+#: src/ReleaseShopEmail.php:31
+msgid "[{site_title}] Pre-orders to deliver: {orders}"
+msgstr ""
+
+#: src/ReleaseShopEmail.php:36
+msgid "Release day"
+msgstr ""
+
+#: src/ReleaseShopEmail.php:43
+msgid "Who receives it"
+msgstr ""
+
+#: src/ReleaseShopEmail.php:45
+msgid "One or more addresses, separated by commas. Empty: the administrator of the site."
+msgstr ""
+
+#. translators: %d: number of orders
+#: src/ReleaseShopEmail.php:72
+#, php-format
+msgid "These products are out. You have %d order to deliver:"
+msgid_plural "These products are out. You have %d orders to deliver:"
+msgstr[0] ""
+msgstr[1] ""
+
+#. translators: 1: number of orders, 2: new release date
+#: src/ReleaseShopEmail.php:78
+#, php-format
+msgid "You have extended a pre-order, but %1$d customer expects it today. It is now due on %2$s: write to them."
+msgid_plural "You have extended a pre-order, but %1$d customers expect it today. It is now due on %2$s: write to them."
+msgstr[0] ""
+msgstr[1] ""
+
+#. translators: %s: order numbers
+#: src/ReleaseShopEmail.php:80
+#, php-format
+msgid "Orders: %s"
+msgstr ""
+
+#: src/ReleaseShopEmail.php:84
+msgid "Tempora is writing to these customers to tell them that it is out."
+msgstr ""
+
+#: src/ReleaseShopEmail.php:85
+msgid "Tempora is not writing to these customers. If you want it to, switch on “Tempora: your pre-order is out” in WooCommerce > Settings > Emails."
+msgstr ""
+
 #. translators: date format with day and month, see https://www.php.net/date
-#: tempora.php:82
+#: tempora.php:84
 msgctxt "date format"
 msgid "F j"
 msgstr ""
 
 #. translators: date format with day, month and year, see https://www.php.net/date
-#: tempora.php:84
+#: tempora.php:86
 msgctxt "date format"
 msgid "F j, Y"
 msgstr ""
 
 #. translators: date format with weekday, day and month, see https://www.php.net/date
-#: tempora.php:86
+#: tempora.php:88
 msgctxt "date format"
 msgid "l, F j"
 msgstr ""
 
 #. translators: short date format with day and month, see https://www.php.net/date
-#: tempora.php:88
+#: tempora.php:90
 msgctxt "date format"
 msgid "M j"
 msgstr ""
 
 #. translators: short date format with day, month and year, see https://www.php.net/date
-#: tempora.php:90
+#: tempora.php:92
 msgctxt "date format"
 msgid "M j, Y"
 msgstr ""
 
 #. translators: %s: number. Keep the double percent sign: it prints one.
-#: tempora.php:99
+#: tempora.php:101
 #, php-format
 msgctxt "percentage"
 msgid "%s%%"

@@ -17,6 +17,7 @@ if (!defined('WP_UNINSTALL_PLUGIN')) {
             delete_option($option);
         }
         wp_clear_scheduled_hook('tempora_change');
+        wp_unschedule_hook('tempora_release');
     };
 
     if (!is_multisite()) {

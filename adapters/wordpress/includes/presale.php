@@ -82,10 +82,11 @@ add_action('woocommerce_checkout_create_order_line_item', static function (mixed
         $item->update_meta_data(__('Available on', 'tempora'), tempora_release_text($presale['release']));
         $item->update_meta_data('_tempora_release', $presale['release']->format('Y-m-d'));
         $item->update_meta_data('_tempora_presale', $presale['row']['key']);
+        tempora_schedule_release($presale['release']->format('Y-m-d'));
     }
 }, 20, 3);
 
-add_filter('woocommerce_hidden_order_itemmeta', static fn (mixed $keys): array => [...(array) $keys, '_tempora_release', '_tempora_presale']);
+add_filter('woocommerce_hidden_order_itemmeta', static fn (mixed $keys): array => [...(array) $keys, '_tempora_release', '_tempora_presale', '_tempora_told']);
 
 /** Unidades reservadas en una preventa. Los pedidos sin pagar, cancelados o devueltos no cuentan. */
 function tempora_reserved(string $key): int

@@ -1,4 +1,4 @@
-# 0.12.0 — Preventa y precio de lanzamiento
+# 0.12.0 y 0.13.0 — Preventa, precio de lanzamiento y día de salida
 
 El contrato del Action Bus no cambia. Se añade una acción del adaptador: `commerce.presale`.
 
@@ -27,10 +27,23 @@ El contrato del Action Bus no cambia. Se añade una acción del adaptador: `comm
 
 Plantilla «Lanzamiento de un producto»: aviso con el día de salida, etiqueta «Preventa», la preventa y un precio de lanzamiento del 20 %. La cuenta atrás viene sin marcar.
 
+## Día de salida (0.13.0)
+
+- **A la tienda:** un correo a las 8 de la mañana con los productos que han salido, sus unidades y cuántos pedidos hay por entregar. Viene encendido. En el escritorio, en los pedidos y en Tempora, un aviso con el enlace a la lista de esos pedidos; desaparece al completarlos.
+- **Al cliente:** un correo con su pedido y, si es un archivo, el enlace para bajarlo. Viene **apagado**. Solo a pedidos pagados (o contra reembolso ya aceptados) que siguen sin completar.
+- Los dos se encienden, se apagan y se escriben en WooCommerce > Ajustes > Correos electrónicos.
+- Manda el día escrito en cada pedido, también si la línea de la agenda se ha borrado.
+- Si la tienda alarga la preventa, el día prometido no se escribe al cliente: se avisa a la tienda de quién la esperaba. Al cliente se le escribe el día nuevo. Las descargas sí se abren el día prometido.
+- Cada reserva se avisa una sola vez. Se atienden 50 pedidos por minuto.
+
+Límites: depende de las tareas programadas de WordPress, que en una web sin visitas pueden retrasarse; y de que la web envíe bien sus correos. Quien paga después del día de salida no recibe el correo. Si la preventa se acorta, se sigue avisando el día prometido.
+
+Comprobado con los dos modos de guardar pedidos: tienda y cliente, apagado y encendido, pedidos cancelados y sin pagar, preventa alargada, 55 pedidos a la vez, texto sin formato, vista previa, lista filtrada y pantallas. Los correos se han interceptado, no se han enviado de verdad.
+
 ## Límites
 
 - El producto tiene que estar publicado, con precio y con existencias. Para poner un tope de reservas, se usan las existencias de WooCommerce.
-- Tempora no envía los pedidos, no los cambia de estado y no escribe a nadie el día de salida.
+- Tempora no envía los pedidos ni los cambia de estado.
 - Si un pedido mezcla algo reservado y algo disponible, la tienda decide si lo envía junto o separado. Completarlo abre también las descargas reservadas.
 - Un pedido contra reembolso de descargas lo completa WooCommerce cuando la tienda lo marca como pagado.
 - No se cobra una señal ni una parte: siempre todo.
