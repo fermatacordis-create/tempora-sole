@@ -116,6 +116,17 @@ function tempora_templates(string $country, string $hemisphere, \DateTimeImmutab
                 'price' => ['show' => '1'] + $discount('', '10'),
             ],
         ],
+        'own-launch' => [
+            'group' => 'sales', 'name' => __('Product launch', 'tempora'), 'for' => ['shop'], 'color' => '#1d3fbf', 'packs' => [], 'products' => true, 'dates' => ['', ''], 'repeat' => true,
+            'help' => __('Customers order and pay before it comes out, with a launch price if you want. It comes out the day after the last one.', 'tempora'),
+            'pieces' => [
+                'notice' => $banner('', __('Order it now: it comes out on {back}', 'tempora')),
+                'count' => ['off' => true] + $count('', __('It comes out in', 'tempora'), 0),
+                'tag' => ['what' => 'label', 'when' => '', 'tag' => __('Pre-order', 'tempora')],
+                'presale' => ['what' => 'presale', 'when' => ''],
+                'price' => ['launch' => '1'] + $discount('', '20', false),
+            ],
+        ],
         'own-coupon' => [
             'group' => 'sales', 'name' => __('Coupon with dates', 'tempora'), 'for' => ['shop'], 'color' => '#1f5f4a', 'packs' => [], 'products' => false, 'dates' => ['', ''], 'repeat' => true,
             'help' => __('A code that only works between two dates, with a usage limit if you want, and the notice that announces it.', 'tempora'),
@@ -262,7 +273,7 @@ function tempora_templates(string $country, string $hemisphere, \DateTimeImmutab
     }
 
     if (!$shop) {
-        unset($list['own-discount'], $list['own-coupon'], $list['own-new'], $list['own-campaign']);
+        unset($list['own-discount'], $list['own-coupon'], $list['own-new'], $list['own-launch'], $list['own-campaign']);
         foreach ($list as $id => $template) {
             $list[$id]['pieces'] = array_filter($template['pieces'], static fn (array $piece): bool => $piece['what'] !== 'discount');
         }

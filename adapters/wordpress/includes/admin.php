@@ -129,6 +129,7 @@ function tempora_commerce_names(): array
         'discount' => __('Discount', 'tempora'),
         'coupon' => __('Coupon', 'tempora'),
         'label' => __('Badge', 'tempora'),
+        'presale' => __('Pre-order', 'tempora'),
     ];
 }
 
@@ -167,6 +168,9 @@ function tempora_row_title(array $row): string
     $amount = \Tempora\Adapters\WordPress\Agenda::amountText($row) . ($row['unit'] === 'fixed' && tempora_has_shop() ? ' ' . html_entity_decode(get_woocommerce_currency_symbol()) : '');
 
     return match (true) {
+        $row['what'] === 'presale' => __('Pre-order, paid in full', 'tempora'),
+        /* translators: %s: discount, such as «20 %» */
+        $row['what'] === 'discount' && $row['launch'] => sprintf(__('Launch price: %s less', 'tempora'), $amount),
         /* translators: %s: discount, such as «20 %» */
         $row['what'] === 'discount' => sprintf(__('Discount of %s', 'tempora'), $amount),
         /* translators: 1: coupon code, 2: discount */
@@ -406,6 +410,8 @@ function tempora_render_fields(int $i, array $row, array $errors, array $events,
         $check('nosale', __('Not valid for products already on sale', 'tempora'), $row['nosale']);
         echo '</div><div class="tp-only-discount tp-gap">';
         $check('show', __('With a purchase limit, show on the product page how many are left', 'tempora'), $row['show']);
+        echo '</div><div class="tp-only-discount tp-gap">';
+        $check('launch', __('It is a launch price: say what it will cost later, with nothing crossed out', 'tempora'), $row['launch']);
         echo '</div><p class="tp-help tp-only-discount">' . esc_html__('The new price appears in the shop with the previous one crossed out. No product is changed: when it ends or sells out, everything goes back to its price. If a product is already on sale, the lowest price stays; they do not add up.', 'tempora') . '</p>';
         echo '<p class="tp-help tp-only-discount">' . esc_html__('In the European Union, the crossed-out price must be the lowest of the previous 30 days. Check it if you have had another sale recently.', 'tempora') . '</p></fieldset>';
 
@@ -413,6 +419,9 @@ function tempora_render_fields(int $i, array $row, array $errors, array $events,
         $input('tag', __('Short text', 'tempora'), 'text', 'maxlength="20" placeholder="' . esc_attr__('New', 'tempora') . '"');
         $input('tagcolor', __('Color', 'tempora'), 'color');
         echo '</div><p class="tp-help">' . esc_html__('It appears on the photo in the shop and next to the name on the product page.', 'tempora') . '</p></fieldset>';
+
+        echo '<fieldset class="tp-for-presale"><legend>' . esc_html__('How the pre-order works', 'tempora') . '</legend><p class="tp-help">' . esc_html__('While the dates last, the button says “Pre-order” and the customer pays the full amount. The product comes out the day after the last one: customers see that day before paying, and it is written on their order.', 'tempora') . '</p>';
+        echo '<p class="tp-help">' . esc_html__('The product must be published, with its price and with stock. Downloads open on the release day, or earlier if you complete the order yourself. You deliver the orders: Tempora does not change them or send emails.', 'tempora') . '</p></fieldset>';
 
         echo '<fieldset class="tp-for-commerce"><legend>' . esc_html__('On which products', 'tempora') . '</legend><div class="tp-grid"><div class="tp-field tp-field-products">';
         $label('products', __('These products', 'tempora'));
@@ -603,6 +612,14 @@ function tempora_render_admin_page(): void
             if ($status['state'] === 'live' && $row['max'] !== '' && $used >= (int) $row['max']) {
                 $status = ['state' => 'done', 'label' => __('Sold out', 'tempora')] + $status;
             }
+        } elseif ($row['what'] === 'presale' && tempora_has_shop()) {
+            $reserved = tempora_reserved(\Tempora\Adapters\WordPress\Agenda::useKey($row, $next?->start));
+            $uses = implode(' · ', array_filter([
+                /* translators: %s: release date */
+                $next === null ? '' : sprintf(__('Available on %s', 'tempora'), tempora_day($next->end->modify('+1 day'))),
+                /* translators: %d: number of units */
+                sprintf(_n('%d unit reserved', '%d units reserved', $reserved, 'tempora'), $reserved),
+            ]));
         }
         $effect = \Tempora\Adapters\WordPress\Agenda::isEffect($row);
         // Los carteles de una oferta agotada ya no salen.
@@ -755,7 +772,7 @@ function tempora_render_admin_page(): void
         }
         tempora_render_item((int) array_key_first($entry['items']), $entry, $agendaErrors, $events, $campaigns);
     }
-    echo '<details class="tp-item tp-new"><summary><span class="tp-plus" aria-hidden="true">+</span><span class="tp-name"><strong>' . esc_html__('Add to the schedule', 'tempora') . '</strong><small>' . esc_html(tempora_has_shop() ? __('A notice, a countdown, a pop-up, an effect, a page, a discount, a coupon or a badge', 'tempora') : __('A notice, a countdown, a pop-up, an effect or a page', 'tempora')) . '</small></span></summary><div class="tp-body">';
+    echo '<details class="tp-item tp-new"><summary><span class="tp-plus" aria-hidden="true">+</span><span class="tp-name"><strong>' . esc_html__('Add to the schedule', 'tempora') . '</strong><small>' . esc_html(tempora_has_shop() ? __('A notice, a countdown, a pop-up, an effect, a page, a discount, a coupon, a badge or a pre-order', 'tempora') : __('A notice, a countdown, a pop-up, an effect or a page', 'tempora')) . '</small></span></summary><div class="tp-body">';
     tempora_render_fields(count($items), \Tempora\Adapters\WordPress\Agenda::normalize(['on' => '1', 'mode' => 'micro', 'nosale' => '1']), [], $events, true);
     echo '</div></details>';
     $blank = \Tempora\Adapters\WordPress\Agenda::campaign(['on' => '1']);

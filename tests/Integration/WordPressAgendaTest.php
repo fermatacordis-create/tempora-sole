@@ -173,6 +173,17 @@ final class WordPressAgendaTest extends TestCase
         $this->assertSame([], $errors(['out' => 'url', 'goto' => '/ofertas/']));
     }
 
+    public function test_presale_is_paid_until_the_day_before_the_release(): void
+    {
+        $row = ['on' => '1', 'what' => 'presale', 'products' => ['5'], 'from' => '2026-12-17', 'to' => '2027-01-14'];
+        $open = fn (string $now): bool => $this->visit($row, $now)[2] !== [];
+        $this->assertSame([false, true, false], array_map($open, ['2026-12-16 23:59', '2027-01-14 23:59', '2027-01-15 00:00']));
+        // Elegir productos y olvidar las fechas es un error que se dice, no una línea vacía.
+        $forgotten = Agenda::normalize(['what' => 'presale', 'products' => ['5']]);
+        $this->assertFalse(Agenda::isBlank($forgotten));
+        $this->assertSame(['agenda_dates'], Agenda::errors($forgotten));
+    }
+
     public function test_blank_row_is_recognised(): void
     {
         $this->assertFalse(Agenda::isBlank(Agenda::normalize(['what' => 'page', 'page' => '7'])));

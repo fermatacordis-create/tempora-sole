@@ -28,11 +28,13 @@ Tempora es un producto independiente. No forma parte de otro plugin ni lo necesi
 
 - **Moodle, avisos de exámenes y entregas:** cerrado el 16 de diciembre de 2026 (extensión 0.2.1). Detalle y límites en `docs/MILESTONES/MOODLE.md`.
 
-`vendor/bin/phpunit`: 157 tests, 6671 assertions, OK (PHP 8.5.4).
+- **Preventa y precio de lanzamiento:** cerrado el 17 de diciembre de 2026 (0.12.0). Detalle y límites en `docs/MILESTONES/PREVENTA.md`.
 
-## Siguiente (propuesto al dueño el 16 de diciembre de 2026, sin empezar)
+`vendor/bin/phpunit`: 164 tests, 7038 assertions, OK (PHP 8.5.4).
 
-- **Preventa:** comprar con descuento antes de que el producto esté disponible, cobrando todo al reservar; y la plantilla «Lanzamiento de un producto».
+## Siguiente (sin empezar)
+
+- **Preventa, el día de salida:** avisar a la tienda de los pedidos que toca entregar y, si quiere, escribir a quienes reservaron.
 
 ## Publicar en WordPress.org (preparado en 0.11.0, sin enviar)
 
@@ -45,7 +47,7 @@ Detalle en [WORDPRESS-ORG.md](MILESTONES/WORDPRESS-ORG.md).
 - [x] Pasar Plugin Check, la herramienta de revisión de WordPress.org.
 - [x] Probar con una caché de página y con Elementor.
 - [ ] Probar con Divi.
-- [ ] Confirmar el nombre y crear la página `opnv.systems/tempora`.
+- [x] Crear la página `opnv.systems/tempora`.
 - [ ] Enviarlo a revisión.
 
 ## Más adelante (no implementado)

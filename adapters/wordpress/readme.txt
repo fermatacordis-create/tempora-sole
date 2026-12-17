@@ -4,7 +4,7 @@ Tags: scheduled content, opening hours, countdown, announcement bar, woocommerce
 Requires at least: 6.5
 Tested up to: 7.2
 Requires PHP: 8.2
-Stable tag: 0.11.0
+Stable tag: 0.12.0
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -29,6 +29,8 @@ Nothing is switched on when you install it.
 * Scheduled coupons.
 * Limits: "for the first 50 purchases", or one per customer. The number left is the real one.
 * Badges such as "New" on the product photo.
+* Pre-orders: customers pay the full amount before the product comes out. They see the release day before paying, and it is written on their order.
+* Launch prices: "Launch price: €40. Then, €50", with nothing crossed out.
 
 = Calendars =
 
@@ -85,12 +87,20 @@ English and Spanish. Each notice has a single text for the whole site.
 
 == Changelog ==
 
+= 0.12.0 =
+* Pre-orders, paid in full, with the release day in the cart, at checkout and on the order.
+* Launch prices that say what the product will cost later.
+* New template: product launch.
+
 = 0.11.0 =
 * First version prepared for WordPress.org.
 * English texts, with Spanish included.
 * Option to delete all data when the plugin is removed.
 
 == Upgrade Notice ==
+
+= 0.12.0 =
+Adds pre-orders and launch prices.
 
 = 0.11.0 =
 First public version.

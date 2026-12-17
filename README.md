@@ -2,14 +2,14 @@
 
 Cuando el tiempo activa la experiencia.
 
-Tempora hace que una web cambie sola en sus fechas: avisos, efectos, campañas, descuentos, páginas que se abren y se cierran, y el horario del comercio. Es un producto independiente: no necesita ningún otro plugin.
+Tempora hace que una web cambie sola en sus fechas: avisos, efectos, campañas, descuentos, preventas, páginas que se abren y se cierran, y el horario del comercio. Es un producto independiente: no necesita ningún otro plugin.
 
 ## Qué hay
 
 | Parte | Dónde | Estado |
 |---|---|---|
 | Núcleo: fechas, calendarios y Action Bus. No depende de ningún sistema | `src/`, `packs/`, `data/` | En uso |
-| WordPress y WooCommerce | `adapters/wordpress/` | 0.11.0, sin publicar |
+| WordPress y WooCommerce | `adapters/wordpress/` | 0.12.0, sin publicar |
 | Moodle: exámenes y entregas | `adapters/moodle/` | 0.2.1, sin publicar |
 | PrestaShop, Drupal, Joomla | — | Previsto |
 

@@ -58,6 +58,18 @@ final class WordPressTemplatesTest extends TestCase
         }
     }
 
+    public function test_launch_is_a_presale_with_its_price(): void
+    {
+        $template = tempora_templates('ES', 'north', new \DateTimeImmutable('2026-12-16'), true)['own-launch'];
+        $rows = Templates::rows('own-launch', $template, ['from' => '2026-12-17', 'to' => '2027-01-14', 'products' => ['5']], true, self::day(...), [Templates::BACK]);
+        $by = array_column($rows, null, 'what');
+        $this->assertSame(['banner', 'label', 'presale', 'discount'], array_keys($by));
+        $this->assertSame([5], $by['presale']['products']);
+        $this->assertTrue($by['discount']['launch']);
+        $this->assertStringContainsString('{back}', Templates::canon($by['banner']['text']));
+        $this->assertArrayNotHasKey('own-launch', tempora_templates('ES', 'north', new \DateTimeImmutable('2026-12-16')));
+    }
+
     public function test_seasons_follow_the_hemisphere(): void
     {
         $when = static fn (string $hemisphere): string => tempora_templates('ES', $hemisphere, new \DateTimeImmutable('2026-12-16'))['summer']['pieces']['notice']['when'];

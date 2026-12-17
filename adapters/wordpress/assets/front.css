@@ -22,6 +22,9 @@
 @media (max-width:600px){.tempora-notice.is-bar{padding:12px 48px 12px 16px;font-size:15px}.tempora-notice.is-card{right:12px;bottom:12px;width:calc(100vw - 24px)}.tempora-popup{padding:36px 22px 26px}}
 .tempora-tag{position:absolute;top:10px;left:10px;z-index:9;padding:4px 12px;border-radius:99px;background:var(--tp-bg);color:var(--tp-ink);font-size:13px;font-weight:700;line-height:1.5;text-decoration:none}
 .tempora-tag.is-inline{position:static;display:inline-block;margin:0 0 8px}
+.tempora-launch{font-size:.875em}
+.tempora-launch strong{font-size:1.143em;font-weight:inherit}
+.tempora-presale{margin:8px 0 16px;padding:10px 14px;border-left:4px solid currentColor;font-size:15px}
 .wp-block-woocommerce-product-image,.wc-block-components-product-image{position:relative}
 .tempora-left{margin:8px 0;font-size:16px;line-height:1.5}
 .tempora-left[hidden]{display:none}

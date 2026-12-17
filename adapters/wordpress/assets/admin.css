@@ -232,10 +232,13 @@
 .tp-sign a{color:inherit}
 
 /* Productos y etiquetas */
-.tp-body:not(:has(.tp-tile-commerce :checked)) :is(.tp-for-money,.tp-for-label),.tp-body:has([value=label]:checked) :is(.tp-for-money,.tp-not-label),.tp-body:not(:has([value=label]:checked)) .tp-for-label{display:none}
+.tp-body:not(:has(.tp-tile-commerce :checked)) :is(.tp-for-money,.tp-for-label),.tp-body:has([value=label]:checked) :is(.tp-for-money,.tp-not-label),.tp-body:has([value=presale]:checked) :is(.tp-for-money,.tp-not-label),.tp-body:not(:has([value=presale]:checked)) .tp-for-presale,.tp-body:not(:has([value=label]:checked)) .tp-for-label{display:none}
 .tp-mock-label i{inset:14% 26%;border-radius:6px;background:linear-gradient(#7a3e9d 0 0) 0 0/62% 30% no-repeat,#fff;box-shadow:0 3px 10px rgba(20,33,61,.22)}
 .tp-mock-label::before{content:none}
 .tw-scene .is-label{top:34px;left:18px;width:62px;height:18px;border-radius:99px}
+.tp-mock-presale i{inset:14% 26%;border-radius:6px;background:linear-gradient(#f2a541 0 0) 50% 82%/72% 22% no-repeat,linear-gradient(#cdd8e8 0 0) 50% 22%/72% 34% no-repeat,#fff;box-shadow:0 3px 10px rgba(20,33,61,.22)}
+.tp-mock-presale::before{content:none}
+.tw-scene .is-presale{inset:auto 18px 18px auto;width:74px;height:20px;border-radius:99px;background:#f2a541}
 .tp-field-products{grid-column:1/-1;max-width:720px}
 .tp .tp-field .wc-product-search:not(.select2-hidden-accessible){min-height:80px}
 .tp .select2-container .select2-selection--multiple{min-height:42px;padding:4px 6px;border:1px solid #b4bfd1;border-radius:9px}

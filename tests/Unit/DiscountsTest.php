@@ -57,6 +57,9 @@ final class DiscountsTest extends TestCase
         yield 'un descuento nunca es fijo' => [['agenda_amount'], ['what' => 'discount', 'amount' => '95', 'unit' => 'fixed']];
         yield 'etiqueta' => [[], ['what' => 'label', 'tag' => 'Novedad', 'products' => ['5']]];
         yield 'etiqueta vacía' => [['agenda_tag', 'agenda_products'], ['what' => 'label']];
+        yield 'preventa' => [[], ['what' => 'presale', 'products' => ['5']]];
+        yield 'preventa de una categoría' => [[], ['what' => 'presale', 'cats' => ['7']]];
+        yield 'preventa de toda la tienda' => [['agenda_products'], ['what' => 'presale']];
         yield 'cupón fijo' => [[], ['what' => 'coupon', 'amount' => '95', 'unit' => 'fixed', 'code' => 'ADIÓS-95']];
         yield 'cupón sin código' => [['agenda_code'], ['what' => 'coupon', 'amount' => '10']];
         yield 'código con espacio' => [['agenda_code'], ['what' => 'coupon', 'amount' => '10', 'code' => 'DOS PALABRAS']];

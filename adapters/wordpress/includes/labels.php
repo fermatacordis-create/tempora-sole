@@ -8,14 +8,14 @@ if (!defined('ABSPATH')) {
     exit;
 }
 
-/* Lo que se ve en la tienda: etiquetas como «Novedad» y cuántas compras quedan de una oferta. */
+/* Lo que se ve en la tienda: etiquetas como «Novedad», cuántas compras quedan de una oferta y la preventa. */
 
 /** ¿Hay algo que enseñar ahora en los productos? */
 function tempora_marks_products(): bool
 {
     $now = tempora_commerce_now();
 
-    return $now['label'] !== [] || array_filter($now['discount'], static fn (array $row): bool => $row['show'] && $row['max'] !== '') !== [];
+    return $now['label'] !== [] || $now['presale'] !== [] || array_filter($now['discount'], static fn (array $row): bool => $row['launch'] || ($row['show'] && $row['max'] !== '')) !== [];
 }
 
 /** Etiqueta de un producto. Si le tocan varias, la primera de la agenda. */
@@ -66,7 +66,7 @@ add_action('woocommerce_single_product_summary', static function (): void {
 }, 4);
 add_action('woocommerce_single_product_summary', static function (): void {
     $product = tempora_classic_product();
-    echo $product === null ? '' : tempora_left_html($product); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Escaped where it is built.
+    echo $product === null ? '' : tempora_left_html($product) . tempora_presale_html($product); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Escaped where it is built.
 }, 11);
 
 // Temas de bloques.
@@ -93,5 +93,5 @@ add_filter('render_block', static function (mixed $html, mixed $block, mixed $in
 
     return $name === 'core/post-title'
         ? str_replace('tempora-tag', 'tempora-tag is-inline', tempora_label_html($product)) . $html
-        : $html . tempora_left_html($product);
+        : $html . tempora_left_html($product) . tempora_presale_html($product);
 }, 10, 3);

@@ -270,8 +270,13 @@ function tempora_render_wizard_edit(array $card, array $in, array $errors, array
                 echo '<label>' . esc_html($label) . ' <input type="number" min="1" max="9999999" placeholder="' . esc_attr__('No limit', 'tempora') . '" data-k="' . esc_attr($limit) . '" name="' . esc_attr($field($limit)) . '" value="' . esc_attr((string) ($edited[$limit] ?? $piece[$limit] ?? '')) . '" /></label>';
             }
             echo '</span>';
+            if (!empty($piece['launch'])) {
+                echo '<p class="tp-help">' . esc_html__('The shop says the launch price and what it will cost later, with nothing crossed out.', 'tempora') . '</p>';
+            }
         } elseif ($piece['what'] === 'label') {
             echo '<input type="text" maxlength="20" data-k="tag" name="' . esc_attr($field('tag')) . '" aria-label="' . esc_attr__('Badge text', 'tempora') . '" value="' . esc_attr((string) ($edited['tag'] ?? $piece['tag'])) . '" />';
+        } elseif ($piece['what'] === 'presale') {
+            echo '<p class="tp-help">' . esc_html__('The button says “Pre-order” and the customer pays the full amount. It comes out the day after the last one, and customers see that day before paying.', 'tempora') . '</p>';
         } elseif ($piece['what'] === 'page') {
             echo '<select data-k="page" name="' . esc_attr($field('page')) . '" aria-label="' . esc_attr__('Page', 'tempora') . '"><option value="">' . esc_html__('Choose a page', 'tempora') . '</option>';
             foreach (tempora_page_options() as $value => $title) {
@@ -293,7 +298,9 @@ function tempora_render_wizard_edit(array $card, array $in, array $errors, array
         echo '<p class="tp-help">' . esc_html(isset($card['products']) ? __('The discount really lowers the prices. To choose categories, open it in the schedule afterwards.', 'tempora') : __('The discount applies to the whole shop and really lowers the prices. To limit it to some products or categories, open it in the schedule afterwards.', 'tempora')) . '</p>';
     }
     if ($hasBack) {
-        echo '<p class="tp-help">' . esc_html__('{back} is replaced by the day you are back: the day after the last one, even if you change the dates.', 'tempora') . '</p>';
+        echo '<p class="tp-help">' . esc_html(isset($card['pieces']['presale'])
+            ? __('{back} is replaced by the day it comes out: the day after the last one, even if you change the dates.', 'tempora')
+            : __('{back} is replaced by the day you are back: the day after the last one, even if you change the dates.', 'tempora')) . '</p>';
     }
     echo '</div>';
 

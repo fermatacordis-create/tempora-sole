@@ -125,6 +125,8 @@ final class Agenda
             'products' => self::ids($row['products'] ?? null),
             // Enseñar cuántas compras quedan.
             'show' => !empty($row['show']),
+            // Precio de lanzamiento: se enseña sin tachar el de después.
+            'launch' => !empty($row['launch']),
             // Etiqueta sobre la foto del producto.
             'tag' => $text('tag'),
             'tagcolor' => self::color($text('tagcolor')),
@@ -157,7 +159,7 @@ final class Agenda
 
     public static function isBlank(array $row): bool
     {
-        return $row['when'] . $row['from'] . $row['to'] . $row['text'] . $row['detail'] . $row['url'] . $row['amount'] . $row['code'] . $row['tag'] . ($row['page'] ?: '') === '';
+        return $row['when'] . $row['from'] . $row['to'] . $row['text'] . $row['detail'] . $row['url'] . $row['amount'] . $row['code'] . $row['tag'] . ($row['page'] ?: '') . implode(',', $row['products']) === '';
     }
 
     /** @return list<string> */
@@ -187,8 +189,8 @@ final class Agenda
             if ($row['out'] === 'url' && !self::isAddress($row['goto'])) {
                 $errors[] = 'agenda_goto';
             }
-        } elseif ($row['what'] === 'label') {
-            if ($row['tag'] === '') {
+        } elseif (in_array($row['what'], ['label', 'presale'], true)) {
+            if ($row['what'] === 'label' && $row['tag'] === '') {
                 $errors[] = 'agenda_tag';
             }
             if ($row['products'] === [] && $row['cats'] === []) {
