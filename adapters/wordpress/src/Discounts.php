@@ -37,7 +37,7 @@ final class Discounts
     }
 
     /**
-     * El descuento que se queda un producto: el mayor. A igualdad, uno sin límite, para no gastar los que lo tienen.
+     * El descuento que se queda un producto: el mayor. A igualdad, el de lanzamiento, que no tacha nada; después, uno sin límite, para no gastar los que lo tienen.
      *
      * @param list<array<string, mixed>> $rows líneas de la agenda
      * @param list<int> $categories
@@ -46,7 +46,7 @@ final class Discounts
     public static function pick(array $rows, int $product, array $categories): ?array
     {
         $rows = array_values(array_filter($rows, static fn (array $row): bool => self::covers($row, $product, $categories)));
-        $rank = static fn (array $row): array => [(float) $row['amount'], $row['max'] . $row['each'] === '' ? 1 : 0];
+        $rank = static fn (array $row): array => [(float) $row['amount'], empty($row['launch']) ? 0 : 1, $row['max'] . $row['each'] === '' ? 1 : 0];
         usort($rows, static fn (array $a, array $b): int => $rank($b) <=> $rank($a));
 
         return $rows[0] ?? null;

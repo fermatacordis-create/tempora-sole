@@ -30,7 +30,7 @@ Tempora es un producto independiente. No forma parte de otro plugin ni lo necesi
 
 - **Preventa y precio de lanzamiento:** cerrado el 17 de diciembre de 2026 (0.12.0). Detalle y límites en `docs/MILESTONES/PREVENTA.md`.
 
-`vendor/bin/phpunit`: 164 tests, 7038 assertions, OK (PHP 8.5.4).
+`vendor/bin/phpunit`: 165 tests, 7040 assertions, OK (PHP 8.5.4).
 
 ## Siguiente (sin empezar)
 

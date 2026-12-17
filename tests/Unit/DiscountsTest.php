@@ -41,6 +41,13 @@ final class DiscountsTest extends TestCase
         $this->assertTrue(Discounts::covers($row(['products' => [1], 'cats' => [7]]), 5, [7]), 'en la lista o en la categoría');
     }
 
+    public function test_launch_price_wins_a_tie(): void
+    {
+        $row = static fn (string $id, string $amount, string $launch = ''): array => Agenda::normalize(['id' => $id, 'what' => 'discount', 'amount' => $amount, 'launch' => $launch, 'max' => $launch === '' ? '' : '50']);
+        $this->assertSame('bbbbbbbb', Discounts::pick([$row('aaaaaaaa', '20'), $row('bbbbbbbb', '20', '1')], 5, [])['id']);
+        $this->assertSame('aaaaaaaa', Discounts::pick([$row('aaaaaaaa', '30'), $row('bbbbbbbb', '20', '1')], 5, [])['id']);
+    }
+
     #[DataProvider('rows')]
     public function test_row_errors(array $expected, array $row): void
     {

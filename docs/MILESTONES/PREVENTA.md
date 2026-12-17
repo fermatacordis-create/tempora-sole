@@ -19,6 +19,7 @@ El contrato del Action Bus no cambia. Se añade una acción del adaptador: `comm
 ## Precio de lanzamiento
 
 - Es una casilla del descuento. La tienda dice «Precio de lanzamiento: 40 €. Después, 50 €.», sin nada tachado ni cartel de oferta: el precio de después aún no ha existido.
+- Si al producto le toca otro descuento igual, gana el de lanzamiento. Si el otro es mayor, gana ese y se ve como una rebaja, con el precio normal tachado.
 - Con variantes de precios distintos, el de después sale al elegir una.
 - Un cupón que no vale para productos rebajados tampoco vale sobre un precio de lanzamiento.
 
