@@ -8,6 +8,8 @@ require_once __DIR__ . '/../engine/boot.php';
 
 use Magento\Backend\Model\Auth\Session as AdminSession;
 use Magento\Backend\Model\UrlInterface as AdminUrl;
+use Magento\Catalog\Model\ResourceModel\Category\CollectionFactory as Categories;
+use Magento\Catalog\Model\ResourceModel\Product\CollectionFactory as Products;
 use Magento\Framework\App\DeploymentConfig;
 use Magento\Framework\Data\Form\FormKey;
 use Magento\Framework\Event\ManagerInterface as Events;
@@ -18,15 +20,15 @@ use Magento\Framework\Stdlib\DateTime\TimezoneInterface;
 use Magento\Framework\View\Asset\Repository as Assets;
 use Magento\PageCache\Model\Config as PageCache;
 use Magento\Store\Model\StoreManagerInterface;
+use Magento\UrlRewrite\Model\UrlFinderInterface;
+use Magento\UrlRewrite\Service\V1\Data\UrlRewrite;
 use Tempora\Web\Host;
 use Tempora\Web\Kit;
+use Tempora\Web\Shop;
 
 /** Lo que Tempora necesita de Magento. */
-class MagentoHost implements Host
+class MagentoHost implements Host, Shop
 {
-    /** @var array<string, string> Diseño e idioma de la página que se está enviando. */
-    private array $design = [];
-
     /** @var array<string, string> Diseño e idioma de la página que se está enviando. */
     private array $design = [];
 
@@ -132,5 +134,57 @@ class MagentoHost implements Host
         $provider = 'Magento\Csp\Helper\CspNonceProvider';
 
         return Kit::isAdmin() && class_exists($provider) ? (string) $this->objects->get($provider)->generateNonce() : '';
+    }
+
+    /* La tienda. Lo del catálogo se pide solo al abrir la pantalla, no en cada página. */
+
+    public function products(array $ids): array
+    {
+        return $ids === [] ? [] : $this->productNames(static fn ($list) => $list->addIdFilter($ids), count($ids));
+    }
+
+    /** Un paquete o un grupo no tienen precio propio: no se ofrecen, se eligen los productos que llevan dentro. */
+    public function findProducts(string $text): array
+    {
+        $like = '%' . addcslashes($text, '\\%_') . '%';
+
+        return $this->productNames(static fn ($list) => $list->addAttributeToFilter([['attribute' => 'name', 'like' => $like], ['attribute' => 'sku', 'like' => $like]])
+            ->addAttributeToFilter('type_id', ['nin' => array_diff(Prices::WHOLE, ['configurable'])]), 20);
+    }
+
+    /** @return array<int, string> */
+    private function productNames(callable $filter, int $limit): array
+    {
+        $list = $this->objects->create(Products::class)->create()->addAttributeToSelect('name')->setPageSize($limit)->setCurPage(1);
+        $filter($list);
+        $names = [];
+        foreach ($list->setOrder('name', 'ASC')->getItems() as $product) {
+            $names[(int) $product->getId()] = $product->getName() . ' (' . $product->getSku() . ')';
+        }
+
+        return $names;
+    }
+
+    /** Con el camino entero. */
+    public function categories(): array
+    {
+        $names = $paths = [];
+        foreach ($this->objects->create(Categories::class)->create()->addAttributeToSelect('name')->addAttributeToFilter('level', ['gt' => 1]) as $category) {
+            $names[(int) $category->getId()] = (string) $category->getName();
+            $paths[(int) $category->getId()] = explode('/', (string) $category->getPath());
+        }
+        $full = array_map(static fn (array $path): string => implode(' > ', array_filter(array_map(static fn (string $id): string => $names[(int) $id] ?? '', $path))), $paths);
+        asort($full);
+
+        return $full;
+    }
+
+    public function productUrl(int $id): string
+    {
+        $rewrite = $this->objects->get(UrlFinderInterface::class)->findOneByData([
+            UrlRewrite::ENTITY_TYPE => 'product', UrlRewrite::ENTITY_ID => $id, UrlRewrite::STORE_ID => $this->stores->getDefaultStoreView()->getId(), UrlRewrite::REDIRECT_TYPE => 0,
+        ]);
+
+        return $this->homeUrl() . ($rewrite ? $rewrite->getRequestPath() : 'catalog/product/view/id/' . $id);
     }
 }

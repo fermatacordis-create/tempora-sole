@@ -15,7 +15,8 @@ Tempora hace que una web cambie sola en sus fechas: avisos, efectos, campañas, 
 | Moodle: exámenes y entregas | `adapters/moodle/` | 0.2.1, publicada en GitHub |
 | PrestaShop | `adapters/prestashop/` | 0.2.0, con descuentos, publicada en GitHub |
 | OpenCart 3 y 4 | `adapters/opencart/` | 0.2.0, con descuentos, publicada en GitHub |
-| Drupal, Joomla, Magento y TYPO3 | `adapters/drupal/`, `joomla/`, `magento/`, `typo3/`; lo común a todos, en `adapters/web/` | 0.1.0, publicada en GitHub |
+| Magento 2.4 | `adapters/magento/` | 0.2.0, con descuentos, sin publicar. La 0.1.0 publicada tiene un error y no arranca |
+| Drupal, Joomla y TYPO3 | `adapters/drupal/`, `joomla/`, `typo3/`; lo común a todos, en `adapters/web/` | 0.1.0, publicada en GitHub |
 
 El núcleo dice qué está pasando; cada adaptador decide cómo se ve. El contrato entre los dos está en `docs/ACTION-BUS.md` y está congelado.
 

@@ -3,7 +3,10 @@
     <module name="NotoriusVision_Tempora">
         <sequence>
             <module name="Magento_Backend"/>
+            <module name="Magento_Catalog"/>
             <module name="Magento_PageCache"/>
+            <module name="Magento_Quote"/>
+            <module name="Magento_UrlRewrite"/>
         </sequence>
     </module>
 </config>

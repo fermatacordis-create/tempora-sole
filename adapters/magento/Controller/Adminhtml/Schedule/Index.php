@@ -39,6 +39,11 @@ class Index extends Action implements HttpGetActionInterface, HttpPostActionInte
             }
         }
 
+        $found = Kit::search();
+        if ($found !== null) {
+            return $this->resultFactory->create(ResultFactory::TYPE_RAW)->setHeader('Content-Type', 'application/json', true)->setContents($found);
+        }
+
         $page = $this->resultFactory->create(ResultFactory::TYPE_PAGE);
         $page->setActiveMenu(self::ADMIN_RESOURCE);
         $page->getConfig()->getTitle()->prepend('Tempora SOLΞ');

@@ -1,6 +1,8 @@
-# Tempora en PrestaShop y OpenCart (0.2.0), Drupal, Joomla, Magento y TYPO3 (0.1.0)
+# Tempora en PrestaShop, OpenCart y Magento (0.2.0), Drupal, Joomla y TYPO3 (0.1.0)
 
-La 0.1.0 de los seis, publicada en GitHub el 21 de diciembre de 2026. La 0.2.0 de PrestaShop (descuentos), publicada el mismo día. La 0.2.0 de OpenCart (descuentos), publicada el mismo día.
+La 0.1.0 de los seis, publicada en GitHub el 21 de diciembre de 2026. La 0.2.0 de PrestaShop (descuentos), publicada el mismo día. La 0.2.0 de OpenCart (descuentos), publicada el mismo día. La 0.2.0 de Magento (descuentos), hecha el mismo día, sin publicar.
+
+**La 0.1.0 de Magento no arranca:** el archivo publicado llevaba una línea repetida que PHP no admite, y puede dejar la tienda sin funcionar. La copia del laboratorio no la tenía. La 0.2.0 lo corrige, y `bin/build-cms.sh` ya no empaqueta nada que PHP no entienda.
 
 ## Qué hace en cada sistema
 
@@ -11,7 +13,7 @@ La 0.1.0 de los seis, publicada en GitHub el 21 de diciembre de 2026. La 0.2.0 d
 | Horario del comercio y cómo escribir | Sí | Sí | No |
 | Ver algo en la web antes de su fecha | Sí | Sí | No |
 | Calendarios revisados y aviso anual | Sí | Sí | No |
-| Descuentos con fechas | Sí, con WooCommerce | **Solo PrestaShop y OpenCart** | No |
+| Descuentos con fechas | Sí, con WooCommerce | **Solo PrestaShop, OpenCart y Magento** | No |
 | Límite de compras, cupones, preventas y etiquetas | Sí, con WooCommerce | **No** | No |
 | Páginas que se abren y se cierran solas | Sí | **No** | No |
 | Exámenes y entregas | No | No | Sí |
@@ -36,7 +38,7 @@ Necesitan PHP 8.1 o posterior (TYPO3, 8.2). El núcleo se escribe para PHP 8.2; 
 - **PrestaShop:** Módulos › Subir un módulo, con el ZIP.
 - **Drupal:** descomprimir en `modules/contrib/` y activarlo.
 - **Joomla:** Sistema › Instalar extensiones, con el ZIP. Lleva la pantalla y el complemento que lo enseña en la web, que se enciende solo.
-- **Magento:** descomprimir en la carpeta de la tienda y ejecutar `bin/magento module:enable NotoriusVision_Tempora` y `bin/magento setup:upgrade`. En modo producción, también `setup:di:compile` y `setup:static-content:deploy`.
+- **Magento:** descomprimir en la carpeta de la tienda y ejecutar `bin/magento module:enable NotoriusVision_Tempora` y `bin/magento setup:upgrade`. Para actualizar, lo mismo; `setup:upgrade` hace falta siempre, porque Magento guarda código generado de la versión anterior. En modo producción, después, `bin/magento setup:di:compile` y `bin/magento setup:static-content:deploy`, como con cualquier módulo. En modo producción, también `setup:di:compile` y `setup:static-content:deploy`.
 - **TYPO3:** Extensiones › Subir, con `tempora_0.1.0.zip` sin cambiarle el nombre; o con Composer, como paquete local.
 - **OpenCart:** descomprimir y subir el `tempora.ocmod.zip` de la versión (carpeta `opencart-4` u `opencart-3`) en Extensiones › Instalador, sin cambiarle el nombre. Después, activarlo en Extensiones › Módulos. Para actualizar, en la 3 basta con subir el nuevo y abrir el panel; en la 4, OpenCart no deja subirlo encima: hay que desactivarlo en Módulos, desinstalarlo y borrarlo en el Instalador, y poner el nuevo. La agenda se conserva, si en Ajustes no se marcó borrarla.
 
@@ -72,6 +74,20 @@ No llega a ordenar por precio una categoría, que usa el precio guardado, ni a l
 
 El código está en `adapters/opencart/TemporaPrices.php` y `TemporaCart.php`; el mismo sirve para las dos versiones.
 
+## Los descuentos en Magento
+
+Lo mismo: un porcentaje con fechas, sin guardar nada en los productos ni en las reglas de precios, que no se suma a otra rebaja y desaparece solo.
+
+- **Magento compara varios precios y se queda el más bajo** (oferta, regla de catálogo, por cantidad). Tempora añade uno más, tanto en la ficha y las listas como en el carrito y el pedido. Llega también a GraphQL y a la caja, que va por REST.
+- **Productos con tallas o colores:** lo que se elige para el producto, o para su categoría, vale para cada talla. También se puede elegir una sola.
+- **Paquetes y grupos** no tienen precio propio: se eligen los productos que llevan dentro, y por eso el buscador no los ofrece. En un paquete de precio fijo no hay descuento.
+- **Páginas guardadas:** la primera visita después de empezar o acabar un descuento las vacía. Con Varnish lo hace la tarea programada, cada cinco minutos. Los carritos a medias se vuelven a sumar al abrirlos.
+- **Los pedidos hechos desde el panel** pasan por el mismo cálculo, como con las reglas de catálogo. Los vales y reglas de carrito se aplican después, encima.
+
+Ordenar o filtrar por precio usa el índice de precios de Magento, con el normal. En las listas, un producto con tallas enseña «Desde» y el precio rebajado, sin tachar el anterior: así lo hace el tema de Magento. El carrito pequeño de la cabecera puede tardar en ponerse al día hasta que el cliente cambie algo.
+
+El código está en `adapters/magento/Model/Prices.php`.
+
 ## Cómo se traduce
 
 Un solo catálogo sirve para los seis: `adapters/web/languages/tempora.pot` (496 textos). Va dentro de cada ZIP, en `engine/languages/`.
@@ -100,6 +116,10 @@ De punta a punta con navegador en las once versiones de la tabla, 0 fallos: guar
 Descuentos en PrestaShop 8.1.7 y 9.2.0, 0 fallos: 1.307 comprobaciones de precio en cada una (nueve clases de precio específico, con y sin impuestos, con variante, por cantidad, con grupo y preguntando en distinto orden); y con navegador, crearlo en la agenda y en el asistente, ficha, categoría, portada, «Ofertas», carrito, vale, pedido cobrado en euros y en dólares, actualizar desde la 0.1.0 y volver al precio normal al apagarlo.
 
 Descuentos en OpenCart 3.0.5.1 y 4.1.0.4: 245 y 347 comprobaciones de precio (ofertas y descuentos por cantidad, con y sin opciones, impuestos, orden, páginas, plazos, variantes y a quién le toca), 0 fallos de Tempora; y con navegador, el mismo recorrido que en PrestaShop, con pedidos en dólares y en euros y actualización desde la 0.1.0, 0 fallos. En la 4.1.0.4 de prueba, la página «Ofertas» de OpenCart sale vacía aunque haya ofertas, también con Tempora apagado; con un descuento de Tempora en curso, salen todas.
+
+Descuentos en Magento (Mage-OS equivalente a 2.4.9): 219 comprobaciones de precio (oferta, regla de catálogo y precio por cantidad, impuestos incluidos o no, tallas, paquetes, y a quién le toca), 0 fallos; y con navegador, crearlo, página ya guardada que se renueva, carrito empezado antes, categoría, tallas, GraphQL, pedido de invitado por la vía de la caja y vuelta al precio normal, 0 fallos. Repetido con la tienda compilada y en modo producción: igual, y la tarea programada funciona. Sin probar: Varnish.
+
+En el ZIP de Magento, las clases del motor terminan en `.inc`. Al compilar, Magento abre cada `.php` del módulo y guarda esas clases en su configuración, y la tienda no arrancaba. Lo hace `bin/build-cms.sh`; en el repositorio siguen siendo `.php`.
 
 ## Límites
 

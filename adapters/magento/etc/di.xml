@@ -1,0 +1,11 @@
+<?xml version="1.0"?>
+<config xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="urn:magento:framework:ObjectManager/etc/config.xsd">
+    <!-- Los grupos de precios de los demás tipos de producto parten de este. -->
+    <virtualType name="Magento\Catalog\Pricing\Price\Pool" type="Magento\Framework\Pricing\Price\Pool">
+        <arguments>
+            <argument name="prices" xsi:type="array">
+                <item name="tempora_price" xsi:type="string">NotoriusVision\Tempora\Pricing\Price\TemporaPrice</item>
+            </argument>
+        </arguments>
+    </virtualType>
+</config>

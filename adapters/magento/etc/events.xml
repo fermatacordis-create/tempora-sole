@@ -1,0 +1,9 @@
+<?xml version="1.0"?>
+<config xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="urn:magento:framework:Event/etc/events.xsd">
+    <event name="catalog_product_get_final_price">
+        <observer name="tempora_price" instance="NotoriusVision\Tempora\Observer\FinalPrice"/>
+    </event>
+    <event name="catalog_product_collection_load_after">
+        <observer name="tempora_prices" instance="NotoriusVision\Tempora\Observer\ProductList"/>
+    </event>
+</config>

@@ -8,6 +8,8 @@ stage=$(mktemp -d); trap 'rm -rf "$stage"' EXIT
 mkdir -p dist
 
 pack() { # carpeta, archivo
+    # Un archivo que PHP no entiende tumba la web de quien lo instale: así no sale.
+    local php; while IFS= read -r -d '' php; do php -l "$php" >/dev/null || { echo "No se empaqueta: error en ${php#"$stage"/}" >&2; exit 1; }; done < <(find "$d" \( -name '*.php' -o -name '*.inc' \) -print0)
     rm -f "dist/$2.zip"; (cd "$1" && zip -qr - .) > "dist/$2.zip"; echo "dist/$2.zip"
 }
 license() { cp LICENSE "$1/"; }
@@ -40,6 +42,10 @@ for cms in "${@:-prestashop drupal joomla magento typo3 opencart}"; do for cms i
         v=$(sed -n 's/.*"version": "\(.*\)",/\1/p' adapters/magento/composer.json)
         m="$d/app/code/NotoriusVision/Tempora"; mkdir -p "$(dirname "$m")"; cp -r adapters/magento "$m"; license "$m"
         php bin/build-engine.php "$m/engine" "$v"
+        # Al compilar (modo producción), Magento abre cada .php del módulo y guarda las clases del motor en su
+        # configuración, y luego la tienda no arranca. Con otra terminación no las mira.
+        find "$m/engine/src" "$m/engine/web" -name '*.php' ! -name functions.php -exec sh -c 'mv "$1" "${1%.php}.inc"' _ {} \;
+        sed -i "s/strlen(\$prefix))) \. '\.php'/strlen(\$prefix))) . '.inc'/" "$m/engine/boot.php"; grep -q "'\.inc'" "$m/engine/boot.php"
         mkdir -p "$m/view/base"; cp -r "$m/engine/assets" "$m/view/base/web"
         find "$m/engine/assets" -type f ! -name front.css -delete
         pack "$d" "tempora-magento-$v$draft" ;;

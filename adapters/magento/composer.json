@@ -1,14 +1,17 @@
 {
     "name": "notoriusvision/module-tempora",
-    "description": "Tempora SOLΞ for Magento 2: notices, campaigns, effects and opening hours that appear and go away by themselves on their dates.",
+    "description": "Tempora SOLΞ for Magento 2: notices, campaigns, effects, discounts and opening hours that appear and go away by themselves on their dates.",
     "type": "magento2-module",
-    "version": "0.1.0",
+    "version": "0.2.0",
     "license": "GPL-2.0-or-later",
     "require": {
         "php": ">=8.1",
         "magento/framework": "*",
         "magento/module-backend": "*",
-        "magento/module-page-cache": "*"
+        "magento/module-catalog": "*",
+        "magento/module-page-cache": "*",
+        "magento/module-quote": "*",
+        "magento/module-url-rewrite": "*"
     },
     "autoload": {
         "files": ["registration.php"],
