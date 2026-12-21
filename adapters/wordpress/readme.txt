@@ -4,7 +4,7 @@ Tags: scheduled content, opening hours, countdown, announcement bar, woocommerce
 Requires at least: 6.5
 Tested up to: 7.2
 Requires PHP: 8.2
-Stable tag: 0.15.0
+Stable tag: 0.15.1
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -87,6 +87,10 @@ English and Spanish. Each notice has a single text for the whole site.
 
 == Changelog ==
 
+= 0.15.1 =
+* Fixed: “Delete everything from Tempora when the plugin is deleted” was not saved in 0.15.0.
+* Fixed: custom events written in JSON came back garbled to the settings screen, which then refused to save them.
+
 = 0.15.0 =
 * Optional remarks from the site itself, after 20 seconds and for whoever stays a long while. Every remark has a “Do not disturb” button. Off by default.
 * Optional touch of humour on product pages, off by default: a short remark for whoever has been looking at a price for a while. If it mentions the stock, the number is the real one and only when your shop already shows it.
@@ -120,6 +124,9 @@ English and Spanish. Each notice has a single text for the whole site.
 * Option to delete all data when the plugin is removed.
 
 == Upgrade Notice ==
+
+= 0.15.1 =
+Fixes two settings that were not saved properly.
 
 = 0.15.0 =
 Adds an optional touch of humour to product pages.

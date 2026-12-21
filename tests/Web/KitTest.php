@@ -137,6 +137,21 @@ final class KitTest extends TestCase
         $this->assertStringContainsString('.mood={"night":', $html);
     }
 
+    /** Lo guardado vuelve a la pantalla tal cual: si no, el siguiente «Guardar» lo estropea. */
+    public function test_the_settings_come_back_to_the_form_as_they_were_saved(): void
+    {
+        $events = '{"aniversario": {"type": "fixed", "month": 6, "day": 24}}';
+        $this->host->set('tempora_settings', ['agenda' => [], 'wipe' => true, 'egg' => true, 'voice' => true, 'events_json' => $events]);
+        Kit::start($this->host, true);
+        $page = new \DOMDocument();
+        @$page->loadHTML('<?xml encoding="utf-8">' . Kit::admin());
+        $path = new \DOMXPath($page);
+        $this->assertSame($events, $path->evaluate('string(//textarea[@name="tempora_events"])'));
+        foreach (['tempora_wipe', 'tempora_egg', 'tempora_voice'] as $name) {
+            $this->assertSame(1, $path->query('//input[@name="' . $name . '"][@value="1"][@checked]')->length, $name);
+        }
+    }
+
     #[DataProvider('surprises')]
     public function test_the_hidden_surprise_needs_to_be_on_and_a_countdown(string $what, string $egg, bool $there): void
     {
