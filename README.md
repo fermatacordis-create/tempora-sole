@@ -1,5 +1,7 @@
 # Tempora SOLΞ
 
+![Tempora SOLΞ: un reloj con un sol en el centro, entre copos de nieve y hojas de otoño](docs/img/portada.jpg)
+
 Cuando el tiempo activa la experiencia.
 
 Tempora hace que una web cambie sola en sus fechas: avisos, efectos, campañas, descuentos, preventas, páginas que se abren y se cierran, y el horario del comercio. Es un producto independiente: no necesita ningún otro plugin.

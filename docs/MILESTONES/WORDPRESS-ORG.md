@@ -7,7 +7,7 @@ Estado: preparado en el repositorio privado. **No se ha enviado ni publicado nad
 - Los textos del código están en inglés y el español es su traducción (`adapters/wordpress/languages/`). Cualquier español (México, Argentina…) usa la misma. Los demás idiomas ven inglés.
 - Las llaves valen en los dos idiomas: `{back}`/`{vuelta}`, `{code}`/`{codigo}`, `{discount}`/`{descuento}`, `{orders}`/`{compras}`, `{left}`/`{quedan}`.
 - El código corto es `[tempora_hours]`; `[tempora_horario]` sigue valiendo.
-- Ficha `readme.txt`, icono, cabecera y seis capturas. Las imágenes están en `.wordpress-org/`, fuera del ZIP: WordPress.org las pide aparte.
+- Ficha `readme.txt`, icono, cabecera y seis capturas. Las imágenes están en `.wordpress-org/`, fuera del ZIP: WordPress.org las pide aparte. Desde el 21-dic-2026, el icono y la cabecera salen de los dibujos del dueño; el lema de la cabecera va en inglés, como la ficha.
 - Ajustes › «Borrar todo lo de Tempora al eliminar el plugin», sin marcar de serie. Los pedidos no se tocan.
 - En el horario, cada tramo queda entero en su línea.
 

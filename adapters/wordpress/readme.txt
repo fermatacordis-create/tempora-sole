@@ -91,6 +91,7 @@ English and Spanish. Each notice has a single text for the whole site.
 * Faster pages: effects are only downloaded once the page has finished loading, and never for visitors who asked for less motion or stopped the animation.
 * The styles no longer delay the first view of the page.
 * A bar that was already closed no longer makes the page jump.
+* New logo in the dashboard.
 
 = 0.13.1 =
 * The bar at the top is no longer hidden behind fixed headers, such as the one in Divi.

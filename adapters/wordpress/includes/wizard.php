@@ -48,7 +48,7 @@ function tempora_render_wizard(): void
     $settings = tempora_get_settings();
 
     echo '<div class="wrap tp tw"><h1 class="screen-reader-text">' . esc_html__('Tempora assistant', 'tempora') . '</h1><hr class="wp-header-end" />';
-    echo '<header class="tp-year tw-head"><div><p class="tp-brand">' . esc_html__('Assistant', 'tempora') . '</p><p class="tw-lead">' . esc_html__('Four steps. Nothing changes on your site until the last one.', 'tempora') . '</p></div><ol class="tw-steps">';
+    echo '<header class="tp-year tw-head"><div><p class="tp-brand"><img class="tp-logo" src="' . esc_url(tempora_asset('logo.png')) . '" alt="" width="56" height="56" />' . esc_html__('Assistant', 'tempora') . '</p><p class="tw-lead">' . esc_html__('Four steps. Nothing changes on your site until the last one.', 'tempora') . '</p></div><ol class="tw-steps">';
     foreach ([__('Your site', 'tempora'), __('Choose', 'tempora'), __('Adjust', 'tempora'), __('Confirm', 'tempora')] as $i => $step) {
         echo '<li' . ($i === ($kind === '' ? 0 : 1) ? ' aria-current="step"' : '') . ($kind !== '' && $i === 0 ? ' class="is-done"' : '') . '><b>' . (int) ($i + 1) . '</b> ' . esc_html($step) . '</li>';
     }

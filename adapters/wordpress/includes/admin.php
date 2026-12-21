@@ -714,7 +714,7 @@ function tempora_render_admin_page(): void
     }
 
     // Cabecera: el año a la vista.
-    echo '<header class="tp-year"><div class="tp-year-head"><p class="tp-brand">Tempora</p><p class="tp-today">' . esc_html(tempora_date($now, 'today')) . '<br /><strong>'
+    echo '<header class="tp-year"><div class="tp-year-head"><p class="tp-brand"><img class="tp-logo" src="' . esc_url(tempora_asset('logo.png')) . '" alt="" width="56" height="56" />Tempora SOLΞ</p><p class="tp-today">' . esc_html(tempora_date($now, 'today')) . '<br /><strong>'
         /* translators: %d: number of active items */
         . esc_html($live === 0 ? __('Nothing is active today', 'tempora') : sprintf(_n('%d thing active now', '%d things active now', $live, 'tempora'), $live)) . '</strong></p></div>';
     echo '<div class="tp-strip"><div class="tp-months" aria-hidden="true">';
