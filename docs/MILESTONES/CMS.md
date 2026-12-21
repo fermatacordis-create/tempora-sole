@@ -22,7 +22,7 @@ Lo que un sistema no tiene no aparece en su pantalla.
 | Sistema | Declarado | Probado | Dónde está la pantalla |
 |---|---|---|---|
 | PrestaShop | 8.0 a 9.x | 8.1.7 (PHP 8.1) y 9.2.0 | Personalizar › Tempora |
-| Drupal | 10.3 o posterior, y 11 | 10 y 11.4 | Configuración › Tempora (`/admin/tempora`) |
+| Drupal | 10.3 o posterior, y 11 | 10 y 11.4 | Administración › Tempora (`/admin/tempora`) |
 | Joomla | 5 y 6 | 5 y 6.2.2 | Componentes › Tempora |
 | Magento | 2.4 | Mage-OS equivalente a 2.4.9 | Contenido › Tempora |
 
