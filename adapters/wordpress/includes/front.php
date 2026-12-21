@@ -174,13 +174,12 @@ add_action('wp_enqueue_scripts', static function (): void {
     ]) . ';', 'before');
 });
 
-/* La web comenta algo, una vez por visita. Solo dice lo que sabe: la hora, el día y que ella no libra nunca. */
+/* La web comenta algo. Solo dice lo que sabe: la hora, el día, cuánto rato lleva abierta y que ella no libra nunca. */
 add_action('wp_enqueue_scripts', static function (): void {
     if (empty(tempora_get_settings()['voice']) || tempora_is_excluded_request()) {
         return;
     }
-    wp_enqueue_script('tempora-aside', tempora_asset('aside.js'), [], TEMPORA_VERSION, ['in_footer' => true, 'strategy' => 'defer']);
-    wp_add_inline_script('tempora-aside', '(window.TemporaAside=window.TemporaAside||{}).mood=' . wp_json_encode([
+    tempora_say('mood', [
         'night' => [
             /* translators: %s: time of day, such as 3:15 */
             __('It is %s and here we are, the two of us.', 'tempora'),
@@ -195,7 +194,27 @@ add_action('wp_enqueue_scripts', static function (): void {
             __('Open 24 hours a day, 7 days a week. I never get a day off.', 'tempora'),
             __('I have no CAPTCHA. I have hope.', 'tempora'),
         ],
-    ]) . ';', 'before');
+        // A los 5 minutos, a los 45 y a las dos horas.
+        'stay' => [
+            [
+                /* translators: %s: number of minutes, always 5 or more */
+                __('You have been here for %s minutes. No, I do not understand it either. But thank you.', 'tempora'),
+                /* translators: %s: number of minutes, always 5 or more */
+                __('%s minutes. I could not tell you what you are looking for. Nor could you, I fear.', 'tempora'),
+                /* translators: %s: number of minutes, always 5 or more */
+                __('%s minutes and still here. It is loyalty, boredom or you have fallen asleep. My money is on the third.', 'tempora'),
+            ],
+            [
+                /* translators: %s: number of minutes, always 5 or more */
+                __('%s minutes. I no longer ask. I am just grateful.', 'tempora'),
+                /* translators: %s: number of minutes, always 5 or more */
+                __('%s minutes. I have had time to count my own pixels. There were many. You were still here.', 'tempora'),
+            ],
+            [
+                __('Two hours. This is no longer a visit, it is a tenancy.', 'tempora'),
+            ],
+        ],
+    ]);
 });
 
 function tempora_print_content(): void

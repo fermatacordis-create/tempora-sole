@@ -88,7 +88,7 @@ English and Spanish. Each notice has a single text for the whole site.
 == Changelog ==
 
 = 0.15.0 =
-* Optional remark from the site itself, once per visit, off by default.
+* Optional remarks from the site itself, after 20 seconds and for whoever stays a long while. Every remark has a “Do not disturb” button. Off by default.
 * Optional touch of humour on product pages, off by default: a short remark for whoever has been looking at a price for a while. If it mentions the stock, the number is the real one and only when your shop already shows it.
 
 = 0.14.0 =

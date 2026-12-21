@@ -36,13 +36,13 @@ add_action('wp_enqueue_scripts', static function (): void {
     if (!$product || !$product->is_purchasable() || !$product->is_in_stock() || $product->get_price() === '') {
         return;
     }
-    wp_enqueue_script('tempora-aside', tempora_asset('aside.js'), [], TEMPORA_VERSION, ['in_footer' => true, 'strategy' => 'defer']);
-    wp_add_inline_script('tempora-aside', '(window.TemporaAside=window.TemporaAside||{}).product=' . wp_json_encode([
+    tempora_say('product', [
         'id' => $product->get_id(),
         'stock' => rest_url('tempora/v1/stock'),
         'steps' => [
             ['after' => 45, 'say' => [
-                __('You have been looking at the price for 45 seconds. Still the same, right?', 'tempora'),
+                /* translators: %s: number of seconds, always 45 or more */
+                __('You have been looking at the price for %s seconds. Still the same, right?', 'tempora'),
                 __('Staring at the price does not make it drop. We tried.', 'tempora'),
             ]],
             ['after' => 300, 'say' => [
@@ -55,7 +55,7 @@ add_action('wp_enqueue_scripts', static function (): void {
                 /* translators: %d: units in stock */
                 'left' => __('45 minutes. The price is holding on. In stock: %d.', 'tempora')],
         ],
-    ]) . ';', 'before');
+    ]);
 });
 
 add_action('rest_api_init', static function (): void {

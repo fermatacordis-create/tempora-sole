@@ -53,7 +53,7 @@ msgstr "cada año"
 
 #: admin.php:41
 #: admin.php:370
-#: front.php:225
+#: front.php:244
 msgid "See more"
 msgstr "Ver más"
 
@@ -69,25 +69,25 @@ msgstr "Se marcarán estos calendarios, que son los que dan las fechas: %s."
 
 #: admin.php:29
 #: admin.php:45
-#: front.php:237
+#: front.php:256
 msgid "days"
 msgstr "días"
 
 #: admin.php:29
 #: admin.php:45
-#: front.php:237
+#: front.php:256
 msgid "hours"
 msgstr "horas"
 
 #: admin.php:29
 #: admin.php:45
-#: front.php:237
+#: front.php:256
 msgid "min"
 msgstr "min"
 
 #: admin.php:29
 #: admin.php:45
-#: front.php:237
+#: front.php:256
 msgid "sec"
 msgstr "seg"
 
@@ -124,7 +124,7 @@ msgid "You are not allowed to do this."
 msgstr "Sin permiso."
 
 #: admin.php:103
-#: front.php:242
+#: front.php:261
 msgid "Notice"
 msgstr "Aviso"
 
@@ -1000,7 +1000,7 @@ msgstr "Queda 1."
 msgid "%d left."
 msgstr "Quedan %d."
 
-#: front.php:226
+#: front.php:245
 msgid "Close"
 msgstr "Cerrar"
 
@@ -2244,40 +2244,78 @@ msgstr "Un toque de humor en las fichas de producto"
 msgid "Whoever has been looking at a price for a while gets a short remark: at 45 seconds, at 5 minutes and at 45 minutes, each once per visit. It says how many are left only if your shop already shows it. After an order, a thank-you."
 msgstr "Quien lleva un rato mirando un precio recibe una frase corta: a los 45 segundos, a los 5 minutos y a los 45 minutos, una vez cada una por visita. Dice cuántas unidades quedan solo si tu tienda ya lo enseña. Tras un pedido, un agradecimiento."
 
-#: admin.php:844
-msgid "Let the site make a remark"
-msgstr "Dejar que la web haga un comentario"
-
-#: admin.php:844
-msgid "After 20 seconds, the site says one short sentence with a bit of irony about itself, depending on the time of day: it never gets a day off. Once per visit, never in the cart or at checkout."
-msgstr "A los 20 segundos, la web dice una frase corta con ironía sobre sí misma, según la hora: ella no libra nunca. Una vez por visita, y nunca en el carrito ni al pagar."
-
 #. translators: %s: time of day, such as 3:15
-#: front.php:186
+#: front.php:185
 #, php-format
 msgid "It is %s and here we are, the two of us."
 msgstr "Son las %s y aquí seguimos, tú y yo."
 
-#: front.php:187
+#: front.php:186
 msgid "Night shift. You cannot sleep, I never do. We make a good pair."
 msgstr "Turno de noche. Tú con insomnio, yo con disponibilidad. Hacemos buena pareja."
 
-#: front.php:190
+#: front.php:189
 msgid "I do not get weekends off either. Glad you came."
 msgstr "No tengo fines de semana ni puentes. Menos mal que has venido."
 
-#: front.php:193
+#: front.php:192
 msgid "I cannot tell whether you are a bot with good taste or a human with common sense. Either way, welcome."
 msgstr "No sé si eres un bot con buen gusto o un humano con sentido común. En cualquier caso, te doy la bienvenida."
 
-#: front.php:194
+#: front.php:193
 msgid "Of all the sites you could have opened, you opened this one. Thank you, I suppose."
 msgstr "De todas las webs que podías abrir, has abierto esta. Gracias, supongo."
 
-#: front.php:195
+#: front.php:194
 msgid "Open 24 hours a day, 7 days a week. I never get a day off."
 msgstr "24 horas al día, 7 días a la semana. No libro nunca."
 
-#: front.php:196
+#: front.php:195
 msgid "I have no CAPTCHA. I have hope."
 msgstr "No tengo CAPTCHA. Tengo esperanza."
+
+#: admin.php:844
+msgid "Let the site make remarks"
+msgstr "Dejar que la web haga comentarios"
+
+#. translators: %s: number of minutes, always 5 or more
+#: front.php:201
+#, php-format
+msgid "You have been here for %s minutes. No, I do not understand it either. But thank you."
+msgstr "Llevas %s minutos aquí. Pues sí, yo tampoco lo entiendo. Pero gracias."
+
+#. translators: %s: number of minutes, always 5 or more
+#: front.php:203
+#, php-format
+msgid "%s minutes. I could not tell you what you are looking for. Nor could you, I fear."
+msgstr "%s minutos. Ni yo sabría decirte qué estás buscando. Ni tú, me temo."
+
+#. translators: %s: number of minutes, always 5 or more
+#: front.php:205
+#, php-format
+msgid "%s minutes and still here. It is loyalty, boredom or you have fallen asleep. My money is on the third."
+msgstr "%s minutos y sigues aquí. No sé si es lealtad, aburrimiento o que te has dormido. Me inclino por lo tercero."
+
+#. translators: %s: number of minutes, always 5 or more
+#: front.php:209
+#, php-format
+msgid "%s minutes. I no longer ask. I am just grateful."
+msgstr "%s minutos. Ya no pregunto. Solo agradezco."
+
+#. translators: %s: number of minutes, always 5 or more
+#: front.php:211
+#, php-format
+msgid "%s minutes. I have had time to count my own pixels. There were many. You were still here."
+msgstr "%s minutos. He tenido tiempo de contar mis propios píxeles. Eran muchos. Tú seguías aquí."
+
+#: front.php:214
+msgid "Two hours. This is no longer a visit, it is a tenancy."
+msgstr "Dos horas. Esto ya no es una visita, es un alquiler."
+
+#: admin.php:844
+msgid "After 20 seconds, the site says one short sentence with a bit of irony about itself, depending on the time of day: it never gets a day off. Whoever stays gets another after 5 minutes, 45 minutes and two hours. Each one once per visit, never in the cart or at checkout, and none after sending a form or adding to the cart. Every remark has a “Do not disturb” button."
+msgstr "A los 20 segundos, la web dice una frase corta con ironía sobre sí misma, según la hora: ella no libra nunca. Quien se queda recibe otra a los 5 minutos, a los 45 y a las dos horas. Cada una, una vez por visita; nunca en el carrito ni al pagar, y ninguna después de enviar un formulario o añadir algo al carrito. Cada frase lleva un botón «No molestar»."
+
+#: common.php:116
+msgid "Do not disturb"
+msgstr "No molestar"

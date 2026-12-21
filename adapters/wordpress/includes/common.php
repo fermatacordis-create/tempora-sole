@@ -109,3 +109,11 @@ function tempora_egg(): array
         'year' => __('Happy New Year!', 'tempora'),
     ];
 }
+
+/** Las frases que la web puede decir, y el botón para que se calle. */
+function tempora_say(string $kind, array $lines): void
+{
+    $lines['hush'] = __('Do not disturb', 'tempora');
+    wp_enqueue_script('tempora-aside', tempora_asset('aside.js'), [], TEMPORA_VERSION, ['in_footer' => true, 'strategy' => 'defer']);
+    wp_add_inline_script('tempora-aside', '(window.TemporaAside=window.TemporaAside||{}).' . $kind . '=' . wp_json_encode($lines) . ';', 'before');
+}

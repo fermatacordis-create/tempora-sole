@@ -44,7 +44,7 @@ Tempora es un producto independiente. No forma parte de otro plugin ni lo necesi
 
 - **Dibujo de los efectos:** rehecho el 21 de diciembre de 2026 (0.14.0) y publicado en GitHub, con una sorpresa oculta que viene apagada. Detalle en `docs/MILESTONES/EFECTOS.md`. Los demás sistemas lo recibirán en su próxima versión.
 
-- **La web habla:** un comentario por visita, en todos los sistemas, y la escalera de la paciencia, solo en WordPress. Hecho en local el 21 de diciembre de 2026 (0.15.0). Detalle en `docs/MILESTONES/PACIENCIA.md`.
+- **La web habla:** comentarios sueltos y para quien se queda, en todos los sistemas, y la escalera de la paciencia, solo en WordPress. Hecho en local el 21 de diciembre de 2026 (0.15.0). Detalle en `docs/PERSONAJE.md`.
 
 - **TYPO3 y OpenCart:** cerrado el 21 de diciembre de 2026 (0.1.0) y publicado en GitHub. Lo mismo que los anteriores, en `docs/MILESTONES/CMS.md`.
 

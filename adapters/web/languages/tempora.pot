@@ -7,7 +7,7 @@ msgstr ""
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"POT-Creation-Date: 2026-12-21T12:28:56+00:00\n"
+"POT-Creation-Date: 2026-12-21T12:35:54+00:00\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "X-Generator: WP-CLI 2.12.0\n"
 "X-Domain: tempora\n"
@@ -29,25 +29,25 @@ msgstr ""
 
 #: admin.php:29
 #: admin.php:45
-#: front.php:237
+#: front.php:256
 msgid "days"
 msgstr ""
 
 #: admin.php:29
 #: admin.php:45
-#: front.php:237
+#: front.php:256
 msgid "hours"
 msgstr ""
 
 #: admin.php:29
 #: admin.php:45
-#: front.php:237
+#: front.php:256
 msgid "min"
 msgstr ""
 
 #: admin.php:29
 #: admin.php:45
-#: front.php:237
+#: front.php:256
 msgid "sec"
 msgstr ""
 
@@ -76,7 +76,7 @@ msgstr ""
 
 #: admin.php:41
 #: admin.php:370
-#: front.php:225
+#: front.php:244
 msgid "See more"
 msgstr ""
 
@@ -123,7 +123,7 @@ msgid "You are not allowed to do this."
 msgstr ""
 
 #: admin.php:103
-#: front.php:242
+#: front.php:261
 msgid "Notice"
 msgstr ""
 
@@ -918,11 +918,11 @@ msgid "See it now"
 msgstr ""
 
 #: admin.php:844
-msgid "Let the site make a remark"
+msgid "Let the site make remarks"
 msgstr ""
 
 #: admin.php:844
-msgid "After 20 seconds, the site says one short sentence with a bit of irony about itself, depending on the time of day: it never gets a day off. Once per visit, never in the cart or at checkout."
+msgid "After 20 seconds, the site says one short sentence with a bit of irony about itself, depending on the time of day: it never gets a day off. Whoever stays gets another after 5 minutes, 45 minutes and two hours. Each one once per visit, never in the cart or at checkout, and none after sending a form or adding to the cart. Every remark has a “Do not disturb” button."
 msgstr ""
 
 #: admin.php:846
@@ -1159,6 +1159,10 @@ msgstr ""
 msgid "Happy New Year!"
 msgstr ""
 
+#: common.php:116
+msgid "Do not disturb"
+msgstr ""
+
 #: front.php:168
 msgid "Stop the animation"
 msgstr ""
@@ -1179,36 +1183,70 @@ msgid "%d left."
 msgstr ""
 
 #. translators: %s: time of day, such as 3:15
-#: front.php:186
+#: front.php:185
 #, php-format
 msgid "It is %s and here we are, the two of us."
 msgstr ""
 
-#: front.php:187
+#: front.php:186
 msgid "Night shift. You cannot sleep, I never do. We make a good pair."
 msgstr ""
 
-#: front.php:190
+#: front.php:189
 msgid "I do not get weekends off either. Glad you came."
 msgstr ""
 
-#: front.php:193
+#: front.php:192
 msgid "I cannot tell whether you are a bot with good taste or a human with common sense. Either way, welcome."
 msgstr ""
 
-#: front.php:194
+#: front.php:193
 msgid "Of all the sites you could have opened, you opened this one. Thank you, I suppose."
 msgstr ""
 
-#: front.php:195
+#: front.php:194
 msgid "Open 24 hours a day, 7 days a week. I never get a day off."
 msgstr ""
 
-#: front.php:196
+#: front.php:195
 msgid "I have no CAPTCHA. I have hope."
 msgstr ""
 
-#: front.php:226
+#. translators: %s: number of minutes, always 5 or more
+#: front.php:201
+#, php-format
+msgid "You have been here for %s minutes. No, I do not understand it either. But thank you."
+msgstr ""
+
+#. translators: %s: number of minutes, always 5 or more
+#: front.php:203
+#, php-format
+msgid "%s minutes. I could not tell you what you are looking for. Nor could you, I fear."
+msgstr ""
+
+#. translators: %s: number of minutes, always 5 or more
+#: front.php:205
+#, php-format
+msgid "%s minutes and still here. It is loyalty, boredom or you have fallen asleep. My money is on the third."
+msgstr ""
+
+#. translators: %s: number of minutes, always 5 or more
+#: front.php:209
+#, php-format
+msgid "%s minutes. I no longer ask. I am just grateful."
+msgstr ""
+
+#. translators: %s: number of minutes, always 5 or more
+#: front.php:211
+#, php-format
+msgid "%s minutes. I have had time to count my own pixels. There were many. You were still here."
+msgstr ""
+
+#: front.php:214
+msgid "Two hours. This is no longer a visit, it is a tenancy."
+msgstr ""
+
+#: front.php:245
 msgid "Close"
 msgstr ""
 
