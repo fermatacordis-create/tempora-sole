@@ -162,7 +162,7 @@ function tempora_hours_html(array $settings, bool $floating): string
 
 function tempora_hours_assets(): void
 {
-    wp_enqueue_style('tempora', tempora_asset('front.css'), [], TEMPORA_VERSION);
+    tempora_front_style();
     wp_enqueue_script('tempora-hours', tempora_asset('hours.js'), [], TEMPORA_VERSION, ['in_footer' => true, 'strategy' => 'defer']);
 }
 

@@ -53,7 +53,7 @@ msgstr "cada año"
 
 #: includes/admin.php:45
 #: includes/admin.php:386
-#: includes/front.php:196
+#: includes/front.php:200
 msgid "See more"
 msgstr "Ver más"
 
@@ -69,28 +69,28 @@ msgstr "Se marcarán estos calendarios, que son los que dan las fechas: %s."
 
 #: includes/admin.php:33
 #: includes/admin.php:49
-#: includes/front.php:208
+#: includes/front.php:212
 #: includes/pages.php:286
 msgid "days"
 msgstr "días"
 
 #: includes/admin.php:33
 #: includes/admin.php:49
-#: includes/front.php:208
+#: includes/front.php:212
 #: includes/pages.php:286
 msgid "hours"
 msgstr "horas"
 
 #: includes/admin.php:33
 #: includes/admin.php:49
-#: includes/front.php:208
+#: includes/front.php:212
 #: includes/pages.php:286
 msgid "min"
 msgstr "min"
 
 #: includes/admin.php:33
 #: includes/admin.php:49
-#: includes/front.php:208
+#: includes/front.php:212
 #: includes/pages.php:286
 msgid "sec"
 msgstr "seg"
@@ -128,7 +128,7 @@ msgid "You are not allowed to do this."
 msgstr "Sin permiso."
 
 #: includes/admin.php:107
-#: includes/front.php:213
+#: includes/front.php:217
 msgid "Notice"
 msgstr "Aviso"
 
@@ -1001,26 +1001,26 @@ msgstr "Este cupón vale a partir del %s."
 msgid "This coupon has ended."
 msgstr "Este cupón ya ha terminado."
 
-#: includes/front.php:164
+#: includes/front.php:168
 msgid "Stop the animation"
 msgstr "Parar la animación"
 
-#: includes/front.php:164
+#: includes/front.php:168
 msgid "Resume the animation"
 msgstr "Volver a animar"
 
 #. translators: %d: number of purchases left
-#: includes/front.php:166
+#: includes/front.php:170
 msgid "1 left."
 msgstr "Queda 1."
 
 #. translators: %d: number of purchases left
-#: includes/front.php:166
+#: includes/front.php:170
 #, php-format
 msgid "%d left."
 msgstr "Quedan %d."
 
-#: includes/front.php:197
+#: includes/front.php:201
 msgid "Close"
 msgstr "Cerrar"
 

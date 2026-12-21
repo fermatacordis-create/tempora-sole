@@ -145,6 +145,13 @@ function tempora_preview_items(array $settings, string $campaign, \DateTimeImmut
     return $found;
 }
 
+/** Hoja de estilos de la web. Es pequeña: con «path», WordPress la escribe en la página y no hay que esperar otra descarga. */
+function tempora_front_style(string $handle = 'tempora'): void
+{
+    wp_enqueue_style($handle, tempora_asset('front.css'), [], TEMPORA_VERSION);
+    wp_style_add_data($handle, 'path', TEMPORA_ROOT . '/adapters/wordpress/assets/front.css');
+}
+
 add_action('wp_enqueue_scripts', static function (): void {
     $today = tempora_today();
     $marks = tempora_has_shop() && !tempora_is_excluded_request() && tempora_marks_products();
@@ -152,15 +159,12 @@ add_action('wp_enqueue_scripts', static function (): void {
         return;
     }
 
-    wp_enqueue_style('tempora', tempora_asset('front.css'), [], TEMPORA_VERSION);
-    $needs = [];
-    if ($today['effects'] !== []) {
-        wp_register_script('tempora-effects', tempora_asset('effects.js'), [], TEMPORA_VERSION, ['in_footer' => true, 'strategy' => 'defer']);
-        $needs[] = 'tempora-effects';
-    }
-    wp_enqueue_script('tempora', tempora_asset('front.js'), $needs, TEMPORA_VERSION, ['in_footer' => true, 'strategy' => 'defer']);
+    tempora_front_style();
+    wp_enqueue_script('tempora', tempora_asset('front.js'), [], TEMPORA_VERSION, ['in_footer' => true, 'strategy' => 'defer']);
     wp_add_inline_script('tempora', 'window.TemporaData=' . wp_json_encode([
         'effects' => $today['effects'],
+        // Los dibujos se piden cuando la página ya ha terminado de cargar, y solo si toca alguno.
+        'draw' => $today['effects'] === [] ? '' : add_query_arg('ver', TEMPORA_VERSION, tempora_asset('effects.js')),
         'text' => ['pause' => __('Stop the animation', 'tempora'), 'resume' => __('Resume the animation', 'tempora'),
             /* translators: %d: number of purchases left */
             'one' => __('1 left.', 'tempora'), 'many' => __('%d left.', 'tempora')],
@@ -215,6 +219,10 @@ function tempora_print_content(): void
     }
     echo '</div>';
     // phpcs:enable
+    if (tempora_preview() === '') {
+        // Una barra ya cerrada, o de una página guardada, se quita antes de pintar: así la página no da un salto.
+        wp_print_inline_script_tag("(function(s){[].forEach.call(s.querySelectorAll('.is-bar:not([hidden])'),function(n){var t=Date.now()/1000,c=null;try{c=sessionStorage.getItem('tempora-'+n.dataset.id);}catch(e){}if(c==='1'||t<+n.dataset.start||t>=+n.dataset.end+1||n.querySelector('[data-tempora-n]:empty')){n.hidden=true;}});})(document.currentScript.previousElementSibling);");
+    }
 }
 add_action('wp_body_open', 'tempora_print_content', 5);
 add_action('wp_footer', 'tempora_print_content', 5);

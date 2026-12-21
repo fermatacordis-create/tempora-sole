@@ -43,6 +43,22 @@
         });
     }
 
+    /* Los dibujos de los efectos: se piden una vez, con la página ya cargada y el navegador libre. */
+    var asked = false, broken = !data.draw;
+    function fetchEffects() {
+        if (asked || broken) { return; }
+        asked = true;
+        function ask() {
+            var s = d.createElement('script');
+            s.src = data.draw;
+            s.onload = function () { broken = !w.TemporaEffects; update(); };
+            s.onerror = function () { broken = true; update(); };
+            d.body.appendChild(s);
+        }
+        function idle() { if (w.requestIdleCallback) { w.requestIdleCallback(ask, { timeout: 2000 }); } else { setTimeout(ask, 200); } }
+        if (d.readyState === 'complete') { idle(); } else { w.addEventListener('load', idle); }
+    }
+
     /* Campañas: cada cosa espera a que acabe la anterior. Solo hacen esperar el efecto breve y la ventana. */
     var playing = {}, unknown = false, steps = [];
     function all(n, sel) { return [].slice.call(n.querySelectorAll(sel)); }
@@ -54,7 +70,7 @@
     }
     data.effects.forEach(function (e) {
         if (e.camp && e.mode === 'micro') {
-            steps.push({ camp: e.camp, step: e.step, done: function () { return calm || !w.TemporaEffects || !inside(e.start, e.end) || (seen('m-' + e.id) && !playing[e.id]); } });
+            steps.push({ camp: e.camp, step: e.step, done: function () { return calm || broken || !inside(e.start, e.end) || (seen('m-' + e.id) && !playing[e.id]); } });
         }
     });
     popups.forEach(function (p) {
@@ -69,19 +85,21 @@
     var running = {}, paused = seen('pausa'), button = null;
 
     function effects() {
-        if (calm || !w.TemporaEffects) { return; }
-        var lasting = 0;
+        if (calm || broken) { return; }
+        var lasting = 0, ready = !!w.TemporaEffects;
         data.effects.forEach(function (e) {
             var on = inside(e.start, e.end) && turn(e.camp, e.step);
             if (e.mode === 'micro') {
                 if (on && !seen('m-' + e.id)) {
+                    if (!ready) { fetchEffects(); return; }
                     dismiss('m-' + e.id);
                     var once = w.TemporaEffects.stage(e.type);
                     if (once) { playing[e.id] = true; setTimeout(function () { once.end(); delete playing[e.id]; update(); }, e.duration); }
                 }
                 return;
             }
-            if (on && !running[e.id] && !paused) { running[e.id] = w.TemporaEffects.stage(e.type); }
+            if (on && !running[e.id] && !paused && !ready) { fetchEffects(); }
+            if (on && !running[e.id] && !paused && ready) { running[e.id] = w.TemporaEffects.stage(e.type); }
             if (!on && running[e.id]) { running[e.id].end(); delete running[e.id]; }
             if (on) { lasting++; }
         });

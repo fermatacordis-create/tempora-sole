@@ -4,7 +4,7 @@ Tags: scheduled content, opening hours, countdown, announcement bar, woocommerce
 Requires at least: 6.5
 Tested up to: 7.2
 Requires PHP: 8.2
-Stable tag: 0.13.1
+Stable tag: 0.13.2
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -87,6 +87,11 @@ English and Spanish. Each notice has a single text for the whole site.
 
 == Changelog ==
 
+= 0.13.2 =
+* Faster pages: effects are only downloaded once the page has finished loading, and never for visitors who asked for less motion or stopped the animation.
+* The styles no longer delay the first view of the page.
+* A bar that was already closed no longer makes the page jump.
+
 = 0.13.1 =
 * The bar at the top is no longer hidden behind fixed headers, such as the one in Divi.
 * Labels and pre-order details appear next to the price on product pages made with Divi.
@@ -106,6 +111,9 @@ English and Spanish. Each notice has a single text for the whole site.
 * Option to delete all data when the plugin is removed.
 
 == Upgrade Notice ==
+
+= 0.13.2 =
+Effects no longer slow down the page.
 
 = 0.13.1 =
 Fixes the top bar and the product labels with Divi.

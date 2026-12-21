@@ -268,7 +268,7 @@ function tempora_render_closed_page(array $closed): void
     header('Content-Type: text/html; charset=' . get_option('blog_charset'));
     // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- WordPress prepares the language attributes.
     echo '<!DOCTYPE html><html ' . get_language_attributes() . '><head><meta charset="' . esc_attr((string) get_option('blog_charset')) . '"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><title>' . esc_html($title . ' – ' . $name) . '</title>';
-    wp_enqueue_style('tempora-closed', tempora_asset('front.css'), [], TEMPORA_VERSION);
+    tempora_front_style('tempora-closed');
     wp_styles()->do_items('tempora-closed');
     echo '<style>body{margin:0;background:' . esc_attr($color) . ';color:' . esc_attr(tempora_text_color($color)) . ';font:18px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}'
         . 'main{box-sizing:border-box;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:24px;min-height:100vh;padding:48px 24px;text-align:center}'

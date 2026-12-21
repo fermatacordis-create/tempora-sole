@@ -32,6 +32,8 @@ Tempora es un producto independiente. No forma parte de otro plugin ni lo necesi
 
 - **Avisos del día de salida:** cerrado el 17 de diciembre de 2026 (0.13.0). Detalle y límites en `docs/MILESTONES/PREVENTA.md`.
 
+- **Velocidad:** cerrado el 21 de diciembre de 2026 (0.13.2). Detalle y medidas en `docs/MILESTONES/VELOCIDAD.md`.
+
 `vendor/bin/phpunit`: 165 tests, 7040 assertions, OK (PHP 8.5.4).
 
 ## Publicar en WordPress.org (preparado en 0.11.0, sin enviar)
