@@ -48,6 +48,7 @@ Tempora es un producto independiente. No forma parte de otro plugin ni lo necesi
 - **Página «no encontrada» con humor:** publicada el 21 de diciembre de 2026 (0.16.0), solo en WordPress.
 - **Páginas «en obras»:** los Minutos montan un reloj hasta que la página abre. Publicado el 21 de diciembre de 2026 (0.16.0). Toda la web en obras, no solo una página, queda por decidir.
 
+- **Los seis CMS, segunda tanda:** el arreglo del JSON, los efectos nuevos, la sorpresa y los comentarios. Hecho en local el 21 de diciembre de 2026 (0.3.0 en las tiendas, 0.2.0 en Drupal, Joomla y TYPO3).
 - **TYPO3 y OpenCart:** cerrado el 21 de diciembre de 2026 (0.1.0) y publicado en GitHub. Lo mismo que los anteriores, en `docs/MILESTONES/CMS.md`.
 
 `vendor/bin/phpunit`: 174 tests, 7100 assertions, OK (PHP 8.5.4).

@@ -1,4 +1,11 @@
-# Tempora en PrestaShop, OpenCart y Magento (0.2.0), Drupal, Joomla y TYPO3 (0.1.0)
+# Tempora en PrestaShop, OpenCart y Magento (0.3.0), Drupal, Joomla y TYPO3 (0.2.0)
+
+**La tanda del 21 de diciembre de 2026 (0.3.0 las tiendas, 0.2.0 los demás), en local, sin publicar:**
+
+- **Arreglado:** los eventos y enlaces escritos en JSON volvían deformados a Ajustes, que luego no dejaba guardarlos. Estaba en todas las versiones publicadas de los seis.
+- Los diez efectos, redibujados. La sorpresa de las cuentas atrás y las doce uvas. Los comentarios de la web (`docs/PERSONAJE.md`). Todo apagado de serie.
+- Siguen siendo solo de WordPress la escalera de la paciencia, la página 404 y las páginas en obras.
+- En Joomla, el instalador solo copia los archivos que nombra su lista. `bin/build-cms.sh` no empaqueta si falta alguno.
 
 La 0.1.0 de los seis, publicada en GitHub el 21 de diciembre de 2026. La 0.2.0 de PrestaShop (descuentos), publicada el mismo día. La 0.2.0 de OpenCart (descuentos), publicada el mismo día. La 0.2.0 de Magento (descuentos), publicada el mismo día.
 
@@ -39,7 +46,7 @@ Necesitan PHP 8.1 o posterior (TYPO3, 8.2). El núcleo se escribe para PHP 8.2; 
 - **Drupal:** descomprimir en `modules/contrib/` y activarlo.
 - **Joomla:** Sistema › Instalar extensiones, con el ZIP. Lleva la pantalla y el complemento que lo enseña en la web, que se enciende solo.
 - **Magento:** descomprimir en la carpeta de la tienda y ejecutar `bin/magento module:enable NotoriusVision_Tempora` y `bin/magento setup:upgrade`. Para actualizar, lo mismo; `setup:upgrade` hace falta siempre, porque Magento guarda código generado de la versión anterior. En modo producción, después, `bin/magento setup:di:compile` y `bin/magento setup:static-content:deploy`, como con cualquier módulo. En modo producción, también `setup:di:compile` y `setup:static-content:deploy`.
-- **TYPO3:** Extensiones › Subir, con `tempora_0.1.0.zip` sin cambiarle el nombre; o con Composer, como paquete local.
+- **TYPO3:** Extensiones › Subir, con `tempora_0.2.0.zip` sin cambiarle el nombre; o con Composer, como paquete local.
 - **OpenCart:** descomprimir y subir el `tempora.ocmod.zip` de la versión (carpeta `opencart-4` u `opencart-3`) en Extensiones › Instalador, sin cambiarle el nombre. Después, activarlo en Extensiones › Módulos. Para actualizar, en la 3 basta con subir el nuevo y abrir el panel; en la 4, OpenCart no deja subirlo encima: hay que desactivarlo en Módulos, desinstalarlo y borrarlo en el Instalador, y poner el nuevo. La agenda se conserva, si en Ajustes no se marcó borrarla.
 
 Al desinstalar en PrestaShop, Drupal, Joomla y OpenCart se conserva la agenda, salvo que en Ajustes se marque borrarlo todo. En Magento la agenda queda en la tabla `flag`; en TYPO3 con Composer, en `sys_registry`.
@@ -90,7 +97,7 @@ El código está en `adapters/magento/Model/Prices.php`.
 
 ## Cómo se traduce
 
-Un solo catálogo sirve para los seis: `adapters/web/languages/tempora.pot` (496 textos). Va dentro de cada ZIP, en `engine/languages/`.
+Un solo catálogo sirve para los seis: `adapters/web/languages/tempora.pot` (vale para los seis). Va dentro de cada ZIP, en `engine/languages/`.
 
 1. Abrir `tempora.pot` con Poedit u otro programa y guardar como `tempora-fr_FR.po` (idioma y país).
 2. Dejar el `.po` en `engine/languages/`. No hay que compilar nada.
@@ -120,6 +127,8 @@ Descuentos en OpenCart 3.0.5.1 y 4.1.0.4: 245 y 347 comprobaciones de precio (of
 Descuentos en Magento (Mage-OS equivalente a 2.4.9): 219 comprobaciones de precio (oferta, regla de catálogo y precio por cantidad, impuestos incluidos o no, tallas, paquetes, y a quién le toca), 0 fallos; y con navegador, crearlo, página ya guardada que se renueva, carrito empezado antes, categoría, tallas, GraphQL, pedido de invitado por la vía de la caja y vuelta al precio normal, 0 fallos. Repetido con la tienda compilada y en modo producción: igual, y la tarea programada funciona. Sin probar: Varnish.
 
 En el ZIP de Magento, las clases del motor terminan en `.inc`. Al compilar, Magento abre cada `.php` del módulo y guarda esas clases en su configuración, y la tienda no arrancaba. Lo hace `bin/build-cms.sh`; en el repositorio siguen siendo `.php`.
+
+La tanda 0.3.0 y 0.2.0, actualizando desde lo publicado en las once versiones: el mismo recorrido y, además, el JSON de ida y vuelta, los comentarios con su botón de silencio, la nieve nueva y todo apagado otra vez, 0 fallos. PrestaShop repite sus 1.307 comprobaciones de precio en cada versión. Magento, compilado y en modo producción.
 
 ## Límites
 

@@ -2,7 +2,7 @@
     "name": "notoriusvision/tempora-typo3",
     "description": "When time activates the experience. Notices, campaigns, effects and opening hours that appear and go away by themselves on their dates.",
     "type": "typo3-cms-extension",
-    "version": "0.1.0",
+    "version": "0.2.0",
     "license": "GPL-2.0-or-later",
     "authors": [{"name": "Notorius Vision · OPNV Systems", "homepage": "https://opnv.systems/tempora"}],
     "require": {

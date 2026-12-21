@@ -35,6 +35,8 @@ for cms in "${@:-prestashop drupal joomla magento typo3 opencart}"; do for cms i
         php bin/build-engine.php "$d/all/com_tempora/admin/engine" "$v"
         mv "$d/all/com_tempora/admin/engine/assets" "$d/all/com_tempora/media"
         mkdir "$d/all/com_tempora/admin/engine/assets"; cp "$d/all/com_tempora/media/front.css" "$d/all/com_tempora/admin/engine/assets/"
+        # Joomla solo instala los archivos que su lista nombra. El buscador de productos es de las tiendas.
+        for f in "$d/all/com_tempora/media"/*; do f=$(basename "$f"); [ "$f" = picker.js ] || grep -q "<filename>$f</filename>" "$d/all/com_tempora/tempora.xml" || { echo "No se empaqueta: falta $f en com_tempora/tempora.xml" >&2; exit 1; }; done
         for part in com_tempora plg_system_tempora; do (cd "$d/all/$part" && zip -qr - .) > "$d/pkg/$part.zip"; done
         cp "$d/all/pkg_tempora.xml" "$d/all/script.php" "$d/pkg/"
         pack "$d/pkg" "tempora-joomla-$v$draft" ;;
