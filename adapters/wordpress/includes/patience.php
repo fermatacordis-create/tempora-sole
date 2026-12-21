@@ -36,8 +36,8 @@ add_action('wp_enqueue_scripts', static function (): void {
     if (!$product || !$product->is_purchasable() || !$product->is_in_stock() || $product->get_price() === '') {
         return;
     }
-    wp_enqueue_script('tempora-patience', tempora_asset('patience.js'), [], TEMPORA_VERSION, ['in_footer' => true, 'strategy' => 'defer']);
-    wp_add_inline_script('tempora-patience', 'window.TemporaPatience=' . wp_json_encode([
+    wp_enqueue_script('tempora-aside', tempora_asset('aside.js'), [], TEMPORA_VERSION, ['in_footer' => true, 'strategy' => 'defer']);
+    wp_add_inline_script('tempora-aside', '(window.TemporaAside=window.TemporaAside||{}).product=' . wp_json_encode([
         'id' => $product->get_id(),
         'stock' => rest_url('tempora/v1/stock'),
         'steps' => [

@@ -174,6 +174,30 @@ add_action('wp_enqueue_scripts', static function (): void {
     ]) . ';', 'before');
 });
 
+/* La web comenta algo, una vez por visita. Solo dice lo que sabe: la hora, el día y que ella no libra nunca. */
+add_action('wp_enqueue_scripts', static function (): void {
+    if (empty(tempora_get_settings()['voice']) || tempora_is_excluded_request()) {
+        return;
+    }
+    wp_enqueue_script('tempora-aside', tempora_asset('aside.js'), [], TEMPORA_VERSION, ['in_footer' => true, 'strategy' => 'defer']);
+    wp_add_inline_script('tempora-aside', '(window.TemporaAside=window.TemporaAside||{}).mood=' . wp_json_encode([
+        'night' => [
+            /* translators: %s: time of day, such as 3:15 */
+            __('It is %s and here we are, the two of us.', 'tempora'),
+            __('Night shift. You cannot sleep, I never do. We make a good pair.', 'tempora'),
+        ],
+        'weekend' => [
+            __('I do not get weekends off either. Glad you came.', 'tempora'),
+        ],
+        'any' => [
+            __('I cannot tell whether you are a bot with good taste or a human with common sense. Either way, welcome.', 'tempora'),
+            __('Of all the sites you could have opened, you opened this one. Thank you, I suppose.', 'tempora'),
+            __('Open 24 hours a day, 7 days a week. I never get a day off.', 'tempora'),
+            __('I have no CAPTCHA. I have hope.', 'tempora'),
+        ],
+    ]) . ';', 'before');
+});
+
 function tempora_print_content(): void
 {
     static $printed = false;

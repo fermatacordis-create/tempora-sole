@@ -1,9 +1,8 @@
-/* Tempora: la escalera de la paciencia. Cuenta solo mientras el precio está a la vista y la pestaña, activa. */
+/* Tempora: lo que dice la web. Un comentario por visita y, en las fichas de producto, la escalera de la paciencia. */
 (function (w, d) {
     'use strict';
 
-    var data = w.TemporaPatience, price = d.querySelector('.product .summary .price, .wp-block-woocommerce-product-price, .wc-block-components-product-price, .et_pb_wc_price .price, .product .price');
-    if (!data || !price || !w.IntersectionObserver) { return; }
+    var all = w.TemporaAside || {}, data = all.product, mood = all.mood, busy = false;
 
     function store(key, value) {
         try {
@@ -11,16 +10,34 @@
             return sessionStorage.getItem('tempora-' + key);
         } catch (e) { return null; }
     }
-    var time = +store('rato-' + data.id) || 0, shown = {}, sight = false, busy = false, last = 0, timer = 0;
-
-    // Quien ya está comprando o escribiendo no necesita comentarios.
-    function enough() { clearInterval(timer); watch.disconnect(); }
-    d.addEventListener('click', function (e) { if (e.target.closest && e.target.closest('form.cart, .add_to_cart_button, .single_add_to_cart_button, [data-block-name*="add-to-cart"]')) { enough(); } }, true);
     function occupied() {
         var a = d.activeElement;
         return busy || d.querySelector('dialog[open]') || (a && (/^(INPUT|TEXTAREA|SELECT)$/.test(a.tagName) || a.isContentEditable));
     }
+    function pick(list) { return list[Math.floor(Math.random() * list.length)]; }
 
+    /* Un comentario por visita, según la hora de quien mira. En una ficha con escalera manda la escalera. */
+    if (mood && !data && !store('voz')) {
+        var been = +store('visita') || 0, clock = setInterval(function () {
+            if (d.hidden) { return; }
+            store('visita', ++been);
+            if (been < 20 || occupied()) { return; }
+            clearInterval(clock);
+            store('voz', 1);
+            var now = new Date(), h = now.getHours(), list = h < 6 ? mood.night : now.getDay() % 6 ? mood.any : mood.weekend.concat(mood.any);
+            say(pick(list).replace('%s', h + ':' + ('0' + now.getMinutes()).slice(-2)));
+        }, 1000);
+    }
+
+    /* La escalera. Cuenta solo mientras el precio está a la vista y la pestaña, activa. */
+    var price = d.querySelector('.product .summary .price, .wp-block-woocommerce-product-price, .wc-block-components-product-price, .et_pb_wc_price .price, .product .price');
+    if (!data || !price || !w.IntersectionObserver) { return; }
+
+    var time = +store('rato-' + data.id) || 0, shown = {}, sight = false, last = 0, timer = 0;
+
+    // Quien ya está comprando o escribiendo no necesita comentarios.
+    function enough() { clearInterval(timer); watch.disconnect(); }
+    d.addEventListener('click', function (e) { if (e.target.closest && e.target.closest('form.cart, .add_to_cart_button, .single_add_to_cart_button, [data-block-name*="add-to-cart"]')) { enough(); } }, true);
     var watch = new IntersectionObserver(function (seen) { sight = seen[seen.length - 1].isIntersecting; }, { threshold: 0.5 });
     watch.observe(price);
     timer = setInterval(function () {
@@ -39,7 +56,7 @@
     }, 1000);
 
     function tell(step) {
-        var text = step.say[Math.floor(Math.random() * step.say.length)];
+        var text = pick(step.say);
         if (!step.left) { say(text); return; }
         busy = true;
         w.fetch(data.stock + (data.stock.indexOf('?') < 0 ? '?' : '&') + 'id=' + data.id, { cache: 'no-store' })

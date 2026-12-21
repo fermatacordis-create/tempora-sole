@@ -841,6 +841,7 @@ function tempora_render_admin_page(): void
 
     echo '<div class="tp-box"><label class="tp-check"><input type="checkbox" name="tempora_egg" value="1"' . checked(!empty($settings['egg']), true, false) . ' /> ' . esc_html__('Hide a little surprise in the countdowns', 'tempora') . '</label><p class="tp-help">' . esc_html__('Whoever clicks a countdown three times in a row gets a visit from another time. It lasts a few seconds, appears once per visit and changes nothing. And if a countdown ends with the year, its last twelve seconds bring the twelve grapes.', 'tempora') . '</p><p><button type="button" class="button tp-egg" data-egg="' . esc_attr((string) wp_json_encode(tempora_egg())) . '">' . esc_html__('See it now', 'tempora') . '</button></p></div>';
 
+    echo '<div class="tp-box"><label class="tp-check"><input type="checkbox" name="tempora_voice" value="1"' . checked(!empty($settings['voice']), true, false) . ' /> ' . esc_html__('Let the site make a remark', 'tempora') . '</label><p class="tp-help">' . esc_html__('After 20 seconds, the site says one short sentence with a bit of irony about itself, depending on the time of day: it never gets a day off. Once per visit, never in the cart or at checkout.', 'tempora') . '</p></div>';
     if (tempora_counts_purchases()) {
         echo '<div class="tp-box"><label class="tp-check"><input type="checkbox" name="tempora_patience" value="1"' . checked(!empty($settings['patience']), true, false) . ' /> ' . esc_html__('A touch of humour on product pages', 'tempora') . '</label><p class="tp-help">' . esc_html__('Whoever has been looking at a price for a while gets a short remark: at 45 seconds, at 5 minutes and at 45 minutes, each once per visit. It says how many are left only if your shop already shows it. After an order, a thank-you.', 'tempora') . '</p></div>';
     }
@@ -951,6 +952,7 @@ add_action('admin_post_tempora_save_settings', static function (): void {
     $settings['country'] = isset(tempora_countries()[$post('tempora_country')]) ? $post('tempora_country') : '';
     $settings['wipe'] = $post('tempora_wipe') === '1';
     $settings['egg'] = $post('tempora_egg') === '1';
+    $settings['voice'] = $post('tempora_voice') === '1';
     if (tempora_counts_purchases()) {
         $settings['patience'] = $post('tempora_patience') === '1';
     }

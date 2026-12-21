@@ -1,6 +1,14 @@
-# 0.15.0 — La escalera de la paciencia
+# 0.15.0 — La web habla: un comentario por visita y la escalera de la paciencia
 
-Hecha el 21 de diciembre de 2026, en local. Solo WordPress con WooCommerce. Se enciende en Ajustes; viene apagada.
+Hecha el 21 de diciembre de 2026, en local. Las dos cosas se encienden en Ajustes y vienen apagadas.
+
+## Un comentario por visita
+
+Para cualquier web y en todos los sistemas. A los 20 segundos, una frase con ironía sobre sí misma: de madrugada, la hora y el turno de noche; en fin de semana, que ella no libra; el resto, la duda de si quien mira es un bot con buen gusto. Usa el reloj del visitante. No sale en el carrito ni al pagar, y en una ficha con escalera manda la escalera.
+
+## La escalera de la paciencia
+
+Solo WordPress con WooCommerce.
 
 Quien lleva un buen rato mirando un producto recibe una frase corta, que se va sola a los ocho segundos:
 
@@ -19,6 +27,8 @@ Quien lleva un buen rato mirando un producto recibe una frase corta, que se va s
 
 ## Descartado
 
+- El cupo de visitas de Google: no existe, y pedir que alguien se quede para contentar a Google da mala imagen.
+- «Después de 10.000 bots, un humano»: Tempora no cuenta visitas ni distingue robots. Por eso se queda en duda.
 - Recordar al día siguiente lo que alguien miró: es seguimiento, y necesita permiso.
 - «Alguien está comprando mientras miras», «mínimo histórico» o «no va a bajar»: la tienda no puede asegurarlo.
 - Reclamar reseñas a los días: sería publicidad por correo, y también necesita permiso.

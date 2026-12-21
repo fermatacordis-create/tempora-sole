@@ -32,7 +32,7 @@ $copy = static function (string $from, string $to) use (&$copy): void {
 foreach (['src' => 'src', 'packs' => 'packs', 'data' => 'data', 'adapters/web/src' => 'web', 'adapters/web/boot.php' => 'boot.php', 'adapters/web/languages' => 'languages', 'adapters/web/assets' => 'assets', 'LICENSE' => 'LICENSE'] as $from => $to) {
     $copy($root . '/' . $from, $target . '/' . $to);
 }
-foreach (['admin.css', 'admin.js', 'effects.js', 'egg.js', 'front.css', 'front.js', 'hours.js', 'logo.png', 'wizard.js'] as $file) {
+foreach (['admin.css', 'admin.js', 'aside.js', 'effects.js', 'egg.js', 'front.css', 'front.js', 'hours.js', 'logo.png', 'wizard.js'] as $file) {
     $copy($root . '/adapters/wordpress/assets/' . $file, $target . '/assets/' . $file);
 }
 

@@ -125,6 +125,18 @@ final class KitTest extends TestCase
         $this->assertStringEndsWith('</script></body></html>', $html);
     }
 
+    public function test_the_site_only_speaks_when_asked_to(): void
+    {
+        $page = '<html><head></head><body></body></html>';
+        $this->host->set('tempora_settings', ['agenda' => []]);
+        Kit::start($this->host);
+        $this->assertSame($page, Kit::front($page));
+        $this->host->set('tempora_settings', ['agenda' => [], 'voice' => true]);
+        $html = Kit::front($page);
+        $this->assertStringContainsString('aside.js', $html);
+        $this->assertStringContainsString('.mood={"night":', $html);
+    }
+
     #[DataProvider('surprises')]
     public function test_the_hidden_surprise_needs_to_be_on_and_a_countdown(string $what, string $egg, bool $there): void
     {
