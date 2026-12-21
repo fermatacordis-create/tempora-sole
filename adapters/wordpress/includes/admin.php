@@ -47,6 +47,10 @@ add_action('admin_enqueue_scripts', static function (string $hook): void {
     ]) . ';', 'before');
 });
 
+if (tempora_has_pages()) {
+    add_filter('plugin_action_links_' . plugin_basename(TEMPORA_PLUGIN_FILE), static fn (mixed $links): array => ['settings' => '<a href="' . esc_url(admin_url('admin.php?page=tempora#settings')) . '">' . esc_html__('Settings', 'tempora') . '</a>'] + (array) $links);
+}
+
 /** Aviso anual: los calendarios cambian cada año y llegan con las versiones nuevas. */
 add_action('admin_notices', static function (): void {
     $screen = get_current_screen();
@@ -706,6 +710,10 @@ function tempora_render_admin_page(): void
     foreach ($unknown as $eventId) {
         /* translators: %s: event name */
         echo '<div class="notice notice-warning"><p>' . esc_html(sprintf(__('The link with “%s” will do nothing: that event does not exist or its calendar is not ticked.', 'tempora'), $eventId)) . '</p></div>';
+    }
+
+    if (tempora_has_pages()) {
+        tempora_site_box();
     }
 
     // Cabecera: el año a la vista.

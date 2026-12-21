@@ -3,7 +3,7 @@
  * Plugin Name:       Tempora
  * Plugin URI:        https://opnv.systems/tempora
  * Description:       When time activates the experience. Notices, campaigns, effects, discounts, pre-orders, pages and opening hours that appear and go away by themselves on their dates.
- * Version:           0.16.0
+ * Version:           0.17.0
  * Requires at least: 6.5
  * Requires PHP:      8.2
  * Author:            Notorius Vision · OPNV Systems
@@ -19,7 +19,7 @@ if (!defined('ABSPATH')) {
     exit;
 }
 
-define('TEMPORA_VERSION', '0.16.0');
+define('TEMPORA_VERSION', '0.17.0');
 define('TEMPORA_PLUGIN_FILE', __FILE__);
 
 // En el ZIP este archivo está en la raíz; en el repositorio, en adapters/wordpress/.
@@ -62,6 +62,12 @@ register_activation_hook(__FILE__, static function (): void {
 register_deactivation_hook(__FILE__, static function (): void {
     wp_clear_scheduled_hook('tempora_change');
     wp_unschedule_hook('tempora_release');
+    // Al volver a activarlo, la web no aparece cerrada sin que nadie lo haya pedido.
+    $settings = get_option('tempora_settings');
+    if (is_array($settings) && !empty($settings['site']['on'])) {
+        $settings['site']['on'] = false;
+        update_option('tempora_settings', $settings);
+    }
 });
 
 add_action('init', static function (): void {
@@ -133,5 +139,6 @@ require_once TEMPORA_ROOT . '/adapters/wordpress/includes/labels.php';
 require_once TEMPORA_ROOT . '/adapters/wordpress/includes/patience.php';
 require_once TEMPORA_ROOT . '/adapters/wordpress/includes/pages.php';
 require_once TEMPORA_ROOT . '/adapters/wordpress/includes/lost.php';
+require_once TEMPORA_ROOT . '/adapters/wordpress/includes/site.php';
 require_once TEMPORA_ROOT . '/adapters/wordpress/includes/hours.php';
 require_once TEMPORA_ROOT . '/adapters/wordpress/includes/' . (is_admin() ? 'admin' : 'front') . '.php';

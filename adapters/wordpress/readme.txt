@@ -4,7 +4,7 @@ Tags: scheduled content, opening hours, countdown, announcement bar, woocommerce
 Requires at least: 6.5
 Tested up to: 7.2
 Requires PHP: 8.2
-Stable tag: 0.16.0
+Stable tag: 0.17.0
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -87,6 +87,10 @@ English and Spanish. Each notice has a single text for the whole site.
 
 == Changelog ==
 
+= 0.17.0 =
+* The whole site under construction with one click, without choosing a page or a date, and open again with another. Whoever works on the site keeps seeing it. Off by default.
+* A “Settings” link in the list of plugins.
+
 = 0.16.0 =
 * Optional “page not found” in the voice of your site, with a clock that tells the right time, a search box and the way home. Off by default.
 * Optional building site on pages that are not open yet: the Minutes, a little crew of pocket watches, put a clock together during the countdown.
@@ -129,6 +133,9 @@ English and Spanish. Each notice has a single text for the whole site.
 * Option to delete all data when the plugin is removed.
 
 == Upgrade Notice ==
+
+= 0.17.0 =
+Put the whole site under construction with one click.
 
 = 0.16.0 =
 An optional “page not found” with a sense of humour.

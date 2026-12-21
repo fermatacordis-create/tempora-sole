@@ -130,6 +130,18 @@
 .tp-start strong{display:block;color:#fff;font-size:17px;font-weight:600}
 .tp .tp-start a{flex:none;padding:11px 22px;border-radius:99px;background:var(--sun);color:var(--ink);font-size:14px;font-weight:600;text-decoration:none}
 .tp .tp-start a:hover{background:#ffc06a}
+
+/* Toda la web en obras */
+.tp-site{margin:14px 0 0;padding:16px 22px;border:1px solid var(--line);border-radius:14px;background:var(--paper)}
+.tp-site.is-on{border-color:var(--sun);background:#fff3df}
+.tp-site-main{display:flex;flex-wrap:wrap;align-items:center;gap:12px 20px}
+.tp-site-main p{flex:1 1 320px;color:var(--soft);line-height:1.5}
+.tp-site strong{display:block;color:var(--ink);font-size:16px;font-weight:600}
+.tp-site-main a{color:var(--ink);font-weight:600}
+.tp-site-main button{padding:11px 22px;border:1.5px solid var(--ink);border-radius:99px;background:none;color:var(--ink);font-size:14px;font-weight:600;cursor:pointer}
+.tp-site-main button:hover,.tp-site.is-on .tp-site-main button{background:var(--ink);color:#fff}
+.tp-site button:focus-visible{outline:3px solid var(--sun);outline-offset:2px}
+.tp-site details{margin-top:8px}.tp-site summary{width:fit-content;color:var(--soft);cursor:pointer}.tp-site details .button{margin-top:12px}.tp-site .tp-help{margin-top:10px}
 .tw-head{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:18px;margin-bottom:20px;padding-bottom:26px}
 .tp .tw-lead{margin-top:10px;color:#b9c3d8;font-size:15px}
 .tw-steps{display:flex;flex-wrap:wrap;gap:8px;margin:0;list-style:none}

@@ -51,3 +51,16 @@ Casilla en cada página con fecha, apagada de serie: hasta que abre, al pie de l
 - Botón para pararla. Quien pide menos movimiento la ve quieta.
 - Si la página ya ha terminado o no tiene fecha de apertura, no sale.
 - Sin desenfoque de fondo: mover a pantalla completa algo desenfocado cansa a los móviles.
+
+## 0.17.0 — Toda la web en obras
+
+Un botón en la pantalla de Tempora, arriba del todo, cierra la web entera sin elegir página ni fecha. Otro clic la abre. Apagado de serie.
+
+- Los visitantes ven la frase, «Esta web está en obras» y a los Minutos. La frase y el color se pueden cambiar, y hay un enlace para verlo antes de cerrar.
+- Quien puede escribir en la web la sigue viendo entera, con un aviso en la barra de arriba. Los clientes con cuenta, no.
+- Responde 503 con «vuelve en una hora» y no se guarda en ninguna caché: los buscadores no borran lo que ya conocen, si dura poco.
+- También se cierran las entradas, los feeds, el mapa del sitio y la lectura del contenido y de los productos por la API.
+- Siguen abiertos: la entrada de usuarios (aunque un plugin la haya cambiado de sitio), `robots.txt`, `/.well-known/`, los avisos de los bancos y la vuelta de quien estaba pagando.
+- Al desactivar el plugin se abre, y no vuelve cerrada al activarlo.
+
+Límites: quien ya tenía la tienda abierta puede acabar su compra. Las imágenes y los archivos tienen su propia dirección y no se esconden. Una copia guardada fuera de WordPress (Cloudflare u otra) hay que vaciarla a mano.

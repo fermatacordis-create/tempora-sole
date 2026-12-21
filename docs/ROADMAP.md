@@ -46,7 +46,8 @@ Tempora es un producto independiente. No forma parte de otro plugin ni lo necesi
 
 - **La web habla:** comentarios sueltos y para quien se queda, en todos los sistemas, y la escalera de la paciencia, solo en WordPress. Publicado el 21 de diciembre de 2026 (0.15.0). Detalle en `docs/PERSONAJE.md`.
 - **Página «no encontrada» con humor:** publicada el 21 de diciembre de 2026 (0.16.0), solo en WordPress.
-- **Páginas «en obras»:** los Minutos montan un reloj hasta que la página abre. Publicado el 21 de diciembre de 2026 (0.16.0). Toda la web en obras, no solo una página, queda por decidir.
+- **Páginas «en obras»:** los Minutos montan un reloj hasta que la página abre. Publicado el 21 de diciembre de 2026 (0.16.0).
+- **Toda la web en obras** con un botón, y enlace «Ajustes» en la lista de plugins. Hecho en local el 21 de diciembre de 2026 (0.17.0), solo en WordPress.
 
 - **Los seis CMS, segunda tanda:** el arreglo del JSON, los efectos nuevos, la sorpresa y los comentarios. Publicado el 21 de diciembre de 2026 (0.3.0 en las tiendas, 0.2.0 en Drupal, Joomla y TYPO3).
 - **TYPO3 y OpenCart:** cerrado el 21 de diciembre de 2026 (0.1.0) y publicado en GitHub. Lo mismo que los anteriores, en `docs/MILESTONES/CMS.md`.

@@ -267,12 +267,31 @@ function tempora_render_closed_page(array $closed): void
         default => __('This page is not available right now', 'tempora'),
     };
     $left = $ended || $start === null ? 0 : $start->getTimestamp() - time();
+    tempora_closed_screen($title, $row['outcolor'], $row['works'] && $left > 0, $ended && $start === null ? 410 : 404, static function () use ($left, $start): void {
+        if ($left > 0) {
+            $format = $start->format('Y') === wp_date('Y', null, $start->getTimezone()) ? 'day' : 'date';
+            /* translators: %s: date */
+            echo '<p>' . esc_html(sprintf(__('Opens on %s.', 'tempora'), wp_date(tempora_format($format), $start->getTimestamp(), $start->getTimezone()))) . '</p>';
+            if ($left < 90 * DAY_IN_SECONDS) {
+                echo '<div class="tempora-count" role="timer" data-left="' . esc_attr((string) $left) . '" hidden>';
+                foreach ([__('days', 'tempora'), __('hours', 'tempora'), __('min', 'tempora'), __('sec', 'tempora')] as $unit) {
+                    echo '<span><b></b>' . esc_html($unit) . '</span>';
+                }
+                // Cuenta desde la hora del servidor; al llegar a cero, la página se abre sola.
+                echo '</div><script>(function(){var c=document.querySelector(".tempora-count"),b=c.querySelectorAll("b"),z=performance.now()+c.dataset.left*1000,done;function t(){var s=Math.max(0,Math.ceil((z-performance.now())/1000));[Math.floor(s/86400),Math.floor(s/3600)%24,Math.floor(s/60)%60,s%60].forEach(function(v,i){b[i].textContent=i?("0"+v).slice(-2):v});c.hidden=false;if(!s&&!done){done=1;setTimeout(function(){location.reload()},1500)}}t();setInterval(t,1000)})()</script>';
+            }
+        }
+        echo '<a class="tempora-go" href="' . esc_url(home_url('/')) . '">' . esc_html__('Go to the home page', 'tempora') . '</a>';
+    });
+}
+
+/** La pantalla de «cerrado»: el nombre de la web, la frase, lo que ponga cada caso y, si se pide, la obra. */
+function tempora_closed_screen(string $title, string $color, bool $works, int $status, \Closure $middle): void
+{
     $name = (string) get_bloginfo('name');
     $logo = (int) get_theme_mod('custom_logo');
-    $color = $row['outcolor'];
-    $works = $row['works'] && $left > 0;
 
-    status_header($ended && $start === null ? 410 : 404);
+    status_header($status);
     header('Content-Type: text/html; charset=' . get_option('blog_charset'));
     // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- WordPress prepares the language attributes.
     echo '<!DOCTYPE html><html ' . get_language_attributes() . '><head><meta charset="' . esc_attr((string) get_option('blog_charset')) . '"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><title>' . esc_html($title . ' – ' . $name) . '</title>';
@@ -290,20 +309,8 @@ function tempora_render_closed_page(array $closed): void
     echo '</style></head><body><main>';
     $image = $logo > 0 ? wp_get_attachment_image($logo, 'medium', false, ['alt' => $name]) : '';
     echo '<div class="site">' . ($image !== '' ? wp_kses_post($image) : esc_html($name)) . '</div><h1>' . esc_html($title) . '</h1>';
-    if ($left > 0) {
-        $format = $start->format('Y') === wp_date('Y', null, $start->getTimezone()) ? 'day' : 'date';
-        /* translators: %s: date */
-        echo '<p>' . esc_html(sprintf(__('Opens on %s.', 'tempora'), wp_date(tempora_format($format), $start->getTimestamp(), $start->getTimezone()))) . '</p>';
-        if ($left < 90 * DAY_IN_SECONDS) {
-            echo '<div class="tempora-count" role="timer" data-left="' . esc_attr((string) $left) . '" hidden>';
-            foreach ([__('days', 'tempora'), __('hours', 'tempora'), __('min', 'tempora'), __('sec', 'tempora')] as $unit) {
-                echo '<span><b></b>' . esc_html($unit) . '</span>';
-            }
-            // Cuenta desde la hora del servidor; al llegar a cero, la página se abre sola.
-            echo '</div><script>(function(){var c=document.querySelector(".tempora-count"),b=c.querySelectorAll("b"),z=performance.now()+c.dataset.left*1000,done;function t(){var s=Math.max(0,Math.ceil((z-performance.now())/1000));[Math.floor(s/86400),Math.floor(s/3600)%24,Math.floor(s/60)%60,s%60].forEach(function(v,i){b[i].textContent=i?("0"+v).slice(-2):v});c.hidden=false;if(!s&&!done){done=1;setTimeout(function(){location.reload()},1500)}}t();setInterval(t,1000)})()</script>';
-        }
-    }
-    echo '<a class="tempora-go" href="' . esc_url(home_url('/')) . '">' . esc_html__('Go to the home page', 'tempora') . '</a></main>';
+    $middle();
+    echo '</main>';
     if ($works) {
         // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped, WordPress.WP.AlternativeFunctions.file_get_contents_file_get_contents -- A drawing that ships with the plugin.
         echo '<div class="works"><div aria-hidden="true">' . file_get_contents(TEMPORA_ROOT . '/adapters/wordpress/assets/works.svg') . '</div>';

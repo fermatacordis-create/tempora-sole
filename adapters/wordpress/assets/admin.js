@@ -146,7 +146,8 @@
     });
 
     var last = null;
-    try { last = d.getElementById(sessionStorage.getItem('tempora-tab')); } catch (e) { /* sin almacenamiento */ }
+    var asked = /^#[a-z]+$/.test(location.hash) ? d.getElementById('tp-tab-' + location.hash.slice(1)) : null;
+    try { last = asked || d.getElementById(sessionStorage.getItem('tempora-tab')); } catch (e) { /* sin almacenamiento */ }
     var wrong = root.querySelector('.tp-error');
     open(wrong ? d.getElementById(wrong.closest('.tp-panel').getAttribute('aria-labelledby')) : !last || /[?&]added=/.test(location.search) ? tabs[0] : last);
 })(document);
