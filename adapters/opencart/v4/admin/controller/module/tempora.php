@@ -16,9 +16,17 @@ class Tempora extends \Opencart\System\Engine\Controller
 
     public function index(): void
     {
+        $host = $this->host();
+        $found = $host->search();
+        if ($found !== null) {
+            $this->response->addHeader('Content-Type: application/json');
+            $this->response->setOutput($found);
+
+            return;
+        }
         $this->document->setTitle('Tempora SOLΞ');
         $go = '';
-        $html = $this->host()->screen($this->user->hasPermission('modify', self::ROUTE), $go);
+        $html = $host->screen($this->user->hasPermission('modify', self::ROUTE), $go);
         if ($html === null) {
             $this->response->redirect($go, 303);
         }
@@ -30,13 +38,7 @@ class Tempora extends \Opencart\System\Engine\Controller
         if (!$this->user->hasPermission('modify', 'extension/module')) {
             return;
         }
-        $this->host();
-        \TemporaOpenCartHost::install($this->db);
-        $this->load->model('setting/event');
-        $this->model_setting_event->deleteEventByCode('tempora');
-        $this->model_setting_event->deleteEventByCode('tempora_menu');
-        $this->model_setting_event->addEvent(['code' => 'tempora', 'description' => 'Tempora: adds the notices of the day to each page', 'trigger' => 'catalog/controller/*/after', 'action' => 'extension/tempora/event/tempora.page', 'status' => true, 'sort_order' => 1000]);
-        $this->model_setting_event->addEvent(['code' => 'tempora_menu', 'description' => 'Tempora: entry in the menu', 'trigger' => 'admin/view/common/column_left/before', 'action' => 'extension/tempora/event/tempora.menu', 'status' => true, 'sort_order' => 1]);
+        $this->host()->install();
     }
 
     public function uninstall(): void
@@ -45,8 +47,5 @@ class Tempora extends \Opencart\System\Engine\Controller
             return;
         }
         $this->host()->uninstall();
-        $this->load->model('setting/event');
-        $this->model_setting_event->deleteEventByCode('tempora');
-        $this->model_setting_event->deleteEventByCode('tempora_menu');
     }
 }

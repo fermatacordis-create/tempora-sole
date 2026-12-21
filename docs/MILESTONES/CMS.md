@@ -1,6 +1,6 @@
-# Tempora en PrestaShop (0.2.0), Drupal, Joomla, Magento, TYPO3 y OpenCart (0.1.0)
+# Tempora en PrestaShop y OpenCart (0.2.0), Drupal, Joomla, Magento y TYPO3 (0.1.0)
 
-La 0.1.0 de los seis, publicada en GitHub el 21 de diciembre de 2026. La 0.2.0 de PrestaShop (descuentos), hecha el mismo día, sin publicar.
+La 0.1.0 de los seis, publicada en GitHub el 21 de diciembre de 2026. La 0.2.0 de PrestaShop (descuentos), publicada el mismo día. La 0.2.0 de OpenCart (descuentos), publicada el mismo día.
 
 ## Qué hace en cada sistema
 
@@ -11,7 +11,7 @@ La 0.1.0 de los seis, publicada en GitHub el 21 de diciembre de 2026. La 0.2.0 d
 | Horario del comercio y cómo escribir | Sí | Sí | No |
 | Ver algo en la web antes de su fecha | Sí | Sí | No |
 | Calendarios revisados y aviso anual | Sí | Sí | No |
-| Descuentos con fechas | Sí, con WooCommerce | **Solo PrestaShop** | No |
+| Descuentos con fechas | Sí, con WooCommerce | **Solo PrestaShop y OpenCart** | No |
 | Límite de compras, cupones, preventas y etiquetas | Sí, con WooCommerce | **No** | No |
 | Páginas que se abren y se cierran solas | Sí | **No** | No |
 | Exámenes y entregas | No | No | Sí |
@@ -38,7 +38,7 @@ Necesitan PHP 8.1 o posterior (TYPO3, 8.2). El núcleo se escribe para PHP 8.2; 
 - **Joomla:** Sistema › Instalar extensiones, con el ZIP. Lleva la pantalla y el complemento que lo enseña en la web, que se enciende solo.
 - **Magento:** descomprimir en la carpeta de la tienda y ejecutar `bin/magento module:enable NotoriusVision_Tempora` y `bin/magento setup:upgrade`. En modo producción, también `setup:di:compile` y `setup:static-content:deploy`.
 - **TYPO3:** Extensiones › Subir, con `tempora_0.1.0.zip` sin cambiarle el nombre; o con Composer, como paquete local.
-- **OpenCart:** descomprimir y subir el `tempora.ocmod.zip` de la versión (carpeta `opencart-4` u `opencart-3`) en Extensiones › Instalador, sin cambiarle el nombre. Después, activarlo en Extensiones › Módulos.
+- **OpenCart:** descomprimir y subir el `tempora.ocmod.zip` de la versión (carpeta `opencart-4` u `opencart-3`) en Extensiones › Instalador, sin cambiarle el nombre. Después, activarlo en Extensiones › Módulos. Para actualizar, en la 3 basta con subir el nuevo y abrir el panel; en la 4, OpenCart no deja subirlo encima: hay que desactivarlo en Módulos, desinstalarlo y borrarlo en el Instalador, y poner el nuevo. La agenda se conserva, si en Ajustes no se marcó borrarla.
 
 Al desinstalar en PrestaShop, Drupal, Joomla y OpenCart se conserva la agenda, salvo que en Ajustes se marque borrarlo todo. En Magento la agenda queda en la tabla `flag`; en TYPO3 con Composer, en `sys_registry`.
 
@@ -56,6 +56,21 @@ Un porcentaje, entre dos fechas o en los días de un calendario, para toda la ti
 No llega a: el bloque «En oferta» de la portada, y ordenar o filtrar por precio, que usan el precio normal, porque leen directamente la tabla de precios específicos o la de productos. Un módulo de caché de páginas enteras debe escuchar `actionTemporaSettingsSaved`.
 
 El código está en `adapters/prestashop/classes/TemporaPrices.php`. Lo que no depende de la tienda (qué descuentos están en curso y cuál le toca a un producto) está en `adapters/web/src/Offers.php` y `src/Site/Discounts.php`, listo para otra tienda: su `Host` tiene que poner también la interfaz `Shop`.
+
+## Los descuentos en OpenCart 3 y 4
+
+Lo mismo que en PrestaShop: un porcentaje con fechas, sin guardar nada en los productos, que no se suma a otra rebaja y desaparece solo.
+
+- **Se ve como una oferta de OpenCart:** precio tachado y nuevo en la ficha, las categorías, el buscador y la portada. La página «Ofertas» incluye estos productos, bien contados y ordenados.
+- **El carrito** hace sus propias cuentas y no avisa a nadie. Se cambia, al empezar la página, por uno que amplía el que haya y ajusta el precio de cada línea; los totales, los impuestos y el pedido salen de ahí. Si no se puede ampliar, no hay descuento tampoco en la ficha: nunca se promete un precio que no se cobra.
+- **El precio de las opciones** no se rebaja: así tratan sus ofertas OpenCart y sus fichas.
+- **Lo que se cobra por plazos o suscripción** no se toca. Un precio puesto a mano al corregir un pedido (OpenCart 4), tampoco.
+- **Variantes** (OpenCart 4): lo que se elige para un producto vale también para ellas.
+- **Los pedidos que se hacen o corrigen desde el panel** pasan por la tienda y llevan el descuento, igual que las ofertas de OpenCart. Probado en la 3; en la 4 usa el mismo camino, sin probar. En las fichas del panel se ve el precio normal.
+
+No llega a ordenar por precio una categoría, que usa el precio guardado, ni a los módulos que lean los precios directamente de la base de datos: enseñarán el normal, aunque el carrito cobre el rebajado.
+
+El código está en `adapters/opencart/TemporaPrices.php` y `TemporaCart.php`; el mismo sirve para las dos versiones.
 
 ## Cómo se traduce
 
@@ -83,6 +98,8 @@ Las pantallas se escriben una sola vez, en `adapters/wordpress/includes/`. `bin/
 De punta a punta con navegador en las once versiones de la tabla, 0 fallos: guardar un aviso y un horario, avisar de un dato mal escrito, el asistente entero, la web como visitante en dos visitas seguidas, cerrar un aviso, ver una campaña antes de su fecha con el enlace firmado y sin la firma, que esa vista previa no se quede en la caché, nada en el carrito ni donde se entra a la cuenta, no entrar sin sesión y no aceptar un envío falso. Además: desinstalar con y sin borrar en PrestaShop, Drupal, Joomla y OpenCart.
 
 Descuentos en PrestaShop 8.1.7 y 9.2.0, 0 fallos: 1.307 comprobaciones de precio en cada una (nueve clases de precio específico, con y sin impuestos, con variante, por cantidad, con grupo y preguntando en distinto orden); y con navegador, crearlo en la agenda y en el asistente, ficha, categoría, portada, «Ofertas», carrito, vale, pedido cobrado en euros y en dólares, actualizar desde la 0.1.0 y volver al precio normal al apagarlo.
+
+Descuentos en OpenCart 3.0.5.1 y 4.1.0.4: 245 y 347 comprobaciones de precio (ofertas y descuentos por cantidad, con y sin opciones, impuestos, orden, páginas, plazos, variantes y a quién le toca), 0 fallos de Tempora; y con navegador, el mismo recorrido que en PrestaShop, con pedidos en dólares y en euros y actualización desde la 0.1.0, 0 fallos. En la 4.1.0.4 de prueba, la página «Ofertas» de OpenCart sale vacía aunque haya ofertas, también con Tempora apagado; con un descuento de Tempora en curso, salen todas.
 
 ## Límites
 

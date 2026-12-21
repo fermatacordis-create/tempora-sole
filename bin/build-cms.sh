@@ -57,7 +57,7 @@ for cms in "${@:-prestashop drupal joomla magento typo3 opencart}"; do for cms i
         mkdir "$d/pub"; cp "$d/engine/assets/"* "$d/pub/"; find "$d/engine/assets" -type f ! -name front.css -delete
         mkdir -p "$d/out/opencart-4" "$d/out/opencart-3" "$d/4/system/library/tempora" "$d/4/catalog/view/tempora" "$d/3/upload/system/library/tempora" "$d/3/upload/catalog/view/javascript/tempora"
         cp -r adapters/opencart/v4/. "$d/4/"; cp -r adapters/opencart/v3/. "$d/3/upload/"
-        for part in 4 3/upload; do cp -r "$d/engine" LICENSE adapters/opencart/OpenCartHost.php "$d/$part/system/library/tempora/"; done
+        for part in 4 3/upload; do cp -r "$d/engine" LICENSE adapters/opencart/{OpenCartHost,TemporaPrices,TemporaCart}.php "$d/$part/system/library/tempora/"; done
         cp "$d/pub/"* "$d/4/catalog/view/tempora/"; cp "$d/pub/"* "$d/3/upload/catalog/view/javascript/tempora/"
         for n in 4 3; do (cd "$d/$n" && zip -qr - .) > "$d/out/opencart-$n/tempora.ocmod.zip"; done
         cp adapters/opencart/README.txt LICENSE "$d/out/"

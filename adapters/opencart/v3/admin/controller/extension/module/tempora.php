@@ -14,9 +14,17 @@ class ControllerExtensionModuleTempora extends Controller
 
     public function index(): void
     {
+        $host = $this->host();
+        $found = $host->search();
+        if ($found !== null) {
+            $this->response->addHeader('Content-Type: application/json');
+            $this->response->setOutput($found);
+
+            return;
+        }
         $this->document->setTitle('Tempora SOLΞ');
         $go = '';
-        $html = $this->host()->screen($this->user->hasPermission('modify', self::ROUTE), $go);
+        $html = $host->screen($this->user->hasPermission('modify', self::ROUTE), $go);
         if ($html === null) {
             $this->response->redirect($go, 303);
         }
@@ -26,6 +34,7 @@ class ControllerExtensionModuleTempora extends Controller
     /** Lo llama el menú del panel. */
     public function menu(&$route = '', &$data = []): void
     {
+        $this->host()->refreshEvents();
         if (isset($data['menus']) && $this->user->hasPermission('access', self::ROUTE)) {
             $data['menus'][] = ['id' => 'menu-tempora', 'icon' => 'fa-clock-o', 'name' => 'Tempora', 'href' => $this->url->link(self::ROUTE, 'user_token=' . $this->session->data['user_token'], true), 'children' => []];
         }
@@ -36,12 +45,7 @@ class ControllerExtensionModuleTempora extends Controller
         if (!$this->user->hasPermission('modify', 'extension/extension/module')) {
             return;
         }
-        $this->host();
-        TemporaOpenCartHost::install($this->db);
-        $this->load->model('setting/event');
-        $this->model_setting_event->deleteEventByCode('tempora');
-        $this->model_setting_event->addEvent('tempora', 'catalog/controller/*/after', 'extension/module/tempora/page', 1, 1000);
-        $this->model_setting_event->addEvent('tempora', 'admin/view/common/column_left/before', 'extension/module/tempora/menu', 1, 1);
+        $this->host()->install();
     }
 
     public function uninstall(): void
@@ -50,7 +54,5 @@ class ControllerExtensionModuleTempora extends Controller
             return;
         }
         $this->host()->uninstall();
-        $this->load->model('setting/event');
-        $this->model_setting_event->deleteEventByCode('tempora');
     }
 }
