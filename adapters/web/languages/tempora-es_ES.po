@@ -43,7 +43,7 @@ msgid "%d chosen"
 msgstr "%d elegidas"
 
 #: admin.php:39
-#: admin.php:896
+#: admin.php:898
 msgid "The “to” date is earlier than the “from” date."
 msgstr "La fecha «hasta» es anterior a «desde»."
 
@@ -53,7 +53,7 @@ msgstr "cada año"
 
 #: admin.php:41
 #: admin.php:370
-#: front.php:200
+#: front.php:201
 msgid "See more"
 msgstr "Ver más"
 
@@ -69,25 +69,25 @@ msgstr "Se marcarán estos calendarios, que son los que dan las fechas: %s."
 
 #: admin.php:29
 #: admin.php:45
-#: front.php:212
+#: front.php:213
 msgid "days"
 msgstr "días"
 
 #: admin.php:29
 #: admin.php:45
-#: front.php:212
+#: front.php:213
 msgid "hours"
 msgstr "horas"
 
 #: admin.php:29
 #: admin.php:45
-#: front.php:212
+#: front.php:213
 msgid "min"
 msgstr "min"
 
 #: admin.php:29
 #: admin.php:45
-#: front.php:212
+#: front.php:213
 msgid "sec"
 msgstr "seg"
 
@@ -118,13 +118,13 @@ msgid "I have already done it"
 msgstr "Ya lo he repasado"
 
 #: admin.php:91
-#: admin.php:933
+#: admin.php:935
 #: wizard.php:317
 msgid "You are not allowed to do this."
 msgstr "Sin permiso."
 
 #: admin.php:103
-#: front.php:217
+#: front.php:218
 msgid "Notice"
 msgstr "Aviso"
 
@@ -141,7 +141,7 @@ msgid "Type the name of a product"
 msgstr "Escribe el nombre de un producto"
 
 #: admin.php:113
-#: admin.php:382
+#: admin.php:383
 #: wizard.php:268
 msgid "Discount"
 msgstr "Descuento"
@@ -413,11 +413,11 @@ msgstr "Cuánto se descuenta"
 msgid "Code"
 msgstr "Código"
 
-#: admin.php:383
+#: admin.php:384
 msgid "In"
 msgstr "En"
 
-#: admin.php:387
+#: admin.php:388
 msgid "Minimum spend, if you want one"
 msgstr "Compra mínima, si quieres"
 
@@ -652,7 +652,7 @@ msgstr "En los textos puedes escribir {descuento}, {codigo}, {compras} (para cu�
 
 #: admin.php:565
 #: admin.php:566
-#: admin.php:846
+#: admin.php:848
 msgid "Custom events"
 msgstr "Eventos propios"
 
@@ -845,139 +845,139 @@ msgstr "País"
 msgid "Only used to suggest a calendar."
 msgstr "Solo para sugerirte un calendario."
 
-#: admin.php:845
+#: admin.php:847
 msgid "For developers: events and links in JSON"
 msgstr "Para desarrolladores: eventos y enlaces en JSON"
 
-#: admin.php:847
+#: admin.php:849
 msgid "Links event -> action"
 msgstr "Enlaces evento -> acción"
 
-#: admin.php:857
+#: admin.php:859
 msgid "Save"
 msgstr "Guardar"
 
-#: admin.php:865
+#: admin.php:867
 msgid "Purchase limit"
 msgstr "Límite de compras"
 
-#: admin.php:865
+#: admin.php:867
 msgid "Limit per customer"
 msgstr "Límite por cliente"
 
-#: admin.php:871
+#: admin.php:873
 msgid "Open source (GPL)"
 msgstr "Código abierto (GPL)"
 
-#: admin.php:889
+#: admin.php:891
 msgid "That time zone does not exist. Example: Europe/Madrid. It has not been changed."
 msgstr "La zona horaria no existe. Ejemplo: Europe/Madrid. No se ha cambiado."
 
-#: admin.php:890
+#: admin.php:892
 msgid "The text is not valid JSON: check commas, quotes and braces. It has not been saved."
 msgstr "El texto no es JSON válido: revisa comas, comillas y llaves. No se ha guardado."
 
 #. translators: %s: event name
-#: admin.php:892
+#: admin.php:894
 #, php-format
 msgid "The event “%s” has no possible date. The custom events have not been saved."
 msgstr "El evento «%s» no tiene una fecha posible. No se han guardado los eventos propios."
 
 #. translators: %s: link position
-#: admin.php:894
+#: admin.php:896
 #, php-format
 msgid "The link “%s” is incomplete: it needs event_id, action, mode and duration_ms. The links have not been saved."
 msgstr "El enlace «%s» está incompleto: necesita event_id, action, mode y duration_ms. No se han guardado los enlaces."
 
-#: admin.php:895
+#: admin.php:897
 msgid "Set a “from” date and a “to” date, or choose a date from the calendar."
 msgstr "Pon una fecha «desde» y otra «hasta», o elige una fecha del calendario."
 
-#: admin.php:897
+#: admin.php:899
 msgid "It cannot last a year or more."
 msgstr "No puede durar un año o más."
 
-#: admin.php:898
+#: admin.php:900
 msgid "Write the text of the notice."
 msgstr "Escribe el texto del aviso."
 
-#: admin.php:899
+#: admin.php:901
 msgid "Write how much is taken off: a number greater than 0 and, for percentages, up to 90."
 msgstr "Escribe cuánto se descuenta: un número mayor que 0 y, en porcentaje, hasta 90."
 
-#: admin.php:900
+#: admin.php:902
 msgid "Write the text of the badge."
 msgstr "Escribe el texto de la etiqueta."
 
-#: admin.php:901
+#: admin.php:903
 msgid "Choose the products or categories."
 msgstr "Elige en qué productos o categorías."
 
-#: admin.php:902
+#: admin.php:904
 msgid "The coupon code must have 3 to 30 letters, numbers or hyphens, with no spaces."
 msgstr "El código del cupón lleva de 3 a 30 letras, números o guiones, sin espacios."
 
-#: admin.php:903
+#: admin.php:905
 msgid "Set the hours of at least one day before showing them on the site."
 msgstr "Pon las horas de algún día antes de enseñarlo en la web."
 
-#: admin.php:904
+#: admin.php:906
 msgid "A time is missing: set when you open and when you close."
 msgstr "Falta una hora: pon a qué hora abres y a qué hora cierras."
 
-#: admin.php:905
+#: admin.php:907
 msgid "The second shift has to start after the first one has ended, and the first one cannot go past midnight."
 msgstr "El segundo turno tiene que empezar cuando ya ha acabado el primero, y el primero no puede pasar de medianoche."
 
-#: admin.php:906
+#: admin.php:908
 msgid "Set the day for those hours."
 msgstr "Pon el día de ese horario."
 
-#: admin.php:907
+#: admin.php:909
 msgid "Write the number with its country code. Example: +34 600 000 000."
 msgstr "Escribe el número con el prefijo del país. Ejemplo: +34 600 000 000."
 
-#: admin.php:908
+#: admin.php:910
 msgid "That email address does not look right."
 msgstr "Ese correo no parece correcto."
 
-#: admin.php:909
+#: admin.php:911
 msgid "The address must start with https:// or /."
 msgstr "La dirección debe empezar por https:// o por /."
 
-#: admin.php:910
+#: admin.php:912
 msgid "Give the campaign a name."
 msgstr "Ponle un nombre a la campaña."
 
-#: admin.php:911
+#: admin.php:913
 msgid "The text uses something in braces that this campaign does not have. {discount} needs a discount or a coupon; {code}, a coupon; {orders} and {left}, one with a purchase limit."
 msgstr "El texto usa algo entre llaves que esta campaña no tiene. {descuento} necesita un descuento o un cupón; {codigo}, un cupón; {compras} y {quedan}, uno con límite de compras."
 
-#: admin.php:912
+#: admin.php:914
 msgid "You already have a WooCommerce coupon with that code. Use another one."
 msgstr "Ya tienes en WooCommerce un cupón con ese código. Usa otro."
 
-#: admin.php:913
+#: admin.php:915
 msgid "Choose the page that opens and closes."
 msgstr "Elige la página que se abre y se cierra."
 
-#: admin.php:914
+#: admin.php:916
 msgid "That page cannot be closed: it is the home page, the blog page, the privacy page or a shop page. Choose another one."
 msgstr "Esa página no se puede cerrar: es la portada, la del blog, la de privacidad o una de la tienda. Elige otra."
 
-#: admin.php:915
+#: admin.php:917
 msgid "Write the address where people who visit before or after should go. It must start with https:// or /."
 msgstr "Escribe a qué dirección llevar a quien entre antes o después. Empieza por https:// o por /."
 
-#: admin.php:916
+#: admin.php:918
 msgid "You cannot send people to the same page that is closed. Use another address."
 msgstr "No puedes llevar a la gente a la misma página que está cerrada. Pon otra dirección."
 
-#: admin.php:917
+#: admin.php:919
 msgid "The link must start with https:// or /."
 msgstr "El enlace debe empezar por https:// o por /."
 
-#: admin.php:918
+#: admin.php:920
 msgid "Something could not be saved."
 msgstr "Hay un dato que no se ha podido guardar."
 
@@ -1000,7 +1000,7 @@ msgstr "Queda 1."
 msgid "%d left."
 msgstr "Quedan %d."
 
-#: front.php:201
+#: front.php:202
 msgid "Close"
 msgstr "Cerrar"
 
@@ -1418,6 +1418,7 @@ msgstr "Año Nuevo"
 msgid "Fireworks and greetings on December 31 and January 1."
 msgstr "Fuegos artificiales y felicitación el 31 de diciembre y el 1 de enero."
 
+#: common.php:109
 #: templates.php:170
 msgid "Happy New Year!"
 msgstr "¡Feliz Año Nuevo!"
@@ -1906,11 +1907,11 @@ msgctxt "date format"
 msgid "M j, Y"
 msgstr "j M Y"
 
-#: admin.php:842
+#: admin.php:844
 msgid "Delete everything from Tempora when the plugin is deleted"
 msgstr "Borrar todo lo de Tempora al eliminar el plugin"
 
-#: admin.php:842
+#: admin.php:844
 msgid "If it is not ticked, your schedule is kept in case you come back. Past orders are never touched."
 msgstr "Si no está marcado, tu agenda se conserva por si vuelves. Los pedidos ya hechos no se tocan."
 
@@ -2187,3 +2188,50 @@ msgstr "Cuando el tiempo activa la experiencia. Avisos, campañas, efectos, desc
 #: templates.php:98
 msgid "Prices go down by themselves on the products you choose, or across the shop, and then go back."
 msgstr "Los precios bajan solos en los productos que elijas, o en toda la tienda, y después vuelven."
+
+#: admin.php:842
+msgid "Hide a little surprise in the countdowns"
+msgstr "Esconder una pequeña sorpresa en las cuentas atrás"
+
+#: admin.php:842
+msgid "See it now"
+msgstr "Verla ahora"
+
+#: common.php:98
+msgid "Sorry, wrong century."
+msgstr "Perdón, me he equivocado de siglo."
+
+#. translators: %s: current year. Said by a time traveller.
+#: common.php:100
+#, php-format
+msgid "Is it %s already? How time flies."
+msgstr "¿Ya estamos en %s? Cómo pasa el tiempo."
+
+#: common.php:101
+msgid "Don’t mind me, I only came to check the time."
+msgstr "Como si no estuviera, solo venía a mirar la hora."
+
+#: common.php:102
+msgid "I come from tomorrow. It goes well."
+msgstr "Vengo de mañana. Sale bien."
+
+#: admin.php:842
+msgid "Whoever clicks a countdown three times in a row gets a visit from another time. It lasts a few seconds, appears once per visit and changes nothing. And if a countdown ends with the year, its last twelve seconds bring the twelve grapes."
+msgstr "Quien pulse tres veces seguidas una cuenta atrás recibe una visita de otra época. Dura unos segundos, sale una vez por visita y no cambia nada. Y si una cuenta atrás termina con el año, sus últimos doce segundos traen las doce uvas."
+
+#: common.php:103
+msgid "I have been counting for a hundred years. About time someone looked at me."
+msgstr "Llevo cien años contando. Ya era hora de que alguien me mirara."
+
+#: common.php:104
+msgid "Chronos slips away. Kairos only shows up if you are paying attention."
+msgstr "Chronos se escapa. Kairos solo aparece si estás atento."
+
+#: common.php:105
+msgid "The future is still being woven."
+msgstr "El futuro aún está por tejer."
+
+#. translators: said by a time traveller at dusk
+#: common.php:108
+msgid "At this hour, even dates get lost."
+msgstr "A esta hora, hasta las fechas se pierden."

@@ -169,6 +169,7 @@ add_action('wp_enqueue_scripts', static function (): void {
             /* translators: %d: number of purchases left */
             'one' => __('1 left.', 'tempora'), 'many' => __('%d left.', 'tempora')],
         'left' => rest_url('tempora/v1/left'),
+        'egg' => empty(tempora_get_settings()['egg']) || !in_array('countdown', array_column($today['content'], 'what'), true) ? null : tempora_egg(),
         'preview' => tempora_preview() !== '',
     ]) . ';', 'before');
 });

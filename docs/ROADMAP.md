@@ -42,7 +42,9 @@ Tempora es un producto independiente. No forma parte de otro plugin ni lo necesi
 
 - **Descuentos en Magento:** hecho el 21 de diciembre de 2026 (0.2.0) y publicado en GitHub. Sustituye a la 0.1.0, que no arrancaba y se ha retirado. Siguiente en las tiendas: límite de compras y cupones.
 
-- **Dibujo de los efectos:** sigue como en la 0.3.0. El 21 de diciembre de 2026 solo se mejoró su carga. Rediseñarlos está pendiente.
+- **Dibujo de los efectos:** rehecho en local el 21 de diciembre de 2026 (0.14.0), con una sorpresa oculta que viene apagada. Detalle en `docs/MILESTONES/EFECTOS.md`. Los demás sistemas lo recibirán en su próxima versión.
+
+- **Idea, sin empezar: la tienda con sentido del humor.** Una frase suelta para quien lleva un buen rato en una ficha, apagada por defecto y una vez por visita. Solo diría cosas ciertas: si habla de existencias, el número sale de la tienda. Nada de recordar al visitante de un día para otro sin su permiso.
 
 - **TYPO3 y OpenCart:** cerrado el 21 de diciembre de 2026 (0.1.0) y publicado en GitHub. Lo mismo que los anteriores, en `docs/MILESTONES/CMS.md`.
 

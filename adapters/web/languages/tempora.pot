@@ -7,7 +7,7 @@ msgstr ""
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"POT-Creation-Date: 2026-12-21T10:54:10+00:00\n"
+"POT-Creation-Date: 2026-12-21T11:58:47+00:00\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "X-Generator: WP-CLI 2.12.0\n"
 "X-Domain: tempora\n"
@@ -29,25 +29,25 @@ msgstr ""
 
 #: admin.php:29
 #: admin.php:45
-#: front.php:212
+#: front.php:213
 msgid "days"
 msgstr ""
 
 #: admin.php:29
 #: admin.php:45
-#: front.php:212
+#: front.php:213
 msgid "hours"
 msgstr ""
 
 #: admin.php:29
 #: admin.php:45
-#: front.php:212
+#: front.php:213
 msgid "min"
 msgstr ""
 
 #: admin.php:29
 #: admin.php:45
-#: front.php:212
+#: front.php:213
 msgid "sec"
 msgstr ""
 
@@ -66,7 +66,7 @@ msgid "%d chosen"
 msgstr ""
 
 #: admin.php:39
-#: admin.php:896
+#: admin.php:898
 msgid "The “to” date is earlier than the “from” date."
 msgstr ""
 
@@ -76,7 +76,7 @@ msgstr ""
 
 #: admin.php:41
 #: admin.php:370
-#: front.php:200
+#: front.php:201
 msgid "See more"
 msgstr ""
 
@@ -117,13 +117,13 @@ msgid "I have already done it"
 msgstr ""
 
 #: admin.php:91
-#: admin.php:933
+#: admin.php:935
 #: wizard.php:317
 msgid "You are not allowed to do this."
 msgstr ""
 
 #: admin.php:103
-#: front.php:217
+#: front.php:218
 msgid "Notice"
 msgstr ""
 
@@ -136,7 +136,7 @@ msgid "Pop-up"
 msgstr ""
 
 #: admin.php:113
-#: admin.php:382
+#: admin.php:383
 #: wizard.php:268
 msgid "Discount"
 msgstr ""
@@ -423,11 +423,11 @@ msgstr ""
 msgid "Code"
 msgstr ""
 
-#: admin.php:383
+#: admin.php:384
 msgid "In"
 msgstr ""
 
-#: admin.php:387
+#: admin.php:388
 msgid "Minimum spend, if you want one"
 msgstr ""
 
@@ -686,7 +686,7 @@ msgstr ""
 
 #: admin.php:565
 #: admin.php:566
-#: admin.php:846
+#: admin.php:848
 msgid "Custom events"
 msgstr ""
 
@@ -906,146 +906,158 @@ msgid "Only used to suggest a calendar."
 msgstr ""
 
 #: admin.php:842
-msgid "Delete everything from Tempora when the plugin is deleted"
+msgid "Hide a little surprise in the countdowns"
 msgstr ""
 
 #: admin.php:842
+msgid "Whoever clicks a countdown three times in a row gets a visit from another time. It lasts a few seconds, appears once per visit and changes nothing. And if a countdown ends with the year, its last twelve seconds bring the twelve grapes."
+msgstr ""
+
+#: admin.php:842
+msgid "See it now"
+msgstr ""
+
+#: admin.php:844
+msgid "Delete everything from Tempora when the plugin is deleted"
+msgstr ""
+
+#: admin.php:844
 msgid "If it is not ticked, your schedule is kept in case you come back. Past orders are never touched."
 msgstr ""
 
-#: admin.php:845
+#: admin.php:847
 msgid "For developers: events and links in JSON"
 msgstr ""
 
-#: admin.php:847
+#: admin.php:849
 msgid "Links event -> action"
 msgstr ""
 
-#: admin.php:857
+#: admin.php:859
 msgid "Save"
 msgstr ""
 
-#: admin.php:865
+#: admin.php:867
 msgid "Purchase limit"
 msgstr ""
 
-#: admin.php:865
+#: admin.php:867
 msgid "Limit per customer"
 msgstr ""
 
-#: admin.php:871
+#: admin.php:873
 msgid "Open source (GPL)"
 msgstr ""
 
-#: admin.php:889
+#: admin.php:891
 msgid "That time zone does not exist. Example: Europe/Madrid. It has not been changed."
 msgstr ""
 
-#: admin.php:890
+#: admin.php:892
 msgid "The text is not valid JSON: check commas, quotes and braces. It has not been saved."
 msgstr ""
 
 #. translators: %s: event name
-#: admin.php:892
+#: admin.php:894
 #, php-format
 msgid "The event “%s” has no possible date. The custom events have not been saved."
 msgstr ""
 
 #. translators: %s: link position
-#: admin.php:894
+#: admin.php:896
 #, php-format
 msgid "The link “%s” is incomplete: it needs event_id, action, mode and duration_ms. The links have not been saved."
 msgstr ""
 
-#: admin.php:895
+#: admin.php:897
 msgid "Set a “from” date and a “to” date, or choose a date from the calendar."
 msgstr ""
 
-#: admin.php:897
+#: admin.php:899
 msgid "It cannot last a year or more."
 msgstr ""
 
-#: admin.php:898
+#: admin.php:900
 msgid "Write the text of the notice."
 msgstr ""
 
-#: admin.php:899
+#: admin.php:901
 msgid "Write how much is taken off: a number greater than 0 and, for percentages, up to 90."
 msgstr ""
 
-#: admin.php:900
+#: admin.php:902
 msgid "Write the text of the badge."
 msgstr ""
 
-#: admin.php:901
+#: admin.php:903
 msgid "Choose the products or categories."
 msgstr ""
 
-#: admin.php:902
+#: admin.php:904
 msgid "The coupon code must have 3 to 30 letters, numbers or hyphens, with no spaces."
 msgstr ""
 
-#: admin.php:903
+#: admin.php:905
 msgid "Set the hours of at least one day before showing them on the site."
 msgstr ""
 
-#: admin.php:904
+#: admin.php:906
 msgid "A time is missing: set when you open and when you close."
 msgstr ""
 
-#: admin.php:905
+#: admin.php:907
 msgid "The second shift has to start after the first one has ended, and the first one cannot go past midnight."
 msgstr ""
 
-#: admin.php:906
+#: admin.php:908
 msgid "Set the day for those hours."
 msgstr ""
 
-#: admin.php:907
+#: admin.php:909
 msgid "Write the number with its country code. Example: +34 600 000 000."
 msgstr ""
 
-#: admin.php:908
+#: admin.php:910
 msgid "That email address does not look right."
 msgstr ""
 
-#: admin.php:909
+#: admin.php:911
 msgid "The address must start with https:// or /."
 msgstr ""
 
-#: admin.php:910
+#: admin.php:912
 msgid "Give the campaign a name."
 msgstr ""
 
-#: admin.php:911
+#: admin.php:913
 msgid "The text uses something in braces that this campaign does not have. {discount} needs a discount or a coupon; {code}, a coupon; {orders} and {left}, one with a purchase limit."
 msgstr ""
 
-#: admin.php:912
+#: admin.php:914
 msgid "You already have a WooCommerce coupon with that code. Use another one."
 msgstr ""
 
-#: admin.php:913
+#: admin.php:915
 msgid "Choose the page that opens and closes."
 msgstr ""
 
-#: admin.php:914
+#: admin.php:916
 msgid "That page cannot be closed: it is the home page, the blog page, the privacy page or a shop page. Choose another one."
 msgstr ""
 
-#: admin.php:915
+#: admin.php:917
 msgid "Write the address where people who visit before or after should go. It must start with https:// or /."
 msgstr ""
 
-#: admin.php:916
+#: admin.php:918
 msgid "You cannot send people to the same page that is closed. Use another address."
 msgstr ""
 
-#: admin.php:917
+#: admin.php:919
 msgid "The link must start with https:// or /."
 msgstr ""
 
-#: admin.php:918
+#: admin.php:920
 msgid "Something could not be saved."
 msgstr ""
 
@@ -1091,6 +1103,46 @@ msgctxt "percentage"
 msgid "%s%%"
 msgstr ""
 
+#: common.php:98
+msgid "Sorry, wrong century."
+msgstr ""
+
+#. translators: %s: current year. Said by a time traveller.
+#: common.php:100
+#, php-format
+msgid "Is it %s already? How time flies."
+msgstr ""
+
+#: common.php:101
+msgid "Don’t mind me, I only came to check the time."
+msgstr ""
+
+#: common.php:102
+msgid "I come from tomorrow. It goes well."
+msgstr ""
+
+#: common.php:103
+msgid "I have been counting for a hundred years. About time someone looked at me."
+msgstr ""
+
+#: common.php:104
+msgid "Chronos slips away. Kairos only shows up if you are paying attention."
+msgstr ""
+
+#: common.php:105
+msgid "The future is still being woven."
+msgstr ""
+
+#. translators: said by a time traveller at dusk
+#: common.php:108
+msgid "At this hour, even dates get lost."
+msgstr ""
+
+#: common.php:109
+#: templates.php:170
+msgid "Happy New Year!"
+msgstr ""
+
 #: front.php:168
 msgid "Stop the animation"
 msgstr ""
@@ -1110,7 +1162,7 @@ msgstr ""
 msgid "%d left."
 msgstr ""
 
-#: front.php:201
+#: front.php:202
 msgid "Close"
 msgstr ""
 
@@ -1739,10 +1791,6 @@ msgstr ""
 
 #: templates.php:168
 msgid "Fireworks and greetings on December 31 and January 1."
-msgstr ""
-
-#: templates.php:170
-msgid "Happy New Year!"
 msgstr ""
 
 #: templates.php:175

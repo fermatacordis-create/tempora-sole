@@ -155,7 +155,7 @@
     function update() {
         notices.forEach(function (n) {
             n.hidden = seen(n.dataset.id) || !inside(n.dataset.start, n.dataset.end) || known(n) !== 'yes' || !turn(n.dataset.camp, n.dataset.step);
-            if (!n.hidden) { count(n); }
+            if (!n.hidden) { count(n); grapes(n); }
         });
         popups.forEach(function (p) {
             var on = inside(p.dataset.start, p.dataset.end) && known(p) === 'yes';
@@ -164,6 +164,47 @@
         });
         clear();
         effects();
+    }
+
+    /* El guiño: tres toques seguidos en una cuenta atrás. Sale una vez por visita y se descarga en ese momento. */
+    var eggs = null;
+    function withEgg(go) {
+        if (w.TemporaEgg) { go(); return; }
+        if (eggs) { eggs.push(go); return; }
+        eggs = [go];
+        var s = d.createElement('script');
+        s.src = data.egg.src;
+        s.onload = function () { eggs.forEach(function (f) { f(); }); };
+        d.body.appendChild(s);
+    }
+    /* Las doce uvas: en España, una por segundo al acabar el año. Solo si una cuenta atrás termina entonces. */
+    function grapes(n) {
+        if (!data.egg || !n.querySelector('.tempora-count')) { return; }
+        var end = +n.dataset.end + 1, at = new Date(end * 1000), left = Math.floor(end - now());
+        // De medianoche en medianoche, sea cual sea la zona de la web.
+        if (left > 40 || at.getUTCMinutes() % 15 || Math.abs(at - Date.UTC(new Date(at.getTime() + 432e5).getUTCFullYear(), 0, 1)) > 504e5) { return; }
+        withEgg(function () { w.TemporaEgg.grapes(end, data.egg.year, calm); });
+    }
+
+    if (data.egg) {
+        var taps = 0, tapped = 0;
+        d.addEventListener('click', function (e) {
+            var box = e.target.closest && e.target.closest('.tempora-count');
+            if (!box) { return; }
+            taps = e.timeStamp - tapped < 700 ? taps + 1 : 1; tapped = e.timeStamp;
+            if (taps < 3 || seen('guino')) { return; }
+            taps = 0;
+            if (!data.preview) { dismiss('guino'); }
+            w.getSelection().removeAllRanges();
+            var hour = new Date().getHours(), say = hour > 18 && hour < 21 ? data.egg.say.concat(data.egg.dusk, data.egg.dusk) : data.egg.say;
+            withEgg(function () { w.TemporaEgg(say, calm); });
+            if (calm) { return; }
+            // Las cifras se vuelven locas menos de medio segundo.
+            var n = 0, mad = setInterval(function () {
+                all(box, 'b').forEach(function (b, i) { b.textContent = [1985, 14, 88, 92, 2077, 19, 42, '07', 1492, 21, 12, 59][(n * 5 + i) % 12]; });
+                if (++n > 4) { clearInterval(mad); update(); }
+            }, 90);
+        });
     }
 
     /* Compras que quedan: se pregunta siempre, porque la página puede venir de una caché. */

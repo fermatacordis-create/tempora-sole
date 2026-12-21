@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace Tempora\Tests\Web;
 
 use PHPUnit\Framework\Attributes\PreserveGlobalState;
+use PHPUnit\Framework\Attributes\DataProvider;
 use PHPUnit\Framework\Attributes\RunTestsInSeparateProcesses;
 use PHPUnit\Framework\TestCase;
 use Tempora\Web\Denied;
@@ -122,6 +123,19 @@ final class KitTest extends TestCase
         $this->assertStringContainsString('lunes', $html);
         $this->assertStringContainsString("9:00\u{A0}–\u{2060}\u{A0}14:00", $html);
         $this->assertStringEndsWith('</script></body></html>', $html);
+    }
+
+    #[DataProvider('surprises')]
+    public function test_the_hidden_surprise_needs_to_be_on_and_a_countdown(string $what, string $egg, bool $there): void
+    {
+        $this->host->set('tempora_settings', ['agenda' => [self::row(['what' => $what])], 'egg' => $egg]);
+        Kit::start($this->host);
+        $this->assertSame($there, str_contains(Kit::front('<html><head></head><body></body></html>'), 'egg.js'));
+    }
+
+    public static function surprises(): array
+    {
+        return ['countdown, on' => ['countdown', '1', true], 'countdown, off' => ['countdown', '', false], 'no countdown' => ['banner', '1', false]];
     }
 
     public function test_site_is_left_alone_when_there_is_nothing_to_say(): void

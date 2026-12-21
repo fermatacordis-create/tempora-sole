@@ -86,3 +86,26 @@ function tempora_text_color(string $background): string
 
     return $luminance > 0.179 ? '#000000' : '#ffffff';
 }
+
+/**
+ * El guiño oculto: lo que dice quien se asoma. El año lo pone el navegador, porque la página puede venir de una caché.
+ *
+ * @return array{src:string,say:list<string>,dusk:string,year:string}
+ */
+function tempora_egg(): array
+{
+    return ['src' => add_query_arg('ver', TEMPORA_VERSION, tempora_asset('egg.js')), 'say' => [
+        __('Sorry, wrong century.', 'tempora'),
+        /* translators: %s: current year. Said by a time traveller. */
+        __('Is it %s already? How time flies.', 'tempora'),
+        __('Don’t mind me, I only came to check the time.', 'tempora'),
+        __('I come from tomorrow. It goes well.', 'tempora'),
+        __('I have been counting for a hundred years. About time someone looked at me.', 'tempora'),
+        __('Chronos slips away. Kairos only shows up if you are paying attention.', 'tempora'),
+        __('The future is still being woven.', 'tempora'),
+    ],
+        /* translators: said by a time traveller at dusk */
+        'dusk' => __('At this hour, even dates get lost.', 'tempora'),
+        'year' => __('Happy New Year!', 'tempora'),
+    ];
+}

@@ -839,6 +839,8 @@ function tempora_render_admin_page(): void
     }
     echo '</div></div>';
 
+    echo '<div class="tp-box"><label class="tp-check"><input type="checkbox" name="tempora_egg" value="1"' . checked(!empty($settings['egg']), true, false) . ' /> ' . esc_html__('Hide a little surprise in the countdowns', 'tempora') . '</label><p class="tp-help">' . esc_html__('Whoever clicks a countdown three times in a row gets a visit from another time. It lasts a few seconds, appears once per visit and changes nothing. And if a countdown ends with the year, its last twelve seconds bring the twelve grapes.', 'tempora') . '</p><p><button type="button" class="button tp-egg" data-egg="' . esc_attr((string) wp_json_encode(tempora_egg())) . '">' . esc_html__('See it now', 'tempora') . '</button></p></div>';
+
     echo '<div class="tp-box"><label class="tp-check"><input type="checkbox" name="tempora_wipe" value="1"' . checked(!empty($settings['wipe']), true, false) . ' /> ' . esc_html__('Delete everything from Tempora when the plugin is deleted', 'tempora') . '</label><p class="tp-help">' . esc_html__('If it is not ticked, your schedule is kept in case you come back. Past orders are never touched.', 'tempora') . '</p></div>';
 
     $advanced = $unknown !== [] || isset($draft['values']['events_json']) || isset($draft['values']['bindings_json']);
@@ -944,6 +946,7 @@ add_action('admin_post_tempora_save_settings', static function (): void {
     $settings['hemisphere'] = in_array($post('tempora_hemisphere'), ['north', 'south'], true) ? $post('tempora_hemisphere') : '';
     $settings['country'] = isset(tempora_countries()[$post('tempora_country')]) ? $post('tempora_country') : '';
     $settings['wipe'] = $post('tempora_wipe') === '1';
+    $settings['egg'] = $post('tempora_egg') === '1';
     $settings['packs'] = array_values(array_intersect(
         tempora_packs()->available(),
         array_map(sanitize_key(...), array_filter((array) wp_unslash($_POST['tempora_packs'] ?? []), 'is_string')) // phpcs:ignore WordPress.Security.ValidatedSanitizedInput.InputNotSanitized -- Cleaned here, and compared with the list of calendars.

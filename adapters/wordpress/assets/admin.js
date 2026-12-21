@@ -55,6 +55,15 @@
         });
     });
 
+    /* El guiño, para verlo sin buscarlo */
+    all('.tp-egg').forEach(function (b) {
+        b.addEventListener('click', function () {
+            var egg = JSON.parse(b.dataset.egg), go = function () { window.TemporaEgg(egg.say, calm); };
+            if (window.TemporaEgg) { go(); return; }
+            var s = d.createElement('script'); s.src = egg.src; s.onload = go; d.body.appendChild(s);
+        });
+    });
+
     /* Vista previa del aviso */
     var ink = window.TemporaEffects.ink;
     function node(tag, cls, text) { var n = d.createElement(tag); n.className = cls || ''; if (text) { n.textContent = text; } return n; }

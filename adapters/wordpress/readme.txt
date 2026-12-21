@@ -4,7 +4,7 @@ Tags: scheduled content, opening hours, countdown, announcement bar, woocommerce
 Requires at least: 6.5
 Tested up to: 7.2
 Requires PHP: 8.2
-Stable tag: 0.13.2
+Stable tag: 0.14.0
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -87,6 +87,10 @@ English and Spanish. Each notice has a single text for the whole site.
 
 == Changelog ==
 
+= 0.14.0 =
+* All ten effects redrawn: real snowflakes, leaves and petals, depth, wind, rockets, rain that splashes and confetti fired from the corners.
+* Optional little surprise hidden in the countdowns, off by default. When one ends with the year, the twelve grapes too.
+
 = 0.13.2 =
 * Faster pages: effects are only downloaded once the page has finished loading, and never for visitors who asked for less motion or stopped the animation.
 * The styles no longer delay the first view of the page.
@@ -112,6 +116,9 @@ English and Spanish. Each notice has a single text for the whole site.
 * Option to delete all data when the plugin is removed.
 
 == Upgrade Notice ==
+
+= 0.14.0 =
+All the effects have been redrawn.
 
 = 0.13.2 =
 Effects no longer slow down the page.
