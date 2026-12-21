@@ -4,7 +4,7 @@ Tags: scheduled content, opening hours, countdown, announcement bar, woocommerce
 Requires at least: 6.5
 Tested up to: 7.2
 Requires PHP: 8.2
-Stable tag: 0.14.0
+Stable tag: 0.15.0
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -87,6 +87,9 @@ English and Spanish. Each notice has a single text for the whole site.
 
 == Changelog ==
 
+= 0.15.0 =
+* Optional touch of humour on product pages, off by default: a short remark for whoever has been looking at a price for a while. If it mentions the stock, the number is the real one and only when your shop already shows it.
+
 = 0.14.0 =
 * All ten effects redrawn: real snowflakes, leaves and petals, depth, wind, rockets, rain that splashes and confetti fired from the corners.
 * Optional little surprise hidden in the countdowns, off by default. When one ends with the year, the twelve grapes too.
@@ -116,6 +119,9 @@ English and Spanish. Each notice has a single text for the whole site.
 * Option to delete all data when the plugin is removed.
 
 == Upgrade Notice ==
+
+= 0.15.0 =
+Adds an optional touch of humour to product pages.
 
 = 0.14.0 =
 All the effects have been redrawn.
