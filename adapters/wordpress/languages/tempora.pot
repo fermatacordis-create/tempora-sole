@@ -2,14 +2,14 @@
 # This file is distributed under the GPL-2.0-or-later.
 msgid ""
 msgstr ""
-"Project-Id-Version: Tempora 0.15.1\n"
+"Project-Id-Version: Tempora 0.16.0\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/tempora\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"POT-Creation-Date: 2026-12-21T12:41:09+00:00\n"
+"POT-Creation-Date: 2026-12-21T12:44:02+00:00\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "X-Generator: WP-CLI 2.12.0\n"
 "X-Domain: tempora\n"
@@ -92,7 +92,7 @@ msgid "%d chosen"
 msgstr ""
 
 #: includes/admin.php:39
-#: includes/admin.php:903
+#: includes/admin.php:907
 msgid "The “to” date is earlier than the “from” date."
 msgstr ""
 
@@ -143,7 +143,7 @@ msgid "I have already done it"
 msgstr ""
 
 #: includes/admin.php:91
-#: includes/admin.php:940
+#: includes/admin.php:944
 #: includes/wizard.php:317
 msgid "You are not allowed to do this."
 msgstr ""
@@ -607,6 +607,7 @@ msgid "This page has ended"
 msgstr ""
 
 #: includes/admin.php:446
+#: includes/lost.php:50
 msgid "Background color"
 msgstr ""
 
@@ -714,7 +715,7 @@ msgstr ""
 
 #: includes/admin.php:565
 #: includes/admin.php:566
-#: includes/admin.php:853
+#: includes/admin.php:857
 msgid "Custom events"
 msgstr ""
 
@@ -961,147 +962,147 @@ msgstr ""
 msgid "Whoever has been looking at a price for a while gets a short remark: at 45 seconds, at 5 minutes and at 45 minutes, each once per visit. It says how many are left only if your shop already shows it. After an order, a thank-you."
 msgstr ""
 
-#: includes/admin.php:849
+#: includes/admin.php:853
 msgid "Delete everything from Tempora when the plugin is deleted"
 msgstr ""
 
-#: includes/admin.php:849
+#: includes/admin.php:853
 msgid "If it is not ticked, your schedule is kept in case you come back. Past orders are never touched."
 msgstr ""
 
-#: includes/admin.php:852
+#: includes/admin.php:856
 msgid "For developers: events and links in JSON"
 msgstr ""
 
-#: includes/admin.php:854
+#: includes/admin.php:858
 msgid "Links event -> action"
 msgstr ""
 
-#: includes/admin.php:864
+#: includes/admin.php:868
 msgid "Save"
 msgstr ""
 
-#: includes/admin.php:872
+#: includes/admin.php:876
 msgid "Purchase limit"
 msgstr ""
 
-#: includes/admin.php:872
+#: includes/admin.php:876
 msgid "Limit per customer"
 msgstr ""
 
-#: includes/admin.php:878
+#: includes/admin.php:882
 msgid "Open source (GPL)"
 msgstr ""
 
-#: includes/admin.php:896
+#: includes/admin.php:900
 msgid "That time zone does not exist. Example: Europe/Madrid. It has not been changed."
 msgstr ""
 
-#: includes/admin.php:897
+#: includes/admin.php:901
 msgid "The text is not valid JSON: check commas, quotes and braces. It has not been saved."
 msgstr ""
 
 #. translators: %s: event name
-#: includes/admin.php:899
+#: includes/admin.php:903
 #, php-format
 msgid "The event “%s” has no possible date. The custom events have not been saved."
 msgstr ""
 
 #. translators: %s: link position
-#: includes/admin.php:901
+#: includes/admin.php:905
 #, php-format
 msgid "The link “%s” is incomplete: it needs event_id, action, mode and duration_ms. The links have not been saved."
 msgstr ""
 
-#: includes/admin.php:902
+#: includes/admin.php:906
 msgid "Set a “from” date and a “to” date, or choose a date from the calendar."
 msgstr ""
 
-#: includes/admin.php:904
+#: includes/admin.php:908
 msgid "It cannot last a year or more."
 msgstr ""
 
-#: includes/admin.php:905
+#: includes/admin.php:909
 msgid "Write the text of the notice."
 msgstr ""
 
-#: includes/admin.php:906
+#: includes/admin.php:910
 msgid "Write how much is taken off: a number greater than 0 and, for percentages, up to 90."
 msgstr ""
 
-#: includes/admin.php:907
+#: includes/admin.php:911
 msgid "Write the text of the badge."
 msgstr ""
 
-#: includes/admin.php:908
+#: includes/admin.php:912
 msgid "Choose the products or categories."
 msgstr ""
 
-#: includes/admin.php:909
+#: includes/admin.php:913
 msgid "The coupon code must have 3 to 30 letters, numbers or hyphens, with no spaces."
 msgstr ""
 
-#: includes/admin.php:910
+#: includes/admin.php:914
 msgid "Set the hours of at least one day before showing them on the site."
 msgstr ""
 
-#: includes/admin.php:911
+#: includes/admin.php:915
 msgid "A time is missing: set when you open and when you close."
 msgstr ""
 
-#: includes/admin.php:912
+#: includes/admin.php:916
 msgid "The second shift has to start after the first one has ended, and the first one cannot go past midnight."
 msgstr ""
 
-#: includes/admin.php:913
+#: includes/admin.php:917
 msgid "Set the day for those hours."
 msgstr ""
 
-#: includes/admin.php:914
+#: includes/admin.php:918
 msgid "Write the number with its country code. Example: +34 600 000 000."
 msgstr ""
 
-#: includes/admin.php:915
+#: includes/admin.php:919
 msgid "That email address does not look right."
 msgstr ""
 
-#: includes/admin.php:916
+#: includes/admin.php:920
 msgid "The address must start with https:// or /."
 msgstr ""
 
-#: includes/admin.php:917
+#: includes/admin.php:921
 msgid "Give the campaign a name."
 msgstr ""
 
-#: includes/admin.php:918
+#: includes/admin.php:922
 msgid "The text uses something in braces that this campaign does not have. {discount} needs a discount or a coupon; {code}, a coupon; {orders} and {left}, one with a purchase limit."
 msgstr ""
 
-#: includes/admin.php:919
+#: includes/admin.php:923
 msgid "You already have a WooCommerce coupon with that code. Use another one."
 msgstr ""
 
-#: includes/admin.php:920
+#: includes/admin.php:924
 msgid "Choose the page that opens and closes."
 msgstr ""
 
-#: includes/admin.php:921
+#: includes/admin.php:925
 msgid "That page cannot be closed: it is the home page, the blog page, the privacy page or a shop page. Choose another one."
 msgstr ""
 
-#: includes/admin.php:922
+#: includes/admin.php:926
 msgid "Write the address where people who visit before or after should go. It must start with https:// or /."
 msgstr ""
 
-#: includes/admin.php:923
+#: includes/admin.php:927
 msgid "You cannot send people to the same page that is closed. Use another address."
 msgstr ""
 
-#: includes/admin.php:924
+#: includes/admin.php:928
 msgid "The link must start with https:// or /."
 msgstr ""
 
-#: includes/admin.php:925
+#: includes/admin.php:929
 msgid "Something could not be saved."
 msgstr ""
 
@@ -1540,6 +1541,63 @@ msgid_plural "Price for the first %s purchases."
 msgstr[0] ""
 msgstr[1] ""
 
+#: includes/lost.php:48
+msgid "A “page not found” with a sense of humour"
+msgstr ""
+
+#: includes/lost.php:48
+msgid "It replaces the one of your theme: a sentence, a clock that tells the right time, a search box and the way home. It loads nothing else, so it is very light."
+msgstr ""
+
+#: includes/lost.php:49
+msgid "Your own sentence"
+msgstr ""
+
+#: includes/lost.php:49
+msgid "If empty, Tempora picks one of its own."
+msgstr ""
+
+#: includes/lost.php:51
+msgid "See it as it was saved"
+msgstr ""
+
+#: includes/lost.php:74
+msgid "This page went out for cigarettes."
+msgstr ""
+
+#: includes/lost.php:75
+msgid "There is nothing here. I looked twice."
+msgstr ""
+
+#: includes/lost.php:76
+msgid "This page belongs to another time."
+msgstr ""
+
+#: includes/lost.php:86
+msgid "Page not found"
+msgstr ""
+
+#: includes/lost.php:104
+msgid "The address does not exist or has changed. Search for what you wanted, or go back to the home page."
+msgstr ""
+
+#: includes/lost.php:105
+msgid "What were you looking for?"
+msgstr ""
+
+#: includes/lost.php:105
+msgid "Search"
+msgstr ""
+
+#: includes/lost.php:106
+#: includes/pages.php:299
+msgid "Go to the home page"
+msgstr ""
+
+#: includes/lost.php:110
+msgid "The clock, at least, is right."
+msgstr ""
+
 #: includes/pages.php:218
 msgid "This page is not available right now."
 msgstr ""
@@ -1552,10 +1610,6 @@ msgstr ""
 #: includes/pages.php:289
 #, php-format
 msgid "Opens on %s."
-msgstr ""
-
-#: includes/pages.php:299
-msgid "Go to the home page"
 msgstr ""
 
 #: includes/pages.php:310

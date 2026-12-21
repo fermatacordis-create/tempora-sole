@@ -846,6 +846,10 @@ function tempora_render_admin_page(): void
         echo '<div class="tp-box"><label class="tp-check"><input type="checkbox" name="tempora_patience" value="1"' . checked(!empty($settings['patience']), true, false) . ' /> ' . esc_html__('A touch of humour on product pages', 'tempora') . '</label><p class="tp-help">' . esc_html__('Whoever has been looking at a price for a while gets a short remark: at 45 seconds, at 5 minutes and at 45 minutes, each once per visit. It says how many are left only if your shop already shows it. After an order, a thank-you.', 'tempora') . '</p></div>';
     }
 
+    if (tempora_has_pages()) {
+        tempora_lost_box();
+    }
+
     echo '<div class="tp-box"><label class="tp-check"><input type="checkbox" name="tempora_wipe" value="1"' . checked(!empty($settings['wipe']), true, false) . ' /> ' . esc_html__('Delete everything from Tempora when the plugin is deleted', 'tempora') . '</label><p class="tp-help">' . esc_html__('If it is not ticked, your schedule is kept in case you come back. Past orders are never touched.', 'tempora') . '</p></div>';
 
     $advanced = $unknown !== [] || isset($draft['values']['events_json']) || isset($draft['values']['bindings_json']);
@@ -953,6 +957,9 @@ add_action('admin_post_tempora_save_settings', static function (): void {
     $settings['wipe'] = $post('tempora_wipe') === '1';
     $settings['egg'] = $post('tempora_egg') === '1';
     $settings['voice'] = $post('tempora_voice') === '1';
+    if (tempora_has_pages()) {
+        $settings['lost'] = tempora_lost_from_post();
+    }
     if (tempora_counts_purchases()) {
         $settings['patience'] = $post('tempora_patience') === '1';
     }

@@ -4,7 +4,7 @@ Tags: scheduled content, opening hours, countdown, announcement bar, woocommerce
 Requires at least: 6.5
 Tested up to: 7.2
 Requires PHP: 8.2
-Stable tag: 0.15.1
+Stable tag: 0.16.0
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -87,6 +87,9 @@ English and Spanish. Each notice has a single text for the whole site.
 
 == Changelog ==
 
+= 0.16.0 =
+* Optional “page not found” in the voice of your site, with a clock that tells the right time, a search box and the way home. Off by default.
+
 = 0.15.1 =
 * Fixed: “Delete everything from Tempora when the plugin is deleted” was not saved in 0.15.0.
 * Fixed: custom events written in JSON came back garbled to the settings screen, which then refused to save them.
@@ -124,6 +127,9 @@ English and Spanish. Each notice has a single text for the whole site.
 * Option to delete all data when the plugin is removed.
 
 == Upgrade Notice ==
+
+= 0.16.0 =
+An optional “page not found” with a sense of humour.
 
 = 0.15.1 =
 Fixes two settings that were not saved properly.

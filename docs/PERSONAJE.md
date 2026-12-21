@@ -41,6 +41,14 @@ Quien lleva un buen rato mirando un producto recibe una frase corta, que se va s
 - El rato no se guarda fuera de la visita, ni se manda a ningún sitio.
 - Tras un pedido, un agradecimiento en la página de confirmación. Si el pago falló, no.
 
+## La página «no encontrada»
+
+Desde la 0.16.0, solo en WordPress, apagada de serie. Sustituye a la del tema: una frase («Esta página ha salido a por tabaco»), un 404 con un reloj en hora en el cero, el buscador, la portada y la tienda si la hay. Se puede poner una frase propia y elegir el color.
+
+- Debajo de la broma va siempre la explicación seria: qué ha pasado y qué se puede hacer.
+- Sigue siendo un 404 para los buscadores, y las redirecciones de WordPress y de otros plugins van antes.
+- No carga el tema, los menús ni otros plugins: pesa poco, también cuando la pide un robot. A cambio, no lleva la cabecera de la web.
+
 ## Descartado
 
 - «Mi tiempo medio de visita es…»: Tempora no mide a los visitantes, así que no hay media que contar.
