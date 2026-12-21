@@ -6,10 +6,10 @@ namespace Tempora\Tests\Integration;
 
 use PHPUnit\Framework\TestCase;
 use Tempora\Actions\ActionBus;
-use Tempora\Adapters\WordPress\ActionConsumer;
-use Tempora\Adapters\WordPress\Agenda;
-use Tempora\Adapters\WordPress\PackLoader;
-use Tempora\Adapters\WordPress\SiteRuntime;
+use Tempora\Site\ActionConsumer;
+use Tempora\Site\Agenda;
+use Tempora\Site\PackLoader;
+use Tempora\Site\SiteRuntime;
 
 /** Rebajas de otoño: de la pantalla al Action Bus. */
 final class WordPressAgendaTest extends TestCase

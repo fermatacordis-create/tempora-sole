@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<extension type="package" method="upgrade">
+	<name>Tempora SOLΞ</name>
+	<packagename>tempora</packagename>
+	<version>0.1.0</version>
+	<creationDate>2026-12</creationDate>
+	<author>Notorius Vision · OPNV Systems</author>
+	<authorUrl>https://opnv.systems/tempora</authorUrl>
+	<license>GPL-2.0-or-later</license>
+	<description>When time activates the experience. Notices, campaigns, effects and opening hours that appear and go away by themselves on their dates.</description>
+	<scriptfile>script.php</scriptfile>
+	<files>
+		<file type="component" id="com_tempora">com_tempora.zip</file>
+		<file type="plugin" id="tempora" group="system">plg_system_tempora.zip</file>
+	</files>
+</extension>

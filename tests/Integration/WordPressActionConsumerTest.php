@@ -7,7 +7,7 @@ namespace Tempora\Tests\Integration;
 use PHPUnit\Framework\Attributes\DataProvider;
 use PHPUnit\Framework\TestCase;
 use Tempora\Actions\ActionMessage;
-use Tempora\Adapters\WordPress\ActionConsumer;
+use Tempora\Site\ActionConsumer;
 
 final class WordPressActionConsumerTest extends TestCase
 {

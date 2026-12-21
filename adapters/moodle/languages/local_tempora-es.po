@@ -1,0 +1,334 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: Tempora for Moodle\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: es\n"
+
+msgctxt "banner_label"
+msgid "Your upcoming exams and assignments"
+msgstr "Tus próximos exámenes y entregas"
+
+msgctxt "cachedef_banner"
+msgid "Upcoming dates shown to each person"
+msgstr "Próximas fechas que ve cada persona"
+
+#. Leave the parts between braces as they are: {$a...}
+msgctxt "closes_day"
+msgid "Ends on {$a->day} at {$a->time}"
+msgstr "Termina el {$a->day} a las {$a->time}"
+
+#. Leave the parts between braces as they are: {$a...}
+msgctxt "closes_today"
+msgid "Ends today at {$a->time}"
+msgstr "Termina hoy a las {$a->time}"
+
+#. Leave the parts between braces as they are: {$a...}
+msgctxt "closes_tomorrow"
+msgid "Ends tomorrow at {$a->time}"
+msgstr "Termina mañana a las {$a->time}"
+
+#. Leave the parts between braces as they are: {$a...}
+msgctxt "date_day"
+msgid "{$a->weekday} {$a->day} {$a->month}"
+msgstr "{$a->weekday} {$a->day} de {$a->month}"
+
+msgctxt "date_months"
+msgid "January,February,March,April,May,June,July,August,September,October,November,December"
+msgstr "enero,febrero,marzo,abril,mayo,junio,julio,agosto,septiembre,octubre,noviembre,diciembre"
+
+msgctxt "date_weekdays"
+msgid "Monday,Tuesday,Wednesday,Thursday,Friday,Saturday,Sunday"
+msgstr "lunes,martes,miércoles,jueves,viernes,sábado,domingo"
+
+#. Leave the parts between braces as they are: {$a...}
+msgctxt "due_day"
+msgid "Due on {$a->day} at {$a->time}"
+msgstr "Entrega hasta el {$a->day} a las {$a->time}"
+
+#. Leave the parts between braces as they are: {$a...}
+msgctxt "due_today"
+msgid "Due today at {$a->time}"
+msgstr "Entrega hasta hoy a las {$a->time}"
+
+#. Leave the parts between braces as they are: {$a...}
+msgctxt "due_tomorrow"
+msgid "Due tomorrow at {$a->time}"
+msgstr "Entrega hasta mañana a las {$a->time}"
+
+msgctxt "error_nodate_assign"
+msgid "Enable the due date, under Availability. That is the date students are reminded of."
+msgstr "Activa la «Fecha de entrega», en «Disponibilidad». Esa es la fecha de la que se avisa."
+
+msgctxt "error_nodate_quiz"
+msgid "Set when the quiz opens or closes, under Timing. That is the date students are reminded of."
+msgstr "Pon cuándo se abre o se cierra el cuestionario, en «Temporalización». Esa es la fecha de la que se avisa."
+
+msgctxt "error_nothing"
+msgid "Choose at least one reminder, or turn on the countdown."
+msgstr "Marca al menos un recordatorio o activa la cuenta atrás."
+
+msgctxt "form_banner"
+msgid "Countdown"
+msgstr "Cuenta atrás"
+
+msgctxt "form_banner_label_assign"
+msgid "Show it to students from the first reminder until the due date"
+msgstr "Que la vean los alumnos desde el primer recordatorio hasta la fecha de entrega"
+
+msgctxt "form_banner_label_quiz"
+msgid "Show it to students from the first reminder until the exam starts"
+msgstr "Que la vean los alumnos desde el primer recordatorio hasta que empiece"
+
+msgctxt "form_header_assign"
+msgid "Due date reminders"
+msgstr "Avisos de la entrega"
+
+msgctxt "form_header_quiz"
+msgid "Exam reminders"
+msgstr "Avisos del examen"
+
+msgctxt "form_on_assign"
+msgid "Remind students"
+msgstr "Avisar a los alumnos"
+
+msgctxt "form_on_assign_help"
+msgid "Tempora takes the due date from this assignment. If you change it, reminders follow. Students with an extension or their own date are reminded of theirs. Anyone who has already submitted gets nothing more; a draft does not count as submitted. In group assignments, one submission for the group is enough. If a reminder's time has already passed when you turn this on, only the latest one is sent, within a few minutes."
+msgstr "Tempora toma la fecha de entrega de esta tarea. Si la cambias, los avisos se mueven con ella. Quien tenga una prórroga o una fecha propia recibe la suya. Quien ya haya entregado no recibe más avisos; un borrador sin enviar no cuenta como entregado. En las entregas en grupo, basta con que el grupo haya entregado. Si al activarlo ya ha pasado la hora de algún recordatorio, solo se envía el más reciente, en unos minutos."
+
+msgctxt "form_on_label_assign"
+msgid "Remind the students of this course who have not submitted yet"
+msgstr "Avisar de la fecha de entrega a los alumnos del curso que no hayan entregado"
+
+msgctxt "form_on_label_quiz"
+msgid "This quiz is an exam: remind the students of this course"
+msgstr "Este cuestionario es un examen: avisar a los alumnos del curso"
+
+msgctxt "form_on_quiz"
+msgid "Remind students"
+msgstr "Avisar a los alumnos"
+
+msgctxt "form_on_quiz_help"
+msgid "Tempora takes the date from this quiz: the opening date or, if there is none, the closing date. If you change it, reminders follow. Students with their own date are reminded of theirs. Anyone who has already started the exam gets nothing more. If a reminder's time has already passed when you turn this on, only the latest one is sent, within a few minutes."
+msgstr "Tempora toma la fecha de este cuestionario: la de apertura o, si no tiene, la de cierre. Si la cambias, los avisos se mueven con ella. Quien tenga una fecha propia recibe la suya. Quien ya haya empezado el examen no recibe más avisos. Si al activarlo ya ha pasado la hora de algún recordatorio, solo se envía el más reciente, en unos minutos."
+
+msgctxt "form_reminders"
+msgid "Send a reminder"
+msgstr "Enviar un recordatorio"
+
+msgctxt "form_status"
+msgid "Saved reminders"
+msgstr "Avisos guardados"
+
+msgctxt "hide"
+msgid "Hide"
+msgstr "Ocultar"
+
+msgctxt "left"
+msgid "Time left"
+msgstr "Faltan"
+
+#. Leave the parts between braces as they are: {$a...}
+msgctxt "left_days"
+msgid "{$a->d} d {$a->h} h"
+msgstr "{$a->d} d {$a->h} h"
+
+#. Leave the parts between braces as they are: {$a...}
+msgctxt "left_hours"
+msgid "{$a->h} h {$a->m} min"
+msgstr "{$a->h} h {$a->m} min"
+
+#. Leave the parts between braces as they are: {$a...}
+msgctxt "left_minutes"
+msgid "{$a->m} min"
+msgstr "{$a->m} min"
+
+#. Leave the parts between braces as they are: {$a...}
+msgctxt "message_body_assign"
+msgid "You have not submitted \"{$a->exam}\", in {$a->course}, yet. {$a->whenfull}."
+msgstr "Aún no has entregado la tarea «{$a->exam}», del curso {$a->course}. {$a->whenfull}."
+
+#. Leave the parts between braces as they are: {$a...}
+msgctxt "message_body_offline"
+msgid "Assignment \"{$a->exam}\", in {$a->course}. {$a->whenfull}."
+msgstr "Tarea «{$a->exam}», del curso {$a->course}. {$a->whenfull}."
+
+#. Leave the parts between braces as they are: {$a...}
+msgctxt "message_body_quiz"
+msgid "Your exam \"{$a->exam}\", in {$a->course}, {$a->when}."
+msgstr "El examen «{$a->exam}», del curso {$a->course}, {$a->when}."
+
+#. Leave the parts between braces as they are: {$a...}
+msgctxt "message_hello"
+msgid "Hi {$a->firstname},"
+msgstr "Hola, {$a->firstname}:"
+
+#. Leave the parts between braces as they are: {$a...}
+msgctxt "message_subject"
+msgid "{$a->exam}: {$a->when}"
+msgstr "{$a->exam}: {$a->when}"
+
+msgctxt "messageprovider:exam"
+msgid "Exam and assignment reminders"
+msgstr "Recordatorios de exámenes y entregas"
+
+#. Leave the parts between braces as they are: {$a...}
+msgctxt "more_many"
+msgid "{$a} more dates"
+msgstr "{$a} fechas más"
+
+msgctxt "more_one"
+msgid "1 more date"
+msgstr "1 fecha más"
+
+msgctxt "open_now"
+msgid "Open now"
+msgstr "Ya está abierto"
+
+#. Leave the parts between braces as they are: {$a...}
+msgctxt "opens_day"
+msgid "Starts on {$a->day} at {$a->time}"
+msgstr "Empieza el {$a->day} a las {$a->time}"
+
+#. Leave the parts between braces as they are: {$a...}
+msgctxt "opens_today"
+msgid "Starts today at {$a->time}"
+msgstr "Empieza hoy a las {$a->time}"
+
+#. Leave the parts between braces as they are: {$a...}
+msgctxt "opens_tomorrow"
+msgid "Starts tomorrow at {$a->time}"
+msgstr "Empieza mañana a las {$a->time}"
+
+msgctxt "pluginname"
+msgid "Tempora"
+msgstr "Tempora"
+
+msgctxt "privacy:cmid"
+msgid "The exam or assignment"
+msgstr "El examen o la tarea"
+
+msgctxt "privacy:examtime"
+msgid "Its date"
+msgstr "Su fecha"
+
+msgctxt "privacy:message"
+msgid "Reminders are sent as Moodle notifications."
+msgstr "Los recordatorios se envían como notificaciones de Moodle."
+
+msgctxt "privacy:reminder"
+msgid "Which reminder it was"
+msgstr "Qué recordatorio era"
+
+msgctxt "privacy:sent"
+msgid "Reminders already sent, kept for 90 days after the date so nobody gets one twice."
+msgstr "Recordatorios ya enviados. Se guardan hasta 90 días después de la fecha para no repetirlos."
+
+msgctxt "privacy:timesent"
+msgid "When it was sent"
+msgstr "Cuándo se envió"
+
+msgctxt "privacy:userid"
+msgid "Who received it"
+msgstr "Quién lo recibió"
+
+msgctxt "reminder_14d"
+msgid "14 days before"
+msgstr "14 días antes"
+
+msgctxt "reminder_1d"
+msgid "1 day before"
+msgstr "1 día antes"
+
+msgctxt "reminder_1h"
+msgid "1 hour before"
+msgstr "1 hora antes"
+
+msgctxt "reminder_2h"
+msgid "2 hours before"
+msgstr "2 horas antes"
+
+msgctxt "reminder_3d"
+msgid "3 days before"
+msgstr "3 días antes"
+
+msgctxt "reminder_7d"
+msgid "7 days before"
+msgstr "7 días antes"
+
+msgctxt "see_assign"
+msgid "View assignment"
+msgstr "Ver tarea"
+
+msgctxt "see_quiz"
+msgid "View exam"
+msgstr "Ver examen"
+
+msgctxt "settings_about"
+msgid "Nothing is sent until a teacher turns reminders on in a quiz (\"Exam reminders\") or an assignment (\"Due date reminders\"). Moodle also has its own notices: one about 48 hours before a quiz opens or an assignment is due, and another listing assignments due in the next 7 days. If you do not want students to get both, turn them off in Site administration > Messaging > Notification settings."
+msgstr "No se envía nada hasta que un profesor activa los avisos en un cuestionario («Avisos del examen») o en una tarea («Avisos de la entrega»). Moodle tiene además sus propios avisos: uno unas 48 horas antes de que se abra un cuestionario o acabe una entrega, y otro con las entregas de los 7 días siguientes. Si no quieres que se junten, apágalos en Administración del sitio > Mensajería > Ajustes de notificación."
+
+msgctxt "settings_colour"
+msgid "Countdown colour"
+msgstr "Color de la cuenta atrás"
+
+msgctxt "settings_licence"
+msgid "Open source (GPL)"
+msgstr "Código abierto (GPL)"
+
+msgctxt "settings_where"
+msgid "Where the countdown is shown"
+msgstr "Dónde se ve la cuenta atrás"
+
+msgctxt "settings_where_all"
+msgid "Across the whole site"
+msgstr "En todo el campus"
+
+msgctxt "settings_where_course"
+msgid "Only inside the course"
+msgstr "Solo dentro del curso"
+
+msgctxt "settings_where_desc"
+msgid "It is never shown while a student is doing an exam."
+msgstr "Nunca se ve mientras un alumno está haciendo un examen."
+
+msgctxt "settings_where_none"
+msgid "Nowhere"
+msgstr "En ningún sitio"
+
+msgctxt "status_late"
+msgid "Not sent: its time had already passed"
+msgstr "No se envía: su hora ya había pasado"
+
+#. Leave the parts between braces as they are: {$a...}
+msgctxt "status_line"
+msgid "{$a->day}, {$a->time}"
+msgstr "{$a->day}, {$a->time}"
+
+msgctxt "status_now"
+msgid "Goes out in a few minutes"
+msgstr "Sale en unos minutos"
+
+#. Leave the parts between braces as they are: {$a...}
+msgctxt "status_sent"
+msgid "Sent to {$a}"
+msgstr "Enviado a {$a}"
+
+#. Leave the parts between braces as they are: {$a...}
+msgctxt "status_students_assign"
+msgid "Students who can submit this assignment: {$a}. Some may have their own date."
+msgstr "Alumnos que pueden entregar esta tarea: {$a}. Alguno puede tener una fecha propia."
+
+#. Leave the parts between braces as they are: {$a...}
+msgctxt "status_students_quiz"
+msgid "Students who can take this exam: {$a}. Some may have their own date."
+msgstr "Alumnos que pueden hacer este examen: {$a}. Alguno puede tener una fecha propia."
+
+msgctxt "status_waiting"
+msgid "Waiting"
+msgstr "Pendiente"
+
+msgctxt "task"
+msgid "Send exam and assignment reminders"
+msgstr "Enviar recordatorios de exámenes y entregas"

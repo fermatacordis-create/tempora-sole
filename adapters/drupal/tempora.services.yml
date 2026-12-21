@@ -1,0 +1,9 @@
+services:
+  tempora.host:
+    class: Drupal\tempora\DrupalHost
+    arguments: ['@keyvalue', '@language_manager', '@config.factory', '@csrf_token', '@current_user', '@private_key', '@extension.list.module', '@cache_tags.invalidator', '@request_stack']
+  tempora.page:
+    class: Drupal\tempora\EventSubscriber\PageSubscriber
+    arguments: ['@tempora.host', '@router.admin_context', '@page_cache_kill_switch']
+    tags:
+      - { name: event_subscriber }

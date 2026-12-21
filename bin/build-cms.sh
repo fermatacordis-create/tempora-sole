@@ -1,0 +1,48 @@
+#!/usr/bin/env bash
+# Crea en dist/ el ZIP de cada sistema. Uso: bin/build-cms.sh [prestashop] [drupal] [joomla] [magento]   (sin nada: todos)
+set -euo pipefail
+cd "$(dirname "$0")/.."
+php bin/check-calendars.php || draft=-borrador
+draft=${draft:-}
+stage=$(mktemp -d); trap 'rm -rf "$stage"' EXIT
+mkdir -p dist
+
+pack() { # carpeta, archivo
+    rm -f "dist/$2.zip"; (cd "$1" && zip -qr - .) > "dist/$2.zip"; echo "dist/$2.zip"
+}
+license() { cp LICENSE "$1/"; }
+
+for cms in "${@:-prestashop drupal joomla magento}"; do for cms in $cms; do
+    d="$stage/$cms"; mkdir -p "$d"
+    case "$cms" in
+    prestashop)
+        v=$(sed -n "s/.*this->version = '\(.*\)';/\1/p" adapters/prestashop/tempora.php)
+        cp -r adapters/prestashop "$d/tempora"; license "$d/tempora"
+        php bin/build-engine.php "$d/tempora/engine" "$v"
+        # PrestaShop pide un index.php en cada carpeta, para que nadie las liste.
+        find "$d/tempora" -type d -exec cp adapters/prestashop/index.php {}/index.php \;
+        pack "$d" "tempora-prestashop-$v$draft" ;;
+    drupal)
+        v=$(sed -n "s/^version: '\(.*\)'/\1/p" adapters/drupal/tempora.info.yml)
+        cp -r adapters/drupal "$d/tempora"; cp LICENSE "$d/tempora/LICENSE.txt"
+        php bin/build-engine.php "$d/tempora/engine" "$v"
+        pack "$d" "tempora-drupal-$v$draft" ;;
+    joomla)
+        v=$(sed -n 's/.*<version>\(.*\)<\/version>/\1/p' adapters/joomla/pkg_tempora.xml)
+        cp -r adapters/joomla "$d/all"; mkdir "$d/pkg"; license "$d/pkg"
+        php bin/build-engine.php "$d/all/com_tempora/admin/engine" "$v"
+        mv "$d/all/com_tempora/admin/engine/assets" "$d/all/com_tempora/media"
+        mkdir "$d/all/com_tempora/admin/engine/assets"; cp "$d/all/com_tempora/media/front.css" "$d/all/com_tempora/admin/engine/assets/"
+        for part in com_tempora plg_system_tempora; do (cd "$d/all/$part" && zip -qr - .) > "$d/pkg/$part.zip"; done
+        cp "$d/all/pkg_tempora.xml" "$d/all/script.php" "$d/pkg/"
+        pack "$d/pkg" "tempora-joomla-$v$draft" ;;
+    magento)
+        v=$(sed -n 's/.*"version": "\(.*\)",/\1/p' adapters/magento/composer.json)
+        m="$d/app/code/NotoriusVision/Tempora"; mkdir -p "$(dirname "$m")"; cp -r adapters/magento "$m"; license "$m"
+        php bin/build-engine.php "$m/engine" "$v"
+        mkdir -p "$m/view/base"; cp -r "$m/engine/assets" "$m/view/base/web"
+        find "$m/engine/assets" -type f ! -name front.css -delete
+        pack "$d" "tempora-magento-$v$draft" ;;
+    *) echo "No conozco «$cms»" >&2; exit 1 ;;
+    esac
+done; done

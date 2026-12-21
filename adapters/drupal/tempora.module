@@ -1,0 +1,18 @@
+<?php
+
+/**
+ * @file
+ * Tempora for Drupal.
+ */
+
+use Tempora\Web\Kit;
+
+/**
+ * Implements hook_cron().
+ *
+ * Renews the cached pages when something starts or ends.
+ */
+function tempora_cron() {
+  \Drupal::service('tempora.host')->start(FALSE);
+  Kit::refresh();
+}

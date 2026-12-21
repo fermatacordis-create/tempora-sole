@@ -1,0 +1,8 @@
+name: Tempora
+type: module
+description: 'When time activates the experience. Notices, campaigns, effects and opening hours that appear and go away by themselves on their dates.'
+package: Tempora
+version: '0.1.0'
+core_version_requirement: ^10.3 || ^11
+php: 8.1
+configure: tempora.admin

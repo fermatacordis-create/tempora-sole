@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-namespace Tempora\Adapters\WordPress;
+namespace Tempora\Site;
 
 /**
  * Horario del comercio: la semana, los días distintos y cómo escribir. Solo calcula; los textos los pone la pantalla.

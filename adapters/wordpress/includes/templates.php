@@ -278,6 +278,12 @@ function tempora_templates(string $country, string $hemisphere, \DateTimeImmutab
             $list[$id]['pieces'] = array_filter($template['pieces'], static fn (array $piece): bool => $piece['what'] !== 'discount');
         }
     }
+    if (!tempora_has_pages()) {
+        unset($list['own-page']);
+        foreach ($list as $id => $template) {
+            $list[$id]['pieces'] = array_filter($template['pieces'], static fn (array $piece): bool => $piece['what'] !== 'page');
+        }
+    }
     if ($mother === '') {
         unset($list['mothers-day']);
     }

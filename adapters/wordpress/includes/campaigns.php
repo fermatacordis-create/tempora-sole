@@ -2,8 +2,8 @@
 
 declare(strict_types=1);
 
-use Tempora\Adapters\WordPress\Agenda;
-use Tempora\Adapters\WordPress\Templates;
+use Tempora\Site\Agenda;
+use Tempora\Site\Templates;
 
 if (!defined('ABSPATH')) {
     exit;
@@ -28,7 +28,7 @@ function tempora_tokens(array $row, array $rows, ?\DateTimeImmutable $end): arra
             continue;
         }
         $money = $other['unit'] === 'fixed' && tempora_has_shop() ? ' ' . html_entity_decode(get_woocommerce_currency_symbol()) : '';
-        $tokens += [Templates::AMOUNT => Agenda::amountText($other) . $money];
+        $tokens += [Templates::AMOUNT => tempora_amount_text($other) . $money];
         if ($other['what'] === 'coupon') {
             $tokens += [Templates::CODE => $other['code']];
         }
@@ -38,6 +38,14 @@ function tempora_tokens(array $row, array $rows, ?\DateTimeImmutable $end): arra
     }
 
     return $tokens;
+}
+
+/** «10 %» o «5», sin moneda, como se escribe en cada idioma. */
+function tempora_amount_text(array $row): string
+{
+    $amount = str_replace('.', _x('.', 'decimal separator', 'tempora'), $row['amount']);
+
+    return $row['unit'] === 'percent' ? tempora_percent($amount) : $amount;
 }
 
 function tempora_day(\DateTimeImmutable $day): string
@@ -88,7 +96,7 @@ function tempora_token_errors(array $rows): array
 {
     $wrong = [];
     foreach ($rows as $i => $row) {
-        $text = in_array($row['what'], \Tempora\Adapters\WordPress\ActionConsumer::CONTENT, true) && $row['camp'] !== '' ? Templates::canon($row['text'] . $row['detail']) : '';
+        $text = in_array($row['what'], \Tempora\Site\ActionConsumer::CONTENT, true) && $row['camp'] !== '' ? Templates::canon($row['text'] . $row['detail']) : '';
         $has = tempora_tokens($row, $rows, null);
         foreach ([Templates::AMOUNT, Templates::CODE, Templates::FIRST, Templates::LEFT] as $token) {
             if (str_contains($text, $token) && !isset($has[$token])) {

@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-use Tempora\Adapters\WordPress\Agenda;
+use Tempora\Site\Agenda;
 use Tempora\Adapters\WordPress\Discounts;
 
 if (!defined('ABSPATH')) {
@@ -80,7 +80,7 @@ function tempora_commerce_now(): array
 
         $timezone = tempora_resolve_timezone($settings);
         $bus = new \Tempora\Actions\ActionBus();
-        $bus->subscribe($consumer = new \Tempora\Adapters\WordPress\ActionConsumer());
+        $bus->subscribe($consumer = new \Tempora\Site\ActionConsumer());
         $windows = tempora_runtime()->run($settings, $timezone, new \DateTimeImmutable('now', new \DateTimeZone($timezone)), $bus);
 
         $found = ['discount' => [], 'coupon' => [], 'label' => [], 'presale' => []];

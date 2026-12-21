@@ -3,7 +3,7 @@
 declare(strict_types=1);
 
 use Automattic\WooCommerce\Utilities\OrderUtil;
-use Tempora\Adapters\WordPress\Agenda;
+use Tempora\Site\Agenda;
 
 if (!defined('ABSPATH')) {
     exit;
@@ -271,7 +271,7 @@ function tempora_offers_left(bool $shown = false): array
     $left = [];
     $rows = Agenda::rows($settings);
     // Campañas con un texto que dice cuántas quedan.
-    $told = array_column(array_filter($rows, static fn (array $row): bool => $row['camp'] !== '' && str_contains(\Tempora\Adapters\WordPress\Templates::canon($row['text'] . $row['detail']), \Tempora\Adapters\WordPress\Templates::LEFT)), 'camp');
+    $told = array_column(array_filter($rows, static fn (array $row): bool => $row['camp'] !== '' && str_contains(\Tempora\Site\Templates::canon($row['text'] . $row['detail']), \Tempora\Site\Templates::LEFT)), 'camp');
     foreach ($rows as $row) {
         if (!$row['on'] || !in_array($row['what'], ['discount', 'coupon'], true) || $row['max'] === ''
             || ($shown && !($row['what'] === 'discount' && $row['show']) && !in_array($row['camp'], $told, true))) {

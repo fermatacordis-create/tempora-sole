@@ -165,7 +165,7 @@ function tempora_page_options(int $current = 0): array
 /** Cómo se llama una línea en la agenda. */
 function tempora_row_title(array $row): string
 {
-    $amount = \Tempora\Adapters\WordPress\Agenda::amountText($row) . ($row['unit'] === 'fixed' && tempora_has_shop() ? ' ' . html_entity_decode(get_woocommerce_currency_symbol()) : '');
+    $amount = tempora_amount_text($row) . ($row['unit'] === 'fixed' && tempora_has_shop() ? ' ' . html_entity_decode(get_woocommerce_currency_symbol()) : '');
 
     return match (true) {
         $row['what'] === 'presale' => __('Pre-order, paid in full', 'tempora'),
@@ -179,7 +179,7 @@ function tempora_row_title(array $row): string
         $row['what'] === 'label' => sprintf(__('Badge: %s', 'tempora'), $row['tag']),
         /* translators: %s: page title */
         $row['what'] === 'page' => sprintf(__('Page: %s', 'tempora'), $row['page'] > 0 ? (get_the_title($row['page']) ?: '#' . $row['page']) : '—'),
-        \Tempora\Adapters\WordPress\Agenda::isEffect($row) || $row['text'] === '' => (tempora_content_names() + tempora_effect_names())[$row['what']],
+        \Tempora\Site\Agenda::isEffect($row) || $row['text'] === '' => (tempora_content_names() + tempora_effect_names())[$row['what']],
         default => $row['text'],
     };
 }
@@ -191,7 +191,7 @@ function tempora_row_title(array $row): string
  */
 function tempora_row_errors(array $row): array
 {
-    $errors = \Tempora\Adapters\WordPress\Agenda::errors($row);
+    $errors = \Tempora\Site\Agenda::errors($row);
     // Un cupón guardado en WooCommerce con el mismo código quedaría tapado.
     if ($row['what'] === 'coupon' && $row['code'] !== '' && tempora_has_shop() && wc_get_coupon_id_by_code($row['code']) > 0) {
         $errors[] = 'agenda_code_used';
@@ -263,12 +263,12 @@ function tempora_agenda_status(array $row, ?\Tempora\Rules\Rule $rule, ?\Tempora
         $dates = $from === $to ? $from : $from . ' – ' . $to;
     }
 
-    $page = \Tempora\Adapters\WordPress\Agenda::isPage($row) ? (get_post_status($row['page']) ?: 'gone') : '';
+    $page = \Tempora\Site\Agenda::isPage($row) ? (get_post_status($row['page']) ?: 'gone') : '';
 
     return match (true) {
         !$row['on'] && $page === 'publish' => ['state' => 'off', 'label' => __('Off: always visible', 'tempora'), 'dates' => $dates],
         !$row['on'] => ['state' => 'off', 'label' => __('Off', 'tempora'), 'dates' => $dates],
-        \Tempora\Adapters\WordPress\Agenda::isCommerce($row) && !tempora_has_shop() => ['state' => 'error', 'label' => __('Needs WooCommerce', 'tempora'), 'dates' => $dates],
+        \Tempora\Site\Agenda::isCommerce($row) && !tempora_has_shop() => ['state' => 'error', 'label' => __('Needs WooCommerce', 'tempora'), 'dates' => $dates],
         in_array($page, ['gone', 'trash'], true) => ['state' => 'error', 'label' => __('The page no longer exists', 'tempora'), 'dates' => $dates],
         $rule === null => ['state' => 'error', 'label' => __('Its calendar is missing', 'tempora'), 'dates' => __('Tick it in the Calendars tab', 'tempora')],
         $next === null => ['state' => 'done', 'label' => __('Finished', 'tempora'), 'dates' => $dates],
@@ -356,12 +356,12 @@ function tempora_render_fields(int $i, array $row, array $errors, array $events,
         $radio('what', $value, '<canvas data-effect="' . esc_attr($value) . '" aria-hidden="true"></canvas><span>' . esc_html($text) . '</span>', 'tp-tile tp-tile-effect');
     }
     // Una línea ya creada no se convierte en descuento por un clic: los precios solo se ofrecen al añadir.
-    $commerce = \Tempora\Adapters\WordPress\Agenda::isCommerce($row) || ($new && tempora_has_shop());
+    $commerce = \Tempora\Site\Agenda::isCommerce($row) || ($new && tempora_has_shop());
     foreach ($commerce ? tempora_commerce_names() : [] as $value => $text) {
         $radio('what', $value, '<span class="tp-mock tp-mock-' . esc_attr($value) . '" aria-hidden="true"><i></i></span><span>' . esc_html($text) . '</span>', 'tp-tile tp-tile-commerce');
     }
     // Igual con las páginas: convertir un aviso en página la escondería sin querer.
-    $page = \Tempora\Adapters\WordPress\Agenda::isPage($row) || $new;
+    $page = \Tempora\Site\Agenda::isPage($row) || ($new && tempora_has_pages());
     foreach ($page ? tempora_page_names() : [] as $value => $text) {
         $radio('what', $value, '<span class="tp-mock tp-mock-' . esc_attr($value) . '" aria-hidden="true"><i></i></span><span>' . esc_html($text) . '</span>', 'tp-tile tp-tile-page');
     }
@@ -486,13 +486,13 @@ function tempora_render_fields(int $i, array $row, array $errors, array $events,
 function tempora_render_item(int $i, array $item, array $agendaErrors, array $events, array $campaigns): void
 {
     $bad = isset($agendaErrors[$i]);
-    $thumb = \Tempora\Adapters\WordPress\Agenda::isEffect($item['row'])
+    $thumb = \Tempora\Site\Agenda::isEffect($item['row'])
         ? '<canvas class="tp-thumb" data-effect="' . esc_attr($item['row']['what']) . '" aria-hidden="true"></canvas>'
         : '<span class="tp-thumb tp-mock tp-mock-' . esc_attr($item['row']['what']) . '" style="--c:' . esc_attr($item['color']) . '" aria-hidden="true"><i></i></span>';
     // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- $thumb is built and escaped just above.
     echo '<details class="tp-item"' . ($bad ? ' open' : '') . '><summary>' . $thumb . '<span class="tp-name"><strong>' . esc_html($item['title']) . '</strong><small>'
         . esc_html(implode(' · ', array_unique(array_filter([$item['kind'] === $item['title'] ? '' : $item['kind'], $item['when'], $item['status']['dates'], $item['uses']])))) . '</small></span><span class="tp-state is-' . esc_attr($bad ? 'error' : $item['status']['state']) . '">'
-        . esc_html($bad ? __('Needs fixing', 'tempora') : $item['status']['label']) . '</span></summary><div class="tp-body" data-fill="' . esc_attr((string) wp_json_encode((object) \Tempora\Adapters\WordPress\Templates::both(array_diff_key($item['tokens'], ['left_id' => ''])))) . '">';
+        . esc_html($bad ? __('Needs fixing', 'tempora') : $item['status']['label']) . '</span></summary><div class="tp-body" data-fill="' . esc_attr((string) wp_json_encode((object) \Tempora\Site\Templates::both(array_diff_key($item['tokens'], ['left_id' => ''])))) . '">';
     tempora_render_fields($i, $item['row'], $agendaErrors[$i] ?? [], $events, false, $campaigns);
     echo '</div></details>';
 }
@@ -539,7 +539,7 @@ function tempora_render_campaign(array $entry, array $agendaErrors, array $error
         echo '<span class="tp-move" hidden><button type="button" data-move="-1" aria-label="' . esc_attr(sprintf(/* translators: %s: item */ __('Move up: %s', 'tempora'), $item['title'])) . '">↑</button><button type="button" data-move="1" aria-label="' . esc_attr(sprintf(/* translators: %s: item */ __('Move down: %s', 'tempora'), $item['title'])) . '">↓</button></span></li>';
     }
     echo '</ol><details class="tp-item tp-new"><summary><span class="tp-plus" aria-hidden="true">+</span><span class="tp-name"><strong>' . esc_html__('Add to this campaign', 'tempora') . '</strong></span></summary><div class="tp-body">';
-    tempora_render_fields($next, \Tempora\Adapters\WordPress\Agenda::normalize(['on' => '1', 'mode' => 'micro', 'nosale' => '1', 'camp' => $campaign['id'], 'when' => $campaign['when']]), [], $events, true);
+    tempora_render_fields($next, \Tempora\Site\Agenda::normalize(['on' => '1', 'mode' => 'micro', 'nosale' => '1', 'camp' => $campaign['id'], 'when' => $campaign['when']]), [], $events, true);
     echo '</div></details><p class="tp-help">' . esc_html__('In the texts you can write {discount}, {code}, {orders} (how many the offer is for) and {left}: they are replaced by those of this campaign. {back} is the day after the last one. If the offer sells out, its notices stop appearing.', 'tempora') . '</p></div></details>';
 }
 
@@ -594,17 +594,17 @@ function tempora_render_admin_page(): void
     $live = 0;
     $titles = tempora_content_names() + tempora_effect_names() + tempora_commerce_names() + tempora_page_names();
     $source = isset($draft['agenda']) ? $draft : $settings;
-    $campaigns = \Tempora\Adapters\WordPress\Agenda::campaigns($source);
-    $plain = \Tempora\Adapters\WordPress\Agenda::plain($source);
-    $effective = \Tempora\Adapters\WordPress\Agenda::rows($source);
+    $campaigns = \Tempora\Site\Agenda::campaigns($source);
+    $plain = \Tempora\Site\Agenda::plain($source);
+    $effective = \Tempora\Site\Agenda::rows($source);
     $soldout = tempora_soldout_campaigns($effective);
     foreach ($effective as $i => $row) {
-        $rule = \Tempora\Adapters\WordPress\Agenda::rule($row, $registry);
+        $rule = \Tempora\Site\Agenda::rule($row, $registry);
         $next = $rule === null ? null : $runtime->next($rule, $timezone, $now);
         $status = tempora_agenda_status($row, $rule, $next, $now);
         $uses = '';
         if (in_array($row['what'], ['coupon', 'discount'], true) && tempora_has_shop()) {
-            $used = tempora_uses(\Tempora\Adapters\WordPress\Agenda::useKey($row, $next?->start));
+            $used = tempora_uses(\Tempora\Site\Agenda::useKey($row, $next?->start));
             $uses = $row['max'] === ''
                 /* translators: %d: number of uses */
                 ? sprintf(_n('%d purchase', '%d purchases', $used, 'tempora'), $used)
@@ -614,7 +614,7 @@ function tempora_render_admin_page(): void
                 $status = ['state' => 'done', 'label' => __('Sold out', 'tempora')] + $status;
             }
         } elseif ($row['what'] === 'presale' && tempora_has_shop()) {
-            $reserved = tempora_reserved(\Tempora\Adapters\WordPress\Agenda::useKey($row, $next?->start));
+            $reserved = tempora_reserved(\Tempora\Site\Agenda::useKey($row, $next?->start));
             $uses = implode(' · ', array_filter([
                 /* translators: %s: release date */
                 $next === null ? '' : sprintf(__('Available on %s', 'tempora'), tempora_day($next->end->modify('+1 day'))),
@@ -622,9 +622,9 @@ function tempora_render_admin_page(): void
                 sprintf(_n('%d unit reserved', '%d units reserved', $reserved, 'tempora'), $reserved),
             ]));
         }
-        $effect = \Tempora\Adapters\WordPress\Agenda::isEffect($row);
+        $effect = \Tempora\Site\Agenda::isEffect($row);
         // Los carteles de una oferta agotada ya no salen.
-        if ($status['state'] === 'live' && in_array($row['camp'], $soldout, true) && ($effect || in_array($row['what'], \Tempora\Adapters\WordPress\ActionConsumer::CONTENT, true))) {
+        if ($status['state'] === 'live' && in_array($row['camp'], $soldout, true) && ($effect || in_array($row['what'], \Tempora\Site\ActionConsumer::CONTENT, true))) {
             $status = ['state' => 'done', 'label' => __('Sold out', 'tempora')] + $status;
         }
         $live += $status['state'] === 'live' ? 1 : 0;
@@ -634,8 +634,8 @@ function tempora_render_admin_page(): void
             'when' => $row['when'] === '' ? '' : ($names[$row['when']] ?? $row['when']),
             'color' => match (true) {
                 $effect => '#f2a541',
-                \Tempora\Adapters\WordPress\Agenda::isCommerce($row) => '#2f9e69',
-                \Tempora\Adapters\WordPress\Agenda::isPage($row) => '#4a86e8',
+                \Tempora\Site\Agenda::isCommerce($row) => '#2f9e69',
+                \Tempora\Site\Agenda::isPage($row) => '#4a86e8',
                 default => $row['color'],
             },
             'spans' => $rule === null || !$row['on'] ? [] : $runtime->between($rule, $timezone, $from, $to),
@@ -652,8 +652,8 @@ function tempora_render_admin_page(): void
     }
     foreach ($campaigns as $id => $campaign) {
         $inside = array_filter($items, static fn (array $item): bool => $item['row']['camp'] === $id);
-        $base = \Tempora\Adapters\WordPress\Agenda::normalize($campaign + ['text' => $campaign['name']]);
-        $rule = \Tempora\Adapters\WordPress\Agenda::rule($base, $registry);
+        $base = \Tempora\Site\Agenda::normalize($campaign + ['text' => $campaign['name']]);
+        $rule = \Tempora\Site\Agenda::rule($base, $registry);
         $status = tempora_agenda_status($base, $rule, $rule === null ? null : $runtime->next($rule, $timezone, $now), $now);
         $orders = array_column($inside, 'order');
         sort($orders);
@@ -707,7 +707,7 @@ function tempora_render_admin_page(): void
         echo '<div class="notice notice-error"><p>' . esc_html__('Nothing has been saved: your server does not accept such a large form. Ask your host to raise “max_input_vars”, or delete from the schedule what has already ended.', 'tempora') . '</p></div>';
     }
     // phpcs:enable
-    $unknown = \Tempora\Adapters\WordPress\SettingsValidator::unknownEvents((string) ($settings['bindings_json'] ?? ''), array_map('strval', array_keys($registry)));
+    $unknown = \Tempora\Site\SettingsValidator::unknownEvents((string) ($settings['bindings_json'] ?? ''), array_map('strval', array_keys($registry)));
     foreach ($unknown as $eventId) {
         /* translators: %s: event name */
         echo '<div class="notice notice-warning"><p>' . esc_html(sprintf(__('The link with “%s” will do nothing: that event does not exist or its calendar is not ticked.', 'tempora'), $eventId)) . '</p></div>';
@@ -773,10 +773,10 @@ function tempora_render_admin_page(): void
         }
         tempora_render_item((int) array_key_first($entry['items']), $entry, $agendaErrors, $events, $campaigns);
     }
-    echo '<details class="tp-item tp-new"><summary><span class="tp-plus" aria-hidden="true">+</span><span class="tp-name"><strong>' . esc_html__('Add to the schedule', 'tempora') . '</strong><small>' . esc_html(tempora_has_shop() ? __('A notice, a countdown, a pop-up, an effect, a page, a discount, a coupon, a badge or a pre-order', 'tempora') : __('A notice, a countdown, a pop-up, an effect or a page', 'tempora')) . '</small></span></summary><div class="tp-body">';
-    tempora_render_fields(count($items), \Tempora\Adapters\WordPress\Agenda::normalize(['on' => '1', 'mode' => 'micro', 'nosale' => '1']), [], $events, true);
+    echo '<details class="tp-item tp-new"><summary><span class="tp-plus" aria-hidden="true">+</span><span class="tp-name"><strong>' . esc_html__('Add to the schedule', 'tempora') . '</strong><small>' . esc_html(tempora_has_shop() ? __('A notice, a countdown, a pop-up, an effect, a page, a discount, a coupon, a badge or a pre-order', 'tempora') : (tempora_has_pages() ? __('A notice, a countdown, a pop-up, an effect or a page', 'tempora') : __('A notice, a countdown, a pop-up or an effect', 'tempora'))) . '</small></span></summary><div class="tp-body">';
+    tempora_render_fields(count($items), \Tempora\Site\Agenda::normalize(['on' => '1', 'mode' => 'micro', 'nosale' => '1']), [], $events, true);
     echo '</div></details>';
-    $blank = \Tempora\Adapters\WordPress\Agenda::campaign(['on' => '1']);
+    $blank = \Tempora\Site\Agenda::campaign(['on' => '1']);
     echo '<details class="tp-item tp-new tp-campaign" data-camp="' . esc_attr($blank['id']) . '"><summary><span class="tp-plus" aria-hidden="true">+</span><span class="tp-name"><strong>' . esc_html__('New campaign', 'tempora') . '</strong><small>' . esc_html__('Several things with the same dates that appear in order: confetti, then the pop-up, then a bar', 'tempora') . '</small></span></summary><div class="tp-camp-body">';
     tempora_render_campaign_fields($blank, [], $events, true);
     echo '</div></details></section>';
@@ -835,7 +835,7 @@ function tempora_render_admin_page(): void
     foreach (\DateTimeZone::listIdentifiers() as $zone) {
         echo '<option value="' . esc_attr($zone) . '"></option>';
     }
-    echo '</datalist><p class="tp-help">' . esc_html__('If empty, the WordPress one is used.', 'tempora') . '</p></div>';
+    echo '</datalist><p class="tp-help">' . esc_html__('If empty, the one of your site is used.', 'tempora') . '</p></div>';
     $selects = [
         'hemisphere' => [__('Hemisphere', 'tempora'), $hemisphere, ['' => __('Not set', 'tempora'), 'north' => __('Northern', 'tempora'), 'south' => __('Southern', 'tempora')], __('It names the seasons.', 'tempora')],
         'country' => [__('Country', 'tempora'), $country, ['' => __('Not set', 'tempora')] + tempora_countries(), __('Only used to suggest a calendar.', 'tempora')],
@@ -956,15 +956,15 @@ add_action('admin_post_tempora_save_settings', static function (): void {
     $settings['wipe'] = $post('tempora_wipe') === '1';
     $settings['packs'] = array_values(array_intersect(
         tempora_packs()->available(),
-        array_map('sanitize_key', array_filter((array) wp_unslash($_POST['tempora_packs'] ?? []), 'is_string')) // phpcs:ignore WordPress.Security.ValidatedSanitizedInput.InputNotSanitized -- Cleaned here, and compared with the list of calendars.
+        array_map(sanitize_key(...), array_filter((array) wp_unslash($_POST['tempora_packs'] ?? []), 'is_string')) // phpcs:ignore WordPress.Security.ValidatedSanitizedInput.InputNotSanitized -- Cleaned here, and compared with the list of calendars.
     ));
 
     $timezone = trim($post('tempora_timezone'));
     $timezoneOk = $timezone === '' || tempora_valid_timezone($timezone);
     $checks = [
         'timezone' => [$timezone, $timezoneOk ? [] : [['code' => 'timezone_invalid', 'item' => '']]],
-        'events_json' => [$post('tempora_events'), \Tempora\Adapters\WordPress\SettingsValidator::events($post('tempora_events'))],
-        'bindings_json' => [$post('tempora_bindings'), \Tempora\Adapters\WordPress\SettingsValidator::bindings($post('tempora_bindings'))],
+        'events_json' => [$post('tempora_events'), \Tempora\Site\SettingsValidator::events($post('tempora_events'))],
+        'bindings_json' => [$post('tempora_bindings'), \Tempora\Site\SettingsValidator::bindings($post('tempora_bindings'))],
     ];
 
     $campaigns = [];
@@ -975,13 +975,13 @@ add_action('admin_post_tempora_save_settings', static function (): void {
         if (!is_array($raw)) {
             continue;
         }
-        $campaign = \Tempora\Adapters\WordPress\Agenda::campaign(array_map(static fn (mixed $v): string => is_string($v) ? sanitize_text_field($v) : '', $raw));
+        $campaign = \Tempora\Site\Agenda::campaign(array_map(static fn (mixed $v): string => is_string($v) ? sanitize_text_field($v) : '', $raw));
         if (!empty($raw['delete'])) {
             $gone[] = $campaign['id'];
         } elseif ($campaign['name'] . $campaign['when'] . $campaign['from'] . $campaign['to'] !== '') {
             $campaign['name'] = wp_html_excerpt($campaign['name'], 60);
             $campaigns[$campaign['id']] = $campaign;
-            $errors = [...($campaign['name'] === '' ? ['campaign_name'] : []), ...\Tempora\Adapters\WordPress\Agenda::dateErrors($campaign)];
+            $errors = [...($campaign['name'] === '' ? ['campaign_name'] : []), ...\Tempora\Site\Agenda::dateErrors($campaign)];
             if ($errors !== []) {
                 $campErrors[$campaign['id']] = $errors;
             }
@@ -996,8 +996,8 @@ add_action('admin_post_tempora_save_settings', static function (): void {
         if (!is_array($raw) || !empty($raw['delete']) || !isset($raw['what']) || in_array($raw['camp'] ?? '', $gone, true)) {
             continue;
         }
-        $row = \Tempora\Adapters\WordPress\Agenda::normalize(array_map(
-            static fn (mixed $v): string|array => is_string($v) ? sanitize_text_field($v) : (is_array($v) ? array_map('absint', array_filter($v, 'is_scalar')) : ''),
+        $row = \Tempora\Site\Agenda::normalize(array_map(
+            static fn (mixed $v): string|array => is_string($v) ? sanitize_text_field($v) : (is_array($v) ? array_map(absint(...), array_filter($v, 'is_scalar')) : ''),
             $raw
         ));
         // sanitize_text_field borraría los «%20» de una dirección.
@@ -1008,9 +1008,9 @@ add_action('admin_post_tempora_save_settings', static function (): void {
         } else {
             // Al entrar en una campaña toma sus fechas; si sale, se queda con ellas.
             $row['own'] = $row['own'] && $row['camp'] === ($raw['was'] ?? '');
-            $row = \Tempora\Adapters\WordPress\Agenda::follow($row, $campaigns[$row['camp']]);
+            $row = \Tempora\Site\Agenda::follow($row, $campaigns[$row['camp']]);
         }
-        if ($row['camp'] === '' && \Tempora\Adapters\WordPress\Agenda::isBlank($row)) {
+        if ($row['camp'] === '' && \Tempora\Site\Agenda::isBlank($row)) {
             continue;
         }
         $row['text'] = wp_html_excerpt($row['text'], 200);
@@ -1043,7 +1043,7 @@ add_action('admin_post_tempora_save_settings', static function (): void {
     }
 
     $hours = tempora_hours_from_post();
-    $hoursErrors = \Tempora\Adapters\WordPress\Hours::errors($hours);
+    $hoursErrors = \Tempora\Site\Hours::errors($hours);
     if ($hoursErrors === []) {
         $settings['hours'] = $hours;
     } else {
@@ -1054,9 +1054,9 @@ add_action('admin_post_tempora_save_settings', static function (): void {
     if ($rowErrors === [] && $campErrors === []) {
         $saved = ['agenda' => $rows, 'campaigns' => array_values($campaigns)];
         // Una página que deja de estar en la agenda vuelve a verse: se avisa.
-        $pages = static fn (array $list): array => array_column(array_filter($list, static fn (array $row): bool => $row['on'] && \Tempora\Adapters\WordPress\Agenda::isPage($row)), 'page');
+        $pages = static fn (array $list): array => array_column(array_filter($list, static fn (array $row): bool => $row['on'] && \Tempora\Site\Agenda::isPage($row)), 'page');
         $freed = array_filter(
-            array_unique(array_diff($pages(\Tempora\Adapters\WordPress\Agenda::rows($settings)), $pages(\Tempora\Adapters\WordPress\Agenda::rows($saved)))),
+            array_unique(array_diff($pages(\Tempora\Site\Agenda::rows($settings)), $pages(\Tempora\Site\Agenda::rows($saved)))),
             static fn (int $page): bool => get_post_status($page) === 'publish'
         );
         if ($freed !== []) {

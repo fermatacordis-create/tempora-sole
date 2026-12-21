@@ -1,0 +1,18 @@
+<?php
+
+/**
+ * @file
+ * Install and uninstall functions for Tempora.
+ */
+
+/**
+ * Implements hook_uninstall().
+ *
+ * The schedule is kept in case you come back, unless you ticked otherwise in Settings.
+ */
+function tempora_uninstall() {
+  $store = \Drupal::keyValue('tempora');
+  if (!empty($store->get('tempora_settings')['wipe'])) {
+    $store->deleteAll();
+  }
+}

@@ -1,0 +1,11 @@
+tempora.admin:
+  path: '/admin/tempora'
+  defaults:
+    _controller: '\Drupal\tempora\Controller\AdminController::page'
+    _title: 'Tempora'
+  methods: [GET, POST]
+  requirements:
+    _permission: 'administer tempora'
+  options:
+    _admin_route: TRUE
+    no_cache: TRUE

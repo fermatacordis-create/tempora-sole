@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-use Tempora\Adapters\WordPress\Agenda;
+use Tempora\Site\Agenda;
 
 if (!defined('ABSPATH')) {
     exit;
@@ -56,7 +56,7 @@ function tempora_pages_now(): array
     try {
         $timezone = tempora_resolve_timezone($settings);
         $bus = new \Tempora\Actions\ActionBus();
-        $bus->subscribe($consumer = new \Tempora\Adapters\WordPress\ActionConsumer());
+        $bus->subscribe($consumer = new \Tempora\Site\ActionConsumer());
         tempora_runtime()->run(
             ['agenda' => array_values($rows), 'bindings_json' => ''] + $settings,
             $timezone,
@@ -117,6 +117,12 @@ function tempora_closed_page(int $page): array
 }
 
 /** Que ninguna caché guarde la respuesta: la página abre y cierra a su hora. */
+/** En los demás sistemas Tempora no abre ni cierra páginas todavía. */
+function tempora_has_pages(): bool
+{
+    return true;
+}
+
 function tempora_do_not_cache(): void
 {
     defined('DONOTCACHEPAGE') || define('DONOTCACHEPAGE', true); // phpcs:ignore WordPress.NamingConventions.PrefixAllGlobals -- Name set by the caching plugins.

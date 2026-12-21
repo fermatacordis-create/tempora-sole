@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<extension type="plugin" group="system" method="upgrade">
+	<name>PLG_SYSTEM_TEMPORA</name>
+	<version>0.1.0</version>
+	<creationDate>2026-12</creationDate>
+	<author>Notorius Vision · OPNV Systems</author>
+	<authorUrl>https://opnv.systems/tempora</authorUrl>
+	<license>GPL-2.0-or-later</license>
+	<description>PLG_SYSTEM_TEMPORA_XML_DESCRIPTION</description>
+	<namespace path="src">NotoriusVision\Plugin\System\Tempora</namespace>
+	<files>
+		<folder>language</folder>
+		<folder plugin="tempora">services</folder>
+		<folder>src</folder>
+	</files>
+</extension>

@@ -70,28 +70,28 @@ msgstr "Se marcarán estos calendarios, que son los que dan las fechas: %s."
 #: includes/admin.php:33
 #: includes/admin.php:49
 #: includes/front.php:212
-#: includes/pages.php:286
+#: includes/pages.php:292
 msgid "days"
 msgstr "días"
 
 #: includes/admin.php:33
 #: includes/admin.php:49
 #: includes/front.php:212
-#: includes/pages.php:286
+#: includes/pages.php:292
 msgid "hours"
 msgstr "horas"
 
 #: includes/admin.php:33
 #: includes/admin.php:49
 #: includes/front.php:212
-#: includes/pages.php:286
+#: includes/pages.php:292
 msgid "min"
 msgstr "min"
 
 #: includes/admin.php:33
 #: includes/admin.php:49
 #: includes/front.php:212
-#: includes/pages.php:286
+#: includes/pages.php:292
 msgid "sec"
 msgstr "seg"
 
@@ -537,7 +537,7 @@ msgid "Before it opens"
 msgstr "Antes de abrir"
 
 #: includes/admin.php:454
-#: includes/pages.php:259
+#: includes/pages.php:265
 msgid "Not open yet"
 msgstr "Todavía no está abierta"
 
@@ -546,7 +546,7 @@ msgid "When it has ended"
 msgstr "Cuando ha terminado"
 
 #: includes/admin.php:455
-#: includes/pages.php:258
+#: includes/pages.php:264
 msgid "This page has ended"
 msgstr "Esta página ya ha terminado"
 
@@ -819,10 +819,6 @@ msgstr[1] "Ver %d fechas"
 #: includes/admin.php:834
 msgid "Time zone"
 msgstr "Zona horaria"
-
-#: includes/admin.php:838
-msgid "If empty, the WordPress one is used."
-msgstr "Vacía, usa la de WordPress."
 
 #: includes/admin.php:840
 #: includes/wizard.php:82
@@ -1248,39 +1244,39 @@ msgid_plural "Price for the first %s purchases."
 msgstr[0] "Precio para la primera compra."
 msgstr[1] "Precio para las %s primeras compras."
 
-#: includes/pages.php:212
+#: includes/pages.php:218
 msgid "This page is not available right now."
 msgstr "Esta página no está disponible ahora."
 
-#: includes/pages.php:260
+#: includes/pages.php:266
 msgid "This page is not available right now"
 msgstr "Esta página no está disponible ahora"
 
 #. translators: %s: date
-#: includes/pages.php:283
+#: includes/pages.php:289
 #, php-format
 msgid "Opens on %s."
 msgstr "Abre el %s."
 
-#: includes/pages.php:293
+#: includes/pages.php:299
 msgid "Go to the home page"
 msgstr "Ir a la portada"
 
-#: includes/pages.php:304
+#: includes/pages.php:310
 msgid "Tempora: open now"
 msgstr "Tempora: abierta ahora"
 
-#: includes/pages.php:309
+#: includes/pages.php:315
 msgid "Tempora: closed"
 msgstr "Tempora: cerrada"
 
 #. translators: %s: date
-#: includes/pages.php:311
+#: includes/pages.php:317
 #, php-format
 msgid "Tempora: closed until %s"
 msgstr "Tempora: cerrada hasta el %s"
 
-#: includes/pages.php:326
+#: includes/pages.php:332
 msgid "Visitors cannot see it"
 msgstr "Los visitantes no la ven"
 
@@ -1691,12 +1687,12 @@ msgid "New season notice, and an effect during the first week."
 msgstr "Aviso de nueva temporada y efecto durante la primera semana."
 
 #. translators: %s: holiday name
-#: includes/templates.php:294
+#: includes/templates.php:300
 #, php-format
 msgid "Closed for the holiday: %s"
 msgstr "Cerrado por festivo: %s"
 
-#: includes/templates.php:298
+#: includes/templates.php:304
 msgid "A closing notice for each public holiday, from the day before. Remove the days you open."
 msgstr "Un aviso de cierre por cada festivo, desde el día anterior. Quita los días en que abres."
 
@@ -1960,44 +1956,44 @@ msgctxt "time of day"
 msgid "{time}"
 msgstr "las {time}"
 
-#: src/Agenda.php:155
+#: includes/campaigns.php:46
 msgctxt "decimal separator"
 msgid "."
 msgstr ","
 
 #. translators: %s: number. Keep the double percent sign: it prints one.
-#: tempora.php:101
+#: includes/common.php:31
 #, php-format
 msgctxt "percentage"
 msgid "%s%%"
 msgstr "%s %%"
 
 #. translators: date format with day and month, see https://www.php.net/date
-#: tempora.php:84
+#: includes/common.php:14
 msgctxt "date format"
 msgid "F j"
 msgstr "j \\d\\e F"
 
 #. translators: date format with day, month and year, see https://www.php.net/date
-#: tempora.php:86
+#: includes/common.php:16
 msgctxt "date format"
 msgid "F j, Y"
 msgstr "j \\d\\e F \\d\\e Y"
 
 #. translators: date format with weekday, day and month, see https://www.php.net/date
-#: tempora.php:88
+#: includes/common.php:18
 msgctxt "date format"
 msgid "l, F j"
 msgstr "l, j \\d\\e F"
 
 #. translators: short date format with day and month, see https://www.php.net/date
-#: tempora.php:90
+#: includes/common.php:20
 msgctxt "date format"
 msgid "M j"
 msgstr "j M"
 
 #. translators: short date format with day, month and year, see https://www.php.net/date
-#: tempora.php:92
+#: includes/common.php:22
 msgctxt "date format"
 msgid "M j, Y"
 msgstr "j M Y"
@@ -2259,3 +2255,11 @@ msgid "You have extended a pre-order, but %1$d customer expects it today. It is 
 msgid_plural "You have extended a pre-order, but %1$d customers expect it today. It is now due on %2$s: write to them."
 msgstr[0] "Has alargado una preventa, pero %1$d cliente la espera hoy. Ahora sale el %2$s: escríbele."
 msgstr[1] "Has alargado una preventa, pero %1$d clientes la esperan hoy. Ahora sale el %2$s: escríbeles."
+
+#: includes/admin.php:776
+msgid "A notice, a countdown, a pop-up or an effect"
+msgstr "Un aviso, una cuenta atrás, una ventana o un efecto"
+
+#: includes/admin.php:838
+msgid "If empty, the one of your site is used."
+msgstr "Si lo dejas vacío, se usa la de tu web."

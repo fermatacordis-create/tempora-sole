@@ -5,8 +5,8 @@ declare(strict_types=1);
 namespace Tempora\Tests\Integration;
 
 use PHPUnit\Framework\TestCase;
-use Tempora\Adapters\WordPress\Agenda;
-use Tempora\Adapters\WordPress\Hours;
+use Tempora\Site\Agenda;
+use Tempora\Site\Hours;
 
 /** Horario del comercio: cuándo abre y cuándo cierra. */
 final class WordPressHoursTest extends TestCase

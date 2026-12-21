@@ -68,14 +68,14 @@ function tempora_today(): array
             return $today = tempora_preview_items($settings, tempora_preview(), $now);
         }
         $bus = new \Tempora\Actions\ActionBus();
-        $bus->subscribe($consumer = new \Tempora\Adapters\WordPress\ActionConsumer());
+        $bus->subscribe($consumer = new \Tempora\Site\ActionConsumer());
         $windows = tempora_runtime()->run($settings, $timezone, $now, $bus, TEMPORA_AHEAD_SECONDS);
 
         $rows = [];
-        $agenda = \Tempora\Adapters\WordPress\Agenda::rows($settings);
+        $agenda = \Tempora\Site\Agenda::rows($settings);
         $soldout = tempora_soldout_campaigns($agenda);
         foreach ($agenda as $step => $row) {
-            $rows[\Tempora\Adapters\WordPress\Agenda::eventId($row)] = $row + ['step' => $step];
+            $rows[\Tempora\Site\Agenda::eventId($row)] = $row + ['step' => $step];
         }
 
         $found = ['content' => [], 'effects' => []];
@@ -124,17 +124,17 @@ function tempora_preview_items(array $settings, string $campaign, \DateTimeImmut
 {
     tempora_do_not_cache();
     $found = ['content' => [], 'effects' => []];
-    $agenda = \Tempora\Adapters\WordPress\Agenda::plain($settings);
+    $agenda = \Tempora\Site\Agenda::plain($settings);
     $runtime = tempora_runtime();
     $registry = $runtime->registry($settings);
     foreach ($agenda as $step => $row) {
         if ($row['camp'] !== $campaign || !$row['on']) {
             continue;
         }
-        $rule = \Tempora\Adapters\WordPress\Agenda::rule($row, $registry);
+        $rule = \Tempora\Site\Agenda::rule($row, $registry);
         $next = $rule === null ? null : $runtime->next($rule, $now->getTimezone()->getName(), $now);
         $window = ['start' => $now->getTimestamp() - 60, 'end' => $next === null ? $now->getTimestamp() + 3 * DAY_IN_SECONDS : $next->end->getTimestamp()];
-        $message = \Tempora\Adapters\WordPress\Agenda::message($row);
+        $message = \Tempora\Site\Agenda::message($row);
         if (str_starts_with($message->action, 'content.')) {
             $found['content'][] = $row + $window + ['active' => true, 'step' => $step, 'tokens' => tempora_tokens($row, $agenda, $next?->end)];
         } elseif (str_starts_with($message->action, 'effect.')) {
@@ -224,5 +224,5 @@ function tempora_print_content(): void
         wp_print_inline_script_tag("(function(s){[].forEach.call(s.querySelectorAll('.is-bar:not([hidden])'),function(n){var t=Date.now()/1000,c=null;try{c=sessionStorage.getItem('tempora-'+n.dataset.id);}catch(e){}if(c==='1'||t<+n.dataset.start||t>=+n.dataset.end+1||n.querySelector('[data-tempora-n]:empty')){n.hidden=true;}});})(document.currentScript.previousElementSibling);");
     }
 }
-add_action('wp_body_open', 'tempora_print_content', 5);
-add_action('wp_footer', 'tempora_print_content', 5);
+add_action('wp_body_open', tempora_print_content(...), 5);
+add_action('wp_footer', tempora_print_content(...), 5);

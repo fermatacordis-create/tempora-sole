@@ -1,0 +1,1 @@
+CREATE TABLE IF NOT EXISTS "#__tempora_store" ("name" VARCHAR(100) NOT NULL PRIMARY KEY, "value" TEXT NOT NULL);

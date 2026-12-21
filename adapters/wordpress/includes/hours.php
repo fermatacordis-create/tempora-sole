@@ -2,9 +2,9 @@
 
 declare(strict_types=1);
 
-use Tempora\Adapters\WordPress\ActionConsumer;
-use Tempora\Adapters\WordPress\Agenda;
-use Tempora\Adapters\WordPress\Hours;
+use Tempora\Site\ActionConsumer;
+use Tempora\Site\Agenda;
+use Tempora\Site\Hours;
 
 if (!defined('ABSPATH')) {
     exit;

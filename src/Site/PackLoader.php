@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-namespace Tempora\Adapters\WordPress;
+namespace Tempora\Site;
 
 use Tempora\Rules\Rule;
 use Tempora\Rules\RuleFactory;

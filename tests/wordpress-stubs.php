@@ -32,6 +32,11 @@ if (!function_exists('__')) {
         return _x($text, '');
     }
 
+    function tempora_has_pages(): bool
+    {
+        return true;
+    }
+
     function tempora_percent(string $amount): string
     {
         return sprintf(_x('%s%%', 'percentage'), $amount);
@@ -42,8 +47,8 @@ if (!function_exists('__')) {
         return 'es_ES';
     }
 
-    function tempora_packs(): \Tempora\Adapters\WordPress\PackLoader
+    function tempora_packs(): \Tempora\Site\PackLoader
     {
-        return new \Tempora\Adapters\WordPress\PackLoader(dirname(__DIR__) . '/packs');
+        return new \Tempora\Site\PackLoader(dirname(__DIR__) . '/packs');
     }
 }

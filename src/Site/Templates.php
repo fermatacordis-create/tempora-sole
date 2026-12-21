@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-namespace Tempora\Adapters\WordPress;
+namespace Tempora\Site;
 
 /** Convierte una plantilla del asistente en líneas de la agenda. Las plantillas están en includes/templates.php. */
 final class Templates
@@ -23,11 +23,13 @@ final class Templates
      * @param array<string, mixed> $input lo que el administrador ha dejado en el asistente; sin «p», todas las piezas
      * @param callable(\DateTimeImmutable): string $day cómo se escribe un día
      * @param list<string> $live lo que no se cambia ahora, sino al enseñarlo
+     * @param null|callable(array<string, mixed>): string $amount cómo se escribe un descuento
      * @return list<array<string, mixed>> líneas normalizadas, sin comprobar
      */
-    public static function rows(string $id, array $template, array $input, bool $on, callable $day, array $live = []): array
+    public static function rows(string $id, array $template, array $input, bool $on, callable $day, array $live = [], ?callable $amount = null): array
     {
         $get = static fn (array $from, string $key, string $default = ''): string => is_scalar($from[$key] ?? null) ? trim((string) $from[$key]) : $default;
+        $amount ??= static fn (array $row): string => $row['amount'] . ($row['unit'] === 'percent' ? '%' : '');
         $own = is_array($template['dates'] ?? null);
         $to = $own ? \DateTimeImmutable::createFromFormat('!Y-m-d', $get($input, 'to', $template['dates'][1]), new \DateTimeZone('UTC')) : false;
         $back = $to === false ? '' : $day($to->modify('+1 day'));
@@ -38,7 +40,7 @@ final class Templates
             if (isset($piece['amount'])) {
                 $edited = is_array($input['p'][$key] ?? null) ? $input['p'][$key] : [];
                 $row = Agenda::normalize(['amount' => $get($edited, 'amount', $piece['amount']), 'code' => $get($edited, 'code', $piece['code'] ?? '')] + $piece);
-                $tokens += [self::CODE => $row['code'], self::AMOUNT => Agenda::amountText($row), self::FIRST => $get($edited, 'max', $row['max'])];
+                $tokens += [self::CODE => $row['code'], self::AMOUNT => $amount($row), self::FIRST => $get($edited, 'max', $row['max'])];
                 $tokens += [self::LEFT => $tokens[self::FIRST]];
             }
         }

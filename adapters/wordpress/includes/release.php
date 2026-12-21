@@ -3,7 +3,7 @@
 declare(strict_types=1);
 
 use Automattic\WooCommerce\Utilities\OrderUtil;
-use Tempora\Adapters\WordPress\Agenda;
+use Tempora\Site\Agenda;
 
 if (!defined('ABSPATH')) {
     exit;

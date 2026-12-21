@@ -5,10 +5,10 @@ declare(strict_types=1);
 namespace Tempora\Tests\Integration;
 
 use PHPUnit\Framework\TestCase;
-use Tempora\Adapters\WordPress\Agenda;
-use Tempora\Adapters\WordPress\PackLoader;
-use Tempora\Adapters\WordPress\SiteRuntime;
-use Tempora\Adapters\WordPress\Templates;
+use Tempora\Site\Agenda;
+use Tempora\Site\PackLoader;
+use Tempora\Site\SiteRuntime;
+use Tempora\Site\Templates;
 use Tempora\Authority\AuthorityProviders;
 use Tempora\Resolver\Resolver;
 use Tempora\Rules\RuleEngine;
@@ -113,7 +113,7 @@ final class WordPressTemplatesTest extends TestCase
         $rows = Templates::rows('own-coupon', $template, [
             'from' => '2027-03-01', 'to' => '2027-03-08',
             'p' => ['coupon' => ['on' => '1', 'code' => 'MARZO', 'amount' => '12,5', 'max' => '100', 'each' => '1'], 'notice' => ['on' => '1', 'text' => '{codigo}: {descuento}']],
-        ], true, self::day(...));
+        ], true, self::day(...), [], static fn (array $row): string => str_replace('.', ',', $row['amount']) . " %");
 
         $this->assertSame(['MARZO', '12.5', true], [$rows[0]['code'], $rows[0]['amount'], $rows[0]['nosale']]);
         $this->assertSame(['100', '1'], [$rows[0]['max'], $rows[0]['each']]);

@@ -2,8 +2,8 @@
 
 declare(strict_types=1);
 
-use Tempora\Adapters\WordPress\Agenda;
-use Tempora\Adapters\WordPress\Templates;
+use Tempora\Site\Agenda;
+use Tempora\Site\Templates;
 
 if (!defined('ABSPATH')) {
     exit;
@@ -249,7 +249,7 @@ function tempora_render_wizard_edit(array $card, array $in, array $errors, array
 
     if (isset($card['products'])) {
         echo '<div class="tp-field tw-products"><label for="' . esc_attr($id('products')) . '">' . esc_html($card['products'] ? __('On which products', 'tempora') : __('On which products (empty: the whole shop)', 'tempora')) . '</label>';
-        tempora_product_picker('tw[' . $card['id'] . '][products]', 'tw-' . $card['id'] . '-products', array_map('absint', (array) ($in['products'] ?? [])));
+        tempora_product_picker('tw[' . $card['id'] . '][products]', 'tw-' . $card['id'] . '-products', array_map(absint(...), (array) ($in['products'] ?? [])));
         echo '</div>';
     }
 
@@ -347,7 +347,7 @@ add_action('admin_post_tempora_wizard', static function (): void {
         // Varias cosas de una plantilla forman una campaña: sus textos se rellenan al enseñarlos.
         $together = empty($template['loose']) && count(array_filter($input[$id]['p'], static fn (mixed $p): bool => is_array($p) && !empty($p['on']))) > 1;
         $live = $together ? [Templates::BACK, Templates::CODE, Templates::AMOUNT, Templates::FIRST, Templates::LEFT] : [Templates::BACK];
-        $new = Templates::rows($id, $template, $input[$id], $on, tempora_day(...), $live);
+        $new = Templates::rows($id, $template, $input[$id], $on, tempora_day(...), $live, tempora_amount_text(...));
         if ($together && count($new) > 1) {
             [$campaign, $new] = Templates::campaign($template['name'], $new, $on);
             $campaigns[] = $campaign;
@@ -357,11 +357,11 @@ add_action('admin_post_tempora_wizard', static function (): void {
         }
         // Sin otro enlace, el aviso lleva a la página que se abre o al producto, si es uno solo.
         $page = max([0, ...array_column($new, 'page')]);
-        $chosen = array_filter(array_map('absint', (array) ($input[$id]['products'] ?? [])));
+        $chosen = array_filter(array_map(absint(...), (array) ($input[$id]['products'] ?? [])));
         $target = $page > 0 ? $page : (count($chosen) === 1 ? reset($chosen) : 0);
         $link = $target > 0 ? wp_make_link_relative((string) get_permalink($target)) : '';
         foreach ($new as $row) {
-            if ($row['url'] === '' && in_array($row['what'], \Tempora\Adapters\WordPress\ActionConsumer::CONTENT, true)) {
+            if ($row['url'] === '' && in_array($row['what'], \Tempora\Site\ActionConsumer::CONTENT, true)) {
                 $row['url'] = $link;
             }
             $row['text'] = wp_html_excerpt($row['text'], 200);

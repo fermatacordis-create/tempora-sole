@@ -6,7 +6,7 @@ namespace Tempora\Tests\Integration;
 
 use PHPUnit\Framework\Attributes\DataProvider;
 use PHPUnit\Framework\TestCase;
-use Tempora\Adapters\WordPress\PackLoader;
+use Tempora\Site\PackLoader;
 use Tempora\Authority\AuthorityProviders;
 use Tempora\CalendarReview;
 use Tempora\Resolver\Resolver;

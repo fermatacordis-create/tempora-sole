@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<extension type="component" method="upgrade">
+	<name>COM_TEMPORA</name>
+	<version>0.1.0</version>
+	<creationDate>2026-12</creationDate>
+	<author>Notorius Vision · OPNV Systems</author>
+	<authorUrl>https://opnv.systems/tempora</authorUrl>
+	<license>GPL-2.0-or-later</license>
+	<description>COM_TEMPORA_XML_DESCRIPTION</description>
+	<namespace path="src">NotoriusVision\Component\Tempora</namespace>
+	<scriptfile>script.php</scriptfile>
+	<install>
+		<sql>
+			<file driver="mysql" charset="utf8">sql/install.mysql.sql</file>
+			<file driver="postgresql" charset="utf8">sql/install.postgresql.sql</file>
+		</sql>
+	</install>
+	<media folder="media" destination="com_tempora">
+		<filename>admin.css</filename>
+		<filename>admin.js</filename>
+		<filename>effects.js</filename>
+		<filename>front.css</filename>
+		<filename>front.js</filename>
+		<filename>hours.js</filename>
+		<filename>kit.css</filename>
+		<filename>logo.png</filename>
+		<filename>wizard.js</filename>
+	</media>
+	<administration>
+		<menu img="class:clock">COM_TEMPORA</menu>
+		<files folder="admin">
+			<filename>access.xml</filename>
+			<filename>config.xml</filename>
+			<folder>engine</folder>
+			<folder>language</folder>
+			<folder>services</folder>
+			<folder>sql</folder>
+			<folder>src</folder>
+		</files>
+	</administration>
+</extension>

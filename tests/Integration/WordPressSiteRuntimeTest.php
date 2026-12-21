@@ -7,10 +7,10 @@ namespace Tempora\Tests\Integration;
 use PHPUnit\Framework\TestCase;
 use Tempora\Actions\ActionBus;
 use Tempora\Actions\ActionMessage;
-use Tempora\Adapters\WordPress\ActionConsumer;
-use Tempora\Adapters\WordPress\PackLoader;
-use Tempora\Adapters\WordPress\SettingsValidator;
-use Tempora\Adapters\WordPress\SiteRuntime;
+use Tempora\Site\ActionConsumer;
+use Tempora\Site\PackLoader;
+use Tempora\Site\SettingsValidator;
+use Tempora\Site\SiteRuntime;
 
 /** Recorrido completo: ajustes del sitio -> núcleo -> Action Bus -> consumidor. */
 final class WordPressSiteRuntimeTest extends TestCase

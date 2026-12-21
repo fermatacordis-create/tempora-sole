@@ -6,7 +6,7 @@ namespace Tempora\Tests\Unit;
 
 use PHPUnit\Framework\Attributes\DataProvider;
 use PHPUnit\Framework\TestCase;
-use Tempora\Adapters\WordPress\Agenda;
+use Tempora\Site\Agenda;
 use Tempora\Adapters\WordPress\Discounts;
 
 final class DiscountsTest extends TestCase

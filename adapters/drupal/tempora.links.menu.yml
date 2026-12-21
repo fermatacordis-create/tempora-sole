@@ -1,0 +1,6 @@
+tempora.admin:
+  title: 'Tempora'
+  description: 'Notices, campaigns, effects and opening hours with dates.'
+  parent: system.admin
+  route_name: tempora.admin
+  weight: 5

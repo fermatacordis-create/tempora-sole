@@ -1,0 +1,43 @@
+/* Lo que en WordPress pone el escritorio, para que las pantallas se vean igual en cualquier panel. */
+.tempora-kit{all:revert;box-sizing:border-box;display:block;max-width:1120px;margin:0 auto;padding:0 16px 40px;color:#14213d;font:400 14px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,Ubuntu,sans-serif;text-align:left}
+.tempora-kit *{box-sizing:border-box}
+.tempora-kit :is(p,ul,ol,h1,h2,h3,label,fieldset,legend,strong,small,summary){font-family:inherit;letter-spacing:normal;text-transform:none}
+.tempora-kit :is(h2,h3){color:#14213d;font-weight:600;line-height:1.3}
+.tempora-kit h2{font-size:18px}
+.tempora-kit h3{font-size:15px}
+.tempora-kit :is(ul,ol){padding:0;list-style:none}
+.tempora-kit label{float:none;display:inline-block;width:auto;margin:0;padding:0;color:inherit;font-size:inherit;font-weight:400;text-align:left}
+.tempora-kit fieldset{min-width:0;margin:0;padding:0;border:0;background:none}
+.tempora-kit legend{float:none;width:auto;border:0;color:inherit}
+.tempora-kit summary{list-style:none}
+.tempora-kit a{color:#2f5fc4}
+.tempora-kit code{padding:2px 5px;border-radius:4px;background:#eef1f6;color:#14213d;font-size:13px}
+.tempora-kit canvas{max-width:100%}
+.tempora-kit table{background:none}
+.tempora-kit .wp-header-end,.tempora-kit [hidden]{display:none!important}
+.tempora-kit .screen-reader-text{position:absolute;width:1px;height:1px;margin:-1px;padding:0;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+
+.tempora-kit :is(input:not([type=checkbox],[type=radio],[type=color],[type=hidden]),select,textarea){width:auto;height:auto;min-height:36px;margin:0;padding:6px 10px;border:1px solid #8c96a8;border-radius:6px;background-color:#fff;color:#14213d;box-shadow:none;font:inherit;line-height:1.4}
+.tempora-kit select{max-width:100%;padding-right:28px;appearance:auto;background-image:none}
+.tempora-kit :is(input[type=checkbox],input[type=radio]){float:none;position:static;width:18px;height:18px;margin:0;accent-color:#14213d;appearance:auto;opacity:1;vertical-align:middle}
+.tempora-kit input[type=color]{width:64px;height:36px;padding:2px;border:1px solid #8c96a8;border-radius:6px;background:#fff}
+.tempora-kit :is(input,select,textarea,button,a,summary):focus-visible{outline:2px solid #2f6fde;outline-offset:2px}
+
+.tempora-kit .button{display:inline-block;min-height:36px;padding:7px 16px;border:1px solid #14213d;border-radius:8px;background:#fff;color:#14213d;box-shadow:none;font:600 14px/1.4 inherit;font-family:inherit;text-decoration:none;text-transform:none;cursor:pointer}
+.tempora-kit .button:hover{background:#eef1f6;color:#14213d}
+.tempora-kit .button-primary{background:#14213d;color:#fff}
+.tempora-kit .button-primary:hover{background:#24365f;color:#fff}
+
+.tempora-kit .notice{margin:16px 0 0;padding:12px 16px;border:1px solid #dde2ea;border-left:4px solid #4a86e8;border-radius:8px;background:#fff}
+.tempora-kit .notice p{margin:0 0 8px}
+.tempora-kit .notice p:last-child{margin:0}
+.tempora-kit .notice form{margin:8px 0 0!important}
+.tempora-kit .notice-success{border-left-color:#1f8f4d}
+.tempora-kit .notice-warning{border-left-color:#d98a12}
+.tempora-kit .notice-error{border-left-color:#b3261e}
+
+.tempora-kit .tp-save.tp-save{background:none;backdrop-filter:blur(14px)}
+/* PrestaShop pinta los títulos como cabeceras de caja, con identificador: «:not(#x)» lo iguala. */
+.tempora-kit :is(h2,h3):not(#x){padding:0;border:0;background:none}
+.tempora-kit .tw h3:not(#x){margin:28px 0 12px}
+.tempora-kit .tw-card>input[type=checkbox]{appearance:none}

@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-namespace Tempora\Adapters\WordPress;
+namespace Tempora\Site;
 
 use Tempora\Actions\ActionMessage;
 use Tempora\Rules\Rule;
@@ -147,14 +147,6 @@ final class Agenda
     public static function isPage(array $row): bool
     {
         return in_array($row['what'], ActionConsumer::PAGES, true);
-    }
-
-    /** «10 %» o «5», sin moneda, como se escribe en cada idioma. */
-    public static function amountText(array $row): string
-    {
-        $amount = str_replace('.', _x('.', 'decimal separator', 'tempora'), $row['amount']);
-
-        return $row['unit'] === 'percent' ? tempora_percent($amount) : $amount;
     }
 
     public static function isBlank(array $row): bool

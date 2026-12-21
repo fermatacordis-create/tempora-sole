@@ -1,0 +1,7 @@
+<?xml version="1.0"?>
+<config xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="urn:magento:module:Magento_Backend:etc/menu.xsd">
+    <menu>
+        <add id="NotoriusVision_Tempora::group" title="Tempora" module="NotoriusVision_Tempora" sortOrder="100" parent="Magento_Backend::content" resource="NotoriusVision_Tempora::schedule"/>
+        <add id="NotoriusVision_Tempora::schedule" title="Schedule" translate="title" module="NotoriusVision_Tempora" sortOrder="10" parent="NotoriusVision_Tempora::group" action="tempora/schedule" resource="NotoriusVision_Tempora::schedule"/>
+    </menu>
+</config>
