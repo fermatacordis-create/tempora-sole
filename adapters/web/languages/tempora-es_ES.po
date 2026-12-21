@@ -2322,7 +2322,7 @@ msgstr "No molestar"
 
 #: admin.php:448
 msgid "Show a building site until it opens: the Minutes, a little crew of pocket watches, at work"
-msgstr "Enseñar una obra hasta que abra: los Minutos, una cuadrilla de relojes de bolsillo, trabajando"
+msgstr "Enseñar una obra hasta que abra: los Minutos, una cuadrilla de relojes currantes, trabajando"
 
 #: admin.php:450
 msgid "See what visitors see now"
