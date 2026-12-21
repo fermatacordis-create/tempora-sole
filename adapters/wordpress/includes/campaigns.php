@@ -27,7 +27,7 @@ function tempora_tokens(array $row, array $rows, ?\DateTimeImmutable $end): arra
         if ($other['camp'] !== $row['camp'] || !in_array($other['what'], ['discount', 'coupon'], true)) {
             continue;
         }
-        $money = $other['unit'] === 'fixed' && tempora_has_shop() ? ' ' . html_entity_decode(get_woocommerce_currency_symbol()) : '';
+        $money = $other['unit'] === 'fixed' ? rtrim(' ' . tempora_currency()) : '';
         $tokens += [Templates::AMOUNT => tempora_amount_text($other) . $money];
         if ($other['what'] === 'coupon') {
             $tokens += [Templates::CODE => $other['code']];
@@ -78,7 +78,7 @@ function tempora_fill_html(string $text, array $tokens, bool $preview): string
 function tempora_soldout_campaigns(array $rows): array
 {
     $limited = array_filter($rows, static fn (array $row): bool => $row['camp'] !== '' && $row['on'] && $row['max'] !== '' && in_array($row['what'], ['discount', 'coupon'], true));
-    if ($limited === [] || !tempora_has_shop()) {
+    if ($limited === [] || !tempora_counts_purchases()) {
         return [];
     }
     $left = tempora_offers_left();

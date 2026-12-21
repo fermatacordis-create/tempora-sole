@@ -9,7 +9,7 @@ if (!defined('_PS_VERSION_')) {
     exit;
 }
 
-class TemporaHost implements Tempora\Web\Host
+class TemporaHost implements Tempora\Web\Host, Tempora\Web\Shop
 {
     /** @var Context */
     private $context;
@@ -110,5 +110,57 @@ class TemporaHost implements Tempora\Web\Host
     public function nonce(): string
     {
         return '';
+    }
+
+    /* La tienda */
+
+    public function products(array $ids): array
+    {
+        return $ids === [] ? [] : $this->productNames('p.`id_product` IN (' . implode(',', array_map('intval', $ids)) . ')', count($ids));
+    }
+
+    public function findProducts(string $text): array
+    {
+        $like = "'%" . pSQL(addcslashes($text, '\\%_')) . "%'";
+
+        return $this->productNames('(pl.`name` LIKE ' . $like . ' OR p.`reference` LIKE ' . $like . ')', 20);
+    }
+
+    /** @return array<int, string> */
+    private function productNames(string $where, int $limit): array
+    {
+        $names = [];
+        $rows = Db::getInstance()->executeS('SELECT p.`id_product`, p.`reference`, pl.`name` FROM `' . _DB_PREFIX_ . 'product` p
+            INNER JOIN `' . _DB_PREFIX_ . 'product_lang` pl ON pl.`id_product` = p.`id_product` AND pl.`id_lang` = ' . (int) $this->context->language->id . ' AND pl.`id_shop` = ' . $this->shopId() . '
+            WHERE ' . $where . ' ORDER BY pl.`name`, p.`id_product` LIMIT ' . $limit);
+        foreach ($rows ?: [] as $row) {
+            // Con su referencia: puede haber dos con el mismo nombre.
+            $names[(int) $row['id_product']] = $row['name'] . ' (' . ($row['reference'] !== '' && $row['reference'] !== null ? $row['reference'] : '#' . $row['id_product']) . ')';
+        }
+
+        return $names;
+    }
+
+    public function categories(): array
+    {
+        $names = [];
+        $rows = Db::getInstance()->executeS('SELECT c.`id_category`, cl.`name` FROM `' . _DB_PREFIX_ . 'category` c
+            INNER JOIN `' . _DB_PREFIX_ . 'category_lang` cl ON cl.`id_category` = c.`id_category` AND cl.`id_lang` = ' . (int) $this->context->language->id . ' AND cl.`id_shop` = ' . $this->shopId() . '
+            WHERE c.`id_parent` > 0 AND c.`is_root_category` = 0 ORDER BY c.`nleft`');
+        foreach ($rows ?: [] as $row) {
+            $names[(int) $row['id_category']] = $row['name'];
+        }
+
+        return $names;
+    }
+
+    public function productUrl(int $id): string
+    {
+        return $this->context->link->getProductLink($id);
+    }
+
+    private function shopId(): int
+    {
+        return (int) ($this->context->shop->id ?: Configuration::get('PS_SHOP_DEFAULT'));
     }
 }

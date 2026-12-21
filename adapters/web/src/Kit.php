@@ -11,6 +11,7 @@ namespace Tempora\Web;
 final class Kit
 {
     public const PAGE = 'tempora_page';
+    public const SEARCH = 'tempora_search';
 
     private static ?Host $host = null;
     private static bool $loaded = false;
@@ -40,6 +41,14 @@ final class Kit
     public static function host(): Host
     {
         return self::$host ?? throw new \LogicException('Tempora: falta Kit::start()');
+    }
+
+    /** La tienda, si este sistema tiene una que Tempora sepa rebajar. */
+    public static function shop(): ?Shop
+    {
+        $host = self::host();
+
+        return $host instanceof Shop ? $host : null;
     }
 
     public static function catalogue(): Catalogue
@@ -74,6 +83,22 @@ final class Kit
         }
 
         return implode('', self::$assets['style']) . self::forms($html) . implode('', self::$assets['script']);
+    }
+
+    /** Respuesta en JSON para el buscador de productos, o null si no se está buscando. */
+    public static function search(): ?string
+    {
+        $text = $_GET[self::SEARCH] ?? null;
+        if (!is_string($text) || self::shop() === null) {
+            return null;
+        }
+        $text = trim(mb_substr($text, 0, 100));
+        $found = [];
+        foreach (mb_strlen($text) < 2 ? [] : self::shop()->findProducts($text) as $id => $name) {
+            $found[] = ['id' => $id, 'name' => $name];
+        }
+
+        return wp_json_encode($found);
     }
 
     /** ¿Es lo enviado un formulario de Tempora? */

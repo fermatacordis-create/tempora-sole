@@ -36,7 +36,9 @@ Tempora es un producto independiente. No forma parte de otro plugin ni lo necesi
 
 - **PrestaShop, Drupal, Joomla y Magento:** cerrado el 21 de diciembre de 2026 (0.1.0): avisos, efectos, campañas, asistente y horario. Detalle, traducción y límites en `docs/MILESTONES/CMS.md`.
 
-- **TYPO3 y OpenCart:** cerrado en local el 21 de diciembre de 2026 (0.1.0). Lo mismo que los anteriores, en `docs/MILESTONES/CMS.md`.
+- **Descuentos en PrestaShop:** hecho en local el 21 de diciembre de 2026 (0.2.0). Siguiente: los mismos en OpenCart y Magento; después, límite de compras y cupones.
+
+- **TYPO3 y OpenCart:** cerrado el 21 de diciembre de 2026 (0.1.0) y publicado en GitHub. Lo mismo que los anteriores, en `docs/MILESTONES/CMS.md`.
 
 `vendor/bin/phpunit`: 174 tests, 7100 assertions, OK (PHP 8.5.4).
 

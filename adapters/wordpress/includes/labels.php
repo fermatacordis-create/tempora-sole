@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-use Tempora\Adapters\WordPress\Discounts;
+use Tempora\Site\Discounts;
 
 if (!defined('ABSPATH')) {
     exit;

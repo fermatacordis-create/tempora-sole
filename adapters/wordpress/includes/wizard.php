@@ -71,7 +71,7 @@ function tempora_render_wizard_start(array $settings): void
     echo '<form method="get" action="' . esc_url(admin_url('admin.php')) . '" class="tp-box tw-start"><input type="hidden" name="page" value="tempora-assistant" />';
     echo '<fieldset><legend>' . esc_html__('What is your site?', 'tempora') . '</legend><div class="tw-kinds">';
     foreach (tempora_site_kinds() as $value => [$name, $help]) {
-        echo '<label class="tp-tile tw-kind"><input type="radio" name="tipo" value="' . esc_attr($value) . '"' . checked($value, class_exists('WooCommerce') ? 'shop' : 'services', false) . ' /><strong>' . esc_html($name) . '</strong><small>' . esc_html($help) . '</small></label>';
+        echo '<label class="tp-tile tw-kind"><input type="radio" name="tipo" value="' . esc_attr($value) . '"' . checked($value, tempora_has_shop() ? 'shop' : 'services', false) . ' /><strong>' . esc_html($name) . '</strong><small>' . esc_html($help) . '</small></label>';
     }
     echo '</div></fieldset><fieldset><legend>' . esc_html__('Where is your audience?', 'tempora') . '</legend><div class="tp-grid">';
     echo '<div class="tp-field"><label for="tw-country">' . esc_html__('Country', 'tempora') . '</label><select id="tw-country" name="pais">';
@@ -266,7 +266,7 @@ function tempora_render_wizard_edit(array $card, array $in, array $errors, array
                 echo '<label>' . esc_html__('Code', 'tempora') . ' <input type="text" maxlength="30" autocomplete="off" data-k="code" name="' . esc_attr($field('code')) . '" value="' . esc_attr((string) ($edited['code'] ?? $piece['code'])) . '" /></label>';
             }
             echo '<label>' . esc_html__('Discount', 'tempora') . ' <input type="text" inputmode="decimal" maxlength="5" data-k="amount" name="' . esc_attr($field('amount')) . '" value="' . esc_attr((string) ($edited['amount'] ?? $piece['amount'])) . '" /> %</label>';
-            foreach (isset($card['products']) ? tempora_limit_names() : [] as $limit => $label) {
+            foreach (isset($card['products']) && tempora_counts_purchases() ? tempora_limit_names() : [] as $limit => $label) {
                 echo '<label>' . esc_html($label) . ' <input type="number" min="1" max="9999999" placeholder="' . esc_attr__('No limit', 'tempora') . '" data-k="' . esc_attr($limit) . '" name="' . esc_attr($field($limit)) . '" value="' . esc_attr((string) ($edited[$limit] ?? $piece[$limit] ?? '')) . '" /></label>';
             }
             echo '</span>';

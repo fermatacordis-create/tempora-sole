@@ -3,7 +3,7 @@
 declare(strict_types=1);
 
 use Tempora\Site\Agenda;
-use Tempora\Adapters\WordPress\Discounts;
+use Tempora\Site\Discounts;
 
 if (!defined('ABSPATH')) {
     exit;
@@ -17,6 +17,51 @@ if (!defined('ABSPATH')) {
 function tempora_has_shop(): bool
 {
     return class_exists('WooCommerce');
+}
+
+/** Lo que se puede ofrecer con fechas en esta tienda. @return list<string> */
+function tempora_commerce_kinds(): array
+{
+    return tempora_has_shop() ? \Tempora\Site\ActionConsumer::COMMERCE : [];
+}
+
+/** ¿Se cuentan las compras? Hace falta para los límites, el precio de lanzamiento y los reservados. */
+function tempora_counts_purchases(): bool
+{
+    return tempora_has_shop();
+}
+
+function tempora_currency(): string
+{
+    return tempora_has_shop() ? html_entity_decode(get_woocommerce_currency_symbol()) : '';
+}
+
+/** @return array<int, string> */
+function tempora_shop_categories(): array
+{
+    $terms = tempora_has_shop() ? get_terms(['taxonomy' => 'product_cat', 'hide_empty' => false, 'fields' => 'id=>name']) : [];
+
+    return is_array($terms) ? $terms : [];
+}
+
+function tempora_picker_assets(): void
+{
+    if (tempora_has_shop()) {
+        wp_enqueue_style('woocommerce_admin_styles');
+        wp_enqueue_script('wc-enhanced-select');
+    }
+}
+
+/** Buscador de productos. Sin JavaScript se ven los ya elegidos. @param list<int> $chosen */
+function tempora_product_picker(string $name, string $id, array $chosen): void
+{
+    echo '<select multiple class="wc-product-search" style="width:100%" id="' . esc_attr($id) . '" name="' . esc_attr($name) . '[]" data-placeholder="' . esc_attr__('Type the name of a product', 'tempora') . '" data-action="woocommerce_json_search_products">';
+    foreach ($chosen as $product) {
+        // Con su referencia, como en el buscador: puede haber dos con el mismo nombre.
+        $item = tempora_has_shop() ? wc_get_product($product) : null;
+        echo '<option value="' . esc_attr((string) $product) . '" selected>' . esc_html($item ? wp_strip_all_tags($item->get_formatted_name()) : '#' . $product) . '</option>';
+    }
+    echo '</select>';
 }
 
 add_action('before_woocommerce_init', static function (): void {

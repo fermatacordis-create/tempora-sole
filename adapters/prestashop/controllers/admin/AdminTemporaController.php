@@ -21,6 +21,12 @@ class AdminTemporaController extends ModuleAdminController
 
     public function postProcess()
     {
+        $found = $this->access('view') ? Tempora\Web\Kit::search() : null;
+        if ($found !== null) {
+            header('Content-Type: application/json; charset=utf-8');
+            header('Cache-Control: no-store, private');
+            exit($found);
+        }
         if (!Tempora\Web\Kit::isPost()) {
             return true;
         }

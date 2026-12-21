@@ -33,6 +33,8 @@ function tempora_template_groups(): array
  */
 function tempora_templates(string $country, string $hemisphere, \DateTimeImmutable $now, bool $shop = false): array
 {
+    $kinds = $shop ? tempora_commerce_kinds() : [];
+    $counts = $shop && tempora_counts_purchases();
     $south = $hemisphere === 'south';
     $civic = ['ES' => 'civic-es', 'MX' => 'civic-mx', 'FR' => 'civic-fr', 'DE' => 'civic-de', 'US' => 'civic-us', 'CN' => 'civic-cn', 'JP' => 'civic-jp'][$country] ?? '';
     $mother = ['ES' => 'mothers-day-es', 'MX' => 'mothers-day-mx', 'US' => 'mothers-day-second', 'DE' => 'mothers-day-second', 'CN' => 'mothers-day-second', 'JP' => 'mothers-day-second'][$country] ?? '';
@@ -91,7 +93,9 @@ function tempora_templates(string $country, string $hemisphere, \DateTimeImmutab
         ],
         'own-discount' => [
             'group' => 'sales', 'name' => __('Discount with dates', 'tempora'), 'for' => ['shop'], 'color' => '#b3261e', 'packs' => [], 'products' => false, 'dates' => ['', ''], 'repeat' => true,
-            'help' => __('Prices go down by themselves on the products you choose, or across the shop, and then go back. Also for the first purchases.', 'tempora'),
+            'help' => $counts
+                ? __('Prices go down by themselves on the products you choose, or across the shop, and then go back. Also for the first purchases.', 'tempora')
+                : __('Prices go down by themselves on the products you choose, or across the shop, and then go back.', 'tempora'),
             'pieces' => [
                 'price' => $discount('', '10', false),
                 'notice' => $banner('', __('{discount} off for a limited time', 'tempora')),
@@ -272,11 +276,14 @@ function tempora_templates(string $country, string $hemisphere, \DateTimeImmutab
         ];
     }
 
-    if (!$shop) {
-        unset($list['own-discount'], $list['own-coupon'], $list['own-new'], $list['own-launch'], $list['own-campaign']);
-        foreach ($list as $id => $template) {
-            $list[$id]['pieces'] = array_filter($template['pieces'], static fn (array $piece): bool => $piece['what'] !== 'discount');
+    // Cada plantilla de tienda, con lo que no puede faltarle.
+    foreach (['own-discount' => 'discount', 'own-coupon' => 'coupon', 'own-new' => 'label', 'own-launch' => 'presale', 'own-campaign' => $counts ? 'discount' : ''] as $id => $needs) {
+        if (!in_array($needs, $kinds, true)) {
+            unset($list[$id]);
         }
+    }
+    foreach ($list as $id => $template) {
+        $list[$id]['pieces'] = array_filter($template['pieces'], static fn (array $piece): bool => !in_array($piece['what'], \Tempora\Site\ActionConsumer::COMMERCE, true) || in_array($piece['what'], $kinds, true));
     }
     if (!tempora_has_pages()) {
         unset($list['own-page']);

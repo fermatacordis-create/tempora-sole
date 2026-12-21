@@ -19,11 +19,7 @@ add_action('admin_enqueue_scripts', static function (string $hook): void {
     if ($hook !== 'toplevel_page_tempora' && !$wizard) {
         return;
     }
-    if (tempora_has_shop()) {
-        // Buscador de productos de WooCommerce.
-        wp_enqueue_style('woocommerce_admin_styles');
-        wp_enqueue_script('wc-enhanced-select');
-    }
+    tempora_picker_assets();
     wp_enqueue_style('tempora-front', tempora_asset('front.css'), [], TEMPORA_VERSION);
     wp_enqueue_style('tempora-admin', tempora_asset('admin.css'), ['tempora-front'], TEMPORA_VERSION);
     wp_enqueue_script('tempora-effects', tempora_asset('effects.js'), [], TEMPORA_VERSION, true);
@@ -110,18 +106,6 @@ function tempora_content_names(): array
     ];
 }
 
-/** Buscador de productos. Sin JavaScript se ven los ya elegidos. @param list<int> $chosen */
-function tempora_product_picker(string $name, string $id, array $chosen): void
-{
-    echo '<select multiple class="wc-product-search" style="width:100%" id="' . esc_attr($id) . '" name="' . esc_attr($name) . '[]" data-placeholder="' . esc_attr__('Type the name of a product', 'tempora') . '" data-action="woocommerce_json_search_products">';
-    foreach ($chosen as $product) {
-        // Con su referencia, como en el buscador: puede haber dos con el mismo nombre.
-        $item = tempora_has_shop() ? wc_get_product($product) : null;
-        echo '<option value="' . esc_attr((string) $product) . '" selected>' . esc_html($item ? wp_strip_all_tags($item->get_formatted_name()) : '#' . $product) . '</option>';
-    }
-    echo '</select>';
-}
-
 /** @return array<string, string> */
 function tempora_commerce_names(): array
 {
@@ -165,7 +149,7 @@ function tempora_page_options(int $current = 0): array
 /** Cómo se llama una línea en la agenda. */
 function tempora_row_title(array $row): string
 {
-    $amount = tempora_amount_text($row) . ($row['unit'] === 'fixed' && tempora_has_shop() ? ' ' . html_entity_decode(get_woocommerce_currency_symbol()) : '');
+    $amount = tempora_amount_text($row) . ($row['unit'] === 'fixed' ? rtrim(' ' . tempora_currency()) : '');
 
     return match (true) {
         $row['what'] === 'presale' => __('Pre-order, paid in full', 'tempora'),
@@ -268,7 +252,7 @@ function tempora_agenda_status(array $row, ?\Tempora\Rules\Rule $rule, ?\Tempora
     return match (true) {
         !$row['on'] && $page === 'publish' => ['state' => 'off', 'label' => __('Off: always visible', 'tempora'), 'dates' => $dates],
         !$row['on'] => ['state' => 'off', 'label' => __('Off', 'tempora'), 'dates' => $dates],
-        \Tempora\Site\Agenda::isCommerce($row) && !tempora_has_shop() => ['state' => 'error', 'label' => __('Needs WooCommerce', 'tempora'), 'dates' => $dates],
+        \Tempora\Site\Agenda::isCommerce($row) && !in_array($row['what'], tempora_commerce_kinds(), true) => ['state' => 'error', 'label' => __('Needs WooCommerce', 'tempora'), 'dates' => $dates],
         in_array($page, ['gone', 'trash'], true) => ['state' => 'error', 'label' => __('The page no longer exists', 'tempora'), 'dates' => $dates],
         $rule === null => ['state' => 'error', 'label' => __('Its calendar is missing', 'tempora'), 'dates' => __('Tick it in the Calendars tab', 'tempora')],
         $next === null => ['state' => 'done', 'label' => __('Finished', 'tempora'), 'dates' => $dates],
@@ -357,7 +341,7 @@ function tempora_render_fields(int $i, array $row, array $errors, array $events,
     }
     // Una línea ya creada no se convierte en descuento por un clic: los precios solo se ofrecen al añadir.
     $commerce = \Tempora\Site\Agenda::isCommerce($row) || ($new && tempora_has_shop());
-    foreach ($commerce ? tempora_commerce_names() : [] as $value => $text) {
+    foreach ($commerce ? array_intersect_key(tempora_commerce_names(), array_flip([...tempora_commerce_kinds(), $row['what']])) : [] as $value => $text) {
         $radio('what', $value, '<span class="tp-mock tp-mock-' . esc_attr($value) . '" aria-hidden="true"><i></i></span><span>' . esc_html($text) . '</span>', 'tp-tile tp-tile-commerce');
     }
     // Igual con las páginas: convertir un aviso en página la escondería sin querer.
@@ -395,44 +379,50 @@ function tempora_render_fields(int $i, array $row, array $errors, array $events,
         echo '<div class="tp-only-coupon">';
         $input('code', __('Code', 'tempora'), 'text', 'maxlength="30" placeholder="GRACIAS10" autocomplete="off"');
         echo '</div>';
-        $input('amount', __('Discount', 'tempora'), 'text', 'inputmode="decimal" maxlength="9" placeholder="10"');
+        $counts = tempora_counts_purchases();
+        $input('amount', __('Discount', 'tempora') . (tempora_commerce_kinds() === ['discount'] ? ' (%)' : ''), 'text', 'inputmode="decimal" maxlength="9" placeholder="10"');
         echo '<div class="tp-field tp-only-coupon"><span class="tp-label">' . esc_html__('In', 'tempora') . '</span><div class="tp-choice">';
         $radio('unit', 'percent', '<span>%</span>', 'tp-pill');
-        $radio('unit', 'fixed', '<span>' . esc_html(tempora_has_shop() ? html_entity_decode(get_woocommerce_currency_symbol()) : '€') . '</span>', 'tp-pill');
+        $radio('unit', 'fixed', '<span>' . esc_html(tempora_currency() ?: '€') . '</span>', 'tp-pill');
         echo '</div></div><div class="tp-only-coupon">';
         $input('min', __('Minimum spend, if you want one', 'tempora'), 'text', 'inputmode="decimal" maxlength="9"');
         echo '</div>';
-        foreach (tempora_limit_names() as $key => $text) {
+        foreach ($counts ? tempora_limit_names() : [] as $key => $text) {
             $input($key, $text, 'number', 'min="1" max="9999999" placeholder="' . esc_attr__('No limit', 'tempora') . '"');
         }
-        echo '</div><p class="tp-help">' . esc_html__('Each order counts as one purchase; if it is cancelled, its place is free again. Customers are recognized by their account or their email. If you repeat it every year, the count starts from zero.', 'tempora') . '</p>';
-        echo '<div class="tp-only-coupon tp-gap">';
-        $check('nosale', __('Not valid for products already on sale', 'tempora'), $row['nosale']);
-        echo '</div><div class="tp-only-discount tp-gap">';
-        $check('show', __('With a purchase limit, show on the product page how many are left', 'tempora'), $row['show']);
-        echo '</div><div class="tp-only-discount tp-gap">';
-        $check('launch', __('It is a launch price: say what it will cost later, with nothing crossed out', 'tempora'), $row['launch']);
-        echo '</div><p class="tp-help tp-only-discount">' . esc_html__('The new price appears in the shop with the previous one crossed out. No product is changed: when it ends or sells out, everything goes back to its price. If a product is already on sale, the lowest price stays; they do not add up.', 'tempora') . '</p>';
+        echo '</div>';
+        if ($counts) {
+            echo '<p class="tp-help">' . esc_html__('Each order counts as one purchase; if it is cancelled, its place is free again. Customers are recognized by their account or their email. If you repeat it every year, the count starts from zero.', 'tempora') . '</p>';
+            echo '<div class="tp-only-coupon tp-gap">';
+            $check('nosale', __('Not valid for products already on sale', 'tempora'), $row['nosale']);
+            echo '</div><div class="tp-only-discount tp-gap">';
+            $check('show', __('With a purchase limit, show on the product page how many are left', 'tempora'), $row['show']);
+            echo '</div><div class="tp-only-discount tp-gap">';
+            $check('launch', __('It is a launch price: say what it will cost later, with nothing crossed out', 'tempora'), $row['launch']);
+            echo '</div>';
+        }
+        echo '<p class="tp-help tp-only-discount">' . esc_html__('The new price appears in the shop with the previous one crossed out. No product is changed: when it ends or sells out, everything goes back to its price. If a product is already on sale, the lowest price stays; they do not add up.', 'tempora') . '</p>';
         echo '<p class="tp-help tp-only-discount">' . esc_html__('In the European Union, the crossed-out price must be the lowest of the previous 30 days. Check it if you have had another sale recently.', 'tempora') . '</p></fieldset>';
 
-        echo '<fieldset class="tp-for-label"><legend>' . esc_html__('What the badge says', 'tempora') . '</legend><div class="tp-grid">';
-        $input('tag', __('Short text', 'tempora'), 'text', 'maxlength="20" placeholder="' . esc_attr__('New', 'tempora') . '"');
-        $input('tagcolor', __('Color', 'tempora'), 'color');
-        echo '</div><p class="tp-help">' . esc_html__('It appears on the photo in the shop and next to the name on the product page.', 'tempora') . '</p></fieldset>';
+        if ($counts) {
+            echo '<fieldset class="tp-for-label"><legend>' . esc_html__('What the badge says', 'tempora') . '</legend><div class="tp-grid">';
+            $input('tag', __('Short text', 'tempora'), 'text', 'maxlength="20" placeholder="' . esc_attr__('New', 'tempora') . '"');
+            $input('tagcolor', __('Color', 'tempora'), 'color');
+            echo '</div><p class="tp-help">' . esc_html__('It appears on the photo in the shop and next to the name on the product page.', 'tempora') . '</p></fieldset>';
 
-        echo '<fieldset class="tp-for-presale"><legend>' . esc_html__('How the pre-order works', 'tempora') . '</legend><p class="tp-help">' . esc_html__('While the dates last, the button says “Pre-order” and the customer pays the full amount. The product comes out the day after the last one: customers see that day before paying, and it is written on their order.', 'tempora') . '</p>';
-        echo '<p class="tp-help">' . esc_html__('The product must be published, with its price and with stock. Downloads open on the release day, or earlier if you complete the order yourself. You deliver the orders: Tempora does not change them.', 'tempora') . '</p>';
-        echo '<p class="tp-help">' . esc_html__('At 8 am on the release day you get an email with what you have to deliver. Tempora can also write to the customers who pre-ordered: it is off until you switch it on.', 'tempora') . ' <a href="' . esc_url(admin_url('admin.php?page=wc-settings&tab=email&section=tempora_release_customer')) . '">' . esc_html__('Emails for customers', 'tempora') . '</a></p></fieldset>';
+            echo '<fieldset class="tp-for-presale"><legend>' . esc_html__('How the pre-order works', 'tempora') . '</legend><p class="tp-help">' . esc_html__('While the dates last, the button says “Pre-order” and the customer pays the full amount. The product comes out the day after the last one: customers see that day before paying, and it is written on their order.', 'tempora') . '</p>';
+            echo '<p class="tp-help">' . esc_html__('The product must be published, with its price and with stock. Downloads open on the release day, or earlier if you complete the order yourself. You deliver the orders: Tempora does not change them.', 'tempora') . '</p>';
+            echo '<p class="tp-help">' . esc_html__('At 8 am on the release day you get an email with what you have to deliver. Tempora can also write to the customers who pre-ordered: it is off until you switch it on.', 'tempora') . ' <a href="' . esc_url(admin_url('admin.php?page=wc-settings&tab=email&section=tempora_release_customer')) . '">' . esc_html__('Emails for customers', 'tempora') . '</a></p></fieldset>';
+        }
 
         echo '<fieldset class="tp-for-commerce"><legend>' . esc_html__('On which products', 'tempora') . '</legend><div class="tp-grid"><div class="tp-field tp-field-products">';
         $label('products', __('These products', 'tempora'));
         tempora_product_picker('tempora_agenda[' . $i . '][products]', 'tp-' . $i . '-products', $row['products']);
         echo '</div>';
-        $terms = tempora_has_shop() ? get_terms(['taxonomy' => 'product_cat', 'hide_empty' => false, 'fields' => 'id=>name']) : [];
         echo '<div class="tp-field tp-field-cats">';
         $label('cats', __('And everything in these categories', 'tempora'));
         echo '<select multiple size="4" id="' . esc_attr($id('cats')) . '" name="' . esc_attr($name('cats')) . '[]">';
-        foreach ((is_array($terms) ? $terms : []) + array_combine($row['cats'], array_map(static fn (int $c): string => '#' . $c, $row['cats'])) as $term => $text) {
+        foreach (tempora_shop_categories() + array_combine($row['cats'], array_map(static fn (int $c): string => '#' . $c, $row['cats'])) as $term => $text) {
             echo '<option value="' . esc_attr((string) $term) . '"' . selected(in_array($term, $row['cats'], true), true, false) . '>' . esc_html($text) . '</option>';
         }
         echo '</select><p class="tp-help">' . esc_html__('Hold Ctrl or Cmd to pick several.', 'tempora') . '</p></div></div><p class="tp-help tp-not-label">' . esc_html__('If you choose nothing, it applies to the whole shop.', 'tempora') . '</p></fieldset>';
@@ -603,7 +593,7 @@ function tempora_render_admin_page(): void
         $next = $rule === null ? null : $runtime->next($rule, $timezone, $now);
         $status = tempora_agenda_status($row, $rule, $next, $now);
         $uses = '';
-        if (in_array($row['what'], ['coupon', 'discount'], true) && tempora_has_shop()) {
+        if (in_array($row['what'], ['coupon', 'discount'], true) && tempora_counts_purchases()) {
             $used = tempora_uses(\Tempora\Site\Agenda::useKey($row, $next?->start));
             $uses = $row['max'] === ''
                 /* translators: %d: number of uses */
@@ -613,7 +603,7 @@ function tempora_render_admin_page(): void
             if ($status['state'] === 'live' && $row['max'] !== '' && $used >= (int) $row['max']) {
                 $status = ['state' => 'done', 'label' => __('Sold out', 'tempora')] + $status;
             }
-        } elseif ($row['what'] === 'presale' && tempora_has_shop()) {
+        } elseif ($row['what'] === 'presale' && tempora_counts_purchases()) {
             $reserved = tempora_reserved(\Tempora\Site\Agenda::useKey($row, $next?->start));
             $uses = implode(' · ', array_filter([
                 /* translators: %s: release date */
@@ -773,7 +763,7 @@ function tempora_render_admin_page(): void
         }
         tempora_render_item((int) array_key_first($entry['items']), $entry, $agendaErrors, $events, $campaigns);
     }
-    echo '<details class="tp-item tp-new"><summary><span class="tp-plus" aria-hidden="true">+</span><span class="tp-name"><strong>' . esc_html__('Add to the schedule', 'tempora') . '</strong><small>' . esc_html(tempora_has_shop() ? __('A notice, a countdown, a pop-up, an effect, a page, a discount, a coupon, a badge or a pre-order', 'tempora') : (tempora_has_pages() ? __('A notice, a countdown, a pop-up, an effect or a page', 'tempora') : __('A notice, a countdown, a pop-up or an effect', 'tempora'))) . '</small></span></summary><div class="tp-body">';
+    echo '<details class="tp-item tp-new"><summary><span class="tp-plus" aria-hidden="true">+</span><span class="tp-name"><strong>' . esc_html__('Add to the schedule', 'tempora') . '</strong><small>' . esc_html(tempora_has_shop() ? (tempora_counts_purchases() ? __('A notice, a countdown, a pop-up, an effect, a page, a discount, a coupon, a badge or a pre-order', 'tempora') : __('A notice, a countdown, a pop-up, an effect or a discount', 'tempora')) : (tempora_has_pages() ? __('A notice, a countdown, a pop-up, an effect or a page', 'tempora') : __('A notice, a countdown, a pop-up or an effect', 'tempora'))) . '</small></span></summary><div class="tp-body">';
     tempora_render_fields(count($items), \Tempora\Site\Agenda::normalize(['on' => '1', 'mode' => 'micro', 'nosale' => '1']), [], $events, true);
     echo '</div></details>';
     $blank = \Tempora\Site\Agenda::campaign(['on' => '1']);

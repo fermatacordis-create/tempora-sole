@@ -183,4 +183,70 @@ final class KitTest extends TestCase
         $this->assertSame(0, Plural::form('n %', 1));
         $this->assertSame(0, Plural::form('0', 4));
     }
+
+    public function test_a_shop_offers_discounts_and_nothing_else_it_cannot_do(): void
+    {
+        $shop = new MemoryShop();
+        $shop->set('tempora_settings', ['agenda' => [self::row(['what' => 'discount', 'amount' => '20', 'products' => [7, 99]])]]);
+        Kit::start($shop, true);
+        $html = Kit::admin();
+        $this->assertStringContainsString('value="discount"', $html);
+        foreach (['coupon', 'label', 'presale'] as $what) {
+            $this->assertStringNotContainsString('name="tempora_agenda[1][what]" value="' . $what . '"', $html);
+        }
+        $this->assertStringNotContainsString('[max]', $html, 'sin contar compras no se ofrecen límites');
+        $this->assertStringContainsString('<option value="7" selected>Taza roja</option><option value="99" selected>#99</option>', $html);
+        $this->assertStringContainsString('<option value="3">Menaje</option>', $html);
+        $this->assertStringContainsString('picker.js', $html);
+        $this->assertStringNotContainsString('WooCommerce', $html);
+
+        $_GET = [Kit::PAGE => 'tempora-assistant', 'tipo' => 'shop', 'pais' => 'ES', 'hemisferio' => 'north'];
+        $html = Kit::admin();
+        $this->assertStringContainsString('data-pick="own-discount"', $html);
+        foreach (['own-coupon', 'own-new', 'own-launch', 'own-campaign'] as $id) {
+            $this->assertStringNotContainsString('data-pick="' . $id . '"', $html);
+        }
+
+        $_GET = [Kit::SEARCH => 'taza'];
+        $this->assertSame('[{"id":7,"name":"Taza roja"}]', Kit::search());
+        $_GET = [Kit::SEARCH => 't'];
+        $this->assertSame('[]', Kit::search());
+        $_GET = [];
+        $this->assertNull(Kit::search());
+    }
+
+    public function test_offers_in_force(): void
+    {
+        $row = static fn (string $id, array $more): array => self::row(['id' => $id, 'what' => 'discount', 'text' => '', 'url' => ''] + $more);
+        $shop = new MemoryShop();
+        $shop->set('tempora_settings', ['agenda' => [
+            $row('aaaaaaaa', ['amount' => '10']),
+            $row('bbbbbbbb', ['amount' => '30', 'cats' => [3]]),
+            $row('cccccccc', ['amount' => '50', 'products' => [7], 'from' => date('Y-m-d', time() + 3 * 86400)]),
+            $row('dddddddd', ['amount' => '60', 'max' => '5']),
+            $row('eeeeeeee', ['amount' => '70', 'on' => '']),
+            $row('ffffffff', ['amount' => '99']),
+        ]]);
+        Kit::start($shop);
+        $asked = 0;
+        $cats = static function (int ...$ids) use (&$asked): callable {
+            return static function () use ($ids, &$asked): array {
+                $asked++;
+
+                return $ids;
+            };
+        };
+        $this->assertSame([0.1, 0.3], [\Tempora\Web\Offers::share(7, $cats(2)), \Tempora\Web\Offers::share(7, $cats(2, 3))], 'ni la futura, ni la apagada, ni la que tiene un límite que aquí no se cuenta, ni la mal escrita');
+        $this->assertSame(2, $asked);
+        $this->assertNotSame('', $mark = \Tempora\Web\Offers::mark());
+
+        $shop->set('tempora_settings', ['agenda' => [$row('aaaaaaaa', ['amount' => '12.5', 'products' => [7]])]]);
+        \Tempora\Web\Offers::forget();
+        $this->assertSame([0.125, 0.0, 2], [\Tempora\Web\Offers::share(7, $cats(1)), \Tempora\Web\Offers::share(8, $cats(1)), $asked], 'sin categorías elegidas no se preguntan');
+        $this->assertNotSame($mark, \Tempora\Web\Offers::mark());
+
+        $shop->set('tempora_settings', []);
+        \Tempora\Web\Offers::forget();
+        $this->assertSame([0.0, ''], [\Tempora\Web\Offers::share(7, $cats(1)), \Tempora\Web\Offers::mark()]);
+    }
 }

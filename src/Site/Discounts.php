@@ -2,9 +2,9 @@
 
 declare(strict_types=1);
 
-namespace Tempora\Adapters\WordPress;
+namespace Tempora\Site;
 
-/** Cuentas de los descuentos. No conoce WooCommerce. */
+/** Cuentas de los descuentos. No conoce ninguna tienda. */
 final class Discounts
 {
     /**

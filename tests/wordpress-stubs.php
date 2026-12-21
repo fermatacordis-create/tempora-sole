@@ -32,6 +32,16 @@ if (!function_exists('__')) {
         return _x($text, '');
     }
 
+    function tempora_commerce_kinds(): array
+    {
+        return \Tempora\Site\ActionConsumer::COMMERCE;
+    }
+
+    function tempora_counts_purchases(): bool
+    {
+        return true;
+    }
+
     function tempora_has_pages(): bool
     {
         return true;

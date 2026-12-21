@@ -7,7 +7,7 @@ namespace Tempora\Tests\Web;
 use Tempora\Web\Host;
 
 /** Un sistema de mentira, con lo mínimo. Es la referencia de cómo debe comportarse cualquier adaptador. */
-final class MemoryHost implements Host
+class MemoryHost implements Host
 {
     /** @var array<string, string> */
     public array $store = [];

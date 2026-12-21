@@ -37,6 +37,19 @@
 .tempora-kit .notice-error{border-left-color:#b3261e}
 
 .tempora-kit .tp-save.tp-save{background:none;backdrop-filter:blur(14px)}
+/* Buscador de productos (picker.js). */
+.tempora-kit .tp-pick{position:relative}
+.tempora-kit .tp-pick input{width:100%}
+.tempora-kit .tp-pick-chosen{display:flex;flex-wrap:wrap;gap:6px;margin:0}
+.tempora-kit .tp-pick-chosen li{display:flex;align-items:center;gap:2px;margin:0 0 8px;padding:2px 2px 2px 12px;border-radius:99px;background:#eef1f6}
+.tempora-kit .tp-pick-chosen button{width:28px;height:28px;padding:0;border:0;border-radius:50%;background:none;color:#14213d;font-size:18px;line-height:1;cursor:pointer}
+.tempora-kit .tp-pick-chosen button:hover{background:#dde2ea}
+.tempora-kit .tp-pick-found{position:absolute;z-index:20;left:0;right:0;max-height:280px;margin:4px 0 0;padding:4px;overflow:auto;border:1px solid #dde2ea;border-radius:8px;background:#fff;box-shadow:0 10px 30px rgba(20,33,61,.18)}
+.tempora-kit .tp-pick-found li{margin:0}
+.tempora-kit .tp-pick-found .tp-help{padding:8px 10px}
+.tempora-kit .tp-pick-found button{display:block;width:100%;padding:8px 10px;border:0;border-radius:6px;background:none;color:#14213d;font:inherit;text-align:left;cursor:pointer}
+.tempora-kit .tp-pick-found button:is(:hover,:focus){background:#eef1f6}
+
 /* PrestaShop pinta los títulos como cabeceras de caja, con identificador: «:not(#x)» lo iguala. */
 .tempora-kit :is(h2,h3):not(#x){padding:0;border:0;background:none}
 .tempora-kit .tw h3:not(#x){margin:28px 0 12px}

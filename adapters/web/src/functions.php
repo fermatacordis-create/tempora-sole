@@ -366,11 +366,60 @@ function tempora_purge_page_cache(): void
 /** Lo dice Kit::isPreview(); las cabeceras las pone cada sistema. */
 function tempora_do_not_cache(): void {}
 
-/* Descuentos, cupones, preventas y páginas con fecha: de momento, solo en WordPress. */
+/* La tienda, si el sistema la trae: descuentos. Cupones, preventas, etiquetas, límites y páginas con fecha, de momento, solo en WordPress. */
 
 function tempora_has_shop(): bool
 {
+    return Kit::shop() !== null;
+}
+
+function tempora_commerce_kinds(): array
+{
+    return tempora_has_shop() ? ['discount'] : [];
+}
+
+function tempora_counts_purchases(): bool
+{
     return false;
+}
+
+function tempora_currency(): string
+{
+    return '';
+}
+
+/** @return array<int, string> */
+function tempora_shop_categories(): array
+{
+    return Kit::shop()?->categories() ?? [];
+}
+
+function tempora_picker_assets(): void
+{
+    if (tempora_has_shop()) {
+        wp_enqueue_script('tempora-picker', tempora_asset('picker.js'), [], TEMPORA_VERSION);
+    }
+}
+
+/** Buscador de productos. picker.js lo convierte en una caja donde escribir. @param list<int> $chosen */
+function tempora_product_picker(string $name, string $id, array $chosen): void
+{
+    $names = $chosen === [] ? [] : (Kit::shop()?->products($chosen) ?? []);
+    echo '<select multiple class="tp-picker" id="' . esc_attr($id) . '" name="' . esc_attr($name) . '[]" data-search="' . esc_url(Kit::host()->adminUrl([Kit::SEARCH => ''])) . '" data-placeholder="' . esc_attr__('Type the name of a product', 'tempora') . '" data-none="' . esc_attr__('No product found', 'tempora') . '" data-remove="' . esc_attr__('Remove', 'tempora') . '">';
+    foreach ($chosen as $product) {
+        echo '<option value="' . esc_attr((string) $product) . '" selected>' . esc_html($names[$product] ?? '#' . $product) . '</option>';
+    }
+    echo '</select>';
+}
+
+function get_permalink(int $product): string
+{
+    return Kit::shop()?->productUrl($product) ?? '';
+}
+
+function wp_make_link_relative(string $url): string
+{
+    return (string) preg_replace('|^(https?:)?//[^/]+(/?.*)|i', '$2', $url);
 }
 
 function tempora_has_pages(): bool
@@ -406,5 +455,7 @@ function get_edit_post_link(int $id): string
 /** Cómo se presenta Tempora en la lista de módulos de cada sistema. */
 function tempora_description(): string
 {
-    return __('When time activates the experience. Notices, campaigns, effects and opening hours that appear and go away by themselves on their dates.', 'tempora');
+    return tempora_has_shop()
+        ? __('When time activates the experience. Notices, campaigns, effects, discounts and opening hours that appear and go away by themselves on their dates.', 'tempora')
+        : __('When time activates the experience. Notices, campaigns, effects and opening hours that appear and go away by themselves on their dates.', 'tempora');
 }
