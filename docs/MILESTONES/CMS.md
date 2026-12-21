@@ -1,8 +1,8 @@
 # Tempora en PrestaShop, OpenCart y Magento (0.3.0), Drupal, Joomla y TYPO3 (0.2.0)
 
-**La tanda del 21 de diciembre de 2026 (0.3.0 las tiendas, 0.2.0 los demás), en local, sin publicar:**
+**La tanda del 21 de diciembre de 2026 (0.3.0 las tiendas, 0.2.0 los demás), publicada en GitHub:**
 
-- **Arreglado:** los eventos y enlaces escritos en JSON volvían deformados a Ajustes, que luego no dejaba guardarlos. Estaba en todas las versiones publicadas de los seis.
+- **Arreglado:** los eventos y enlaces escritos en JSON volvían deformados a Ajustes, que luego no dejaba guardarlos. Estaba en todas las versiones anteriores de los seis.
 - Los diez efectos, redibujados. La sorpresa de las cuentas atrás y las doce uvas. Los comentarios de la web (`docs/PERSONAJE.md`). Todo apagado de serie.
 - Siguen siendo solo de WordPress la escalera de la paciencia, la página 404 y las páginas en obras.
 - En Joomla, el instalador solo copia los archivos que nombra su lista. `bin/build-cms.sh` no empaqueta si falta alguno.
@@ -132,7 +132,7 @@ La tanda 0.3.0 y 0.2.0, actualizando desde lo publicado en las once versiones: e
 
 ## Límites
 
-- **Magento:** probado en modo de desarrollo, no en producción ni con Varnish.
+- **Magento:** probado en modo desarrollo y producción; con Varnish, no.
 - **TYPO3:** probado con Composer; la subida del ZIP desde el panel y el borrado al desinstalar, no.
 - **Varias tiendas** (PrestaShop, Magento, OpenCart) o varios sitios (TYPO3): una sola agenda para todas.
 - **Textos de los avisos:** uno para todos los idiomas de la web, como en WordPress.

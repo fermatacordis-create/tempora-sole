@@ -13,10 +13,10 @@ Tempora hace que una web cambie sola en sus fechas: avisos, efectos, campañas, 
 | Núcleo: fechas, calendarios y Action Bus. No depende de ningún sistema | `src/`, `packs/`, `data/` | En uso |
 | WordPress y WooCommerce | `adapters/wordpress/` | 0.16.0 en GitHub; la 0.13.1, en revisión en WordPress.org |
 | Moodle: exámenes y entregas | `adapters/moodle/` | 0.2.1, publicada en GitHub |
-| PrestaShop | `adapters/prestashop/` | 0.2.0, con descuentos, publicada en GitHub; 0.3.0 en local |
-| OpenCart 3 y 4 | `adapters/opencart/` | 0.2.0, con descuentos, publicada en GitHub; 0.3.0 en local |
-| Magento 2.4 | `adapters/magento/` | 0.2.0, con descuentos, publicada en GitHub; 0.3.0 en local |
-| Drupal, Joomla y TYPO3 | `adapters/drupal/`, `joomla/`, `typo3/`; lo común a todos, en `adapters/web/` | 0.1.0, publicada en GitHub; 0.2.0 en local |
+| PrestaShop | `adapters/prestashop/` | 0.3.0, con descuentos, publicada en GitHub |
+| OpenCart 3 y 4 | `adapters/opencart/` | 0.3.0, con descuentos, publicada en GitHub |
+| Magento 2.4 | `adapters/magento/` | 0.3.0, con descuentos, publicada en GitHub |
+| Drupal, Joomla y TYPO3 | `adapters/drupal/`, `joomla/`, `typo3/`; lo común a todos, en `adapters/web/` | 0.2.0, publicada en GitHub |
 
 El núcleo dice qué está pasando; cada adaptador decide cómo se ve. El contrato entre los dos está en `docs/ACTION-BUS.md` y está congelado.
 
