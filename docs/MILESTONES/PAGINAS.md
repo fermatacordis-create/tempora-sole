@@ -64,3 +64,14 @@ Un botón en la pantalla de Tempora, arriba del todo, cierra la web entera sin e
 - Al desactivar el plugin se abre, y no vuelve cerrada al activarlo.
 
 Límites: quien ya tenía la tienda abierta puede acabar su compra. Las imágenes y los archivos tienen su propia dirección y no se esconden. Una copia guardada fuera de WordPress (Cloudflare u otra) hay que vaciarla a mano.
+
+## 0.18.0 — La página «en construcción», nueva
+
+Sustituye a la escena de los relojes de la 0.16.0. Parte de la página que diseñó el owner y sale igual en una página con fecha y en toda la web.
+
+- Pantalla completa: atardecer, grúa con gancho y baliza, excavadora, camión, andamio con un currante martilleando y tres más que cruzan con llave inglesa, pala y carretilla. Todo desenfocado; delante, el cartel de obra, la frase y la cuenta atrás.
+- Sigue al ratón, sube polvo del suelo y las teclas `[` y `]` cambian el desenfoque. El de partida se elige en el panel (de 0 a 24, viene en 8).
+- La web entera puede llevar fecha: enseña la cuenta atrás y se abre sola a esa hora. Sin fecha no hay cuenta atrás.
+- Los currantes llevan ropa de obra y piel de persona, no verdes, para que no se confundan con personajes de otros.
+- Botón para pararla. Quien pide menos movimiento la ve quieta. No pide nada a la red: dibujo, estilos y código van dentro (`assets/works.svg`, `.css` y `.js`).
+- El color de fondo ya no se usa aquí: la escena tapa toda la pantalla.

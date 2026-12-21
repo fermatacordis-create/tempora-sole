@@ -7,7 +7,7 @@ msgstr ""
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"POT-Creation-Date: 2026-12-21T17:49:00+00:00\n"
+"POT-Creation-Date: 2026-12-21T19:00:43+00:00\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "X-Generator: WP-CLI 2.12.0\n"
 "X-Domain: tempora\n"
@@ -592,7 +592,7 @@ msgid "Before it opens, the opening day and a countdown are added automatically.
 msgstr ""
 
 #: admin.php:452
-msgid "Show a building site until it opens: the Minutes, a little crew of pocket watches, at work"
+msgid "Show an “under construction” page until it opens, with a building site at work"
 msgstr ""
 
 #: admin.php:454

@@ -7,22 +7,25 @@ if (!defined('ABSPATH')) {
 }
 
 /*
- * Toda la web en obras, con un botón y sin fechas. Apagada por defecto.
+ * Toda la web en obras, con un botón y, si se quiere, con la fecha en que se abre sola. Apagada por defecto.
  * No cambia ningún ajuste ni contenido de WordPress: se decide en cada visita, y se abre con otro clic.
  */
 
-const TEMPORA_SITE_COLOR = '#14213d';
+const TEMPORA_SITE_BLUR = 8;
 
-/** @return array{on:bool,text:string,color:string} */
+/** Con fecha, se abre sola al llegar. @return array{on:bool,text:string,until:?\DateTimeImmutable,blur:int} */
 function tempora_site(): array
 {
     $site = tempora_get_settings()['site'] ?? [];
     $site = is_array($site) ? $site : [];
 
+    $until = is_string($site['until'] ?? null) ? \DateTimeImmutable::createFromFormat('!Y-m-d\TH:i', $site['until'], wp_timezone()) : false;
+
     return [
-        'on' => !empty($site['on']),
+        'on' => !empty($site['on']) && ($until === false || $until->getTimestamp() > time()),
         'text' => is_string($site['text'] ?? null) ? $site['text'] : '',
-        'color' => sanitize_hex_color(is_string($site['color'] ?? null) ? $site['color'] : '') ?: TEMPORA_SITE_COLOR,
+        'until' => $until === false || $until->getTimestamp() <= time() ? null : $until,
+        'blur' => min(24, max(0, is_numeric($site['blur'] ?? null) ? (int) $site['blur'] : TEMPORA_SITE_BLUR)),
     ];
 }
 
@@ -61,10 +64,9 @@ add_action('template_redirect', static function (): void {
     }
 
     // 503: «vuelve luego». Los buscadores no borran lo que ya conocen.
-    header('Retry-After: ' . HOUR_IN_SECONDS);
-    tempora_closed_screen($site['text'] ?: __('We are working on it', 'tempora'), $site['color'], true, 503, static function (): void {
-        echo '<p>' . esc_html__('This site is under construction. Please come back soon.', 'tempora') . '</p>';
-    });
+    header('Retry-After: ' . ($site['until'] === null ? HOUR_IN_SECONDS : min(HOUR_IN_SECONDS, max(1, $site['until']->getTimestamp() - time()))));
+    /* translators: %s: date */
+    tempora_works_screen($site['text'] ?: __('We are working on it', 'tempora'), 503, $site['until'], __('Estimated opening: %s', 'tempora'), false);
     exit;
 }, PHP_INT_MIN);
 
@@ -100,15 +102,16 @@ function tempora_site_box(): void
         . esc_html($site['on'] ? __('Your site is under construction', 'tempora') : __('Your site is open', 'tempora')) . '</strong>'
         . esc_html($site['on']
             ? __('Visitors only see the building site. You and whoever writes on the site still see everything.', 'tempora')
-            : __('With one click, visitors see the Minutes at work instead of any page. You keep seeing your site.', 'tempora'));
+            : __('With one click, visitors see an “under construction” page instead of yours. You keep seeing your site.', 'tempora'));
     if (tempora_has_shop()) {
         echo ' ' . esc_html__('While it is closed, nobody new can come in to buy.', 'tempora');
     }
     echo '</p><a href="' . esc_url(add_query_arg('tempora_site', '1', home_url('/'))) . '" target="_blank" rel="noopener">' . esc_html__('See how it looks', 'tempora') . '</a>';
     echo '<button name="do" value="' . ($site['on'] ? 'open' : 'close') . '">' . esc_html($site['on'] ? __('Open the site', 'tempora') : __('Put the whole site under construction', 'tempora')) . '</button></div>';
-    echo '<details><summary>' . esc_html__('Change the sentence and the color', 'tempora') . '</summary><div class="tp-grid tp-gap"><div class="tp-field"><label for="tp-site-text">' . esc_html__('Your own sentence', 'tempora') . '</label><input type="text" id="tp-site-text" name="text" maxlength="120" placeholder="' . esc_attr__('We are working on it', 'tempora') . '" value="' . esc_attr($site['text']) . '" /></div>';
-    echo '<div class="tp-field"><label for="tp-site-color">' . esc_html__('Background color', 'tempora') . '</label><input type="color" id="tp-site-color" name="color" value="' . esc_attr($site['color']) . '" /></div></div>';
-    echo '<p class="tp-help">' . esc_html__('Search engines are told to come back later. Do not leave it for weeks: they could start removing your pages.', 'tempora') . '</p><button class="button" name="do" value="save">' . esc_html__('Save the sentence and the color', 'tempora') . '</button></details></form>';
+    echo '<details><summary>' . esc_html__('Opening date, sentence and blur', 'tempora') . '</summary><div class="tp-grid tp-gap"><div class="tp-field"><label for="tp-site-until">' . esc_html__('Opening date', 'tempora') . '</label><input type="datetime-local" id="tp-site-until" name="until" aria-describedby="tp-site-until-help" value="' . esc_attr($site['until']?->format('Y-m-d\TH:i') ?? '') . '" /><p class="tp-help" id="tp-site-until-help">' . esc_html__('Adds the countdown, and the site opens by itself at that time. Leave it empty if you do not know yet.', 'tempora') . '</p></div>';
+    echo '<div class="tp-field"><label for="tp-site-text">' . esc_html__('Your own sentence', 'tempora') . '</label><input type="text" id="tp-site-text" name="text" maxlength="120" placeholder="' . esc_attr__('We are working on it', 'tempora') . '" value="' . esc_attr($site['text']) . '" /></div>';
+    echo '<div class="tp-field"><label for="tp-site-blur">' . esc_html__('Background blur', 'tempora') . '</label><input type="range" id="tp-site-blur" name="blur" min="0" max="24" aria-describedby="tp-site-blur-help" value="' . esc_attr((string) $site['blur']) . '" /><p class="tp-help" id="tp-site-blur-help">' . esc_html__('All the way to the left, the workers are seen in full detail.', 'tempora') . '</p></div></div>';
+    echo '<p class="tp-help">' . esc_html__('Search engines are told to come back later. Do not leave it for weeks: they could start removing your pages.', 'tempora') . '</p><button class="button" name="do" value="save">' . esc_html__('Save these changes', 'tempora') . '</button></details></form>';
 }
 
 add_action('admin_post_tempora_site', static function (): void {
@@ -118,12 +121,14 @@ add_action('admin_post_tempora_site', static function (): void {
     check_admin_referer('tempora_site');
     $post = static fn (string $key): string => is_string($_POST[$key] ?? null) ? sanitize_text_field(wp_unslash($_POST[$key])) : '';
     $do = $post('do');
-    $color = $post('color');
+    $until = \DateTimeImmutable::createFromFormat('!Y-m-d\TH:i', $post('until'), wp_timezone());
     $settings = tempora_get_settings();
     $settings['site'] = [
         'on' => $do === 'close' || ($do !== 'open' && tempora_site()['on']),
         'text' => mb_substr($post('text'), 0, 120),
-        'color' => (string) (strlen($color) === 7 ? sanitize_hex_color($color) : '') ?: TEMPORA_SITE_COLOR,
+        // Una fecha pasada abriría la web al momento de cerrarla.
+        'until' => $until !== false && $until->getTimestamp() > time() ? $until->format('Y-m-d\TH:i') : '',
+        'blur' => is_numeric($post('blur')) ? min(24, max(0, (int) $post('blur'))) : TEMPORA_SITE_BLUR,
     ];
     update_option('tempora_settings', $settings);
     tempora_purge_page_cache();

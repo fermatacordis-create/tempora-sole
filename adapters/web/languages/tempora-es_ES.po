@@ -2321,10 +2321,10 @@ msgstr "A los 20 segundos, la web dice una frase corta con ironía sobre sí mis
 msgid "Do not disturb"
 msgstr "No molestar"
 
-#: admin.php:452
-msgid "Show a building site until it opens: the Minutes, a little crew of pocket watches, at work"
-msgstr "Enseñar una obra hasta que abra: los Minutos, una cuadrilla de relojes currantes, trabajando"
-
 #: admin.php:454
 msgid "See what visitors see now"
 msgstr "Ver lo que ven ahora los visitantes"
+
+#: admin.php:452
+msgid "Show an “under construction” page until it opens, with a building site at work"
+msgstr "Enseñar una página «en construcción» hasta que abra, con una obra en marcha"

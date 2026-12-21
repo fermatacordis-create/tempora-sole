@@ -1,0 +1,155 @@
+/* La página «en construcción»: escena desenfocada de fondo y, delante, el cartel y la cuenta atrás. */
+*{margin:0;padding:0;box-sizing:border-box}
+body{min-height:100vh;min-height:100svh;overflow-x:hidden;background:#07070c;font-family:'Segoe UI',system-ui,sans-serif}
+
+.scene{
+  position:fixed;inset:-6%;
+  filter:blur(var(--blur)) saturate(.9);
+  transform:translate3d(var(--px,0px),var(--py,0px),0) scale(1.08);
+  transition:transform .35s cubic-bezier(.2,.7,.2,1);
+  z-index:0;
+  will-change:filter,transform;
+}
+.scene svg{width:100%;height:100%;display:block}
+
+.dust{
+  position:absolute;border-radius:50%;
+  background:rgba(255,214,150,.45);
+  animation:float linear infinite;
+}
+@keyframes float{
+  0%  {transform:translate3d(0,0,0);opacity:0}
+  12% {opacity:.65}
+  88% {opacity:.65}
+  100%{transform:translate3d(40px,-140px,0);opacity:0}
+}
+
+.vignette{
+  position:fixed;inset:0;z-index:1;pointer-events:none;
+  background:
+    radial-gradient(ellipse at center, rgba(0,0,0,0) 30%, rgba(0,0,0,.8) 100%),
+    rgba(6,6,12,.30);
+}
+
+.overlay{
+  position:relative;z-index:2;min-height:100vh;min-height:100svh;
+  display:flex;flex-direction:column;align-items:center;justify-content:center;
+  gap:1.6rem;padding:2rem 1.25rem 4.5rem;text-align:center;color:#fff;
+}
+
+.sign{
+  display:inline-flex;align-items:center;gap:.5rem;
+  background:repeating-linear-gradient(45deg,#f5b301 0 16px,#141414 16px 32px);
+  padding:.45rem;border-radius:10px;
+  box-shadow:0 20px 60px rgba(0,0,0,.6);
+}
+.sign-inner{
+  background:#141414;color:#f5b301;
+  padding:.55rem 1.5rem;border-radius:6px;
+  font-weight:800;letter-spacing:.18em;text-transform:uppercase;
+  font-size:clamp(.8rem,2.4vw,1.25rem);
+  display:flex;align-items:center;gap:.6rem;
+}
+.sign-inner .dot{
+  width:.7em;height:.7em;border-radius:50%;background:#f5b301;
+  animation:pulse 1.2s ease-in-out infinite;
+}
+@keyframes pulse{0%,100%{opacity:.25}50%{opacity:1}}
+
+h1{
+  font-size:clamp(1.6rem,5vw,3.3rem);
+  font-weight:800;letter-spacing:.02em;line-height:1.1;
+  text-shadow:0 6px 40px rgba(0,0,0,.85);
+}
+h1 span{color:#f5b301}
+
+.countdown[hidden]{display:none}
+.countdown{display:flex;gap:clamp(.4rem,2vw,1.1rem);flex-wrap:wrap;justify-content:center}
+.cell{
+  background:rgba(20,20,28,.55);
+  backdrop-filter:blur(6px);
+  border:1px solid rgba(255,255,255,.12);
+  border-radius:14px;
+  padding:clamp(.55rem,1.6vw,1.05rem) clamp(.75rem,2.4vw,1.55rem);
+  min-width:clamp(62px,13vw,108px);
+}
+.cell b{
+  display:block;font-size:clamp(1.5rem,5.5vw,3rem);
+  font-variant-numeric:tabular-nums;font-weight:800;line-height:1;
+}
+.cell small{
+  display:block;margin-top:.35rem;
+  font-size:clamp(.55rem,1.4vw,.78rem);
+  letter-spacing:.2em;text-transform:uppercase;color:#d3d7e2;
+}
+
+.sub{font-size:clamp(.72rem,2vw,1rem);color:#eef0f6;letter-spacing:.08em;text-shadow:0 1px 3px rgba(0,0,0,.9),0 0 14px rgba(0,0,0,.75)}
+.sub b{color:#f5b301}
+
+.hint{
+  position:fixed;left:50%;bottom:1.1rem;transform:translateX(-50%);
+  z-index:3;font-size:.75rem;letter-spacing:.06em;color:#c3c8d4;
+  opacity:.8;transition:opacity .8s ease;pointer-events:none;
+}
+.hint kbd{
+  display:inline-block;padding:.05em .45em;margin:0 .1em;
+  border:1px solid rgba(255,255,255,.25);border-radius:4px;
+  background:rgba(255,255,255,.06);font-family:inherit;font-size:.9em;
+}
+.hint.gone{opacity:0}
+
+/* ===== ANIMACIONES ===== */
+@keyframes legSwing{0%,100%{transform:rotate(-24deg)}50%{transform:rotate(24deg)}}
+.leg{transform-box:fill-box;transform-origin:50% 0%}
+.leg-l{animation:legSwing .75s ease-in-out infinite}
+.leg-r{animation:legSwing .75s ease-in-out infinite reverse}
+
+@keyframes bob{0%,100%{transform:translateY(0)}50%{transform:translateY(-2.5px)}}
+.worker{animation:bob .75s ease-in-out infinite}
+
+@keyframes walkMove{from{transform:translateX(-300px)}to{transform:translateX(1950px)}}
+.walker-1{animation:walkMove 17s linear infinite}
+.walker-2{animation:walkMove 17s linear infinite;animation-delay:-5.6s}
+.walker-3{animation:walkMove 17s linear infinite;animation-delay:-11.2s}
+
+@keyframes truckMove{from{transform:translateX(-460px)}to{transform:translateX(2040px)}}
+.truck{animation:truckMove 26s linear infinite}
+
+@keyframes spin{to{transform:rotate(360deg)}}
+.wheel{transform-box:fill-box;transform-origin:center;animation:spin .55s linear infinite}
+
+@keyframes hookSwing{0%,100%{transform:rotate(-6deg)}50%{transform:rotate(6deg)}}
+.hook-swing{transform-origin:1180px 186px;animation:hookSwing 4.5s ease-in-out infinite}
+
+@keyframes armMove{0%,100%{transform:rotate(0deg)}50%{transform:rotate(-8deg)}}
+.arm{transform-origin:560px 625px;animation:armMove 3.5s ease-in-out infinite}
+
+@keyframes beacon{0%,100%{opacity:.12}50%{opacity:1}}
+.beacon{animation:beacon 1.4s ease-in-out infinite}
+
+@keyframes hammer{0%,100%{transform:rotate(-40deg)}50%{transform:rotate(15deg)}}
+.hammer-arm{transform-box:fill-box;transform-origin:38% 0%;animation:hammer .38s ease-in-out infinite}
+
+/* ===== LO QUE AÑADE TEMPORA ===== */
+.site{font-weight:600;letter-spacing:.04em;text-shadow:0 2px 12px rgba(0,0,0,.9)}
+h1{max-width:24ch;text-wrap:balance;overflow-wrap:anywhere}
+.home{color:#fff;font-weight:600;text-underline-offset:.3em;text-shadow:0 1px 3px rgba(0,0,0,.9)}
+.stop{
+  position:fixed;right:1rem;bottom:.9rem;z-index:3;min-height:32px;padding:.3rem .95rem;
+  border:1px solid rgba(255,255,255,.3);border-radius:99px;background:rgba(10,10,16,.75);
+  color:#fff;font:600 .8rem/1.5 inherit;font-family:inherit;cursor:pointer;
+}
+.stop[hidden]{display:none}
+.stop:focus-visible,.home:focus-visible{outline:3px solid #f5b301;outline-offset:3px}
+.still *{animation-play-state:paused !important}
+.still .scene{transform:scale(1.08)}
+/* sin teclado no hay nada que pulsar */
+@media (hover:none),(max-width:860px){.hint{display:none}}
+@media (max-width:860px){.stop{right:50%;transform:translateX(50%);white-space:nowrap}}
+@media (max-height:520px){.overlay{gap:.8rem;padding-top:1rem}}
+
+@media (prefers-reduced-motion:reduce){
+  *{animation:none !important}
+  .scene{transition:none;transform:scale(1.08)}
+  .dust,.stop{display:none}
+}

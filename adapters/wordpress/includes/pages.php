@@ -267,7 +267,13 @@ function tempora_render_closed_page(array $closed): void
         default => __('This page is not available right now', 'tempora'),
     };
     $left = $ended || $start === null ? 0 : $start->getTimestamp() - time();
-    tempora_closed_screen($title, $row['outcolor'], $row['works'] && $left > 0, $ended && $start === null ? 410 : 404, static function () use ($left, $start): void {
+    if ($row['works'] && $left > 0) {
+        /* translators: %s: date */
+        tempora_works_screen($title, 404, $start, __('Opens on %s.', 'tempora'), true);
+
+        return;
+    }
+    tempora_closed_screen($title, $row['outcolor'], $ended && $start === null ? 410 : 404, static function () use ($left, $start): void {
         if ($left > 0) {
             $format = $start->format('Y') === wp_date('Y', null, $start->getTimezone()) ? 'day' : 'date';
             /* translators: %s: date */
@@ -285,8 +291,8 @@ function tempora_render_closed_page(array $closed): void
     });
 }
 
-/** La pantalla de «cerrado»: el nombre de la web, la frase, lo que ponga cada caso y, si se pide, la obra. */
-function tempora_closed_screen(string $title, string $color, bool $works, int $status, \Closure $middle): void
+/** La pantalla de «cerrado»: el nombre de la web, la frase y lo que ponga cada caso. */
+function tempora_closed_screen(string $title, string $color, int $status, \Closure $middle): void
 {
     $name = (string) get_bloginfo('name');
     $logo = (int) get_theme_mod('custom_logo');
@@ -302,21 +308,55 @@ function tempora_closed_screen(string $title, string $color, bool $works, int $s
         . 'h1{max-width:18ch;margin:0;font-size:clamp(34px,7vw,64px);font-weight:600;line-height:1.1;letter-spacing:-.02em;text-wrap:balance}p{margin:0}'
         . '.site{font-weight:600}.site img{display:block;width:auto;max-width:220px;height:auto;max-height:80px}'
         . '.tempora-count{gap:10px}.tempora-count[hidden]{display:none}.tempora-count span{box-sizing:border-box;min-width:min(88px,20vw);padding:12px 6px 9px;border-radius:12px;font-size:14px}.tempora-count b{font-size:34px}.tempora-go{--tp-bg:' . esc_attr($color) . ';--tp-ink:' . esc_attr(tempora_text_color($color)) . ';padding:10px 24px;font-size:17px}';
-    if ($works) {
-        // La obra va al pie, siempre entera de alto; si no cabe de ancho, se ve el centro. La pausa es una variable porque llega también a las piezas repetidas del dibujo.
-        echo 'body{display:flex;flex-direction:column;min-height:100vh;min-height:100svh}main{flex:1;min-height:0;gap:20px;padding:32px 24px 20px}h1{max-width:26ch;font-size:clamp(30px,5vw,54px)}.works{flex:none;overflow:hidden;padding-bottom:48px;background:linear-gradient(to top,#8792ad 50px,transparent 50px);text-align:center}.works svg{display:block;position:relative;left:50%;width:auto;height:clamp(220px,38vh,352px);aspect-ratio:1200/352;overflow:visible;transform:translateX(-50%)}.works.still{--obra:paused}.works button{position:absolute;z-index:1;margin-top:4px;min-height:32px;padding:4px 16px;transform:translateX(-50%);border:0;border-radius:99px;background:#1d2b4d;color:#fff;font:600 14px/1.5 system-ui,sans-serif;cursor:pointer}.works button:focus-visible{outline:3px solid #fff}@media(prefers-reduced-motion:reduce){.works button{display:none}.works{padding-bottom:0}}';
-    }
     echo '</style></head><body><main>';
     $image = $logo > 0 ? wp_get_attachment_image($logo, 'medium', false, ['alt' => $name]) : '';
     echo '<div class="site">' . ($image !== '' ? wp_kses_post($image) : esc_html($name)) . '</div><h1>' . esc_html($title) . '</h1>';
     $middle();
     echo '</main>';
-    if ($works) {
-        // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped, WordPress.WP.AlternativeFunctions.file_get_contents_file_get_contents -- A drawing that ships with the plugin.
-        echo '<div class="works"><div aria-hidden="true">' . file_get_contents(TEMPORA_ROOT . '/adapters/wordpress/assets/works.svg') . '</div>';
-        echo '<button type="button" hidden data-other="' . esc_attr__('Resume the animation', 'tempora') . '">' . esc_html__('Stop the animation', 'tempora') . '</button></div>';
-        wp_print_inline_script_tag('(function(){var w=document.querySelector(".works"),b=w.querySelector("button");b.hidden=false;b.onclick=function(){var t=b.textContent;w.classList.toggle("still");b.textContent=b.dataset.other;b.dataset.other=t}})()');
+    echo '</body></html>';
+}
+
+/**
+ * La página «en construcción», para una página con fecha y para toda la web: la escena de obra desenfocada
+ * (assets/works.svg, .css y .js, sin pedir nada más) y, delante, el cartel, la frase y la cuenta atrás si hay fecha.
+ */
+function tempora_works_screen(string $title, int $status, ?\DateTimeImmutable $opens, string $when, bool $home): void
+{
+    $name = (string) get_bloginfo('name');
+    $charset = (string) get_option('blog_charset');
+    // phpcs:ignore WordPress.WP.AlternativeFunctions.file_get_contents_file_get_contents -- Files that ship with the plugin.
+    $file = static fn (string $type): string => (string) file_get_contents(TEMPORA_ROOT . '/adapters/wordpress/assets/works.' . $type);
+    $left = $opens === null ? 0 : $opens->getTimestamp() - time();
+    /* translators: this word is highlighted inside “We are working on it”, so write it exactly as it is there */
+    $word = __('working', 'tempora');
+    $headline = $title === __('We are working on it', 'tempora') && $word !== ''
+        ? str_replace(esc_html($word), '<span>' . esc_html($word) . '</span>', esc_html($title))
+        : esc_html($title);
+
+    status_header($status);
+    header('Content-Type: text/html; charset=' . $charset);
+    // phpcs:disable WordPress.Security.EscapeOutput.OutputNotEscaped -- WordPress prepares the language attributes; the drawing and the styles ship with the plugin; the sentence is escaped above.
+    echo '<!DOCTYPE html><html ' . get_language_attributes() . '><head><meta charset="' . esc_attr($charset) . '"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><meta name="theme-color" content="#07070c"><title>' . esc_html($title . ' – ' . $name) . '</title>'
+        . '<style>:root{--blur:' . (int) tempora_site()['blur'] . 'px}' . $file('css') . '</style></head><body>'
+        . '<div class="scene" id="scene" aria-hidden="true">' . $file('svg') . '</div><div class="vignette"></div><main class="overlay"><p class="site">' . esc_html($name) . '</p>'
+        . '<div class="sign"><div class="sign-inner"><span class="dot"></span>' . esc_html__('Under construction', 'tempora') . '</div></div><h1 id="headline">' . $headline . '</h1>';
+    // phpcs:enable WordPress.Security.EscapeOutput.OutputNotEscaped
+    if ($left > 0) {
+        echo '<div class="countdown" id="countdown" role="timer" data-left="' . esc_attr((string) $left) . '" data-open="' . esc_attr__('We are open!', 'tempora') . '" hidden>';
+        foreach ([__('days', 'tempora'), __('hours', 'tempora'), __('min', 'tempora'), __('sec', 'tempora')] as $unit) {
+            echo '<div class="cell"><b></b><small>' . esc_html($unit) . '</small></div>';
+        }
+        echo '</div><p class="sub">' . wp_kses(str_replace('%s', '<b>' . esc_html(wp_date(tempora_format('date'), $opens->getTimestamp(), $opens->getTimezone())) . '</b>', esc_html($when)), ['b' => []]) . '</p>';
+    } else {
+        echo '<p class="sub">' . esc_html__('Please come back soon.', 'tempora') . '</p>';
     }
+    if ($home) {
+        echo '<a class="home" href="' . esc_url(home_url('/')) . '">' . esc_html__('Go to the home page', 'tempora') . '</a>';
+    }
+    /* translators: %s: two keys of the keyboard, [ and ] */
+    echo '</main><p class="hint" id="hint" aria-hidden="true">' . sprintf(esc_html__('Press %s to adjust the blur', 'tempora'), '<kbd>[</kbd> <kbd>]</kbd>') . '</p>'
+        . '<button type="button" class="stop" id="stop" hidden data-other="' . esc_attr__('Resume the animation', 'tempora') . '">' . esc_html__('Stop the animation', 'tempora') . '</button>';
+    wp_print_inline_script_tag($file('js'));
     echo '</body></html>';
 }
 

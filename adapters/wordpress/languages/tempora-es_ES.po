@@ -70,28 +70,32 @@ msgstr "Se marcarán estos calendarios, que son los que dan las fechas: %s."
 #: includes/admin.php:29
 #: includes/admin.php:45
 #: includes/front.php:256
-#: includes/pages.php:277
+#: includes/pages.php:283
+#: includes/pages.php:346
 msgid "days"
 msgstr "días"
 
 #: includes/admin.php:29
 #: includes/admin.php:45
 #: includes/front.php:256
-#: includes/pages.php:277
+#: includes/pages.php:283
+#: includes/pages.php:346
 msgid "hours"
 msgstr "horas"
 
 #: includes/admin.php:29
 #: includes/admin.php:45
 #: includes/front.php:256
-#: includes/pages.php:277
+#: includes/pages.php:283
+#: includes/pages.php:346
 msgid "min"
 msgstr "min"
 
 #: includes/admin.php:29
 #: includes/admin.php:45
 #: includes/front.php:256
-#: includes/pages.php:277
+#: includes/pages.php:283
+#: includes/pages.php:346
 msgid "sec"
 msgstr "seg"
 
@@ -123,7 +127,7 @@ msgstr "Ya lo he repasado"
 
 #: includes/admin.php:95
 #: includes/admin.php:957
-#: includes/site.php:116
+#: includes/site.php:119
 #: includes/wizard.php:317
 msgid "You are not allowed to do this."
 msgstr "Sin permiso."
@@ -553,7 +557,6 @@ msgstr "Esta página ya ha terminado"
 
 #: includes/admin.php:450
 #: includes/lost.php:50
-#: includes/site.php:110
 msgid "Background color"
 msgstr "Color de fondo"
 
@@ -1002,12 +1005,12 @@ msgid "This coupon has ended."
 msgstr "Este cupón ya ha terminado."
 
 #: includes/front.php:168
-#: includes/pages.php:317
+#: includes/pages.php:358
 msgid "Stop the animation"
 msgstr "Parar la animación"
 
 #: includes/front.php:168
-#: includes/pages.php:317
+#: includes/pages.php:358
 msgid "Resume the animation"
 msgstr "Volver a animar"
 
@@ -1259,31 +1262,33 @@ msgid "This page is not available right now"
 msgstr "Esta página no está disponible ahora"
 
 #. translators: %s: date
-#: includes/pages.php:274
+#: includes/pages.php:272
+#: includes/pages.php:280
 #, php-format
 msgid "Opens on %s."
 msgstr "Abre el %s."
 
 #: includes/lost.php:106
-#: includes/pages.php:284
+#: includes/pages.php:290
+#: includes/pages.php:354
 msgid "Go to the home page"
 msgstr "Ir a la portada"
 
-#: includes/pages.php:331
+#: includes/pages.php:371
 msgid "Tempora: open now"
 msgstr "Tempora: abierta ahora"
 
-#: includes/pages.php:336
+#: includes/pages.php:376
 msgid "Tempora: closed"
 msgstr "Tempora: cerrada"
 
 #. translators: %s: date
-#: includes/pages.php:338
+#: includes/pages.php:378
 #, php-format
 msgid "Tempora: closed until %s"
 msgstr "Tempora: cerrada hasta el %s"
 
-#: includes/pages.php:353
+#: includes/pages.php:393
 msgid "Visitors cannot see it"
 msgstr "Los visitantes no la ven"
 
@@ -2452,7 +2457,7 @@ msgid "It replaces the one of your theme: a sentence, a clock that tells the rig
 msgstr "Sustituye a la de tu tema: una frase, un reloj en hora, un buscador y el camino a la portada. No carga nada más, así que pesa muy poco."
 
 #: includes/lost.php:49
-#: includes/site.php:109
+#: includes/site.php:112
 msgid "Your own sentence"
 msgstr "Tu propia frase"
 
@@ -2496,69 +2501,115 @@ msgstr "Buscar"
 msgid "The clock, at least, is right."
 msgstr "El reloj, al menos, va en hora."
 
-#: includes/admin.php:452
-msgid "Show a building site until it opens: the Minutes, a little crew of pocket watches, at work"
-msgstr "Enseñar una obra hasta que abra: los Minutos, una cuadrilla de relojes currantes, trabajando"
-
 #: includes/admin.php:454
 msgid "See what visitors see now"
 msgstr "Ver lo que ven ahora los visitantes"
 
+#. translators: %s: date
 #: includes/pages.php:266
-#: includes/site.php:65
-#: includes/site.php:109
+#: includes/pages.php:332
+#: includes/site.php:69
+#: includes/site.php:112
 msgid "We are working on it"
-msgstr "Los currantes están en ello"
+msgstr "Estamos trabajando en ello"
 
-#: includes/site.php:66
-#: includes/site.php:75
+#: includes/site.php:77
 msgid "This site is under construction. Please come back soon."
 msgstr "Esta web está en obras. Vuelve dentro de poco."
 
-#: includes/site.php:86
+#: includes/site.php:88
 msgid "Site under construction: visitors cannot see it"
 msgstr "Web en obras: los visitantes no la ven"
 
-#: includes/site.php:100
+#: includes/site.php:102
 msgid "Your site is under construction"
 msgstr "Tu web está en obras"
 
-#: includes/site.php:100
+#: includes/site.php:102
 msgid "Your site is open"
 msgstr "Tu web está abierta"
 
-#: includes/site.php:102
+#: includes/site.php:104
 msgid "Visitors only see the building site. You and whoever writes on the site still see everything."
 msgstr "Los visitantes solo ven la obra. Tú y quien escribe en la web seguís viéndolo todo."
 
-#: includes/site.php:103
-msgid "With one click, visitors see the Minutes at work instead of any page. You keep seeing your site."
-msgstr "Con un clic, los visitantes ven a los Minutos trabajando en lugar de cualquier página. Tú sigues viendo tu web."
-
-#: includes/site.php:105
+#: includes/site.php:107
 msgid "While it is closed, nobody new can come in to buy."
 msgstr "Mientras esté cerrada, nadie más puede entrar a comprar."
 
-#: includes/site.php:107
+#: includes/site.php:109
 msgid "See how it looks"
 msgstr "Ver cómo queda"
 
-#: includes/site.php:108
+#: includes/site.php:110
 msgid "Open the site"
 msgstr "Abrir la web"
 
-#: includes/site.php:108
+#: includes/site.php:110
 msgid "Put the whole site under construction"
 msgstr "Poner toda la web en obras"
 
-#: includes/site.php:109
-msgid "Change the sentence and the color"
-msgstr "Cambiar la frase y el color"
-
-#: includes/site.php:111
+#: includes/site.php:114
 msgid "Search engines are told to come back later. Do not leave it for weeks: they could start removing your pages."
 msgstr "A los buscadores se les dice que vuelvan más tarde. No la dejes así semanas: podrían empezar a quitar tus páginas."
 
+#: includes/admin.php:452
+msgid "Show an “under construction” page until it opens, with a building site at work"
+msgstr "Enseñar una página «en construcción» hasta que abra, con una obra en marcha"
+
+#. translators: this word is highlighted inside “We are working on it”, so write it exactly as it is there
+#: includes/pages.php:331
+msgid "working"
+msgstr "trabajando"
+
+#: includes/pages.php:342
+msgid "Under construction"
+msgstr "En construcción"
+
+#: includes/pages.php:345
+msgid "We are open!"
+msgstr "¡Ya estamos abiertos!"
+
+#: includes/pages.php:351
+msgid "Please come back soon."
+msgstr "Vuelve dentro de poco."
+
+#. translators: %s: two keys of the keyboard, [ and ]
+#: includes/pages.php:357
+#, php-format
+msgid "Press %s to adjust the blur"
+msgstr "Pulsa %s para ajustar el desenfoque"
+
+#. translators: %s: date
+#: includes/site.php:69
+#, php-format
+msgid "Estimated opening: %s"
+msgstr "Inauguración estimada: %s"
+
+#: includes/site.php:105
+msgid "With one click, visitors see an “under construction” page instead of yours. You keep seeing your site."
+msgstr "Con un clic, los visitantes ven una página «en construcción» en lugar de las tuyas. Tú sigues viendo tu web."
+
 #: includes/site.php:111
-msgid "Save the sentence and the color"
-msgstr "Guardar la frase y el color"
+msgid "Opening date, sentence and blur"
+msgstr "Fecha de apertura, frase y desenfoque"
+
+#: includes/site.php:111
+msgid "Opening date"
+msgstr "Fecha de apertura"
+
+#: includes/site.php:111
+msgid "Adds the countdown, and the site opens by itself at that time. Leave it empty if you do not know yet."
+msgstr "Añade la cuenta atrás, y la web se abre sola a esa hora. Déjala vacía si aún no lo sabes."
+
+#: includes/site.php:113
+msgid "Background blur"
+msgstr "Desenfoque del fondo"
+
+#: includes/site.php:113
+msgid "All the way to the left, the workers are seen in full detail."
+msgstr "Del todo a la izquierda, los currantes se ven con todo detalle."
+
+#: includes/site.php:114
+msgid "Save these changes"
+msgstr "Guardar estos cambios"

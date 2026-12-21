@@ -1,74 +1,238 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 -52 1200 352" stroke-linecap="round" stroke-linejoin="round" font-family="Georgia,'Times New Roman',serif" font-weight="700">
-<style>
-.a{animation:step .5s ease-in-out infinite alternate}.b{animation:step .5s ease-in-out infinite alternate-reverse}
-.a,.b{transform-box:fill-box;transform-origin:50% 0}
-.hop{animation:hop .25s ease-in-out infinite alternate}
-.go{transform:translateX(330px);animation:go 64s linear -20s infinite}
-.pala{transform:translateX(170px);animation:go 64s linear -48s infinite}
-.back{transform:translateX(1150px);animation:back 72s linear -27s infinite}
-.wrench{transform-origin:0 0;animation:wrench 1.8s ease-in-out infinite alternate}
-@keyframes wrench{from{transform:rotate(-14deg)}to{transform:rotate(16deg)}}
-.hit{transform-origin:0 0;animation:hit .9s cubic-bezier(.6,0,.9,.4) infinite}
-.hang{transform-origin:600px 24px;animation:hang 5s ease-in-out infinite alternate}
-.lift{animation:lift 12s ease-in-out infinite alternate}
-.turn{transform-box:fill-box;transform-origin:50% 50%;animation:turn 9s linear infinite}
-.sit{transform-origin:0 0;animation:sit 1.6s ease-in-out infinite alternate}
-.blink{transform-box:fill-box;transform-origin:50% 50%;animation:blink 4.7s infinite}
-@keyframes step{from{transform:rotate(-26deg)}to{transform:rotate(26deg)}}
-@keyframes hop{to{transform:translateY(-2.5px)}}
-@keyframes go{from{transform:translateX(-750px)}to{transform:translateX(1950px)}}
-@keyframes back{from{transform:translateX(1950px)}to{transform:translateX(-750px)}}
-@keyframes hit{0%,100%{transform:rotate(-62deg)}45%{transform:rotate(12deg)}60%{transform:rotate(4deg)}}
-@keyframes hang{from{transform:rotate(-3deg)}to{transform:rotate(3deg)}}
-@keyframes lift{from{transform:translateY(-16px)}to{transform:translateY(12px)}}
-@keyframes turn{to{transform:rotate(360deg)}}
-@keyframes sit{from{transform:rotate(-14deg)}to{transform:rotate(16deg)}}
-@keyframes blink{0%,95%,100%{transform:scaleY(1)}97%{transform:scaleY(.1)}}
-*{animation-play-state:var(--obra,running)!important}
-@media(prefers-reduced-motion:reduce){*{animation:none!important}}
-</style>
-<defs>
-<g id="cuerpo">
-<path d="M-4-61h8v7h-8z" fill="#e0a02f" stroke="#1d2b4d" stroke-width="2.5"/><circle cy="-67" r="6" fill="none" stroke="#1d2b4d" stroke-width="5"/><circle cy="-67" r="6" fill="none" stroke="#e0a02f" stroke-width="2.5"/>
-<circle cy="-35" r="21" fill="currentColor" stroke="#1d2b4d" stroke-width="3"/><circle cy="-35" r="15.5" fill="#fffaf0"/>
-<path d="M0-48v3M0-25v3M-13-35h3M10-35h3" stroke="#1d2b4d" stroke-width="1.6" opacity=".45"/>
-<g class="blink" fill="#1d2b4d"><circle cx="-5" cy="-37" r="2.6"/><circle cx="6" cy="-37" r="2.6"/></g>
-<path d="M-3.500-30.500q4 4 8 0" fill="none" stroke="#1d2b4d" stroke-width="2"/>
-</g>
-<g id="pies" fill="none" stroke="#7486bd" stroke-width="5"><path class="a" d="M-7-15V-2h5"/><path class="b" d="M7-15V-2h5"/></g>
-<g id="quieto" fill="none" stroke="#7486bd" stroke-width="5"><path d="M-7-15V-2h-3M7-15V-2h3"/></g>
-<g id="rueda"><circle r="17" fill="none" stroke="#1d2b4d" stroke-width="13"/><circle r="22" fill="none" stroke="#1d2b4d" stroke-width="10" stroke-linecap="butt" stroke-dasharray="8.640 8.640"/><circle r="17" fill="none" stroke="#e0a02f" stroke-width="8"/><circle r="21.500" fill="none" stroke="#e0a02f" stroke-width="6" stroke-linecap="butt" stroke-dasharray="6 10.880" stroke-dashoffset="-1.300"/></g>
-</defs>
-<!-- suelo -->
-<path d="M-1500 268h4200v34h-4200z" fill="#8792ad"/><path d="M-1500 268h4200" stroke="#1d2b4d" stroke-width="3"/><path d="M40 283h70M190 290h34M420 284h52M700 290h90M930 283h40M1070 289h66" stroke="#6c7796" stroke-width="4"/>
-<!-- grúa -->
-<g fill="none" stroke="#1d2b4d" stroke-width="13"><path d="M760 268V24M560 24h240"/><path d="M760 74l-46-50"/></g>
-<g fill="none" stroke="#ef6f4c" stroke-width="7"><path d="M760 266V24M560 24h240"/><path d="M760 74l-46-50"/></g>
-<path d="M738 268h44" stroke="#1d2b4d" stroke-width="12"/>
-<!-- el reloj a medias -->
-<path d="M548 268l20-34h64l20 34z" fill="#b8c1d6" stroke="#1d2b4d" stroke-width="3"/>
-<circle cx="600" cy="152" r="86" fill="#fffaf0" stroke="#1d2b4d" stroke-width="17"/><circle cx="600" cy="152" r="86" fill="none" stroke="#e0a02f" stroke-width="10"/>
-<g fill="#1d2b4d" font-size="24" text-anchor="middle"><text x="661" y="160">3</text><text x="652" y="191">4</text><text x="631" y="214">5</text><text x="600" y="222">6</text><text x="569" y="214">7</text></g>
-<g fill="none" stroke="#8792ad" stroke-width="2" stroke-dasharray="3 5"><circle cx="548" cy="183" r="11"/><circle cx="539" cy="152" r="11"/><circle cx="548" cy="121" r="11"/><circle cx="569" cy="99" r="11"/><circle cx="631" cy="99" r="11"/><circle cx="652" cy="121" r="11"/></g>
-<path d="M600 152l30 22" stroke="#1d2b4d" stroke-width="8"/>
-<!-- la aguja que falta -->
-<g class="hang"><g class="lift"><path d="M600 10v62" stroke="#7486bd" stroke-width="3"/><path d="M600 72l9 14-5 48h-8l-5-48z" fill="#ef6f4c" stroke="#1d2b4d" stroke-width="3"/></g></g><circle cx="600" cy="152" r="8" fill="#e0a02f" stroke="#1d2b4d" stroke-width="3"/><path d="M588 14h24v14h-24z" fill="#e0a02f" stroke="#1d2b4d" stroke-width="3"/>
-<!-- andamio -->
-<g fill="none" stroke="#7486bd" stroke-width="6"><path d="M412 268V160M500 268V160"/><path d="M412 262l88-58M500 262l-88-58" stroke-width="3"/></g><path d="M400 200h112" stroke="#1d2b4d" stroke-width="13"/><path d="M400 200h112" stroke="#d9a066" stroke-width="7"/>
-<g transform="translate(462 193)" color="#2fae9f"><use href="#quieto"/><path d="M-19-32l-13 13" stroke="#7486bd" stroke-width="5"/><use href="#cuerpo"/><g transform="translate(18 -34)"><g class="hit"><path d="M0 0h22" stroke="#7486bd" stroke-width="5"/><path d="M20 6V-22" stroke="#9a6a3a" stroke-width="5"/><path d="M12-24h20" stroke="#a9b4d3" stroke-width="12" stroke-linecap="butt"/></g></g></g>
-<!-- cinco minutos de descanso -->
-<g transform="translate(690 33)" color="#e0a02f"><g fill="none" stroke="#7486bd" stroke-width="5"><path class="sit" d="M-7-3l2 21h6"/><path class="sit" style="animation-delay:-.8s" d="M7-3l2 21h6"/></g><g transform="translate(0 6) scale(.9)"><use href="#cuerpo"/><path d="M19-32l10 6 6-10" fill="none" stroke="#7486bd" stroke-width="5"/><path d="M29-46h13v11a6 6 0 0 1-13 0z" fill="#fffaf0" stroke="#1d2b4d" stroke-width="2.500"/></g></g>
-<!-- engranajes y números que esperan -->
-<g transform="translate(885 239)"><use href="#rueda" class="turn"/></g><g transform="translate(840 246) scale(.72)"><use href="#rueda"/></g>
-<g font-size="58" fill="#ef6f4c" stroke="#1d2b4d" stroke-width="3" paint-order="stroke"><text x="250" y="266">9</text><text x="284" y="266" transform="rotate(12 300 266)">8</text><text x="1040" y="266" fill="#2fae9f">12</text></g>
-<!-- la llave inglesa -->
-<g transform="translate(958 268)" color="#b77be0"><use href="#quieto"/><path d="M19-32l10 12" stroke="#7486bd" stroke-width="5"/><use href="#cuerpo"/><g transform="translate(-19 -34)"><g class="wrench"><path d="M0 0h-17" stroke="#7486bd" stroke-width="5"/><path d="M-12 0h-26" stroke="#1d2b4d" stroke-width="9"/><path d="M-12 0h-26" stroke="#cbd3e6" stroke-width="5"/><path d="M-52-8a9 9 0 1 1 0 16" transform="matrix(-1 0 0 1 -94 0)" fill="none" stroke="#1d2b4d" stroke-width="9"/><path d="M-52-8a9 9 0 1 1 0 16" transform="matrix(-1 0 0 1 -94 0)" fill="none" stroke="#cbd3e6" stroke-width="5"/></g></g></g>
-<!-- caja de herramientas -->
-<g transform="translate(345 268)" stroke="#1d2b4d" stroke-width="3"><path d="M14-26v-9h20v9" fill="none" stroke="#7486bd" stroke-width="5"/><path d="M0-26h48v26H0z" fill="#6d8bff"/><path d="M0-15h48"/><path d="M20-19h8v8h-8z" fill="#e0a02f"/></g>
-<!-- la pala al hombro -->
-<g class="pala"><g transform="translate(0 276)" color="#6d8bff"><use href="#pies"/><g class="hop"><path d="M24-24L-30-78" stroke="#1d2b4d" stroke-width="8"/><path d="M24-24L-30-78" stroke="#c08a52" stroke-width="4.500"/><path d="M-26-84l-18-6-8 4-2 10 8 14 10 2z" transform="rotate(4 -40 -76)" fill="#cbd3e6" stroke="#1d2b4d" stroke-width="3"/><use href="#cuerpo"/><path d="M19-30l5 6" stroke="#7486bd" stroke-width="5"/></g></g></g>
-<!-- uno lleva un número -->
-<g class="go"><g transform="translate(0 272)" color="#ef6f4c"><use href="#pies"/><g class="hop"><text x="-17" y="-72" font-size="56" fill="#e0a02f" stroke="#1d2b4d" stroke-width="3" paint-order="stroke">10</text><path d="M-20-38l-8-30M20-38l12-30" fill="none" stroke="#7486bd" stroke-width="5"/><use href="#cuerpo"/></g></g></g>
-<!-- y otro, la carretilla -->
-<g class="back"><g transform="translate(0 280) scale(-1 1)" color="#2fae9f"><use href="#pies"/><g transform="translate(64 -36) scale(.62)"><use href="#rueda"/></g><path d="M22-28h20l8 18h38l14-26H44" fill="#b8c1d6" stroke="#1d2b4d" stroke-width="3"/><path d="M20-28h24" stroke="#7486bd" stroke-width="5"/><g transform="translate(80 -7)"><circle r="7" fill="#fffaf0" stroke="#1d2b4d" stroke-width="4"/></g><g class="hop"><use href="#cuerpo"/><path d="M17-30l9 3" stroke="#7486bd" stroke-width="5"/></g></g></g>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900" preserveAspectRatio="xMidYMid slice">
+  <defs>
+    <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%"  stop-color="#1b2a4a"/>
+      <stop offset="55%" stop-color="#7a4a5a"/>
+      <stop offset="80%" stop-color="#e8875a"/>
+      <stop offset="100%" stop-color="#f5b301"/>
+    </linearGradient>
+  </defs>
+
+  <rect width="1600" height="900" fill="url(#sky)"/>
+
+  <g fill="#12203a" opacity=".7">
+    <rect x="80"   y="560" width="90"  height="150"/>
+    <rect x="190"  y="600" width="70"  height="110"/>
+    <rect x="300"  y="540" width="110" height="170"/>
+    <rect x="440"  y="610" width="60"  height="100"/>
+    <rect x="900"  y="580" width="100" height="130"/>
+    <rect x="1020" y="620" width="70"  height="90"/>
+    <rect x="1400" y="570" width="120" height="140"/>
+    <rect x="1500" y="630" width="60"  height="80"/>
+  </g>
+
+  <rect x="0" y="705" width="1600" height="195" fill="#0e0e14"/>
+  <rect x="0" y="705" width="1600" height="10"  fill="#1a1a22"/>
+
+  <!-- grúa -->
+  <g fill="#141418">
+    <rect x="1160" y="180" width="26"  height="530"/>
+    <rect x="960"  y="170" width="340" height="16"/>
+    <rect x="960"  y="186" width="46"  height="46"/>
+    <rect x="1150" y="150" width="50"  height="40" rx="4"/>
+  </g>
+  <line x1="1175" y1="150" x2="1175" y2="140" stroke="#141418" stroke-width="4"/>
+  <circle class="beacon" cx="1175" cy="138" r="8" fill="#ff3b30"/>
+
+  <g class="hook-swing">
+    <line x1="1180" y1="186" x2="1180" y2="420" stroke="#2a2a30" stroke-width="3"/>
+    <rect x="1168" y="420" width="24" height="26" rx="3" fill="#f5b301"/>
+    <path d="M1180 446 q0 18 -14 18 q-12 0 -12 -12"
+          fill="none" stroke="#f5b301" stroke-width="5" stroke-linecap="round"/>
+  </g>
+
+  <!-- excavadora -->
+  <g>
+    <rect x="440" y="690" width="170" height="34" rx="17" fill="#0d0d12"/>
+    <circle cx="470" cy="707" r="10" fill="#1f1f28"/>
+    <circle cx="590" cy="707" r="10" fill="#1f1f28"/>
+    <rect x="470" y="625" width="115" height="66" rx="10" fill="#111118"/>
+    <rect x="555" y="605" width="46"  height="54" rx="6"  fill="#16161d"/>
+    <rect x="562" y="612" width="20"  height="22" rx="3"  fill="#2a3a52"/>
+    <g class="arm">
+      <path d="M560 625 L680 545 L740 625"
+            fill="none" stroke="#16161d" stroke-width="16"
+            stroke-linejoin="round" stroke-linecap="round"/>
+      <path d="M740 625 l20 14 l-22 8 z" fill="#16161d"/>
+    </g>
+  </g>
+
+  <!-- camión -->
+  <g class="truck">
+    <g transform="translate(0,855)">
+      <rect x="-12" y="-42" width="308" height="14" rx="6" fill="#0a0a10"/>
+      <rect x="0"  y="-116" width="200" height="78" rx="8"  fill="#14141c"/>
+      <rect x="0"  y="-116" width="200" height="14" rx="6"  fill="#f5b301" opacity=".85"/>
+      <rect x="208" y="-90" width="76" height="58" rx="8" fill="#14141c"/>
+      <rect x="220" y="-82" width="40" height="26" rx="4" fill="#2a3a52"/>
+      <circle cx="280" cy="-54" r="5" fill="#ffe08a"/>
+      <g class="wheel"><circle cx="48"  cy="-20" r="20" fill="#08080c"/><circle cx="48"  cy="-20" r="9" fill="#1c1c26"/></g>
+      <g class="wheel" style="animation-delay:-.18s"><circle cx="152" cy="-20" r="20" fill="#08080c"/><circle cx="152" cy="-20" r="9" fill="#1c1c26"/></g>
+      <g class="wheel" style="animation-delay:-.36s"><circle cx="238" cy="-20" r="20" fill="#08080c"/><circle cx="238" cy="-20" r="9" fill="#1c1c26"/></g>
+    </g>
+  </g>
+
+  <!-- andamio -->
+  <g>
+    <rect x="700" y="640" width="7" height="65" fill="#3a3a44"/>
+    <rect x="813" y="640" width="7" height="65" fill="#3a3a44"/>
+    <rect x="700" y="658" width="120" height="4" fill="#3a3a44"/>
+    <rect x="700" y="688" width="120" height="4" fill="#3a3a44"/>
+    <rect x="694" y="634" width="132" height="8" rx="2" fill="#8a6a3a"/>
+    <line x1="707" y1="650" x2="813" y2="690" stroke="#3a3a44" stroke-width="3"/>
+    <line x1="813" y1="650" x2="707" y2="690" stroke="#3a3a44" stroke-width="3"/>
+  </g>
+
+  <!-- currante en el andamio con martillo -->
+  <g transform="translate(760, 640)">
+    <ellipse cx="0" cy="2" rx="18" ry="4" fill="rgba(0,0,0,.35)"/>
+    <rect x="-10" y="-28" width="7" height="28" rx="3" fill="#27446b"/>
+    <rect x="3"   y="-28" width="7" height="28" rx="3" fill="#27446b"/>
+    <rect x="-12" y="-5" width="12" height="5" rx="2" fill="#1a1a1a"/>
+    <rect x="1"   y="-5" width="12" height="5" rx="2" fill="#1a1a1a"/>
+    <rect x="-14" y="-68" width="28" height="44" rx="12" fill="#3f6ea8"/>
+    <rect x="-9" y="-52" width="18" height="24" rx="4" fill="#e8a020"/>
+    <rect x="-22" y="-64" width="7" height="28" rx="3.5" fill="#3f6ea8" transform="rotate(10 -18 -50)"/>
+    <g class="hammer-arm">
+      <rect x="14" y="-64" width="7" height="26" rx="3.5" fill="#3f6ea8"/>
+      <rect x="16" y="-42" width="3" height="18" rx="1" fill="#8a5a2a"/>
+      <rect x="11" y="-27" width="13" height="6" rx="1.5" fill="#8a8a92"/>
+    </g>
+    <circle cx="0" cy="-82" r="15" fill="#e2a87e"/>
+    <circle cx="-5" cy="-84" r="4" fill="#fff"/>
+    <circle cx="5"  cy="-84" r="4" fill="#fff"/>
+    <circle cx="-4" cy="-84" r="2" fill="#111"/>
+    <circle cx="6"  cy="-84" r="2" fill="#111"/>
+    <path d="M-4 -77 q4 3 8 0" fill="none" stroke="#6b2f1a" stroke-width="1.5" stroke-linecap="round"/>
+    <path d="M-17 -86 a17 17 0 0 1 34 0 z" fill="#f5b301"/>
+    <rect x="-19" y="-88" width="38" height="5" rx="2.5" fill="#f5b301"/>
+  </g>
+
+  <!-- pila de ladrillos -->
+  <g>
+    <rect x="870" y="690" width="48" height="14" rx="2" fill="#a84a1a"/>
+    <rect x="874" y="676" width="40" height="14" rx="2" fill="#b85a2a"/>
+    <rect x="878" y="662" width="32" height="14" rx="2" fill="#c86a3a"/>
+  </g>
+
+  <!-- caja de herramientas -->
+  <g transform="translate(810, 720)">
+    <rect x="0" y="-18" width="32" height="18" rx="2" fill="#c84020"/>
+    <rect x="0" y="-18" width="32" height="4" rx="1" fill="#e05030"/>
+    <rect x="12" y="-22" width="8" height="4" rx="1" fill="#222"/>
+    <path d="M8 -24 q8 -6 16 0" fill="none" stroke="#222" stroke-width="2"/>
+  </g>
+
+  <!-- ===== currante 1: con llave inglesa ===== -->
+  <g class="walker-1">
+    <g transform="translate(0, 795)">
+      <g class="worker">
+        <ellipse cx="0" cy="4" rx="20" ry="5" fill="rgba(0,0,0,.4)"/>
+        <g class="leg leg-l">
+          <rect x="-10" y="-28" width="7" height="28" rx="3" fill="#27446b"/>
+          <rect x="-12" y="-5" width="11" height="5" rx="2" fill="#1a1a1a"/>
+        </g>
+        <g class="leg leg-r">
+          <rect x="3" y="-28" width="7" height="28" rx="3" fill="#27446b"/>
+          <rect x="1" y="-5" width="11" height="5" rx="2" fill="#1a1a1a"/>
+        </g>
+        <rect x="-14" y="-68" width="28" height="44" rx="12" fill="#3f6ea8"/>
+        <rect x="-9" y="-52" width="18" height="24" rx="4" fill="#e8a020"/>
+        <rect x="-22" y="-64" width="7" height="28" rx="3.5" fill="#3f6ea8" transform="rotate(10 -18 -50)"/>
+        <!-- brazo con llave inglesa -->
+        <g transform="translate(15, -64) rotate(-40)">
+          <rect x="0" y="0" width="7" height="20" rx="3.5" fill="#3f6ea8"/>
+          <rect x="1" y="18" width="5" height="16" fill="#8a8a92"/>
+          <rect x="-2" y="30" width="11" height="6" rx="2" fill="#8a8a92"/>
+        </g>
+        <circle cx="0" cy="-82" r="15" fill="#e2a87e"/>
+        <circle cx="-5" cy="-84" r="4" fill="#fff"/>
+        <circle cx="5"  cy="-84" r="4" fill="#fff"/>
+        <circle cx="-4" cy="-84" r="2" fill="#111"/>
+        <circle cx="6"  cy="-84" r="2" fill="#111"/>
+        <path d="M-4 -77 q4 3 8 0" fill="none" stroke="#6b2f1a" stroke-width="1.5" stroke-linecap="round"/>
+        <path d="M-17 -86 a17 17 0 0 1 34 0 z" fill="#f5b301"/>
+        <rect x="-19" y="-88" width="38" height="5" rx="2.5" fill="#f5b301"/>
+      </g>
+    </g>
+  </g>
+
+  <!-- ===== currante 2: con pala ===== -->
+  <g class="walker-2">
+    <g transform="translate(0, 778) scale(1.1)">
+      <g class="worker" style="animation-duration:.68s">
+        <ellipse cx="0" cy="4" rx="20" ry="5" fill="rgba(0,0,0,.4)"/>
+        <g class="leg leg-l">
+          <rect x="-10" y="-28" width="7" height="28" rx="3" fill="#27446b"/>
+          <rect x="-12" y="-5" width="11" height="5" rx="2" fill="#1a1a1a"/>
+        </g>
+        <g class="leg leg-r">
+          <rect x="3" y="-28" width="7" height="28" rx="3" fill="#27446b"/>
+          <rect x="1" y="-5" width="11" height="5" rx="2" fill="#1a1a1a"/>
+        </g>
+        <rect x="-14" y="-68" width="28" height="44" rx="12" fill="#3f6ea8"/>
+        <rect x="-9" y="-52" width="18" height="24" rx="4" fill="#e8a020"/>
+        <rect x="-22" y="-64" width="7" height="28" rx="3.5" fill="#3f6ea8" transform="rotate(-10 -18 -50)"/>
+        <!-- brazo con pala -->
+        <g transform="translate(15, -64) rotate(-40)">
+          <rect x="0" y="0" width="7" height="20" rx="3.5" fill="#3f6ea8"/>
+          <rect x="2" y="18" width="4" height="20" fill="#8a5a2a"/>
+          <path d="M-3 36 L11 36 L8 50 L0 50 Z" fill="#a0a0a8"/>
+        </g>
+        <circle cx="0" cy="-82" r="15" fill="#e2a87e"/>
+        <circle cx="-5" cy="-84" r="4" fill="#fff"/>
+        <circle cx="5"  cy="-84" r="4" fill="#fff"/>
+        <circle cx="-4" cy="-84" r="2" fill="#111"/>
+        <circle cx="6"  cy="-84" r="2" fill="#111"/>
+        <path d="M-4 -77 q4 3 8 0" fill="none" stroke="#6b2f1a" stroke-width="1.5" stroke-linecap="round"/>
+        <path d="M-17 -86 a17 17 0 0 1 34 0 z" fill="#ff8a00"/>
+        <rect x="-19" y="-88" width="38" height="5" rx="2.5" fill="#ff8a00"/>
+      </g>
+    </g>
+  </g>
+
+  <!-- ===== currante 3: empujando carretilla ===== -->
+  <g class="walker-3">
+    <g transform="translate(0, 800) scale(1.02)">
+      <g class="worker" style="animation-duration:.72s">
+        <ellipse cx="0" cy="4" rx="20" ry="5" fill="rgba(0,0,0,.4)"/>
+        <g class="leg leg-l">
+          <rect x="-10" y="-28" width="7" height="28" rx="3" fill="#27446b"/>
+          <rect x="-12" y="-5" width="11" height="5" rx="2" fill="#1a1a1a"/>
+        </g>
+        <g class="leg leg-r">
+          <rect x="3" y="-28" width="7" height="28" rx="3" fill="#27446b"/>
+          <rect x="1" y="-5" width="11" height="5" rx="2" fill="#1a1a1a"/>
+        </g>
+        <rect x="-14" y="-68" width="28" height="44" rx="12" fill="#3f6ea8"/>
+        <rect x="-9" y="-52" width="18" height="24" rx="4" fill="#e8a020"/>
+        <!-- brazos hacia delante sujetando los mangos -->
+        <rect x="-22" y="-64" width="7" height="26" rx="3.5" fill="#3f6ea8" transform="rotate(-62 -18 -62)"/>
+        <rect x="15" y="-64" width="7" height="28" rx="3.5" fill="#3f6ea8" transform="rotate(-50 18 -62)"/>
+        <circle cx="0" cy="-82" r="15" fill="#e2a87e"/>
+        <circle cx="-5" cy="-84" r="4" fill="#fff"/>
+        <circle cx="5"  cy="-84" r="4" fill="#fff"/>
+        <circle cx="-4" cy="-84" r="2" fill="#111"/>
+        <circle cx="6"  cy="-84" r="2" fill="#111"/>
+        <path d="M-4 -77 q4 3 8 0" fill="none" stroke="#6b2f1a" stroke-width="1.5" stroke-linecap="round"/>
+        <path d="M-17 -86 a17 17 0 0 1 34 0 z" fill="#f5b301"/>
+        <rect x="-19" y="-88" width="38" height="5" rx="2.5" fill="#f5b301"/>
+      </g>
+      <!-- carretilla -->
+      <g transform="translate(50, 0)">
+        <line x1="-25" y1="-42" x2="30" y2="-44" stroke="#8a5a2a" stroke-width="4" stroke-linecap="round"/>
+        <line x1="-25" y1="-34" x2="30" y2="-36" stroke="#8a5a2a" stroke-width="4" stroke-linecap="round"/>
+        <polygon points="28,-52 105,-48 112,-16 22,-16" fill="#b0b0b8"/>
+        <polygon points="28,-52 105,-48 108,-32 26,-32" fill="#909098"/>
+        <rect x="38" y="-58" width="18" height="10" rx="1" fill="#b85a2a"/>
+        <rect x="62" y="-60" width="18" height="10" rx="1" fill="#c86a3a"/>
+        <rect x="50" y="-68" width="18" height="10" rx="1" fill="#a84a1a"/>
+        <g class="wheel" style="animation-duration:.7s">
+          <circle cx="98" cy="-6" r="15" fill="#08080c"/>
+          <circle cx="98" cy="-6" r="7" fill="#1c1c26"/>
+        </g>
+        <line x1="22" y1="-16" x2="18" y2="4" stroke="#8a5a2a" stroke-width="4" stroke-linecap="round"/>
+      </g>
+    </g>
+  </g>
 </svg>
