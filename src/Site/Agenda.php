@@ -112,6 +112,8 @@ final class Agenda
             'goto' => $text('goto'),
             'soon' => $text('soon'),
             'ended' => $text('ended'),
+            // Mientras no abre, una obra en marcha.
+            'works' => !empty($row['works']),
             'outcolor' => self::color($text('outcolor')),
             'amount' => self::decimal($text('amount')),
             'unit' => $what === 'coupon' && $text('unit') === 'fixed' ? 'fixed' : 'percent',

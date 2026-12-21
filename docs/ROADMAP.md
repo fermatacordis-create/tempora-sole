@@ -46,6 +46,7 @@ Tempora es un producto independiente. No forma parte de otro plugin ni lo necesi
 
 - **La web habla:** comentarios sueltos y para quien se queda, en todos los sistemas, y la escalera de la paciencia, solo en WordPress. Publicado el 21 de diciembre de 2026 (0.15.0). Detalle en `docs/PERSONAJE.md`.
 - **Página «no encontrada» con humor:** hecha en local el 21 de diciembre de 2026 (0.16.0), solo en WordPress.
+- **Páginas «en obras»:** los Minutos montan un reloj hasta que la página abre. Hecho en local el 21 de diciembre de 2026 (0.16.0). Toda la web en obras, no solo una página, queda por decidir.
 
 - **TYPO3 y OpenCart:** cerrado el 21 de diciembre de 2026 (0.1.0) y publicado en GitHub. Lo mismo que los anteriores, en `docs/MILESTONES/CMS.md`.
 

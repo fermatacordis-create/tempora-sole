@@ -444,7 +444,12 @@ function tempora_render_fields(int $i, array $row, array $errors, array $events,
         $input('soon', __('Before it opens', 'tempora'), 'text', 'maxlength="200" placeholder="' . esc_attr__('Not open yet', 'tempora') . '"');
         $input('ended', __('When it has ended', 'tempora'), 'text', 'maxlength="200" placeholder="' . esc_attr__('This page has ended', 'tempora') . '"');
         $input('outcolor', __('Background color', 'tempora'), 'color');
-        echo '</div><p class="tp-help tp-only-message">' . esc_html__('Before it opens, the opening day and a countdown are added automatically.', 'tempora') . '</p><div class="tp-grid tp-gap tp-only-goto">';
+        echo '</div><p class="tp-help tp-only-message">' . esc_html__('Before it opens, the opening day and a countdown are added automatically.', 'tempora') . '</p><div class="tp-only-message">';
+        $check('works', __('Show a building site until it opens: the Minutes, a little crew of pocket watches, at work', 'tempora'), $row['works']);
+        if ($row['page'] > 0 && in_array($row['page'], tempora_closed_pages(), true)) {
+            echo '<p><a href="' . esc_url(add_query_arg('tempora_closed', '1', (string) get_permalink($row['page']))) . '" target="_blank" rel="noopener">' . esc_html__('See what visitors see now', 'tempora') . '</a></p>';
+        }
+        echo '</div><div class="tp-grid tp-gap tp-only-goto">';
         $input('goto', __('Address', 'tempora'), 'text', 'placeholder="/sale/"');
         echo '</div></fieldset>';
     }

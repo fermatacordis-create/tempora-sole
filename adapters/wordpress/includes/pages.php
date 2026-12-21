@@ -240,7 +240,8 @@ add_action('template_redirect', static function (): void {
     }
 
     tempora_do_not_cache();
-    if (current_user_can('edit_post', $page)) {
+    // phpcs:ignore WordPress.Security.NonceVerification.Recommended -- Shows an editor what everybody else sees.
+    if (current_user_can('edit_post', $page) && !isset($_GET['tempora_closed'])) {
         return;
     }
 
@@ -262,13 +263,14 @@ function tempora_render_closed_page(array $closed): void
     ['row' => $row, 'start' => $start, 'ended' => $ended] = $closed;
     $title = match (true) {
         $ended => $row['ended'] ?: __('This page has ended', 'tempora'),
-        $start !== null => $row['soon'] ?: __('Not open yet', 'tempora'),
+        $start !== null => $row['soon'] ?: ($row['works'] ? __('We are working on it', 'tempora') : __('Not open yet', 'tempora')),
         default => __('This page is not available right now', 'tempora'),
     };
     $left = $ended || $start === null ? 0 : $start->getTimestamp() - time();
     $name = (string) get_bloginfo('name');
     $logo = (int) get_theme_mod('custom_logo');
     $color = $row['outcolor'];
+    $works = $row['works'] && $left > 0;
 
     status_header($ended && $start === null ? 410 : 404);
     header('Content-Type: text/html; charset=' . get_option('blog_charset'));
@@ -280,7 +282,12 @@ function tempora_render_closed_page(array $closed): void
         . 'main{box-sizing:border-box;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:24px;min-height:100vh;padding:48px 24px;text-align:center}'
         . 'h1{max-width:18ch;margin:0;font-size:clamp(34px,7vw,64px);font-weight:600;line-height:1.1;letter-spacing:-.02em;text-wrap:balance}p{margin:0}'
         . '.site{font-weight:600}.site img{display:block;width:auto;max-width:220px;height:auto;max-height:80px}'
-        . '.tempora-count{gap:10px}.tempora-count[hidden]{display:none}.tempora-count span{box-sizing:border-box;min-width:min(88px,20vw);padding:12px 6px 9px;border-radius:12px;font-size:14px}.tempora-count b{font-size:34px}.tempora-go{--tp-bg:' . esc_attr($color) . ';--tp-ink:' . esc_attr(tempora_text_color($color)) . ';padding:10px 24px;font-size:17px}</style></head><body><main>';
+        . '.tempora-count{gap:10px}.tempora-count[hidden]{display:none}.tempora-count span{box-sizing:border-box;min-width:min(88px,20vw);padding:12px 6px 9px;border-radius:12px;font-size:14px}.tempora-count b{font-size:34px}.tempora-go{--tp-bg:' . esc_attr($color) . ';--tp-ink:' . esc_attr(tempora_text_color($color)) . ';padding:10px 24px;font-size:17px}';
+    if ($works) {
+        // La obra va al pie, siempre entera de alto; si no cabe de ancho, se ve el centro. La pausa es una variable porque llega también a las piezas repetidas del dibujo.
+        echo 'body{display:flex;flex-direction:column;min-height:100vh;min-height:100svh}main{flex:1;min-height:0;padding-bottom:24px}.works{flex:none;overflow:hidden;padding-bottom:48px;background:linear-gradient(to top,#8792ad 50px,transparent 50px);text-align:center}.works svg{display:block;position:relative;left:50%;width:auto;height:clamp(220px,38vh,352px);aspect-ratio:1200/352;overflow:visible;transform:translateX(-50%)}.works.still{--obra:paused}.works button{position:absolute;z-index:1;margin-top:4px;min-height:32px;padding:4px 16px;transform:translateX(-50%);border:0;border-radius:99px;background:#1d2b4d;color:#fff;font:600 14px/1.5 system-ui,sans-serif;cursor:pointer}.works button:focus-visible{outline:3px solid #fff}@media(prefers-reduced-motion:reduce){.works button{display:none}.works{padding-bottom:0}}';
+    }
+    echo '</style></head><body><main>';
     $image = $logo > 0 ? wp_get_attachment_image($logo, 'medium', false, ['alt' => $name]) : '';
     echo '<div class="site">' . ($image !== '' ? wp_kses_post($image) : esc_html($name)) . '</div><h1>' . esc_html($title) . '</h1>';
     if ($left > 0) {
@@ -296,7 +303,14 @@ function tempora_render_closed_page(array $closed): void
             echo '</div><script>(function(){var c=document.querySelector(".tempora-count"),b=c.querySelectorAll("b"),z=performance.now()+c.dataset.left*1000,done;function t(){var s=Math.max(0,Math.ceil((z-performance.now())/1000));[Math.floor(s/86400),Math.floor(s/3600)%24,Math.floor(s/60)%60,s%60].forEach(function(v,i){b[i].textContent=i?("0"+v).slice(-2):v});c.hidden=false;if(!s&&!done){done=1;setTimeout(function(){location.reload()},1500)}}t();setInterval(t,1000)})()</script>';
         }
     }
-    echo '<a class="tempora-go" href="' . esc_url(home_url('/')) . '">' . esc_html__('Go to the home page', 'tempora') . '</a></main></body></html>';
+    echo '<a class="tempora-go" href="' . esc_url(home_url('/')) . '">' . esc_html__('Go to the home page', 'tempora') . '</a></main>';
+    if ($works) {
+        // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped, WordPress.WP.AlternativeFunctions.file_get_contents_file_get_contents -- A drawing that ships with the plugin.
+        echo '<div class="works"><div aria-hidden="true">' . file_get_contents(TEMPORA_ROOT . '/adapters/wordpress/assets/works.svg') . '</div>';
+        echo '<button type="button" hidden data-other="' . esc_attr__('Resume the animation', 'tempora') . '">' . esc_html__('Stop the animation', 'tempora') . '</button></div>';
+        wp_print_inline_script_tag('(function(){var w=document.querySelector(".works"),b=w.querySelector("button");b.hidden=false;b.onclick=function(){var t=b.textContent;w.classList.toggle("still");b.textContent=b.dataset.other;b.dataset.other=t}})()');
+    }
+    echo '</body></html>';
 }
 
 /** Cómo está una página, en una frase. Vacía si Tempora no la lleva. */

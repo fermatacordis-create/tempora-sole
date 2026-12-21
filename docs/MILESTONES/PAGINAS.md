@@ -41,3 +41,13 @@ La página no se guarda nunca en caché. Las demás (menús y portada) se vacía
 ## Cierre
 
 Comprobado el 16 de diciembre de 2026 con WordPress 6.7, PHP 8.2, un tema de bloques y uno clásico: antes, durante y después en diez sitios distintos, portada, redirección, destino a sí misma, página en borrador, menú con submenú, asistente, móvil y un cambio de día real con el visitante delante. La tienda, sin cambios. Sin errores de JavaScript ni avisos de PHP. Sin probar con Yoast ni con una caché de página real.
+
+## 0.16.0 — En obras
+
+Casilla en cada página con fecha, apagada de serie: hasta que abre, al pie de la cuenta atrás sale una obra en marcha. **Los Minutos**, una cuadrilla de relojes de bolsillo, montan un reloj grande al que le faltan números y una aguja. Personajes y dibujo propios (`assets/works.svg`), sin nada de terceros.
+
+- Son unos 9 KB dentro de la propia página: no carga el resto de la web ni usa JavaScript para dibujar.
+- Uno martillea en el andamio, otro aprieta un engranaje, otro descansa en la grúa y tres van y vienen con un número, una pala y una carretilla.
+- Botón para pararla. Quien pide menos movimiento la ve quieta.
+- Si la página ya ha terminado o no tiene fecha de apertura, no sale.
+- Sin desenfoque de fondo: mover a pantalla completa algo desenfocado cansa a los móviles.

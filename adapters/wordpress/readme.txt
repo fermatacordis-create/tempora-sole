@@ -89,6 +89,8 @@ English and Spanish. Each notice has a single text for the whole site.
 
 = 0.16.0 =
 * Optional “page not found” in the voice of your site, with a clock that tells the right time, a search box and the way home. Off by default.
+* Optional building site on pages that are not open yet: the Minutes, a little crew of pocket watches, put a clock together during the countdown.
+* Pages that are not open yet can be seen as visitors see them, from the schedule.
 
 = 0.15.1 =
 * Fixed: “Delete everything from Tempora when the plugin is deleted” was not saved in 0.15.0.

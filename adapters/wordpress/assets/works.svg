@@ -1,0 +1,74 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 -52 1200 352" stroke-linecap="round" stroke-linejoin="round" font-family="Georgia,'Times New Roman',serif" font-weight="700">
+<style>
+.a{animation:step .5s ease-in-out infinite alternate}.b{animation:step .5s ease-in-out infinite alternate-reverse}
+.a,.b{transform-box:fill-box;transform-origin:50% 0}
+.hop{animation:hop .25s ease-in-out infinite alternate}
+.go{transform:translateX(330px);animation:go 64s linear -20s infinite}
+.pala{transform:translateX(170px);animation:go 64s linear -48s infinite}
+.back{transform:translateX(1150px);animation:back 72s linear -27s infinite}
+.wrench{transform-origin:0 0;animation:wrench 1.8s ease-in-out infinite alternate}
+@keyframes wrench{from{transform:rotate(-14deg)}to{transform:rotate(16deg)}}
+.hit{transform-origin:0 0;animation:hit .9s cubic-bezier(.6,0,.9,.4) infinite}
+.hang{transform-origin:600px 24px;animation:hang 5s ease-in-out infinite alternate}
+.lift{animation:lift 12s ease-in-out infinite alternate}
+.turn{transform-box:fill-box;transform-origin:50% 50%;animation:turn 9s linear infinite}
+.sit{transform-origin:0 0;animation:sit 1.6s ease-in-out infinite alternate}
+.blink{transform-box:fill-box;transform-origin:50% 50%;animation:blink 4.7s infinite}
+@keyframes step{from{transform:rotate(-26deg)}to{transform:rotate(26deg)}}
+@keyframes hop{to{transform:translateY(-2.5px)}}
+@keyframes go{from{transform:translateX(-750px)}to{transform:translateX(1950px)}}
+@keyframes back{from{transform:translateX(1950px)}to{transform:translateX(-750px)}}
+@keyframes hit{0%,100%{transform:rotate(-62deg)}45%{transform:rotate(12deg)}60%{transform:rotate(4deg)}}
+@keyframes hang{from{transform:rotate(-3deg)}to{transform:rotate(3deg)}}
+@keyframes lift{from{transform:translateY(-16px)}to{transform:translateY(12px)}}
+@keyframes turn{to{transform:rotate(360deg)}}
+@keyframes sit{from{transform:rotate(-14deg)}to{transform:rotate(16deg)}}
+@keyframes blink{0%,95%,100%{transform:scaleY(1)}97%{transform:scaleY(.1)}}
+*{animation-play-state:var(--obra,running)!important}
+@media(prefers-reduced-motion:reduce){*{animation:none!important}}
+</style>
+<defs>
+<g id="cuerpo">
+<path d="M-4-61h8v7h-8z" fill="#e0a02f" stroke="#1d2b4d" stroke-width="2.5"/><circle cy="-67" r="6" fill="none" stroke="#1d2b4d" stroke-width="5"/><circle cy="-67" r="6" fill="none" stroke="#e0a02f" stroke-width="2.5"/>
+<circle cy="-35" r="21" fill="currentColor" stroke="#1d2b4d" stroke-width="3"/><circle cy="-35" r="15.5" fill="#fffaf0"/>
+<path d="M0-48v3M0-25v3M-13-35h3M10-35h3" stroke="#1d2b4d" stroke-width="1.6" opacity=".45"/>
+<g class="blink" fill="#1d2b4d"><circle cx="-5" cy="-37" r="2.6"/><circle cx="6" cy="-37" r="2.6"/></g>
+<path d="M-3.500-30.500q4 4 8 0" fill="none" stroke="#1d2b4d" stroke-width="2"/>
+</g>
+<g id="pies" fill="none" stroke="#7486bd" stroke-width="5"><path class="a" d="M-7-15V-2h5"/><path class="b" d="M7-15V-2h5"/></g>
+<g id="quieto" fill="none" stroke="#7486bd" stroke-width="5"><path d="M-7-15V-2h-3M7-15V-2h3"/></g>
+<g id="rueda"><circle r="17" fill="none" stroke="#1d2b4d" stroke-width="13"/><circle r="22" fill="none" stroke="#1d2b4d" stroke-width="10" stroke-linecap="butt" stroke-dasharray="8.640 8.640"/><circle r="17" fill="none" stroke="#e0a02f" stroke-width="8"/><circle r="21.500" fill="none" stroke="#e0a02f" stroke-width="6" stroke-linecap="butt" stroke-dasharray="6 10.880" stroke-dashoffset="-1.300"/></g>
+</defs>
+<!-- suelo -->
+<path d="M-1500 268h4200v34h-4200z" fill="#8792ad"/><path d="M-1500 268h4200" stroke="#1d2b4d" stroke-width="3"/><path d="M40 283h70M190 290h34M420 284h52M700 290h90M930 283h40M1070 289h66" stroke="#6c7796" stroke-width="4"/>
+<!-- grúa -->
+<g fill="none" stroke="#1d2b4d" stroke-width="13"><path d="M760 268V24M560 24h240"/><path d="M760 74l-46-50"/></g>
+<g fill="none" stroke="#ef6f4c" stroke-width="7"><path d="M760 266V24M560 24h240"/><path d="M760 74l-46-50"/></g>
+<path d="M738 268h44" stroke="#1d2b4d" stroke-width="12"/>
+<!-- el reloj a medias -->
+<path d="M548 268l20-34h64l20 34z" fill="#b8c1d6" stroke="#1d2b4d" stroke-width="3"/>
+<circle cx="600" cy="152" r="86" fill="#fffaf0" stroke="#1d2b4d" stroke-width="17"/><circle cx="600" cy="152" r="86" fill="none" stroke="#e0a02f" stroke-width="10"/>
+<g fill="#1d2b4d" font-size="24" text-anchor="middle"><text x="661" y="160">3</text><text x="652" y="191">4</text><text x="631" y="214">5</text><text x="600" y="222">6</text><text x="569" y="214">7</text></g>
+<g fill="none" stroke="#8792ad" stroke-width="2" stroke-dasharray="3 5"><circle cx="548" cy="183" r="11"/><circle cx="539" cy="152" r="11"/><circle cx="548" cy="121" r="11"/><circle cx="569" cy="99" r="11"/><circle cx="631" cy="99" r="11"/><circle cx="652" cy="121" r="11"/></g>
+<path d="M600 152l30 22" stroke="#1d2b4d" stroke-width="8"/>
+<!-- la aguja que falta -->
+<g class="hang"><g class="lift"><path d="M600 10v62" stroke="#7486bd" stroke-width="3"/><path d="M600 72l9 14-5 48h-8l-5-48z" fill="#ef6f4c" stroke="#1d2b4d" stroke-width="3"/></g></g><circle cx="600" cy="152" r="8" fill="#e0a02f" stroke="#1d2b4d" stroke-width="3"/><path d="M588 14h24v14h-24z" fill="#e0a02f" stroke="#1d2b4d" stroke-width="3"/>
+<!-- andamio -->
+<g fill="none" stroke="#7486bd" stroke-width="6"><path d="M412 268V160M500 268V160"/><path d="M412 262l88-58M500 262l-88-58" stroke-width="3"/></g><path d="M400 200h112" stroke="#1d2b4d" stroke-width="13"/><path d="M400 200h112" stroke="#d9a066" stroke-width="7"/>
+<g transform="translate(462 193)" color="#2fae9f"><use href="#quieto"/><path d="M-19-32l-13 13" stroke="#7486bd" stroke-width="5"/><use href="#cuerpo"/><g transform="translate(18 -34)"><g class="hit"><path d="M0 0h22" stroke="#7486bd" stroke-width="5"/><path d="M20 6V-22" stroke="#9a6a3a" stroke-width="5"/><path d="M12-24h20" stroke="#a9b4d3" stroke-width="12" stroke-linecap="butt"/></g></g></g>
+<!-- cinco minutos de descanso -->
+<g transform="translate(690 33)" color="#e0a02f"><g fill="none" stroke="#7486bd" stroke-width="5"><path class="sit" d="M-7-3l2 21h6"/><path class="sit" style="animation-delay:-.8s" d="M7-3l2 21h6"/></g><g transform="translate(0 6) scale(.9)"><use href="#cuerpo"/><path d="M19-32l10 6 6-10" fill="none" stroke="#7486bd" stroke-width="5"/><path d="M29-46h13v11a6 6 0 0 1-13 0z" fill="#fffaf0" stroke="#1d2b4d" stroke-width="2.500"/></g></g>
+<!-- engranajes y números que esperan -->
+<g transform="translate(885 239)"><use href="#rueda" class="turn"/></g><g transform="translate(840 246) scale(.72)"><use href="#rueda"/></g>
+<g font-size="58" fill="#ef6f4c" stroke="#1d2b4d" stroke-width="3" paint-order="stroke"><text x="250" y="266">9</text><text x="284" y="266" transform="rotate(12 300 266)">8</text><text x="1040" y="266" fill="#2fae9f">12</text></g>
+<!-- la llave inglesa -->
+<g transform="translate(958 268)" color="#b77be0"><use href="#quieto"/><path d="M19-32l10 12" stroke="#7486bd" stroke-width="5"/><use href="#cuerpo"/><g transform="translate(-19 -34)"><g class="wrench"><path d="M0 0h-17" stroke="#7486bd" stroke-width="5"/><path d="M-12 0h-26" stroke="#1d2b4d" stroke-width="9"/><path d="M-12 0h-26" stroke="#cbd3e6" stroke-width="5"/><path d="M-52-8a9 9 0 1 1 0 16" transform="matrix(-1 0 0 1 -94 0)" fill="none" stroke="#1d2b4d" stroke-width="9"/><path d="M-52-8a9 9 0 1 1 0 16" transform="matrix(-1 0 0 1 -94 0)" fill="none" stroke="#cbd3e6" stroke-width="5"/></g></g></g>
+<!-- caja de herramientas -->
+<g transform="translate(345 268)" stroke="#1d2b4d" stroke-width="3"><path d="M14-26v-9h20v9" fill="none" stroke="#7486bd" stroke-width="5"/><path d="M0-26h48v26H0z" fill="#6d8bff"/><path d="M0-15h48"/><path d="M20-19h8v8h-8z" fill="#e0a02f"/></g>
+<!-- la pala al hombro -->
+<g class="pala"><g transform="translate(0 276)" color="#6d8bff"><use href="#pies"/><g class="hop"><path d="M24-24L-30-78" stroke="#1d2b4d" stroke-width="8"/><path d="M24-24L-30-78" stroke="#c08a52" stroke-width="4.500"/><path d="M-26-84l-18-6-8 4-2 10 8 14 10 2z" transform="rotate(4 -40 -76)" fill="#cbd3e6" stroke="#1d2b4d" stroke-width="3"/><use href="#cuerpo"/><path d="M19-30l5 6" stroke="#7486bd" stroke-width="5"/></g></g></g>
+<!-- uno lleva un número -->
+<g class="go"><g transform="translate(0 272)" color="#ef6f4c"><use href="#pies"/><g class="hop"><text x="-17" y="-72" font-size="56" fill="#e0a02f" stroke="#1d2b4d" stroke-width="3" paint-order="stroke">10</text><path d="M-20-38l-8-30M20-38l12-30" fill="none" stroke="#7486bd" stroke-width="5"/><use href="#cuerpo"/></g></g></g>
+<!-- y otro, la carretilla -->
+<g class="back"><g transform="translate(0 280) scale(-1 1)" color="#2fae9f"><use href="#pies"/><g transform="translate(64 -36) scale(.62)"><use href="#rueda"/></g><path d="M22-28h20l8 18h38l14-26H44" fill="#b8c1d6" stroke="#1d2b4d" stroke-width="3"/><path d="M20-28h24" stroke="#7486bd" stroke-width="5"/><g transform="translate(80 -7)"><circle r="7" fill="#fffaf0" stroke="#1d2b4d" stroke-width="4"/></g><g class="hop"><use href="#cuerpo"/><path d="M17-30l9 3" stroke="#7486bd" stroke-width="5"/></g></g></g>
+</svg>

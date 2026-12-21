@@ -11,7 +11,7 @@ Tempora hace que una web cambie sola en sus fechas: avisos, efectos, campañas, 
 | Parte | Dónde | Estado |
 |---|---|---|
 | Núcleo: fechas, calendarios y Action Bus. No depende de ningún sistema | `src/`, `packs/`, `data/` | En uso |
-| WordPress y WooCommerce | `adapters/wordpress/` | 0.15.0 en GitHub, 0.15.1 (arreglo de Ajustes) y 0.16.0 (página 404) en local; la 0.13.1, en revisión en WordPress.org |
+| WordPress y WooCommerce | `adapters/wordpress/` | 0.15.0 en GitHub, 0.15.1 (arreglo de Ajustes) y 0.16.0 (página 404 y «en obras») en local; la 0.13.1, en revisión en WordPress.org |
 | Moodle: exámenes y entregas | `adapters/moodle/` | 0.2.1, publicada en GitHub |
 | PrestaShop | `adapters/prestashop/` | 0.2.0, con descuentos, publicada en GitHub |
 | OpenCart 3 y 4 | `adapters/opencart/` | 0.2.0, con descuentos, publicada en GitHub |
