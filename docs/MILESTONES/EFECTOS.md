@@ -1,6 +1,6 @@
 # 0.14.0 — Los efectos, dibujados de nuevo
 
-Hecho el 21 de diciembre de 2026, en local. El contrato del Action Bus y la agenda no cambian.
+Hecho el 21 de diciembre de 2026. El contrato del Action Bus y la agenda no cambian.
 
 ## Los diez efectos
 
