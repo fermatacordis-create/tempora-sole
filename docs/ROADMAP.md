@@ -40,7 +40,7 @@ Tempora es un producto independiente. No forma parte de otro plugin ni lo necesi
 
 - **Descuentos en OpenCart 3 y 4:** cerrado el 21 de diciembre de 2026 (0.2.0) y publicado en GitHub.
 
-- **Descuentos en Magento:** hecho en local el 21 de diciembre de 2026 (0.2.0). Corrige además un error de la 0.1.0 publicada, que no arrancaba. Siguiente en las tiendas: límite de compras y cupones.
+- **Descuentos en Magento:** hecho el 21 de diciembre de 2026 (0.2.0) y publicado en GitHub. Sustituye a la 0.1.0, que no arrancaba y se ha retirado. Siguiente en las tiendas: límite de compras y cupones.
 
 - **Dibujo de los efectos:** sigue como en la 0.3.0. El 21 de diciembre de 2026 solo se mejoró su carga. Rediseñarlos está pendiente.
 

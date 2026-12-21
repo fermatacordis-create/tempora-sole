@@ -1,8 +1,8 @@
 # Tempora en PrestaShop, OpenCart y Magento (0.2.0), Drupal, Joomla y TYPO3 (0.1.0)
 
-La 0.1.0 de los seis, publicada en GitHub el 21 de diciembre de 2026. La 0.2.0 de PrestaShop (descuentos), publicada el mismo día. La 0.2.0 de OpenCart (descuentos), publicada el mismo día. La 0.2.0 de Magento (descuentos), hecha el mismo día, sin publicar.
+La 0.1.0 de los seis, publicada en GitHub el 21 de diciembre de 2026. La 0.2.0 de PrestaShop (descuentos), publicada el mismo día. La 0.2.0 de OpenCart (descuentos), publicada el mismo día. La 0.2.0 de Magento (descuentos), publicada el mismo día.
 
-**La 0.1.0 de Magento no arranca:** el archivo publicado llevaba una línea repetida que PHP no admite, y puede dejar la tienda sin funcionar. La copia del laboratorio no la tenía. La 0.2.0 lo corrige, y `bin/build-cms.sh` ya no empaqueta nada que PHP no entienda.
+**La 0.1.0 de Magento no arrancaba, y se ha retirado:** el archivo publicado llevaba una línea repetida que PHP no admite, y puede dejar la tienda sin funcionar. La copia del laboratorio no la tenía. La 0.2.0 lo corrige, y `bin/build-cms.sh` ya no empaqueta nada que PHP no entienda.
 
 ## Qué hace en cada sistema
 
