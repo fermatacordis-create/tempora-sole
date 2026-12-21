@@ -1,6 +1,6 @@
 # Tempora en PrestaShop, Drupal, Joomla y Magento (0.1.0)
 
-Cerrado en local el 21 de diciembre de 2026. Sin publicar.
+Publicado en GitHub el 21 de diciembre de 2026.
 
 ## Qué hace en cada sistema
 

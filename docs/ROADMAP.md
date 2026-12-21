@@ -34,7 +34,7 @@ Tempora es un producto independiente. No forma parte de otro plugin ni lo necesi
 
 - **Velocidad:** cerrado el 21 de diciembre de 2026 (0.13.2). Detalle y medidas en `docs/MILESTONES/VELOCIDAD.md`.
 
-- **PrestaShop, Drupal, Joomla y Magento:** cerrado en local el 21 de diciembre de 2026 (0.1.0): avisos, efectos, campañas, asistente y horario. Detalle, traducción y límites en `docs/MILESTONES/CMS.md`.
+- **PrestaShop, Drupal, Joomla y Magento:** cerrado el 21 de diciembre de 2026 (0.1.0): avisos, efectos, campañas, asistente y horario. Detalle, traducción y límites en `docs/MILESTONES/CMS.md`.
 
 `vendor/bin/phpunit`: 174 tests, 7100 assertions, OK (PHP 8.5.4).
 
