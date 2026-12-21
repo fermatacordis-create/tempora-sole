@@ -1,0 +1,23 @@
+services:
+  _defaults:
+    autowire: true
+    autoconfigure: true
+    public: false
+
+  NotoriusVision\Tempora\:
+    resource: '../Classes/*'
+
+  NotoriusVision\Tempora\Controller\AdminController:
+    public: true
+    tags: ['backend.controller']
+
+  NotoriusVision\Tempora\Command\RefreshCommand:
+    tags:
+      - name: console.command
+        command: 'tempora:refresh'
+        description: 'Renews the cached pages when something starts or ends. Run it every hour.'
+
+  NotoriusVision\Tempora\EventListener\Uninstall:
+    tags:
+      - name: event.listener
+        identifier: 'tempora/uninstall'

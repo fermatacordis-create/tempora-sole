@@ -14,6 +14,7 @@
             var on = t === tab;
             t.setAttribute('aria-selected', on ? 'true' : 'false');
             t.tabIndex = on ? 0 : -1;
+            t.classList.toggle('active', on); // TYPO3 repasa las pestañas ajenas y solo respeta la que lleva esto.
             d.getElementById(t.getAttribute('aria-controls')).hidden = !on;
         });
         if (focus) { tab.focus(); }

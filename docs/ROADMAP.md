@@ -36,6 +36,8 @@ Tempora es un producto independiente. No forma parte de otro plugin ni lo necesi
 
 - **PrestaShop, Drupal, Joomla y Magento:** cerrado el 21 de diciembre de 2026 (0.1.0): avisos, efectos, campañas, asistente y horario. Detalle, traducción y límites en `docs/MILESTONES/CMS.md`.
 
+- **TYPO3 y OpenCart:** cerrado en local el 21 de diciembre de 2026 (0.1.0). Lo mismo que los anteriores, en `docs/MILESTONES/CMS.md`.
+
 `vendor/bin/phpunit`: 174 tests, 7100 assertions, OK (PHP 8.5.4).
 
 ## Publicar en WordPress.org (preparado en 0.11.0, sin enviar)
@@ -56,6 +58,7 @@ Detalle en [WORDPRESS-ORG.md](MILESTONES/WORDPRESS-ORG.md).
 
 - **Moodle:** exámenes presenciales; publicación en el directorio de Moodle.
 - **PrestaShop y Magento:** descuentos, cupones y preventas con los precios de cada tienda. **PrestaShop, Drupal, Joomla y Magento:** páginas con fecha, y publicación en sus directorios.
+- **Hatamoto CMS** y otros sistemas en Go: el motor tendría que escribirse también en Go. Esperar a que su sistema de extensiones sea estable.
 - **Tempora Context.** No crea una v2 ni toca Resolver, Scheduler ni Action Bus. Solo rellenará `context`; las ampliaciones futuras solo podrán añadir claves opcionales, y ninguna clave existente cambiará de significado.
 - **Calendarios:** Losar y fiestas propias de Tailandia, Birmania y Sri Lanka; más países y regiones.
 - **Avisos fuera de la web:** correo, push, webhook y cola.

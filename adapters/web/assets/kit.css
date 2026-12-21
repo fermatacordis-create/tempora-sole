@@ -41,3 +41,5 @@
 .tempora-kit :is(h2,h3):not(#x){padding:0;border:0;background:none}
 .tempora-kit .tw h3:not(#x){margin:28px 0 12px}
 .tempora-kit .tw-card>input[type=checkbox]{appearance:none}
+/* TYPO3 deja 24px bajo la pantalla: la barra llega hasta el borde. */
+.module-body .tempora-kit .tp-save.tp-save{bottom:-24px;padding-bottom:28px}
