@@ -1,6 +1,6 @@
 # El personaje: la web habla
 
-Desde la 0.15.0 (21 de diciembre de 2026, en local). Son dos ajustes, los dos apagados de serie: los comentarios y la escalera de la paciencia.
+Desde la 0.15.0 (21 de diciembre de 2026). Son dos ajustes, los dos apagados de serie: los comentarios y la escalera de la paciencia.
 
 ## Quién es
 
