@@ -90,7 +90,10 @@ English and Spanish. Each notice has a single text for the whole site.
 
 = 0.20.0 =
 * Whole campaigns, ready to use: Christmas from start to finish (days left until Christmas, a sign for Christmas Day saying you are closed, the end of the year and Three Kings' Day), Black Friday week (countdown the week before, an offer of the day from Monday to Thursday, the big day and Cyber Monday), Valentine's Day with a gift offer and a sign for the last minute, Halloween announced a week before and opening hours over Christmas.
-* New templates for restaurants and bars: tables for the holidays, take-away menu and Valentine's dinner.
+* New templates for restaurants and bars: tables for the holidays, take-away menu, Valentine's dinner and a seasonal menu.
+* The January and summer sales, back to school, Mother's and Father's Day are now whole campaigns: a notice before, the bar, a coupon and a badge if you want them, the last week and a thank-you the day after.
+* New templates: Singles' Day (11/11), International Women's Day (nothing to sell), opening hours at Easter, appointments before the holidays and check-ups before summer and winter (a new group for services).
+* Greet the public holidays of your country, one short greeting a day, without closing or selling. Days of mourning or remembrance are left out.
 * Templates can leave a gap for you to write, such as “[Write Monday's offer…]”. Until you write it, that piece does not appear on the site.
 * A piece can fall some days before or after its date: “the Monday before Black Friday”.
 * “What is coming”: on the dashboard and on top of the schedule, what starts in the next two weeks, the texts still to write and the dates coming with nothing prepared.
@@ -164,7 +167,7 @@ English and Spanish. Each notice has a single text for the whole site.
 == Upgrade Notice ==
 
 = 0.20.0 =
-Whole campaigns for Christmas, Black Friday week and Valentine's Day, templates for restaurants, and “What is coming” on the dashboard.
+Whole campaigns for Christmas, Black Friday week, Valentine's Day, the sales and more, holiday greetings, templates for restaurants and services, and “What is coming” on the dashboard.
 
 = 0.19.1 =
 The site assistant of another plugin can now say the “under construction” messages.

@@ -46,7 +46,20 @@ Petición del owner (22-dic-2026): plantillas que preparen la temporada entera, 
 - **San Valentín**: aviso la semana antes (acaba el 12), oferta de regalo los tres últimos días, cartel «Eres un desastre y lo sabemos. Por eso hoy abrimos hasta las [tu hora de cierre…]» el 13 y el 14, y corazones.
 - **Halloween**: el aviso empieza una semana antes; recomendada también a tiendas.
 - **Horario de Navidad** (Vacaciones y días cerrados, piezas sueltas): 24 y 31 con hora de cierre por escribir; 25, 1 y 6 cerrados, que cuentan como cerrados en el horario.
-- **Restaurantes y bares** (grupo nuevo): mesas para las fiestas (todo diciembre), menú para llevar en fiestas y cena de San Valentín.
+- **Restaurantes y bares** (grupo nuevo): mesas para las fiestas (todo diciembre), menú para llevar en fiestas, cena de San Valentín y carta de temporada (un aviso de una semana al empezar cada estación, según el hemisferio).
+
+Segunda tanda (mismo día, a partir de un esquema de Gemini revisado: se quitaron los errores de fechas, la geolocalización por IP y lo que ya hacía Tempora):
+
+- **Rebajas de enero y de verano**: aviso dos días antes, barra todo el tiempo, descuento y etiqueta «Rebajas» (desmarcados) y la última semana (ventana en enero, del 22 al 28 de febrero; barra en verano, del 25 al 31 de agosto). En una tienda, eligen productos.
+- **Vuelta al cole**: para tiendas, servicios y asociaciones; barra, ventana con horarios o plazas, etiqueta, cupón y página (desmarcados).
+- **Día del Soltero (11/11)**: aviso y cuenta atrás dos días antes, confeti, descuento y cupón (desmarcados).
+- **Día de la Madre y del Padre**: aviso la semana antes, ventana o cuenta atrás los últimos días, agradecimiento el día después; descuento, cupón y etiqueta desmarcados. Padre, también para restaurantes.
+- **Día Internacional de la Mujer**: aviso los tres días antes con la actividad o el mensaje. Nada comercial.
+- **Horario de Semana Santa** (piezas sueltas): horario desde tres días antes del Domingo de Ramos, Viernes Santo cerrado (marcado solo en España y Alemania, donde es festivo en todo el país) y «¡Feliz Pascua!».
+- **Servicios y citas** (grupo nuevo): citas antes de las fiestas (del 20 de noviembre al 20 de diciembre, ventana la última semana) y revisiones antes del verano y del invierno con cupón.
+- **Felicitar los festivos** (una por país, piezas sueltas): «¡Feliz …!» cada festivo nacional, sin cerrar ni vender. Fuera los días de duelo o recuerdo (Viernes Santo, Todos los Santos, Memorial Day, Veterans Day, Armisticio, Victoria).
+- Los cupones llevan códigos de ejemplo (COLE10, DIA1111, MAMA10, PAPA10, REVISION10) y vienen desmarcados.
+- Descartado del esquema: saludo según el país de la IP (dato personal y licencia de la base de datos). Si se hace, será por idioma o zona horaria del navegador, en otra versión.
 
 ## Huecos por escribir
 

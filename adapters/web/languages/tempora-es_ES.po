@@ -155,7 +155,7 @@ msgid "Badge"
 msgstr "Etiqueta"
 
 #: admin.php:128
-#: templates.php:154
+#: templates.php:193
 msgid "Page with dates"
 msgstr "Página con fecha"
 
@@ -455,7 +455,7 @@ msgid "Short text"
 msgstr "Texto corto"
 
 #: admin.php:441
-#: templates.php:129
+#: templates.php:168
 msgid "New"
 msgstr "Novedad"
 
@@ -735,6 +735,7 @@ msgstr "Aquí verás tu año. Añade algo a la agenda y aparecerá en su fecha."
 #: admin.php:787
 #: hours.php:126
 #: hours.php:127
+#: templates.php:343
 msgid "Opening hours"
 msgstr "Horario"
 
@@ -760,7 +761,7 @@ msgid "Templates ready for Christmas, Black Friday, changes of season, vacations
 msgstr "Plantillas listas para Navidad, Black Friday, cambios de temporada, vacaciones y más."
 
 #: admin.php:814
-#: coming.php:120
+#: coming.php:129
 msgid "Open the assistant"
 msgstr "Abrir el asistente"
 
@@ -1239,370 +1240,347 @@ msgstr "Cambio de temporada"
 msgid "Vacations and closed days"
 msgstr "Vacaciones y días cerrados"
 
-#: templates.php:18
+#: templates.php:19
 msgid "Other cultures"
 msgstr "Otras culturas"
 
-#: templates.php:74
-#: templates.php:81
+#: templates.php:83
+#: templates.php:90
 msgid "Cyber Monday"
 msgstr "Cyber Monday"
 
-#: templates.php:82
+#: templates.php:91
 msgid "A notice on the weekend before and on Monday itself."
 msgstr "Un aviso el fin de semana anterior y el propio lunes."
 
-#: templates.php:83
+#: templates.php:92
 msgid "Cyber Monday: last offers"
 msgstr "Cyber Monday: últimas ofertas"
 
-#: templates.php:86
+#: templates.php:95
 msgid "Orders for Christmas"
 msgstr "Pedidos para Navidad"
 
-#: templates.php:87
+#: templates.php:96
 msgid "A 15-day countdown to buy in time."
 msgstr "Cuenta atrás de 15 días para comprar a tiempo."
 
-#: templates.php:88
+#: templates.php:97
 msgid "Order before Christmas"
 msgstr "Pide antes de Navidad"
 
-#: templates.php:91
-#: templates.php:93
+#: templates.php:100
+#: templates.php:104
 msgid "January sale"
 msgstr "Rebajas de enero"
 
-#: templates.php:92
-msgid "A notice from January 7 to February 28."
-msgstr "Un aviso del 7 de enero al 28 de febrero."
-
-#: templates.php:96
-#: templates.php:98
+#: templates.php:111
+#: templates.php:116
 msgid "Summer sale"
 msgstr "Rebajas de verano"
 
-#: templates.php:97
-msgid "A notice in July and August."
-msgstr "Un aviso en julio y agosto."
-
-#: templates.php:101
+#: templates.php:123
+#: templates.php:127
 msgid "Back to school"
 msgstr "Vuelta al cole"
 
-#: templates.php:102
-msgid "A notice from two weeks before September 1 until two weeks after."
-msgstr "Un aviso desde dos semanas antes del 1 de septiembre hasta dos semanas después."
-
-#: templates.php:103
+#: templates.php:126
 msgid "Everything ready for going back to school"
 msgstr "Todo listo para la vuelta al cole"
 
-#: templates.php:106
+#: templates.php:145
 msgid "Discount with dates"
 msgstr "Descuento con fecha"
 
-#: templates.php:108
+#: templates.php:147
 msgid "Prices go down by themselves on the products you choose, or across the shop, and then go back. Also for the first purchases."
 msgstr "Los precios bajan solos en los productos que elijas, o en toda la tienda, y después vuelven a su sitio. También para las primeras compras."
 
-#: templates.php:112
+#: templates.php:151
 msgid "{discount} off for a limited time"
 msgstr "{descuento} de descuento por tiempo limitado"
 
-#: templates.php:116
+#: templates.php:155
 msgid "Offer for the first customers"
 msgstr "Oferta para los primeros"
 
-#: templates.php:117
+#: templates.php:156
 msgid "Confetti falls, then the offer pops up and, once closed, a bar stays with how many are left. The price goes down by itself."
 msgstr "Cae el confeti, después se abre el cartel de la oferta y, al cerrarlo, queda una barra con las compras que faltan. El precio baja solo."
 
-#: templates.php:120
+#: templates.php:159
 msgid "{discount} off"
 msgstr "{descuento} de descuento"
 
-#: templates.php:120
+#: templates.php:159
 msgid "For the first {orders} purchases. No codes: the price is already reduced."
 msgstr "Para las {compras} primeras compras. Sin códigos: el precio ya está rebajado."
 
-#: templates.php:121
+#: templates.php:160
 msgid "{discount} off: {left} left"
 msgstr "{descuento} de descuento: quedan {quedan}"
 
-#: templates.php:126
+#: templates.php:165
 msgid "New product"
 msgstr "Producto nuevo"
 
-#: templates.php:127
+#: templates.php:166
 msgid "A “New” badge on the products you choose and a notice that leads to them. With a discount for the first purchases, if you want."
 msgstr "La etiqueta «Novedad» en los productos que elijas y un aviso que lleva a ellos. Con descuento para las primeras compras, si quieres."
 
-#: templates.php:130
+#: templates.php:169
 msgid "Our new arrival is here"
 msgstr "Ya está aquí nuestra novedad"
 
-#: templates.php:146
+#: templates.php:185
 msgid "Coupon with dates"
 msgstr "Cupón con fecha"
 
-#: templates.php:147
+#: templates.php:186
 msgid "A code that only works between two dates, with a usage limit if you want, and the notice that announces it."
 msgstr "Un código que solo funciona entre dos fechas, con límite de usos si quieres, y el aviso que lo anuncia."
 
-#: templates.php:149
+#: templates.php:188
 msgid "THANKS10"
 msgstr "GRACIAS10"
 
-#: templates.php:150
+#: templates.php:189
 msgid "Use the code {code} and get {discount} off"
 msgstr "Con el código {codigo} tienes un {descuento} de descuento"
 
-#: templates.php:155
+#: templates.php:194
 msgid "A page that opens and closes by itself, and the notice that leads to it. For an offer, an event or a registration."
 msgstr "Una página que se abre y se cierra sola, y el aviso que lleva a ella. Para una oferta, un evento o una inscripción."
 
-#: templates.php:158
+#: templates.php:197
 msgid "It is open now: come and see"
 msgstr "Ya está abierta: entra a verla"
 
-#: templates.php:162
+#: templates.php:201
 msgid "My own offer"
 msgstr "Mi propia oferta"
 
-#: templates.php:163
+#: templates.php:202
 msgid "A notice between the two dates you choose."
 msgstr "Un aviso entre las dos fechas que elijas."
 
-#: templates.php:164
+#: templates.php:203
 msgid "Limited-time offer"
 msgstr "Oferta por tiempo limitado"
 
-#: templates.php:169
+#: templates.php:208
 msgid "Christmas"
 msgstr "Navidad"
 
-#: templates.php:170
+#: templates.php:209
 msgid "Lights throughout the holidays, greetings that week and snow on Christmas Eve and Christmas Day."
 msgstr "Luces todas las fiestas, felicitación esa semana y nieve en Nochebuena y Navidad."
 
-#: templates.php:173
+#: templates.php:212
 msgid "Happy holidays!"
 msgstr "¡Felices fiestas!"
 
-#: templates.php:194
+#: templates.php:233
 msgid "New Year"
 msgstr "Año Nuevo"
 
-#: templates.php:195
+#: templates.php:234
 msgid "Fireworks and greetings on December 31 and January 1."
 msgstr "Fuegos artificiales y felicitación el 31 de diciembre y el 1 de enero."
 
 #: common.php:109
-#: templates.php:189
-#: templates.php:197
+#: templates.php:228
+#: templates.php:236
 msgid "Happy New Year!"
 msgstr "¡Feliz Año Nuevo!"
 
-#: templates.php:202
+#: templates.php:241
 msgid "Valentine's Day"
 msgstr "San Valentín"
 
-#: templates.php:207
+#: templates.php:246
 msgid "Something special for Valentine's Day"
 msgstr "Algo especial para San Valentín"
 
-#: templates.php:212
+#: templates.php:251
 msgid "Mother's Day"
 msgstr "Día de la Madre"
 
-#: templates.php:213
-msgid "Notice in the week before and petals on the day."
-msgstr "Aviso la semana anterior y pétalos ese día."
-
-#: templates.php:215
-msgid "Gifts for Mother's Day"
-msgstr "Regalos para el Día de la Madre"
-
-#: templates.php:220
+#: templates.php:265
 msgid "Father's Day"
 msgstr "Día del Padre"
 
-#: templates.php:221
-msgid "A notice in the week before and on the day."
-msgstr "Un aviso la semana anterior y ese día."
-
-#: templates.php:222
-msgid "Gifts for Father's Day"
-msgstr "Regalos para el Día del Padre"
-
-#: templates.php:225
+#: templates.php:277
 msgid "Halloween"
 msgstr "Halloween"
 
-#: templates.php:233
+#: templates.php:293
 msgid "Your business anniversary"
 msgstr "Aniversario de tu negocio"
 
-#: templates.php:234
+#: templates.php:294
 msgid "Notice and confetti on your date, every year."
 msgstr "Aviso y confeti en tu fecha, todos los años."
 
-#: templates.php:236
+#: templates.php:296
 msgid "It is our anniversary! Thank you for being with us"
 msgstr "¡Estamos de aniversario! Gracias por acompañarnos"
 
-#: templates.php:243
+#: templates.php:303
 msgid "Closed for vacation"
 msgstr "Cerrado por vacaciones"
 
-#: templates.php:244
+#: templates.php:304
 msgid "Pop-up on arrival and bar at the top, with the day you are back."
 msgstr "Ventana al entrar y barra arriba, con el día en que vuelves."
 
-#: templates.php:246
+#: templates.php:306
 msgid "We are on vacation"
 msgstr "Estamos de vacaciones"
 
-#: templates.php:246
+#: templates.php:306
 msgid "We are back on {back}."
 msgstr "Volvemos el {vuelta}."
 
-#: templates.php:247
+#: templates.php:307
 msgid "Closed for vacation. We are back on {back}."
 msgstr "Cerrado por vacaciones. Volvemos el {vuelta}."
 
-#: templates.php:251
+#: templates.php:311
 msgid "Closed at Christmas"
 msgstr "Cerrado en Navidad"
 
-#: templates.php:253
+#: templates.php:313
 msgid "Pop-up with the day you are back. Change the dates to your own."
 msgstr "Ventana con el día en que vuelves. Cambia las fechas por las tuyas."
 
-#: templates.php:254
+#: templates.php:314
 msgid "We close at Christmas"
 msgstr "Cerramos en Navidad"
 
-#: templates.php:254
+#: templates.php:314
 msgid "We are back on {back}. Happy holidays!"
 msgstr "Volvemos el {vuelta}. ¡Felices fiestas!"
 
-#: templates.php:257
+#: templates.php:317
 msgid "Closed for a few days"
 msgstr "Cerrado unos días"
 
-#: templates.php:258
+#: templates.php:318
 msgid "A notice for a long weekend, building work or something unexpected."
 msgstr "Un aviso para un puente, una obra o un imprevisto."
 
-#: templates.php:259
+#: templates.php:319
 msgid "We are closed. We open on {back}."
 msgstr "Estamos cerrados. Abrimos el {vuelta}."
 
-#: templates.php:262
+#: templates.php:322
 msgid "Special hours"
 msgstr "Horario especial"
 
-#: templates.php:263
+#: templates.php:323
 msgid "A notice with the hours for those days."
 msgstr "Un aviso con el horario de esos días."
 
-#: templates.php:264
+#: templates.php:324
 msgid "Special hours these days: 9 am to 2 pm"
 msgstr "Horario especial estos días: de 9 a 14 h"
 
-#: templates.php:306
+#: templates.php:407
 msgid "Chinese New Year"
 msgstr "Año Nuevo chino"
 
-#: templates.php:307
+#: templates.php:408
 msgid "Lanterns and greetings."
 msgstr "Farolillos y felicitación."
 
-#: templates.php:310
+#: templates.php:411
 msgid "Happy Chinese New Year!"
 msgstr "¡Feliz Año Nuevo chino!"
 
-#: templates.php:314
+#: templates.php:415
 msgid "Diwali"
 msgstr "Diwali"
 
-#: templates.php:315
+#: templates.php:416
 msgid "Lights and greetings."
 msgstr "Luces y felicitación."
 
-#: templates.php:316
+#: templates.php:417
 msgid "Happy Diwali!"
 msgstr "¡Feliz Diwali!"
 
-#: templates.php:319
+#: templates.php:420
 msgid "Eid al-Fitr"
 msgstr "Eid al-Fitr"
 
-#: templates.php:320
+#: templates.php:421
 msgid "Greetings at the end of Ramadan."
 msgstr "Una felicitación al acabar Ramadán."
 
-#: templates.php:321
+#: templates.php:422
 msgid "Eid Mubarak"
 msgstr "Eid Mubarak"
 
-#: templates.php:324
+#: templates.php:425
 msgid "Hanukkah"
 msgstr "Janucá"
 
-#: templates.php:325
+#: templates.php:426
 msgid "Greetings during the eight days."
 msgstr "Una felicitación durante los ocho días."
 
-#: templates.php:326
+#: templates.php:427
 msgid "Happy Hanukkah!"
 msgstr "¡Feliz Janucá!"
 
-#: templates.php:332
+#: templates.php:370
+#: templates.php:433
 msgid "Spring"
 msgstr "Primavera"
 
-#: templates.php:332
+#: templates.php:433
 msgid "Spring is here"
 msgstr "Ya está aquí la primavera"
 
-#: templates.php:333
+#: templates.php:371
+#: templates.php:434
 msgid "Summer"
 msgstr "Verano"
 
-#: templates.php:333
+#: templates.php:434
 msgid "Summer is here"
 msgstr "Ya está aquí el verano"
 
-#: templates.php:334
+#: templates.php:372
+#: templates.php:435
 msgid "Autumn"
 msgstr "Otoño"
 
-#: templates.php:334
+#: templates.php:435
 msgid "Autumn is here"
 msgstr "Ya está aquí el otoño"
 
-#: templates.php:335
+#: templates.php:373
+#: templates.php:436
 msgid "Winter"
 msgstr "Invierno"
 
-#: templates.php:335
+#: templates.php:436
 msgid "Winter is here"
 msgstr "Ya está aquí el invierno"
 
-#: templates.php:340
+#: templates.php:441
 msgid "New season notice, and an effect during the first week."
 msgstr "Aviso de nueva temporada y efecto durante la primera semana."
 
 #. translators: %s: holiday name
-#: templates.php:373
+#: templates.php:474
 #, php-format
 msgid "Closed for the holiday: %s"
 msgstr "Cerrado por festivo: %s"
 
-#: templates.php:377
+#: templates.php:489
 msgid "A closing notice for each public holiday, from the day before. Remove the days you open."
 msgstr "Un aviso de cierre por cada festivo, desde el día anterior. Quita los días en que abres."
 
@@ -1885,7 +1863,7 @@ msgid "If it is not ticked, your schedule is kept in case you come back. Past or
 msgstr "Si no está marcado, tu agenda se conserva por si vuelves. Los pedidos ya hechos no se tocan."
 
 #: admin.php:121
-#: templates.php:140
+#: templates.php:179
 msgid "Pre-order"
 msgstr "Preventa"
 
@@ -1925,19 +1903,19 @@ msgid_plural "%d units reserved"
 msgstr[0] "%d unidad reservada"
 msgstr[1] "%d unidades reservadas"
 
-#: templates.php:135
+#: templates.php:174
 msgid "Product launch"
 msgstr "Lanzamiento de un producto"
 
-#: templates.php:136
+#: templates.php:175
 msgid "Customers order and pay before it comes out, with a launch price if you want. It comes out the day after the last one."
 msgstr "Tus clientes lo reservan y lo pagan antes de que salga, con precio de lanzamiento si quieres. Sale el día siguiente al último."
 
-#: templates.php:138
+#: templates.php:177
 msgid "Order it now: it comes out on {back}"
 msgstr "Resérvalo ya: sale el {vuelta}"
 
-#: templates.php:139
+#: templates.php:178
 msgid "It comes out in"
 msgstr "Sale en"
 
@@ -2154,7 +2132,7 @@ msgstr "Quitar"
 msgid "When time activates the experience. Notices, campaigns, effects, discounts and opening hours that appear and go away by themselves on their dates."
 msgstr "Cuando el tiempo activa la experiencia. Avisos, campañas, efectos, descuentos y horario que aparecen y se van solos en sus fechas."
 
-#: templates.php:109
+#: templates.php:148
 msgid "Prices go down by themselves on the products you choose, or across the shop, and then go back."
 msgstr "Los precios bajan solos en los productos que elijas, o en toda la tienda, y después vuelven."
 
@@ -2340,19 +2318,19 @@ msgid "A page that says you are working on the site, for the whole site or only 
 msgstr "Una página que dice que estáis trabajando en la web, para toda la web o solo para algunas páginas. Tú y quien escribe en la web seguís viéndolo todo."
 
 #. translators: 1: name of what starts, 2: date
-#: coming.php:66
+#: coming.php:77
 #, php-format
 msgid "“%1$s” starts tomorrow, %2$s."
 msgstr "«%1$s» empieza mañana, %2$s."
 
 #. translators: 1: name of what starts, 2: number of days, 3: date
-#: coming.php:68
+#: coming.php:79
 #, php-format
 msgid "“%1$s” starts in %2$d days, on %3$s."
 msgstr "«%1$s» empieza dentro de %2$d días, el %3$s."
 
 #. translators: 1: campaign or notice name, 2: how many texts
-#: coming.php:76
+#: coming.php:87
 #, php-format
 msgid "“%1$s”: %2$d text is still for you to write. Until you do, it does not appear on the site."
 msgid_plural "“%1$s”: %2$d texts are still for you to write. Until you do, they do not appear on the site."
@@ -2360,32 +2338,32 @@ msgstr[0] "«%1$s»: te queda %2$d texto por escribir. Mientras no lo escribas, 
 msgstr[1] "«%1$s»: te quedan %2$d textos por escribir. Mientras no los escribas, no salen en la web."
 
 #. translators: 1: template name, such as “Halloween”, 2: number of days
-#: coming.php:100
+#: coming.php:109
 #, php-format
 msgid "“%1$s” starts in %2$d days and you have nothing ready. There is a template for it."
 msgstr "«%1$s» llega dentro de %2$d días y no tienes nada preparado. Hay una plantilla para eso."
 
-#: coming.php:120
+#: coming.php:129
 msgid "Nothing coming in the next two weeks."
 msgstr "Nada en las próximas dos semanas."
 
-#: coming.php:126
+#: coming.php:135
 msgid "See it in the schedule"
 msgstr "Verlo en la agenda"
 
-#: coming.php:127
+#: coming.php:136
 msgid "Write it"
 msgstr "Escribirlo"
 
-#: coming.php:128
+#: coming.php:137
 msgid "Prepare it"
 msgstr "Prepararlo"
 
-#: coming.php:141
+#: coming.php:150
 msgid "Tempora: what is coming"
 msgstr "Tempora: lo que viene"
 
-#: coming.php:145
+#: coming.php:154
 msgid "So you have time to get ready. Only you see this."
 msgstr "Para que te dé tiempo a prepararte. Solo lo ves tú."
 
@@ -2393,253 +2371,520 @@ msgstr "Para que te dé tiempo a prepararte. Solo lo ves tú."
 msgid "Restaurants and bars"
 msgstr "Restaurantes y bares"
 
-#: templates.php:64
+#: templates.php:73
 msgid "Black Friday week"
 msgstr "Semana del Black Friday"
 
-#: templates.php:65
+#: templates.php:74
 msgid "The whole campaign: a countdown the week before, an offer of the day from Monday to Thursday, confetti and the big offer on Friday, the bar until Monday and Cyber Monday to close. You write the offers."
 msgstr "La campaña entera: cuenta atrás la semana antes, una oferta del día de lunes a jueves, confeti y la gran oferta el viernes, la barra hasta el lunes y el Cyber Monday para cerrar. Las ofertas las escribes tú."
 
-#: templates.php:67
+#: templates.php:76
 msgid "Black Week starts in"
 msgstr "La semana del Black Friday empieza en"
 
-#: templates.php:68
+#: templates.php:77
 msgid "Offer of the day: Monday"
 msgstr "Oferta del día: lunes"
 
-#: templates.php:68
-#: templates.php:69
-#: templates.php:70
-#: templates.php:71
+#: templates.php:77
+#: templates.php:78
+#: templates.php:79
+#: templates.php:80
 msgid "Today's offer"
 msgstr "La oferta de hoy"
 
-#: templates.php:68
+#: templates.php:77
 msgid "[Write Monday's offer…]"
 msgstr "[Escribe la oferta del lunes…]"
 
-#: templates.php:69
+#: templates.php:78
 msgid "Offer of the day: Tuesday"
 msgstr "Oferta del día: martes"
 
-#: templates.php:69
+#: templates.php:78
 msgid "[Write Tuesday's offer…]"
 msgstr "[Escribe la oferta del martes…]"
 
-#: templates.php:70
+#: templates.php:79
 msgid "Offer of the day: Wednesday"
 msgstr "Oferta del día: miércoles"
 
-#: templates.php:70
+#: templates.php:79
 msgid "[Write Wednesday's offer…]"
 msgstr "[Escribe la oferta del miércoles…]"
 
-#: templates.php:71
+#: templates.php:80
 msgid "Offer of the day: Thursday"
 msgstr "Oferta del día: jueves"
 
-#: templates.php:71
+#: templates.php:80
 msgid "[Write Thursday's offer…]"
 msgstr "[Escribe la oferta del jueves…]"
 
-#: templates.php:73
+#: templates.php:82
 msgid "The big day"
 msgstr "El gran día"
 
-#: templates.php:73
+#: templates.php:82
 msgid "It is Black Friday"
 msgstr "Hoy es Black Friday"
 
-#: templates.php:73
+#: templates.php:82
 msgid "[Write the big offer of the day…]"
 msgstr "[Escribe la gran oferta del día…]"
 
-#: templates.php:74
+#: templates.php:83
 msgid "Cyber Monday: the last day"
 msgstr "Cyber Monday: el último día"
 
-#: templates.php:74
+#: templates.php:83
 msgid "[Write the last offer…]"
 msgstr "[Escribe la última oferta…]"
 
-#: templates.php:75
+#: templates.php:84
 msgid "Bar for the whole week"
 msgstr "Barra para toda la semana"
 
-#: templates.php:75
+#: templates.php:84
 msgid "Black Week: offers every day until Cyber Monday"
 msgstr "Semana del Black Friday: ofertas cada día hasta el Cyber Monday"
 
-#: templates.php:178
+#: templates.php:217
 msgid "Christmas, from start to finish"
 msgstr "Navidad de principio a fin"
 
-#: templates.php:180
+#: templates.php:219
 msgid "From December 1 to January 6: how many days are left until Christmas, lights all along, snow, a sign for Christmas Day saying you are closed, another one for the end of the year and Three Kings' Day to finish."
 msgstr "Del 1 de diciembre al 6 de enero: cuántos días faltan para Navidad, luces todo el tiempo, nieve, un cartel para el día de Navidad avisando de que cerráis, otro para fin de año y los Reyes Magos para terminar."
 
-#: templates.php:181
+#: templates.php:220
 msgid "From December 1 to January 6: how many days are left until Christmas, lights all along, snow, a sign for Christmas Day saying you are closed and another one for the end of the year."
 msgstr "Del 1 de diciembre al 6 de enero: cuántos días faltan para Navidad, luces todo el tiempo, nieve, un cartel para el día de Navidad avisando de que cerráis y otro para fin de año."
 
-#: templates.php:183
+#: templates.php:222
 msgid "Days left until Christmas"
 msgstr "Faltan para Navidad"
 
-#: templates.php:186
+#: templates.php:225
 msgid "Christmas Day: closed"
 msgstr "Día de Navidad: cerrado"
 
-#: templates.php:186
+#: templates.php:225
 msgid "Merry Christmas!"
 msgstr "¡Feliz Navidad!"
 
-#: templates.php:186
+#: templates.php:225
 msgid "Today we are closed, spending it with our people. See you very soon."
 msgstr "Hoy cerramos para pasarlo con los nuestros. Nos vemos muy pronto."
 
-#: templates.php:187
+#: templates.php:226
 msgid "End of the year"
 msgstr "Fin de año"
 
-#: templates.php:187
+#: templates.php:226
 msgid "Thank you for this year. See you in the next one!"
 msgstr "Gracias por este año. ¡Nos vemos en el siguiente!"
 
-#: templates.php:189
+#: templates.php:228
 msgid "New Year's Day: closed"
 msgstr "Año Nuevo: cerrado"
 
-#: templates.php:189
+#: templates.php:228
 msgid "Today we are closed. Thank you for one more year with us."
 msgstr "Hoy cerramos. Gracias por un año más con nosotros."
 
-#: templates.php:190
+#: templates.php:229
 msgid "Three Kings' Day"
 msgstr "Reyes Magos"
 
-#: templates.php:190
+#: templates.php:229
 msgid "Happy Three Kings' Day!"
 msgstr "¡Felices Reyes!"
 
-#: templates.php:203
+#: templates.php:242
 msgid "Notice in the week before, a gift offer in the last days, a sign for those who leave it until the last minute and hearts on February 14."
 msgstr "Aviso la semana antes, una oferta de regalo los últimos días, un cartel para quien lo deja para el último momento y corazones el 14 de febrero."
 
-#: templates.php:206
+#: templates.php:245
 msgid "Gift offer"
 msgstr "Oferta de regalo"
 
-#: templates.php:206
+#: templates.php:245
 msgid "A gift for your Valentine"
 msgstr "Un regalo para tu pareja"
 
-#: templates.php:206
+#: templates.php:245
 msgid "[Write your gift offer…]"
 msgstr "[Escribe tu oferta de regalo…]"
 
-#: templates.php:208
+#: templates.php:247
 msgid "For the last minute"
 msgstr "Para el último momento"
 
-#: templates.php:208
+#: templates.php:247
 msgid "A disaster and we know it. That is why today we are open until [your closing time…]"
 msgstr "Eres un desastre y lo sabemos. Por eso hoy abrimos hasta las [tu hora de cierre…]"
 
-#: templates.php:226
+#: templates.php:278
 msgid "A notice from a week before and dry leaves on October 31."
 msgstr "Un aviso desde una semana antes y hojas secas el 31 de octubre."
 
-#: templates.php:228
+#: templates.php:280
 msgid "Halloween is coming: we are getting ready"
 msgstr "Llega Halloween: nos estamos preparando"
 
-#: templates.php:267
+#: templates.php:327
 msgid "Opening hours over Christmas"
 msgstr "Horario de Navidad"
 
-#: templates.php:268
+#: templates.php:328
 msgid "A notice before each holiday saying if you open and until what time. The days you are closed also count as closed in your opening hours."
 msgstr "Un aviso antes de cada festivo diciendo si abrís y hasta qué hora. Los días que cerráis también cuentan como cerrados en tu horario."
 
-#: templates.php:270
+#: templates.php:330
 msgid "December 24"
 msgstr "24 de diciembre"
 
-#: templates.php:270
+#: templates.php:330
 msgid "On December 24 we are open until [your closing time…]"
 msgstr "El 24 de diciembre abrimos hasta las [tu hora de cierre…]"
 
-#: templates.php:271
+#: templates.php:331
 msgid "December 25: closed"
 msgstr "25 de diciembre: cerrado"
 
-#: templates.php:271
+#: templates.php:331
 msgid "Closed on December 25. Merry Christmas!"
 msgstr "El 25 de diciembre cerramos. ¡Feliz Navidad!"
 
-#: templates.php:272
+#: templates.php:332
 msgid "December 31"
 msgstr "31 de diciembre"
 
-#: templates.php:272
+#: templates.php:332
 msgid "On December 31 we are open until [your closing time…]"
 msgstr "El 31 de diciembre abrimos hasta las [tu hora de cierre…]"
 
-#: templates.php:273
+#: templates.php:333
 msgid "January 1: closed"
 msgstr "1 de enero: cerrado"
 
-#: templates.php:273
+#: templates.php:333
 msgid "Closed on January 1. Happy New Year!"
 msgstr "El 1 de enero cerramos. ¡Feliz Año Nuevo!"
 
-#: templates.php:274
+#: templates.php:334
 msgid "January 6: closed"
 msgstr "6 de enero: cerrado"
 
-#: templates.php:274
+#: templates.php:334
 msgid "Closed on January 6. Happy Three Kings' Day!"
 msgstr "El 6 de enero cerramos. ¡Felices Reyes!"
 
-#: templates.php:280
+#: templates.php:351
 msgid "Tables for the holidays"
 msgstr "Mesas para las fiestas"
 
-#: templates.php:281
+#: templates.php:352
 msgid "All of December, a notice to book for Christmas Eve, Christmas and New Year's Eve, and the booking page if you have one."
 msgstr "Todo diciembre, un aviso para reservar en Nochebuena, Navidad y Nochevieja, y la página de reservas si la tienes."
 
-#: templates.php:283
+#: templates.php:354
 msgid "Book your table for Christmas Eve, Christmas and New Year's Eve"
 msgstr "Reserva tu mesa para Nochebuena, Navidad y Nochevieja"
 
-#: templates.php:288
+#: templates.php:359
 msgid "Take-away menu for the holidays"
 msgstr "Menú para llevar en fiestas"
 
-#: templates.php:289
+#: templates.php:360
 msgid "From December 1 to January 6, a notice about your take-away menu, with its page if you have one."
 msgstr "Del 1 de diciembre al 6 de enero, un aviso de tu menú para llevar, con su página si la tienes."
 
-#: templates.php:291
+#: templates.php:362
 msgid "Our take-away menu for the holidays is ready"
 msgstr "Ya está listo nuestro menú de fiestas para llevar"
 
-#: templates.php:296
+#: templates.php:377
 msgid "Valentine's dinner"
 msgstr "Cena de San Valentín"
 
-#: templates.php:297
+#: templates.php:378
 msgid "Two weeks before, a notice to book the dinner; hearts on the night."
 msgstr "Dos semanas antes, un aviso para reservar la cena; corazones esa noche."
 
-#: templates.php:299
+#: templates.php:380
 msgid "Valentine's dinner: book your table"
 msgstr "Cena de San Valentín: reserva tu mesa"
 
 #: wizard.php:303
 msgid "What is between [ and …] is for you to write. Until you do, that piece does not appear on the site, and Tempora reminds you a week before."
 msgstr "Lo que va entre [ y …] lo escribes tú. Mientras no lo hagas, esa pieza no sale en la web, y Tempora te lo recuerda una semana antes."
+
+#: templates.php:18
+msgid "Services and appointments"
+msgstr "Servicios y citas"
+
+#: templates.php:101
+msgid "From January 7 to February 28: a notice two days before, the bar all along, the discount if you want one and a pop-up in the last week."
+msgstr "Del 7 de enero al 28 de febrero: un aviso dos días antes, la barra todo el tiempo, el descuento si lo quieres y una ventana la última semana."
+
+#: templates.php:103
+#: templates.php:114
+msgid "Two days before"
+msgstr "Dos días antes"
+
+#: templates.php:103
+msgid "The January sale is about to start. [Tell what is included…]"
+msgstr "Las rebajas de enero están a punto de empezar. [Cuenta qué entra…]"
+
+#: templates.php:106
+#: templates.php:118
+msgid "Sale"
+msgstr "Rebajas"
+
+#: templates.php:107
+#: templates.php:119
+#: templates.php:391
+msgid "Last week"
+msgstr "Última semana"
+
+#: templates.php:107
+msgid "Last week of the January sale"
+msgstr "Última semana de rebajas de enero"
+
+#: templates.php:107
+msgid "[Explain exchanges, returns or what is left…]"
+msgstr "[Explica cambios, devoluciones o lo que queda…]"
+
+#: templates.php:112
+msgid "July and August: a notice two days before, a burst of sun on the first day, the bar all along, the discount if you want one and a notice in the last week."
+msgstr "Julio y agosto: un aviso dos días antes, un destello de sol el primer día, la barra todo el tiempo, el descuento si lo quieres y un aviso la última semana."
+
+#: templates.php:114
+msgid "The summer sale is about to start. [Tell what is included…]"
+msgstr "Las rebajas de verano están a punto de empezar. [Cuenta qué entra…]"
+
+#: templates.php:119
+msgid "Last days of the summer sale"
+msgstr "Últimos días de rebajas de verano"
+
+#: templates.php:124
+msgid "From two weeks before September 1 until two weeks after: the bar, a pop-up with your timetables or places, and a badge, a coupon and a page if you want them."
+msgstr "Desde dos semanas antes del 1 de septiembre hasta dos semanas después: la barra, una ventana con tus horarios o plazas, y una etiqueta, un cupón y una página si los quieres."
+
+#: templates.php:127
+msgid "[Tell your timetables, places or deliveries…]"
+msgstr "[Cuenta tus horarios, plazas o entregas…]"
+
+#: templates.php:128
+msgid "New school year"
+msgstr "Nuevo curso"
+
+#: templates.php:129
+msgid "SCHOOL10"
+msgstr "COLE10"
+
+#: templates.php:134
+msgid "Singles' Day (11/11)"
+msgstr "Día del Soltero (11/11)"
+
+#: templates.php:135
+msgid "A notice two days before, a countdown, confetti on November 11, and the discount or the coupon if you want them."
+msgstr "Un aviso dos días antes, una cuenta atrás, confeti el 11 de noviembre, y el descuento o el cupón si los quieres."
+
+#: templates.php:137
+msgid "Singles' Day starts in"
+msgstr "El Día del Soltero empieza en"
+
+#: templates.php:138
+msgid "11/11: [Write your offer…]"
+msgstr "11/11: [Escribe tu oferta…]"
+
+#: templates.php:141
+msgid "DAY1111"
+msgstr "DIA1111"
+
+#: templates.php:252
+msgid "A notice the week before, a pop-up with your proposal in the last days, petals on the day and a thank-you the day after. Discount, coupon and badge if you want them."
+msgstr "Un aviso la semana antes, una ventana con tu propuesta los últimos días, pétalos el mismo día y un agradecimiento el día después. Descuento, cupón y etiqueta si los quieres."
+
+#: templates.php:256
+msgid "Ideas for Mother's Day"
+msgstr "Ideas para el Día de la Madre"
+
+#: templates.php:256
+msgid "[Explain how to order, book a table or make an appointment…]"
+msgstr "[Explica cómo encargar, reservar mesa o pedir cita…]"
+
+#: templates.php:257
+msgid "Mother's Day is coming. [Write your proposal…]"
+msgstr "Llega el Día de la Madre. [Escribe tu propuesta…]"
+
+#: templates.php:259
+msgid "MOM10"
+msgstr "MAMA10"
+
+#: templates.php:260
+#: templates.php:272
+msgid "To give as a gift"
+msgstr "Para regalar"
+
+#: templates.php:261
+#: templates.php:273
+msgid "The day after"
+msgstr "El día después"
+
+#: templates.php:261
+#: templates.php:273
+msgid "Thank you for celebrating it with us."
+msgstr "Gracias por celebrarlo con nosotros."
+
+#: templates.php:266
+msgid "A notice the week before, a countdown in the last days and a thank-you the day after. Discount, coupon and badge if you want them."
+msgstr "Un aviso la semana antes, una cuenta atrás los últimos días y un agradecimiento el día después. Descuento, cupón y etiqueta si los quieres."
+
+#: templates.php:268
+msgid "Father's Day is in"
+msgstr "El Día del Padre es en"
+
+#: templates.php:269
+msgid "Father's Day is coming. [Write your gift idea or menu…]"
+msgstr "Llega el Día del Padre. [Escribe tu idea de regalo o tu menú…]"
+
+#: templates.php:271
+msgid "DAD10"
+msgstr "PAPA10"
+
+#: templates.php:285
+msgid "International Women's Day"
+msgstr "Día Internacional de la Mujer"
+
+#: templates.php:286
+msgid "A notice in the three days before March 8 with your activity or your message, and its page if you have one. Nothing to sell."
+msgstr "Un aviso los tres días antes del 8 de marzo con tu actividad o tu mensaje, y su página si la tienes. Nada que vender."
+
+#: templates.php:288
+msgid "March 8: [Share your activity, timetable or message…]"
+msgstr "8 de marzo: [Comparte tu actividad, horario o mensaje…]"
+
+#: templates.php:338
+msgid "Opening hours at Easter"
+msgstr "Horario de Semana Santa"
+
+#: templates.php:340
+msgid "Your Easter opening hours from three days before Palm Sunday, Good Friday closed and Easter greetings."
+msgstr "Tu horario de Semana Santa desde tres días antes del Domingo de Ramos, el Viernes Santo cerrado y la felicitación de Pascua."
+
+#: templates.php:341
+msgid "Your Easter opening hours from three days before Palm Sunday, and Easter greetings."
+msgstr "Tu horario de Semana Santa desde tres días antes del Domingo de Ramos, y la felicitación de Pascua."
+
+#: templates.php:343
+msgid "Easter opening hours: [Write when you open and close…]"
+msgstr "Horario de Semana Santa: [Escribe cuándo abres y cierras…]"
+
+#: templates.php:344
+msgid "Good Friday: closed"
+msgstr "Viernes Santo: cerrado"
+
+#: templates.php:344
+msgid "Closed on Good Friday."
+msgstr "El Viernes Santo cerramos."
+
+#: templates.php:345
+msgid "Easter Sunday"
+msgstr "Domingo de Pascua"
+
+#: templates.php:345
+msgid "Happy Easter!"
+msgstr "¡Feliz Pascua!"
+
+#: templates.php:367
+msgid "Seasonal menu"
+msgstr "Carta de temporada"
+
+#: templates.php:368
+msgid "When each season starts, a notice for a week about your new menu. Untick the seasons when you do not change it."
+msgstr "Al empezar cada estación, un aviso durante una semana con tu carta nueva. Desmarca las estaciones en que no la cambias."
+
+#: templates.php:370
+msgid "Our spring menu is here. [Write what is new…]"
+msgstr "Ya está aquí nuestra carta de primavera. [Escribe qué hay de nuevo…]"
+
+#: templates.php:371
+msgid "Our summer menu is here. [Write what is new…]"
+msgstr "Ya está aquí nuestra carta de verano. [Escribe qué hay de nuevo…]"
+
+#: templates.php:372
+msgid "Our autumn menu is here. [Write what is new…]"
+msgstr "Ya está aquí nuestra carta de otoño. [Escribe qué hay de nuevo…]"
+
+#: templates.php:373
+msgid "Our winter menu is here. [Write what is new…]"
+msgstr "Ya está aquí nuestra carta de invierno. [Escribe qué hay de nuevo…]"
+
+#: templates.php:387
+msgid "Appointments before the holidays"
+msgstr "Citas antes de las fiestas"
+
+#: templates.php:388
+msgid "From November 20 to December 20, a notice to book before the holidays; in the last week, a pop-up with the deadlines. With your booking page if you have one."
+msgstr "Del 20 de noviembre al 20 de diciembre, un aviso para pedir cita antes de las fiestas; la última semana, una ventana con los plazos. Con tu página de reservas si la tienes."
+
+#: templates.php:390
+msgid "Book your appointment before the holidays. [Tell how and until when…]"
+msgstr "Pide tu cita antes de las fiestas. [Cuenta cómo y hasta cuándo…]"
+
+#: templates.php:391
+msgid "Last appointments before the holidays"
+msgstr "Últimas citas antes de las fiestas"
+
+#: templates.php:391
+msgid "[Explain deadlines, cancellations and opening hours…]"
+msgstr "[Explica plazos, cancelaciones y horario…]"
+
+#: templates.php:396
+msgid "Check-ups before summer and winter"
+msgstr "Revisiones antes del verano y del invierno"
+
+#: templates.php:397
+msgid "Two weeks before summer and before winter, a notice to book a check-up. With a coupon if you want one."
+msgstr "Dos semanas antes del verano y del invierno, un aviso para pedir una revisión. Con un cupón si lo quieres."
+
+#: templates.php:399
+msgid "Before summer"
+msgstr "Antes del verano"
+
+#: templates.php:399
+msgid "Get ready for summer: book your check-up. [Tell what you check…]"
+msgstr "Prepárate para el verano: pide tu revisión. [Cuenta qué revisas…]"
+
+#: templates.php:400
+msgid "Before winter"
+msgstr "Antes del invierno"
+
+#: templates.php:400
+msgid "Get ready for winter: book your check-up. [Tell what you check…]"
+msgstr "Prepárate para el invierno: pide tu revisión. [Cuenta qué revisas…]"
+
+#: templates.php:401
+msgid "CHECK10"
+msgstr "REVISION10"
+
+#. translators: %s: holiday name, such as “Constitution Day”
+#: templates.php:480
+#, php-format
+msgid "Happy %s!"
+msgstr "¡Feliz %s!"
+
+#. translators: %s: name of the calendar of public holidays, such as “Public holidays in Spain”
+#: templates.php:484
+#, php-format
+msgid "Greetings: %s"
+msgstr "Felicitaciones: %s"
+
+#: templates.php:485
+msgid "A short greeting on each public holiday, without closing or selling anything. Untick the days you do not want to greet and change the words if you like."
+msgstr "Una felicitación corta cada día festivo, sin cerrar ni vender nada. Desmarca los días que no quieras felicitar y cambia las palabras si quieres."

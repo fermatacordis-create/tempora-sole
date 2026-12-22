@@ -96,6 +96,42 @@ final class WordPressTemplatesTest extends TestCase
         $val = $starts(tempora_templates('ES', 'north', $now, true)['valentine'], 'valentine');
         $this->assertSame('2027-02-07/2027-02-12', $val['notice']);
         $this->assertSame('2027-02-13/2027-02-14', $val['late']);
+
+        // Rebajas: aviso dos días antes y la última semana al final, en enero y en verano.
+        $jan = $starts(tempora_templates('ES', 'north', $now, true)['winter-sales'], 'winter-sales');
+        $this->assertSame('2027-01-05/2027-01-06', $jan['soon']);
+        $this->assertSame('2027-02-22/2027-02-28', $jan['last']);
+        $summer = $starts(tempora_templates('ES', 'north', $now, true)['summer-sales'], 'summer-sales');
+        $this->assertSame('2027-08-25/2027-08-31', $summer['last']);
+
+        // Madre: el agradecimiento sale el día después.
+        $mother = $starts(tempora_templates('ES', 'north', $now, true)['mothers-day'], 'mothers-day');
+        $this->assertSame('2027-05-03/2027-05-03', $mother['thanks']);
+
+        // Citas antes de las fiestas: del 20 de noviembre al 20 de diciembre.
+        $dates = $starts(tempora_templates('ES', 'north', $now, false)['appointments-christmas'], 'appointments-christmas');
+        $this->assertSame('2026-11-20/2026-12-20', $dates['notice']);
+        $this->assertSame('2026-12-13/2026-12-20', $dates['window']);
+    }
+
+    public function test_greetings_and_easter_respect_each_country(): void
+    {
+        $now = new \DateTimeImmutable('2026-10-01 12:00', new \DateTimeZone(self::TZ));
+        $es = tempora_templates('ES', 'north', $now, false);
+        $greet = $es['public-greetings-es']['pieces'];
+        $this->assertNotEmpty($greet);
+        // Los días de duelo o recuerdo no se felicitan.
+        $this->assertArrayNotHasKey('es-good-friday', $greet);
+        $this->assertArrayNotHasKey('es-all-saints', $greet);
+        $this->assertArrayNotHasKey('us-memorial', tempora_templates('US', 'north', $now, false)['public-greetings-us']['pieces']);
+        foreach ($greet as $piece) {
+            $this->assertSame('banner', $piece['what']);
+            $this->assertArrayNotHasKey('shut', $piece);
+        }
+
+        // Viernes Santo cerrado solo donde es festivo en todo el país.
+        $this->assertFalse($es['easter-hours']['pieces']['friday']['off']);
+        $this->assertTrue(tempora_templates('FR', 'north', $now, false)['easter-hours']['pieces']['friday']['off']);
     }
 
     public function test_launch_is_a_presale_with_its_price(): void
