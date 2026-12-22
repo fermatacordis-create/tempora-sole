@@ -1,6 +1,6 @@
 # Tempora en PrestaShop, OpenCart y Magento (0.4.0), Drupal, Joomla y TYPO3 (0.3.0)
 
-**La tanda del 22 de diciembre de 2026 (0.4.0 las tiendas, 0.3.0 los demás), en local, sin publicar:** lo de WordPress 0.20 y 0.21.
+**La tanda del 22 de diciembre de 2026 (0.4.0 las tiendas, 0.3.0 los demás), publicada en GitHub:** lo de WordPress 0.20 y 0.21.
 
 - **Campañas enteras desde el asistente:** Navidad hasta Reyes, Black Friday, San Valentín, Halloween, rebajas de enero y de verano, vuelta al cole, Día de la Madre y del Padre, Día del Soltero, Día de la Mujer, horarios de Navidad y de Semana Santa, carta de temporada y los grupos «Restaurantes y bares» y «Servicios y citas».
 - **Felicitar los festivos**, por país, y **el saludo en el idioma de la visita:** el campo «Quién lo ve» enseña un aviso solo a quien tiene el navegador en esos idiomas. Lo decide el navegador; Tempora no mira de dónde es nadie ni guarda nada. Plantillas del Año Nuevo lunar y del Medio Otoño.
