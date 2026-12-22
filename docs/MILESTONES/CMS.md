@@ -1,4 +1,11 @@
-# Tempora en PrestaShop, OpenCart y Magento (0.3.0), Drupal, Joomla y TYPO3 (0.2.0)
+# Tempora en PrestaShop, OpenCart y Magento (0.4.0), Drupal, Joomla y TYPO3 (0.3.0)
+
+**La tanda del 22 de diciembre de 2026 (0.4.0 las tiendas, 0.3.0 los demás), en local, sin publicar:** lo de WordPress 0.20 y 0.21.
+
+- **Campañas enteras desde el asistente:** Navidad hasta Reyes, Black Friday, San Valentín, Halloween, rebajas de enero y de verano, vuelta al cole, Día de la Madre y del Padre, Día del Soltero, Día de la Mujer, horarios de Navidad y de Semana Santa, carta de temporada y los grupos «Restaurantes y bares» y «Servicios y citas».
+- **Felicitar los festivos**, por país, y **el saludo en el idioma de la visita:** el campo «Quién lo ve» enseña un aviso solo a quien tiene el navegador en esos idiomas. Lo decide el navegador; Tempora no mira de dónde es nadie ni guarda nada. Plantillas del Año Nuevo lunar y del Medio Otoño.
+- **«Lo que viene»** encima de la agenda, los huecos «[…]» que no salen en la web hasta escribirlos, «Moverlo» unos días y ver una campaña en la web antes de su fecha.
+- Siguen siendo solo de WordPress los cupones, el límite de compras, las preventas, las páginas con fecha, la página no encontrada, las obras y la escalera de la paciencia. En las tiendas, las campañas llevan su descuento con fechas.
 
 **La tanda del 21 de diciembre de 2026 (0.3.0 las tiendas, 0.2.0 los demás), publicada en GitHub:**
 
@@ -127,6 +134,8 @@ Descuentos en OpenCart 3.0.5.1 y 4.1.0.4: 245 y 347 comprobaciones de precio (of
 Descuentos en Magento (Mage-OS equivalente a 2.4.9): 219 comprobaciones de precio (oferta, regla de catálogo y precio por cantidad, impuestos incluidos o no, tallas, paquetes, y a quién le toca), 0 fallos; y con navegador, crearlo, página ya guardada que se renueva, carrito empezado antes, categoría, tallas, GraphQL, pedido de invitado por la vía de la caja y vuelta al precio normal, 0 fallos. Repetido con la tienda compilada y en modo producción: igual, y la tarea programada funciona. Sin probar: Varnish.
 
 En el ZIP de Magento, las clases del motor terminan en `.inc`. Al compilar, Magento abre cada `.php` del módulo y guarda esas clases en su configuración, y la tienda no arrancaba. Lo hace `bin/build-cms.sh`; en el repositorio siguen siendo `.php`.
+
+La tanda 0.4.0 y 0.3.0 (22-dic), en las mismas once instalaciones, actualizando desde lo publicado: el recorrido anterior, 0 fallos, y uno nuevo: un aviso solo para el chino (lo ve un navegador en chino, no uno en castellano), el asistente añade las rebajas de enero y la felicitación del Año Nuevo lunar con su idioma, «Lo que viene» las anuncia, la campaña se ve en la web antes de su fecha con su enlace firmado, y todo se borra al acabar. 0 fallos en las once.
 
 La tanda 0.3.0 y 0.2.0, actualizando desde lo publicado en las once versiones: el mismo recorrido y, además, el JSON de ida y vuelta, los comentarios con su botón de silencio, la nieve nueva y todo apagado otra vez, 0 fallos. PrestaShop repite sus 1.307 comprobaciones de precio en cada versión. Magento, compilado y en modo producción.
 

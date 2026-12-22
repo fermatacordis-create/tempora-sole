@@ -26,7 +26,7 @@ class Tempora extends Module
     {
         $this->name = 'tempora';
         $this->tab = 'front_office_features';
-        $this->version = '0.3.0';
+        $this->version = '0.4.0';
         $this->author = 'Notorius Vision · OPNV Systems';
         $this->need_instance = 0;
         $this->bootstrap = true;
