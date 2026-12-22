@@ -1,0 +1,59 @@
+<svg xmlns="http://www.w3.org/2000/svg" class="scene-svg" data-scene="sculptor" viewBox="0 0 1600 900" preserveAspectRatio="xMidYMid slice">
+    <rect width="1600" height="900" fill="#2a2218"/>
+    <rect y="720" width="1600" height="180" fill="#1a1408"/>
+
+    <rect x="1050" y="80" width="350" height="400" fill="#f5d8a0" opacity=".25"/>
+    <rect x="1050" y="80" width="350" height="400" fill="none" stroke="#3a2a18" stroke-width="10"/>
+    <line x1="1225" y1="80" x2="1225" y2="480" stroke="#3a2a18" stroke-width="8"/>
+    <line x1="1050" y1="280" x2="1400" y2="280" stroke="#3a2a18" stroke-width="8"/>
+    <polygon points="1400,80 1450,80 1600,900 800,900" fill="#f5d8a0" opacity=".08"/>
+
+    <rect x="580" y="640" width="220" height="80" fill="#4a3a28"/>
+    <rect x="580" y="640" width="220" height="20" fill="#5a4a38"/>
+
+    <g transform="translate(690, 520)">
+      <path d="M-70 120 Q-70 40 -30 30 L30 30 Q70 40 70 120 Z" fill="#e8e0d0"/>
+      <rect x="-20" y="0" width="40" height="40" fill="#e8e0d0"/>
+      <ellipse cx="0" cy="-40" rx="50" ry="60" fill="#e8e0d0"/>
+      <path d="M-50 -60 Q-55 -100 -20 -110 Q0 -120 20 -110 Q55 -100 50 -60 Q40 -80 20 -80 Q0 -78 -20 -80 Q-40 -80 -50 -60 Z" fill="#e8e0d0"/>
+      <ellipse cx="-18" cy="-45" rx="8" ry="4" fill="#c8c0b0"/>
+      <ellipse cx="18" cy="-45" rx="8" ry="4" fill="#c8c0b0"/>
+      <path d="M0 -45 L-5 -25 L5 -25 Z" fill="#d8d0c0"/>
+      <path d="M-10 -15 Q0 -10 10 -15" fill="none" stroke="#b8b0a0" stroke-width="2"/>
+      <path d="M-70 120 Q-50 60 -20 50 Q0 55 20 50 Q50 60 70 120 Z" fill="#d8d0c0" opacity=".8"/>
+    </g>
+
+    <g transform="translate(880, 660)">
+      <rect x="-25" y="-100" width="50" height="100" rx="10" fill="#5a3a2a"/>
+      <rect x="-20" y="-10" width="18" height="60" rx="7" fill="#3a2a1a"/>
+      <rect x="2" y="-10" width="18" height="60" rx="7" fill="#3a2a1a"/>
+      <circle cx="0" cy="-128" r="24" fill="#e8b890"/>
+      <ellipse cx="0" cy="-145" rx="35" ry="12" fill="#c84a2a"/>
+      <ellipse cx="-8" cy="-152" rx="28" ry="10" fill="#c84a2a"/>
+
+      <g class="chisel-arm">
+        <rect x="-35" y="-90" width="14" height="55" rx="7" fill="#5a3a2a" transform="rotate(40 -28 -62)"/>
+        <rect x="-70" y="-70" width="50" height="6" fill="#a8a8b0" transform="rotate(40 -55 -67)"/>
+        <path d="M-70 -67 L-82 -72 L-78 -62 Z" fill="#a8a8b0"/>
+      </g>
+      <g class="mallet-arm">
+        <rect x="21" y="-90" width="14" height="55" rx="7" fill="#5a3a2a" transform="rotate(-40 28 -62)"/>
+        <rect x="48" y="-88" width="6" height="50" fill="#6a4a2a" transform="rotate(-40 51 -63)"/>
+        <rect x="32" y="-95" width="38" height="20" rx="2" fill="#3a2a1a" transform="rotate(-40 51 -85)"/>
+      </g>
+    </g>
+
+    <g class="dust-particle" style="animation-delay:0s"><circle cx="760" cy="600" r="3" fill="#e8e0d0"/></g>
+    <g class="dust-particle" style="animation-delay:-1s"><circle cx="780" cy="620" r="2.5" fill="#e8e0d0"/></g>
+    <g class="dust-particle" style="animation-delay:-2s"><circle cx="770" cy="630" r="2" fill="#e8e0d0"/></g>
+    <g class="dust-particle" style="animation-delay:-3s"><circle cx="790" cy="610" r="3" fill="#e8e0d0"/></g>
+
+    <rect x="100" y="660" width="220" height="12" fill="#3a2a1a"/>
+    <rect x="110" y="672" width="12" height="50" fill="#3a2a1a"/>
+    <rect x="300" y="672" width="12" height="50" fill="#3a2a1a"/>
+    <rect x="130" y="620" width="80" height="40" fill="#e8e0d0"/>
+    <rect x="140" y="590" width="60" height="30" fill="#d8d0c0"/>
+
+    <rect x="200" y="200" width="150" height="200" fill="#f5e8c8" opacity=".15" transform="rotate(-3 275 300)"/>
+    <rect x="380" y="220" width="150" height="180" fill="#f5e8c8" opacity=".15" transform="rotate(2 455 310)"/>
+  </svg>

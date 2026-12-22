@@ -62,6 +62,7 @@ h1{
   text-shadow:0 6px 40px rgba(0,0,0,.85);
 }
 h1 span{color:#f5b301}
+h1 small{display:block;margin-top:.55rem;font-size:clamp(.62rem,1.6vw,.82rem);font-weight:500;letter-spacing:.35em;text-transform:uppercase;color:#c3c8d4;text-shadow:0 1px 3px rgba(0,0,0,.9)}
 
 .countdown[hidden]{display:none}
 .countdown{display:flex;gap:clamp(.4rem,2vw,1.1rem);flex-wrap:wrap;justify-content:center}
@@ -127,8 +128,64 @@ h1 span{color:#f5b301}
 @keyframes beacon{0%,100%{opacity:.12}50%{opacity:1}}
 .beacon{animation:beacon 1.4s ease-in-out infinite}
 
-@keyframes hammer{0%,100%{transform:rotate(-40deg)}50%{transform:rotate(15deg)}}
-.hammer-arm{transform-box:fill-box;transform-origin:38% 0%;animation:hammer .38s ease-in-out infinite}
+@keyframes hammer{0%,100%{transform:rotate(-50deg)}55%{transform:rotate(0deg)}}
+.hammer-arm{transform-box:fill-box;transform-origin:0% 53%;animation:hammer .5s ease-in-out infinite}
+
+/* ===== LAS OTRAS ESCENAS ===== */
+.scene .scene-svg{display:none}
+.scene .scene-svg.active{display:block}
+@keyframes spin-rev{to{transform:rotate(-360deg)}}
+@keyframes pendulum{0%,100%{transform:rotate(-14deg)}50%{transform:rotate(14deg)}}
+@keyframes walk{from{transform:translateX(-300px)}to{transform:translateX(1900px)}}
+
+/* Oficina */
+.office-cursor{animation:cursor 1s steps(1) infinite}
+@keyframes cursor{0%,49%{opacity:1}50%,100%{opacity:0}}
+.office-steam{animation:steam 3s ease-in-out infinite}
+@keyframes steam{0%,100%{transform:translateY(0);opacity:.7}50%{transform:translateY(-15px);opacity:.3}}
+.office-type-l{animation:type .3s ease-in-out infinite;transform-box:fill-box;transform-origin:top center}
+.office-type-r{animation:type .3s ease-in-out infinite reverse;transform-box:fill-box;transform-origin:top center}
+@keyframes type{0%,100%{transform:rotate(0)}50%{transform:rotate(-7deg)}}
+.office-plant{animation:sway 6s ease-in-out infinite;transform-box:fill-box;transform-origin:center bottom}
+@keyframes sway{0%,100%{transform:rotate(-2deg)}50%{transform:rotate(2deg)}}
+.office-coworker{animation:walk 26s linear infinite}
+
+/* Reloj */
+.gear{transform-box:fill-box;transform-origin:center}
+.gear-big{animation:spin 24s linear infinite}
+.gear-m1{animation:spin-rev 16s linear infinite}
+.gear-m2{animation:spin 20s linear infinite}
+.gear-s1{animation:spin 8s linear infinite}
+.gear-s2{animation:spin-rev 10s linear infinite}
+.pendulum{transform-box:view-box;transform-origin:800px 100px;animation:pendulum 3s ease-in-out infinite}
+.hand-hour{transform-box:view-box;transform-origin:800px 500px;animation:spin 720s linear infinite}
+.hand-minute{transform-box:view-box;transform-origin:800px 500px;animation:spin 60s linear infinite}
+.hand-second{transform-box:view-box;transform-origin:800px 500px;animation:spin 60s steps(60) infinite}
+
+/* Fábrica */
+.factory-belt{animation:belt .6s linear infinite}
+@keyframes belt{to{stroke-dashoffset:-60}}
+.factory-part{animation:conveyor 8s linear infinite}
+@keyframes conveyor{from{transform:translateX(-100px)}to{transform:translateX(1700px)}}
+.factory-steam{transform-box:fill-box;transform-origin:center;animation:puff 4s ease-out infinite}
+@keyframes puff{0%{transform:translateY(0) scale(.6);opacity:.7}100%{transform:translateY(-100px) scale(1.6);opacity:0}}
+.factory-arms{animation:drill .14s linear infinite}
+@keyframes drill{0%,100%{transform:translate(0,0)}50%{transform:translate(1.5px,1px)}}
+.factory-clock-hand{transform-box:view-box;transform-origin:800px 200px;animation:spin 60s steps(60) infinite}
+.fbg-1{transform-box:fill-box;transform-origin:center;animation:spin 30s linear infinite}
+.fbg-2{transform-box:fill-box;transform-origin:center;animation:spin-rev 24s linear infinite}
+
+/* Escultor */
+.chisel-arm{animation:chisel-tap .5s ease-in-out infinite}
+@keyframes chisel-tap{0%,100%{transform:translateX(0)}50%{transform:translateX(4px)}}
+.mallet-arm{animation:mallet-tap .5s ease-in-out infinite}
+@keyframes mallet-tap{0%,100%{transform:translateY(0)}50%{transform:translateY(-6px)}}
+.dust-particle{animation:particle-fall 3s linear infinite}
+@keyframes particle-fall{0%{transform:translateY(0);opacity:.8}100%{transform:translateY(60px);opacity:0}}
+
+/* Capilla */
+.painter-arm{transform-box:fill-box;transform-origin:bottom center;animation:brush-stroke 3s ease-in-out infinite}
+@keyframes brush-stroke{0%,100%{transform:rotate(-6deg)}50%{transform:rotate(6deg)}}
 
 /* ===== LO QUE AÑADE TEMPORA ===== */
 .site{font-weight:600;letter-spacing:.04em;text-shadow:0 2px 12px rgba(0,0,0,.9)}
@@ -143,13 +200,57 @@ h1{max-width:24ch;text-wrap:balance;overflow-wrap:anywhere}
 .stop:focus-visible,.home:focus-visible{outline:3px solid #f5b301;outline-offset:3px}
 .still *{animation-play-state:paused !important}
 .still .scene{transform:scale(1.08)}
+/* Elegir escena */
+.scene-picker{
+  position:fixed;top:1rem;left:1rem;z-index:4;display:flex;gap:.35rem;flex-wrap:wrap;max-width:calc(100% - 2rem);
+  padding:.45rem;border:1px solid rgba(255,255,255,.12);border-radius:12px;background:rgba(20,20,28,.78);backdrop-filter:blur(8px);
+}
+.scene-picker button{
+  min-height:30px;padding:.35rem .75rem;border:1px solid rgba(255,255,255,.2);border-radius:8px;background:none;
+  color:#dde0e8;font:600 .74rem/1.2 inherit;font-family:inherit;letter-spacing:.03em;cursor:pointer;
+}
+.scene-picker button:hover{background:rgba(255,255,255,.1);color:#fff}
+.scene-picker button[aria-pressed="true"]{background:#f5b301;border-color:#f5b301;color:#141414}
+.scene-picker button:focus-visible{outline:3px solid #f5b301;outline-offset:2px}
+.has-picker .overlay{padding-top:4.5rem}
+/* En directo */
+.live-badge{
+  position:fixed;top:1rem;right:1rem;z-index:4;display:flex;align-items:center;gap:.5rem;padding:.45rem .85rem;
+  border:1px solid rgba(255,255,255,.14);border-radius:20px;background:rgba(20,20,28,.78);backdrop-filter:blur(8px);
+  color:#e8e8ec;font-size:.72rem;font-weight:600;letter-spacing:.15em;text-transform:uppercase;
+}
+.live-badge .rec{width:.6em;height:.6em;border-radius:50%;background:#e84a3a;box-shadow:0 0 10px rgba(232,74,58,.8);animation:blink 1s steps(1) infinite}
+@keyframes blink{0%,49%{opacity:1}50%,100%{opacity:.15}}
+/* El globo de las frases */
+.ticker{
+  position:relative;max-width:min(640px,92vw);margin-bottom:.6rem;padding:.8rem 1.15rem;
+  border:1px solid rgba(255,255,255,.16);border-radius:16px;background:rgba(20,20,28,.86);
+  color:#e8ebf3;font-size:clamp(.86rem,2.1vw,1.04rem);line-height:1.5;font-style:italic;text-align:left;
+  box-shadow:0 14px 40px rgba(0,0,0,.45);
+}
+.ticker[hidden]{display:none}
+.ticker::after{
+  content:"";position:absolute;left:2.2rem;bottom:-8px;width:14px;height:14px;transform:rotate(45deg);
+  border-right:1px solid rgba(255,255,255,.16);border-bottom:1px solid rgba(255,255,255,.16);background:#16161e;
+}
+.ticker .tag{display:block;margin-bottom:.3rem;color:#f5b301;font-size:.64em;font-style:normal;font-weight:700;letter-spacing:.24em;text-transform:uppercase}
+.ticker #phrase{transition:opacity .45s ease,transform .45s ease}
+.ticker #phrase.fading{opacity:0;transform:translateY(4px)}
+.ticker .caret{margin-left:.15em;color:#f5b301;font-style:normal;font-weight:700;animation:blink 1s steps(1) infinite}
 /* sin teclado no hay nada que pulsar */
 @media (hover:none),(max-width:860px){.hint{display:none}}
-@media (max-width:860px){.stop{right:50%;transform:translateX(50%);white-space:nowrap}}
+@media (max-width:860px){
+  .stop{right:50%;transform:translateX(50%);white-space:nowrap}
+  .scene-picker{top:.5rem;left:.5rem;right:.5rem;max-width:none;flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none}
+  .scene-picker button{flex:none}
+  .live-badge{display:none}
+  .overlay{gap:1.1rem}
+}
 @media (max-height:520px){.overlay{gap:.8rem;padding-top:1rem}}
 
 @media (prefers-reduced-motion:reduce){
   *{animation:none !important}
   .scene{transition:none;transform:scale(1.08)}
   .dust,.stop{display:none}
+  .ticker #phrase{transition:none}
 }

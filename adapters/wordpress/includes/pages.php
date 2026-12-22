@@ -316,33 +316,92 @@ function tempora_closed_screen(string $title, string $color, int $status, \Closu
     echo '</body></html>';
 }
 
+/** Las escenas de fondo, con su nombre. @return array<string,string> */
+function tempora_works_scenes(): array
+{
+    return [
+        'works' => __('Building site', 'tempora'),
+        'office' => __('Office', 'tempora'),
+        'clock' => __('Clockwork', 'tempora'),
+        'factory' => __('Factory', 'tempora'),
+        'sculptor' => __('Sculptor', 'tempora'),
+        'chapel' => __('Chapel', 'tempora'),
+    ];
+}
+
+/** Las frases encendidas, por bloques. @return list<array{l:string,i:list<array{0:string,1:list<string>,2:string}>}> */
+function tempora_works_say(array $quiet): array
+{
+    $quiet = array_flip($quiet);
+    $groups = [];
+    foreach (tempora_works_phrases() as $group) {
+        $items = [];
+        foreach ($group['items'] as $item) {
+            if (!isset($quiet[$item[0]])) {
+                $items[] = [$item[1], $item[2], $item[3]];
+            }
+        }
+        if ($items !== []) {
+            $groups[] = ['l' => $group['label'], 'i' => $items];
+        }
+    }
+
+    return $groups;
+}
+
 /**
- * La página «en construcción», para una página con fecha y para toda la web: la escena de obra desenfocada
- * (assets/works.svg, .css y .js, sin pedir nada más) y, delante, el cartel, la frase y la cuenta atrás si hay fecha.
+ * La página «en construcción», para una página con fecha y para toda la web: la escena desenfocada
+ * (assets/works*.svg, .css y .js, sin pedir nada más) y, delante, el cartel, la frase, la cuenta atrás si hay fecha
+ * y el globo de las frases.
  */
 function tempora_works_screen(string $title, int $status, ?\DateTimeImmutable $opens, string $when, bool $home): void
 {
+    $site = tempora_site();
     $name = (string) get_bloginfo('name');
     $charset = (string) get_option('blog_charset');
     // phpcs:ignore WordPress.WP.AlternativeFunctions.file_get_contents_file_get_contents -- Files that ship with the plugin.
-    $file = static fn (string $type): string => (string) file_get_contents(TEMPORA_ROOT . '/adapters/wordpress/assets/works.' . $type);
+    $file = static fn (string $file): string => (string) file_get_contents(TEMPORA_ROOT . '/adapters/wordpress/assets/' . $file);
     $left = $opens === null ? 0 : $opens->getTimestamp() - time();
-    /* translators: this word is highlighted inside “We are working on it”, so write it exactly as it is there */
-    $word = __('working', 'tempora');
-    $headline = $title === __('We are working on it', 'tempora') && $word !== ''
-        ? str_replace(esc_html($word), '<span>' . esc_html($word) . '</span>', esc_html($title))
-        : esc_html($title);
+    $scenes = array_keys(tempora_works_scenes());
+    $scene = $site['scene'] === 'random' ? $scenes[wp_rand(0, count($scenes) - 1)] : $site['scene'];
+    $default = $title === __('We are working on it', 'tempora');
+    $more = '';
+    if ($default && $site['title'] === 'disaster') {
+        /* translators: the words between [ and ] are highlighted; keep the brackets */
+        $big = __('Disaster [in progress]', 'tempora');
+        $title = trim(str_replace(['[', ']'], '', $big));
+        $headline = preg_replace('/\[(.+?)\]/u', '<span>$1</span>', esc_html($big)) . '<small>' . esc_html__('Welcome to the building site · come in and do not look too closely', 'tempora') . '</small>';
+        $more = __('A miracle. It happened. We will not do it again.', 'tempora');
+    } else {
+        /* translators: this word is highlighted inside “We are working on it”, so write it exactly as it is there */
+        $word = __('working', 'tempora');
+        $headline = $default && $word !== '' ? str_replace(esc_html($word), '<span>' . esc_html($word) . '</span>', esc_html($title)) : esc_html($title);
+    }
+    $drawing = '';
+    foreach ($site['picker'] ? $scenes : [$scene] as $one) {
+        $svg = $file($one === 'works' ? 'works.svg' : 'works-' . $one . '.svg');
+        $drawing .= $one === $scene ? (string) preg_replace('/class="scene-svg"/', 'class="scene-svg active"', $svg, 1) : $svg;
+    }
 
     status_header($status);
     header('Content-Type: text/html; charset=' . $charset);
-    // phpcs:disable WordPress.Security.EscapeOutput.OutputNotEscaped -- WordPress prepares the language attributes; the drawing and the styles ship with the plugin; the sentence is escaped above.
+    // phpcs:disable WordPress.Security.EscapeOutput.OutputNotEscaped -- WordPress prepares the language attributes; the drawings and the styles ship with the plugin; the sentence is escaped above.
     echo '<!DOCTYPE html><html ' . get_language_attributes() . '><head><meta charset="' . esc_attr($charset) . '"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><meta name="theme-color" content="#07070c"><title>' . esc_html($title . ' – ' . $name) . '</title>'
-        . '<style>:root{--blur:' . (int) tempora_site()['blur'] . 'px}' . $file('css') . '</style></head><body>'
-        . '<div class="scene" id="scene" aria-hidden="true">' . $file('svg') . '</div><div class="vignette"></div><main class="overlay"><p class="site">' . esc_html($name) . '</p>'
-        . '<div class="sign"><div class="sign-inner"><span class="dot"></span>' . esc_html__('Under construction', 'tempora') . '</div></div><h1 id="headline">' . $headline . '</h1>';
+        . '<style>:root{--blur:' . (int) $site['blur'] . 'px}' . $file('works.css') . '</style></head><body data-scene="' . esc_attr($scene) . '"' . ($site['picker'] ? ' class="has-picker"' : '') . '>'
+        . '<div class="scene" id="scene" aria-hidden="true">' . $drawing . '</div><div class="vignette"></div>';
     // phpcs:enable WordPress.Security.EscapeOutput.OutputNotEscaped
+    if ($site['picker']) {
+        echo '<nav class="scene-picker" aria-label="' . esc_attr__('Scenes', 'tempora') . '">';
+        foreach (tempora_works_scenes() as $key => $label) {
+            echo '<button type="button" data-scene="' . esc_attr($key) . '" aria-pressed="' . ($key === $scene ? 'true' : 'false') . '">' . esc_html($label) . '</button>';
+        }
+        echo '</nav>';
+    }
+    echo '<p class="live-badge" aria-hidden="true"><span class="rec"></span>' . esc_html__('Live', 'tempora') . '</p>';
+    echo '<main class="overlay"><p class="site">' . esc_html($name) . '</p><div class="sign"><div class="sign-inner"><span class="dot"></span>' . esc_html__('Under construction', 'tempora') . '</div></div>'
+        . '<h1 id="headline">' . wp_kses($headline, ['span' => [], 'small' => []]) . '</h1>';
     if ($left > 0) {
-        echo '<div class="countdown" id="countdown" role="timer" data-left="' . esc_attr((string) $left) . '" data-open="' . esc_attr__('We are open!', 'tempora') . '" hidden>';
+        echo '<div class="countdown" id="countdown" role="timer" data-left="' . esc_attr((string) $left) . '" data-open="' . esc_attr__('We are open!', 'tempora') . '"' . ($more !== '' ? ' data-more="' . esc_attr($more) . '"' : '') . ' hidden>';
         foreach ([__('days', 'tempora'), __('hours', 'tempora'), __('min', 'tempora'), __('sec', 'tempora')] as $unit) {
             echo '<div class="cell"><b></b><small>' . esc_html($unit) . '</small></div>';
         }
@@ -350,13 +409,22 @@ function tempora_works_screen(string $title, int $status, ?\DateTimeImmutable $o
     } else {
         echo '<p class="sub">' . esc_html__('Please come back soon.', 'tempora') . '</p>';
     }
+    $say = $site['say'] ? tempora_works_say($site['quiet']) : [];
+    if ($say !== []) {
+        // Sin aria-live: una frase nueva cada pocos segundos no se le lee a nadie.
+        echo '<p class="ticker" id="ticker" hidden><span class="tag" id="tag"></span><span id="phrase"></span><span class="caret" aria-hidden="true">▌</span></p>';
+    }
     if ($home) {
         echo '<a class="home" href="' . esc_url(home_url('/')) . '">' . esc_html__('Go to the home page', 'tempora') . '</a>';
     }
     /* translators: %s: two keys of the keyboard, [ and ] */
-    echo '</main><p class="hint" id="hint" aria-hidden="true">' . sprintf(esc_html__('Press %s to adjust the blur', 'tempora'), '<kbd>[</kbd> <kbd>]</kbd>') . '</p>'
+    echo '</main><p class="hint" id="hint" aria-hidden="true">' . sprintf(esc_html__('Press %s to adjust the blur', 'tempora'), '<kbd>[</kbd> <kbd>]</kbd>')
+        . ($site['picker'] ? ' · ' . esc_html__('Change the scene at the top left', 'tempora') : '') . '</p>'
         . '<button type="button" class="stop" id="stop" hidden data-other="' . esc_attr__('Resume the animation', 'tempora') . '">' . esc_html__('Stop the animation', 'tempora') . '</button>';
-    wp_print_inline_script_tag($file('js'));
+    if ($say !== []) {
+        wp_print_inline_script_tag((string) wp_json_encode(['g' => $say], JSON_HEX_TAG | JSON_HEX_AMP | JSON_UNESCAPED_UNICODE), ['type' => 'application/json', 'id' => 'tempora-say']);
+    }
+    wp_print_inline_script_tag($file('works.js'));
     echo '</body></html>';
 }
 

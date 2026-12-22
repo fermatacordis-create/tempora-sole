@@ -4,7 +4,7 @@ Tags: scheduled content, opening hours, countdown, announcement bar, woocommerce
 Requires at least: 6.5
 Tested up to: 7.2
 Requires PHP: 8.2
-Stable tag: 0.18.1
+Stable tag: 0.19.0
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -87,6 +87,14 @@ English and Spanish. Each notice has a single text for the whole site.
 
 == Changelog ==
 
+= 0.19.0 =
+* “Under construction” can close only some pages, not the whole site.
+* Five more scenes behind the sign: an office, a clockwork, a factory, a sculptor’s workshop and a chapel being painted. Visitors can switch scenes, or each visit can show a different one.
+* Messages in a speech bubble: more than 700 short, funny lines in blocks that take turns. The ones tied to a moment (coming in, pressing F5, coming back, moving the mouse) only appear when it really happens. Each line can be switched off; the blocks that would not be true on most sites come switched off.
+* A second headline to choose from: “Disaster in progress”.
+* An assistant on the site can say the messages itself: it listens to the “tempora:say” event, and the bubble steps aside.
+* The worker with the hammer now nails a board.
+
 = 0.18.1 =
 * The workers on the “under construction” page are redrawn: everyday eyes, a high-visibility vest and helmets of several colours.
 
@@ -140,6 +148,9 @@ English and Spanish. Each notice has a single text for the whole site.
 * Option to delete all data when the plugin is removed.
 
 == Upgrade Notice ==
+
+= 0.19.0 =
+“Under construction” for some pages only, five more scenes and messages in a speech bubble.
 
 = 0.18.1 =
 The workers on the “under construction” page are redrawn.

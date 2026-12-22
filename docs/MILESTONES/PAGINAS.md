@@ -75,3 +75,14 @@ Sustituye a la escena de los relojes de la 0.16.0. Parte de la página que dise�
 - Los currantes son dibujo propio: piel de persona, ojos normales, chaleco reflectante y cascos de varios colores (0.18.1), para que no se confundan con personajes de otros.
 - Botón para pararla. Quien pide menos movimiento la ve quieta. No pide nada a la red: dibujo, estilos y código van dentro (`assets/works.svg`, `.css` y `.js`).
 - El color de fondo ya no se usa aquí: la escena tapa toda la pantalla.
+
+## 0.19.0 — Páginas sueltas, escenas y mensajes
+
+- **Solo algunas páginas.** «En obras» puede cerrar toda la web o solo las páginas que se marquen. Con páginas sueltas, la portada, los listados, la tienda y la API siguen abiertos; esas páginas dan 503 con «vuelve luego», igual que la web entera.
+- **Cinco escenas más**, del diseño del owner: oficina, reloj, fábrica, escultor y capilla. La fábrica lleva un operario propio (gorra, gafas, mono y taladro), no un personaje conocido; la capilla es una capilla cualquiera. Se elige una en el panel, o «una distinta en cada visita». Si se deja, el visitante cambia de escena con un selector arriba a la izquierda.
+- **El currante del martillo** clava una tabla de lado: el brazo sale del hombro hacia fuera.
+- **Mensajes en un globo.** 710 frases en 71 bloques, en inglés en el código y en castellano en el `.po`. Se turnan saltando de bloque (el orden de los bloques se baraja en cada visita) y, dentro de cada bloque, sin repetir hasta agotarlas. Las de un momento (entrar, F5, volver, mover el ratón) solo salen cuando pasa de verdad. Cada frase se puede apagar, y cada bloque entero con una casilla.
+- **Apagadas de serie** las que no son verdad en casi ninguna web: cookies, SEO, agencia, factura, buscador, cuatro estrellas, la IA, «el día que todo esté bien», la cima sin pagar, cinco IA, el laboratorio. Quien las quiera, las enciende. «Google» se escribe «el buscador»: no se habla de una empresa real en las webs de los clientes. Las frases larguísimas o en bucle no entran: no caben en un globo.
+- **Titular a elegir**: «Estamos trabajando en ello» o «Desastre en progreso» (con «Bienvenido a la obra · pase y no mire mucho»). Al abrir, «¡Ya estamos abiertos!» y, con el segundo, «Milagro. Ha pasado. No lo repetiremos.». La frase propia, si se escribe, va en su lugar.
+- **Para un asistente** (el de OPNV u otro): antes de enseñar cada frase, Tempora lanza el evento `tempora:say` en `document`, cancelable, con `{text, label, scene}`. Si el asistente la dice él y llama a `preventDefault()`, el globo de Tempora se esconde. Tempora no depende de ningún asistente.
+- **Accesibilidad**: el globo no lleva `aria-live` (una frase cada 5,5 s no se le lee a nadie); el botón de parar también para las frases; sin movimiento, una frase y quieta; el selector usa `aria-pressed`.

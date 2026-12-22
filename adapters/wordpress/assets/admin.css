@@ -141,6 +141,11 @@
 .tp-site-main button{padding:11px 22px;border:1.5px solid var(--ink);border-radius:99px;background:none;color:var(--ink);font-size:14px;font-weight:600;cursor:pointer}
 .tp-site-main button:hover,.tp-site.is-on .tp-site-main button{background:var(--ink);color:#fff}
 .tp-site button:focus-visible{outline:3px solid var(--sun);outline-offset:2px}
+.tp-site-scope{margin:14px 0 0;padding:0;border:0}.tp-site-scope legend{margin-bottom:6px;font-weight:600}.tp-site-scope>label{margin-right:18px}
+.tp-site-pages{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:4px 14px;max-height:200px;overflow:auto;margin-top:8px;padding:10px 12px;border:1px solid var(--line);border-radius:10px;background:#fff}
+.tp-site .tp-check{display:flex;align-items:center;gap:8px;margin-top:8px;font-weight:400}
+.tp-say{margin-top:6px}.tp-say-block{margin:12px 0 0;padding:8px 12px 10px;border:1px solid var(--line);border-radius:10px;background:#fff}
+.tp-say-block legend{padding:0 6px;font-weight:600}.tp-say-block>label{display:block;padding:3px 0;line-height:1.45}.tp-say-block em{color:var(--soft);font-size:12px}
 .tp-site details{margin-top:8px}.tp-site summary{width:fit-content;color:var(--soft);cursor:pointer}.tp-site details .button{margin-top:12px}.tp-site .tp-help{margin-top:10px}
 .tw-head{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:18px;margin-bottom:20px;padding-bottom:26px}
 .tp .tw-lead{margin-top:10px;color:#b9c3d8;font-size:15px}

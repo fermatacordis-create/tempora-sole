@@ -1,0 +1,49 @@
+<svg xmlns="http://www.w3.org/2000/svg" class="scene-svg" data-scene="clock" viewBox="0 0 1600 900" preserveAspectRatio="xMidYMid slice">
+    <rect width="1600" height="900" fill="#1a1208"/>
+
+    <g class="gear gear-big">
+      <circle cx="800" cy="500" r="180" fill="none" stroke="#8a6a2a" stroke-width="40" stroke-dasharray="40 30"/>
+      <circle cx="800" cy="500" r="160" fill="#c9a15a"/>
+      <circle cx="800" cy="500" r="150" fill="none" stroke="#6a4a1a" stroke-width="4"/>
+      <circle cx="800" cy="500" r="50" fill="#1a1208"/>
+      <circle cx="800" cy="500" r="18" fill="#c9a15a"/>
+    </g>
+
+    <g class="gear gear-m1">
+      <circle cx="380" cy="380" r="110" fill="none" stroke="#8a6a2a" stroke-width="26" stroke-dasharray="26 20"/>
+      <circle cx="380" cy="380" r="97" fill="#c9a15a"/>
+      <circle cx="380" cy="380" r="32" fill="#1a1208"/>
+    </g>
+    <g class="gear gear-m2">
+      <circle cx="1230" cy="340" r="130" fill="none" stroke="#8a6a2a" stroke-width="30" stroke-dasharray="30 22"/>
+      <circle cx="1230" cy="340" r="115" fill="#c9a15a"/>
+      <circle cx="1230" cy="340" r="40" fill="#1a1208"/>
+    </g>
+    <g class="gear gear-s1">
+      <circle cx="220" cy="700" r="65" fill="none" stroke="#8a6a2a" stroke-width="18" stroke-dasharray="18 12"/>
+      <circle cx="220" cy="700" r="56" fill="#c9a15a"/>
+      <circle cx="220" cy="700" r="18" fill="#1a1208"/>
+    </g>
+    <g class="gear gear-s2">
+      <circle cx="1380" cy="720" r="75" fill="none" stroke="#8a6a2a" stroke-width="20" stroke-dasharray="20 14"/>
+      <circle cx="1380" cy="720" r="65" fill="#c9a15a"/>
+      <circle cx="1380" cy="720" r="22" fill="#1a1208"/>
+    </g>
+
+    <g class="pendulum">
+      <line x1="800" y1="100" x2="800" y2="180" stroke="#c9a15a" stroke-width="8"/>
+      <circle cx="800" cy="190" r="40" fill="#c9a15a"/>
+      <circle cx="800" cy="190" r="40" fill="none" stroke="#6a4a1a" stroke-width="5"/>
+    </g>
+
+    <g class="hand-hour">
+      <line x1="800" y1="500" x2="800" y2="380" stroke="#e8e0c8" stroke-width="12" stroke-linecap="round"/>
+    </g>
+    <g class="hand-minute">
+      <line x1="800" y1="500" x2="800" y2="300" stroke="#e8e0c8" stroke-width="7" stroke-linecap="round"/>
+    </g>
+    <g class="hand-second">
+      <line x1="800" y1="500" x2="800" y2="280" stroke="#c84a2a" stroke-width="3" stroke-linecap="round"/>
+      <circle cx="800" cy="500" r="8" fill="#c84a2a"/>
+    </g>
+  </svg>

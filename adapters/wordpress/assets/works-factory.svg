@@ -1,0 +1,78 @@
+<svg xmlns="http://www.w3.org/2000/svg" class="scene-svg" data-scene="factory" viewBox="0 0 1600 900" preserveAspectRatio="xMidYMid slice">
+    <rect width="1600" height="900" fill="#1a1a1e"/>
+    <rect width="1600" height="600" fill="#22222a"/>
+
+    <g class="fbg-1">
+      <circle cx="200" cy="200" r="180" fill="none" stroke="#2a2a30" stroke-width="40" stroke-dasharray="40 30"/>
+      <circle cx="200" cy="200" r="160" fill="#2a2a30"/>
+      <circle cx="200" cy="200" r="50" fill="#1a1a1e"/>
+    </g>
+    <g class="fbg-2">
+      <circle cx="1400" cy="250" r="150" fill="none" stroke="#2a2a30" stroke-width="36" stroke-dasharray="36 26"/>
+      <circle cx="1400" cy="250" r="132" fill="#2a2a30"/>
+      <circle cx="1400" cy="250" r="40" fill="#1a1a1e"/>
+    </g>
+
+    <rect y="80" width="1600" height="30" fill="#2a2a30"/>
+    <rect x="500" y="80" width="30" height="250" fill="#2a2a30"/>
+    <rect x="1100" y="80" width="30" height="250" fill="#2a2a30"/>
+
+    <g class="factory-steam"><circle cx="515" cy="330" r="30" fill="#c8c8d0" opacity=".5"/></g>
+    <g class="factory-steam" style="animation-delay:-2s"><circle cx="1115" cy="330" r="30" fill="#c8c8d0" opacity=".5"/></g>
+
+    <rect x="0" y="620" width="1600" height="30" fill="#3a3a45"/>
+    <line x1="0" y1="635" x2="1600" y2="635" stroke="#2a2a30" stroke-width="20" stroke-dasharray="40 20" class="factory-belt"/>
+    <g fill="#2a2a30">
+      <circle cx="100" cy="655" r="14"/><circle cx="300" cy="655" r="14"/>
+      <circle cx="500" cy="655" r="14"/><circle cx="700" cy="655" r="14"/>
+      <circle cx="900" cy="655" r="14"/><circle cx="1100" cy="655" r="14"/>
+      <circle cx="1300" cy="655" r="14"/><circle cx="1500" cy="655" r="14"/>
+    </g>
+    <rect x="100" y="670" width="16" height="230" fill="#2a2a30"/>
+    <rect x="1500" y="670" width="16" height="230" fill="#2a2a30"/>
+
+    <g class="factory-part" style="animation-delay:0s">
+      <rect x="0" y="580" width="70" height="50" rx="4" fill="#c84a2a"/>
+      <circle cx="35" cy="605" r="10" fill="#8a2a1a"/>
+    </g>
+    <g class="factory-part" style="animation-delay:-2.7s">
+      <rect x="0" y="580" width="70" height="50" rx="4" fill="#c84a2a"/>
+      <circle cx="35" cy="605" r="10" fill="#8a2a1a"/>
+    </g>
+    <g class="factory-part" style="animation-delay:-5.4s">
+      <rect x="0" y="580" width="70" height="50" rx="4" fill="#c84a2a"/>
+      <circle cx="35" cy="605" r="10" fill="#8a2a1a"/>
+    </g>
+
+    <g transform="translate(700, 580)">
+      <rect x="-30" y="-100" width="60" height="100" rx="10" fill="#2f5d8a"/>
+      <rect x="-19" y="-97" width="38" height="42" rx="6" fill="#3d6f9e"/>
+      <rect x="-6" y="-86" width="12" height="9" rx="2" fill="#2f5d8a"/>
+      <rect x="-25" y="-10" width="22" height="60" rx="8" fill="#2f5d8a"/>
+      <rect x="3" y="-10" width="22" height="60" rx="8" fill="#2f5d8a"/>
+      <rect x="-29" y="42" width="27" height="9" rx="3" fill="#1a1a1a"/>
+      <rect x="2" y="42" width="27" height="9" rx="3" fill="#1a1a1a"/>
+      <circle cx="0" cy="-128" r="26" fill="#c98b62"/>
+      <rect x="-21" y="-141" width="42" height="12" rx="6" fill="#2a2a30"/>
+      <circle cx="-9" cy="-135" r="5" fill="#8fd0e0"/>
+      <circle cx="9" cy="-135" r="5" fill="#8fd0e0"/>
+      <path d="M-7 -115 q7 4 14 0" fill="none" stroke="#6b2f1a" stroke-width="2.2" stroke-linecap="round"/>
+      <path d="M-27 -143 a27 25 0 0 1 54 0 z" fill="#d8832a"/>
+      <rect x="2" y="-147" width="40" height="7" rx="3.5" fill="#b86a1e"/>
+      <rect x="-46" y="-94" width="16" height="56" rx="8" fill="#2f5d8a" transform="rotate(14 -38 -66)"/>
+      <g class="factory-arms">
+        <rect x="28" y="-94" width="16" height="44" rx="8" fill="#2f5d8a" transform="rotate(-50 36 -86)"/>
+        <rect x="58" y="-80" width="40" height="18" rx="5" fill="#e0a020"/>
+        <rect x="62" y="-64" width="11" height="22" rx="3" fill="#33333a"/>
+        <rect x="98" y="-74" width="20" height="6" rx="1" fill="#a8a8b0"/>
+      </g>
+    </g>
+
+    <g transform="translate(800, 200)">
+      <circle r="90" fill="#0a0a12" stroke="#4a4a55" stroke-width="8"/>
+      <g class="factory-clock-hand">
+        <line x1="0" y1="0" x2="0" y2="-70" stroke="#c84a2a" stroke-width="4" stroke-linecap="round"/>
+      </g>
+      <circle r="10" fill="#4a4a55"/>
+    </g>
+  </svg>

@@ -1,4 +1,4 @@
-/* La página «en construcción»: paralaje, polvo, desenfoque con [ y ], cuenta atrás y el botón de parar. */
+/* La página «en construcción»: paralaje, polvo, desenfoque con [ y ], cuenta atrás, el botón de parar, las escenas y las frases. */
 (function () {
     'use strict';
     const scene = document.getElementById('scene');
@@ -18,7 +18,13 @@
             count.hidden = false;
             if (total === 0 && !done) {
                 done = true;
-                document.getElementById('headline').textContent = count.dataset.open;
+                const headline = document.getElementById('headline');
+                headline.textContent = count.dataset.open;
+                if (count.dataset.more) {
+                    const more = document.createElement('small');
+                    more.textContent = count.dataset.more;
+                    headline.append(more);
+                }
                 setTimeout(() => location.reload(), 2500);
             }
         };
@@ -55,6 +61,103 @@
         d.style.cssText = 'width:' + size + 'px;height:' + size + 'px;left:' + Math.random() * 100 + '%;top:' + (55 + Math.random() * 45)
             + '%;animation-duration:' + (9 + Math.random() * 12) + 's;animation-delay:' + -Math.random() * 15 + 's';
         scene.appendChild(d);
+    }
+
+    /* El visitante puede cambiar de escena. */
+    let sceneNow = document.body.dataset.scene;
+    const picks = document.querySelectorAll('.scene-picker button');
+    picks.forEach((pick) => {
+        pick.addEventListener('click', () => {
+            sceneNow = pick.dataset.scene;
+            picks.forEach((other) => other.setAttribute('aria-pressed', String(other === pick)));
+            scene.querySelectorAll('.scene-svg').forEach((svg) => svg.classList.toggle('active', svg.dataset.scene === sceneNow));
+        });
+    });
+
+    /*
+     * Las frases: se turnan saltando de un bloque a otro y, dentro de cada bloque, sin repetir hasta agotarlas.
+     * Las de un momento (entrar, F5, volver, mover el ratón) solo salen cuando pasa de verdad.
+     * Antes de enseñar una, se anuncia con el evento «tempora:say»: si un asistente de la web la dice él
+     * (y llama a preventDefault), el globo de aquí se esconde.
+     */
+    const data = document.getElementById('tempora-say');
+    const ticker = document.getElementById('ticker');
+    if (data && ticker) {
+        const groups = JSON.parse(data.textContent).g;
+        const tag = document.getElementById('tag');
+        const phrase = document.getElementById('phrase');
+        const fits = (x) => x[1].length === 0 || x[1].includes(sceneNow);
+        const shuffle = (list) => {
+            for (let i = list.length - 1; i > 0; i--) {
+                const k = Math.floor(Math.random() * (i + 1));
+                [list[i], list[k]] = [list[k], list[i]];
+            }
+            return list;
+        };
+        const bags = groups.map(() => []);
+        // Los bloques, barajados en cada visita: así el tono salta y no salen seguidos los de un mismo tema.
+        const order = shuffle(groups.map((_, i) => i));
+        let turn = 0;
+        const next = () => {
+            for (let tries = 0; tries < groups.length; tries++) {
+                const g = order[turn];
+                turn = (turn + 1) % order.length;
+                const pool = groups[g].i.filter((x) => x[2] === '' && fits(x));
+                if (pool.length === 0) { continue; }
+                bags[g] = bags[g].filter(fits);
+                if (bags[g].length === 0) { bags[g] = shuffle(pool); }
+                return [groups[g].l, bags[g].pop()[0]];
+            }
+            return null;
+        };
+        const moment = (when) => {
+            for (const group of groups) {
+                const x = group.i.find((y) => y[2] === when && fits(y));
+                if (x) { return [group.l, x[0]]; }
+            }
+            return null;
+        };
+        const say = (line) => {
+            if (!line) { return; }
+            const told = !document.dispatchEvent(new CustomEvent('tempora:say', {
+                cancelable: true, detail: { text: line[1], label: line[0], scene: sceneNow },
+            }));
+            const fresh = ticker.hidden;
+            ticker.hidden = told;
+            if (told) { return; }
+            const put = () => {
+                tag.textContent = line[0];
+                phrase.textContent = line[1];
+                phrase.classList.remove('fading');
+            };
+            if (fresh) { put(); return; }
+            phrase.classList.add('fading');
+            setTimeout(put, 450);
+        };
+
+        let seen = 1;
+        try {
+            seen = Number(sessionStorage.getItem('tempora-seen') || 0) + 1;
+            sessionStorage.setItem('tempora-seen', String(seen));
+        } catch (e) { /* sin almacenamiento: nadie «vuelve» */ }
+        const nav = performance.getEntriesByType('navigation')[0];
+        say((nav && nav.type === 'reload' ? moment('reload') : seen > 1 ? moment('back') : null) || moment('start') || next());
+
+        if (!calm.matches) {
+            const waiting = [];
+            const born = Date.now();
+            const mouse = (e) => {
+                if (e.pointerType !== 'mouse' || Date.now() - born < 3000) { return; }
+                document.removeEventListener('pointermove', mouse);
+                const line = moment('mouse');
+                if (line) { waiting.push(line); }
+            };
+            document.addEventListener('pointermove', mouse);
+            setInterval(() => {
+                if (document.hidden || document.body.classList.contains('still')) { return; }
+                say(waiting.shift() || next());
+            }, 5500);
+        }
     }
 
     const stop = document.getElementById('stop');
