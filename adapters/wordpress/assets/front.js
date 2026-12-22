@@ -135,9 +135,9 @@
     }
     function label() { button.textContent = paused ? data.text.resume : data.text.pause; }
 
-    /* Cabeceras fijas (Divi y otras): mientras la barra se ve, bajan lo que ocupa para no taparla. */
+    /* Cabeceras fijas (Divi, el menú de Moodle y otras): mientras la barra se ve, bajan lo que ocupa para no taparla. */
     var bars = notices.filter(function (n) { return n.classList.contains('is-bar'); }), heads = [];
-    if (bars.length) { heads = all(d, '#top-header, #main-header, body header').filter(function (h) { return !h.closest('.tempora-notice, .tempora-popup'); }); }
+    if (bars.length) { heads = all(d, '#top-header, #main-header, body header, .navbar.fixed-top').filter(function (h) { return !h.closest('.tempora-notice, .tempora-popup'); }); }
     function clear() {
         if (!heads.length) { return; }
         var end = 0, top = null, moved = [];

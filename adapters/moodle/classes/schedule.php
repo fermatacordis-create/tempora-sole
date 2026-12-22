@@ -144,11 +144,6 @@ final class schedule {
         if (class_exists(Scheduler::class)) {
             return;
         }
-        spl_autoload_register(static function (string $class): void {
-            $file = __DIR__ . '/../engine/' . str_replace('\\', '/', substr($class, 8)) . '.php';
-            if (str_starts_with($class, 'Tempora\\') && is_file($file)) {
-                require_once($file);
-            }
-        });
+        require_once(__DIR__ . '/../engine/boot.php');
     }
 }

@@ -175,6 +175,37 @@ final class Kit
         }
     }
 
+    /**
+     * Para los sistemas que no dejan tocar la página entera, como Moodle: lo de arriba (estilos y avisos) y lo de
+     * abajo (pie y código). Si algo falla, las dos partes vacías.
+     *
+     * @return array{top:string,bottom:string}
+     */
+    public static function parts(): array
+    {
+        $level = ob_get_level();
+        try {
+            self::$assets = ['style' => [], 'script' => []];
+            $capture = static function (string $hook): string {
+                ob_start();
+                self::run($hook);
+
+                return (string) ob_get_clean();
+            };
+            self::run('wp_enqueue_scripts');
+            $top = $capture('wp_body_open');
+            $bottom = $capture('wp_footer');
+
+            return ['top' => implode('', self::$assets['style']) . $top, 'bottom' => $bottom . implode('', self::$assets['script'])];
+        } catch (\Throwable) {
+            while (ob_get_level() > $level) {
+                ob_end_clean();
+            }
+
+            return ['top' => '', 'bottom' => ''];
+        }
+    }
+
     /** «[tempora_hours]» escrito en una página se cambia por el horario entero. Nunca dentro de una etiqueta ni de un campo. */
     private static function shortcode(string $html): string
     {

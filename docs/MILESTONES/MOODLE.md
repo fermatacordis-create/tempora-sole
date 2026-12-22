@@ -27,6 +27,16 @@ Moodle 4.5 a 5.3, con PHP 8.2 o posterior. El ZIP se crea con `bin/build-moodle-
 
 Lo propio de cada actividad (fecha, excepciones y cuándo está hecha) está en `classes/activity_quiz.php` y `classes/activity_assign.php`. Para añadir otra, basta una clase igual y sus textos.
 
+## La agenda del campus (0.3.0)
+
+Desde la 0.3.0, Moodle lleva también la agenda de los demás sistemas, con las mismas pantallas: avisos, cuentas atrás, ventanas, efectos, campañas desde el asistente, felicitar los festivos, «Lo que viene», calendarios y horario. Está en Administración del sitio › Extensiones › Extensiones locales › «Tempora: avisos, campañas y efectos». Nada se enciende solo.
+
+- **Quién lo ve:** cada aviso puede ser solo para quien tiene el navegador en unos idiomas, como en los demás sistemas. Lo decide el navegador de cada persona; Tempora no mira dónde está ni guarda nada.
+- **Dónde sale:** arriba y abajo de las páginas del campus. No sale en la administración, en la entrada al campus ni mientras se hace un cuestionario. La barra de arriba baja el menú fijo de Moodle para no taparlo.
+- **Sin tienda:** Moodle no vende, así que no hay descuentos, cupones, límites de compra ni preventas. Tampoco las páginas con fecha, la página no encontrada ni las obras, que siguen siendo solo de WordPress.
+- Lo guardado va en la configuración de la extensión (`config_plugins`, claves `kit_*`) y se borra al desinstalarla.
+- La cuenta atrás de exámenes y entregas sigue igual y es independiente: se ve junto a los avisos de la agenda.
+
 ## Límites
 
 - Solo cuestionarios y tareas. Los exámenes presenciales, los foros y los talleres, no.
@@ -40,6 +50,7 @@ Lo propio de cada actividad (fecha, excepciones y cuándo está hecha) está en 
 
 - **0.1.0:** exámenes (cuestionarios).
 - **0.2.1:** entregas de tareas.
+- **0.3.0:** la agenda del campus, con campañas y el saludo en el idioma de la visita. Probada el 22 de diciembre de 2026 en Moodle 4.5.17 y 5.3.2: panel, aviso solo para el chino (lo ve un alumno con el navegador en chino, no uno en castellano), asistente con las rebajas de enero y la felicitación del Año Nuevo lunar, «Lo que viene», ver una campaña antes de su fecha y limpieza, 0 fallos; las pruebas de exámenes y entregas, 0 fallos.
 
 ## Cierre
 

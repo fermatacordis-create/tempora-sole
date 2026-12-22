@@ -14,6 +14,7 @@
 
 defined('MOODLE_INTERNAL') || die();
 
+$string['agenda'] = 'Tempora: avisos, campañas y efectos';
 $string['banner_label'] = 'Tus próximos exámenes y entregas';
 $string['cachedef_banner'] = 'Próximas fechas que ve cada persona';
 $string['closes_day'] = 'Termina el {$a->day} a las {$a->time}';

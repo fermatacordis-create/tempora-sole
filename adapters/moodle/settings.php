@@ -10,6 +10,12 @@ defined('MOODLE_INTERNAL') || die();
 if ($hassiteconfig) {
     $settings = new admin_settingpage('local_tempora', new lang_string('pluginname', 'local_tempora'));
     $ADMIN->add('localplugins', $settings);
+    $ADMIN->add('localplugins', new admin_externalpage(
+        'local_tempora_agenda',
+        new lang_string('agenda', 'local_tempora'),
+        new moodle_url('/local/tempora/agenda.php'),
+        'moodle/site:config'
+    ));
 
     $settings->add(new admin_setting_heading(
         'local_tempora/about',

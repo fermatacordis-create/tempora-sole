@@ -9,7 +9,9 @@ trap 'rm -rf "$stage"' EXIT
 
 mkdir -p "$stage/tempora" dist
 cp -r adapters/moodle/. "$stage/tempora/"
-cp -r src "$stage/tempora/engine"
+php bin/build-engine.php "$stage/tempora/engine" "$version"
+# Un archivo que PHP no entiende tumba el campus de quien lo instale: así no sale.
+while IFS= read -r -d '' php; do php -l "$php" >/dev/null || { echo "No se empaqueta: error en ${php#"$stage"/}" >&2; exit 1; }; done < <(find "$stage" -name '*.php' -print0)
 
 rm -f "dist/tempora-moodle-$version.zip"
 (cd "$stage" && zip -qr - tempora) > "dist/tempora-moodle-$version.zip"
