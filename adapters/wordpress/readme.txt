@@ -4,7 +4,7 @@ Tags: scheduled content, opening hours, countdown, announcement bar, woocommerce
 Requires at least: 6.5
 Tested up to: 7.2
 Requires PHP: 8.2
-Stable tag: 0.19.0
+Stable tag: 0.19.1
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -87,6 +87,9 @@ English and Spanish. Each notice has a single text for the whole site.
 
 == Changelog ==
 
+= 0.19.1 =
+* The “under construction” page has a hook, “tempora_works_footer”, so another plugin can show its site assistant there and let it say the messages.
+
 = 0.19.0 =
 * “Under construction” can close only some pages, not the whole site.
 * Five more scenes behind the sign: an office, a clockwork, a factory, a sculptor’s workshop and a chapel being painted. Visitors can switch scenes, or each visit can show a different one.
@@ -148,6 +151,9 @@ English and Spanish. Each notice has a single text for the whole site.
 * Option to delete all data when the plugin is removed.
 
 == Upgrade Notice ==
+
+= 0.19.1 =
+The site assistant of another plugin can now say the “under construction” messages.
 
 = 0.19.0 =
 “Under construction” for some pages only, five more scenes and messages in a speech bubble.

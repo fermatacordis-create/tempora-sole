@@ -424,6 +424,11 @@ function tempora_works_screen(string $title, int $status, ?\DateTimeImmutable $o
     if ($say !== []) {
         wp_print_inline_script_tag((string) wp_json_encode(['g' => $say], JSON_HEX_TAG | JSON_HEX_AMP | JSON_UNESCAPED_UNICODE), ['type' => 'application/json', 'id' => 'tempora-say']);
     }
+    /*
+     * Esta pantalla no llama a wp_footer: aquí puede pintar lo suyo otro plugin (por ejemplo, el asistente de la web,
+     * que escucha «tempora:say» y dice él las frases). Va antes del script de Tempora para que oiga ya la primera.
+     */
+    do_action('tempora_works_footer', ['phrases' => $say !== [], 'scene' => $scene]);
     wp_print_inline_script_tag($file('works.js'));
     echo '</body></html>';
 }
