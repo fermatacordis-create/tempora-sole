@@ -50,7 +50,7 @@ Tempora es un producto independiente. No forma parte de otro plugin ni lo necesi
 - **Toda la web en obras** con un botón, y enlace «Ajustes» en la lista de plugins. Publicado el 21 de diciembre de 2026 (0.17.0), solo en WordPress.
 - **Página «en construcción» nueva**, con el diseño del owner y fecha de apertura para toda la web. Publicada el 22 de diciembre de 2026 (0.18.0 y 0.18.1, currantes redibujados).
 - **Páginas sueltas en obras, cinco escenas más y mensajes en un globo** (0.19.0, publicada el 22 de diciembre de 2026): el evento `tempora:say` deja que un asistente de la web diga las frases.
-- **Enganche para el asistente de la web** (0.19.1): la pantalla «en obras» llama a `tempora_works_footer`, para que otro plugin pinte allí su asistente y diga las frases.
+- **Enganche para el asistente de la web** (0.19.1, publicada el 22 de diciembre de 2026): la pantalla «en obras» llama a `tempora_works_footer`, para que otro plugin pinte allí su asistente y diga las frases.
 
 - **Los seis CMS, segunda tanda:** el arreglo del JSON, los efectos nuevos, la sorpresa y los comentarios. Publicado el 21 de diciembre de 2026 (0.3.0 en las tiendas, 0.2.0 en Drupal, Joomla y TYPO3).
 - **TYPO3 y OpenCart:** cerrado el 21 de diciembre de 2026 (0.1.0) y publicado en GitHub. Lo mismo que los anteriores, en `docs/MILESTONES/CMS.md`.
