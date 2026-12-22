@@ -88,11 +88,11 @@ function tempora_use_problem(array $row, array $customer, array $except = []): s
 
     return match (true) {
         $row['max'] !== '' && tempora_uses($row['key'], null, $except) >= (int) $row['max'] => $coupon
-            ? __('This coupon has run out.', 'tempora')
-            : __('The offer in your cart has run out.', 'tempora'),
+            ? __('This coupon has run out.', 'tempora-sole')
+            : __('The offer in your cart has run out.', 'tempora-sole'),
         $row['each'] !== '' && tempora_uses($row['key'], $customer, $except) >= (int) $row['each'] => $coupon
-            ? __('You have already used this coupon.', 'tempora')
-            : __('You have already used the offer in your cart.', 'tempora'),
+            ? __('You have already used this coupon.', 'tempora-sole')
+            : __('You have already used the offer in your cart.', 'tempora-sole'),
         default => '',
     };
 }
@@ -180,7 +180,7 @@ function tempora_use_turn(array $keys = []): void
         $name = 'tempora_' . md5(DB_NAME . $wpdb->prefix . $key);
         if ($wpdb->get_var($wpdb->prepare('SELECT GET_LOCK(%s, 10)', $name)) === '0') { // phpcs:ignore WordPress.DB.DirectDatabaseQuery -- A lock cannot be cached.
             tempora_use_turn();
-            throw new \Exception(esc_html__('A lot of people are buying right now. Please try again.', 'tempora'));
+            throw new \Exception(esc_html__('A lot of people are buying right now. Please try again.', 'tempora-sole'));
         }
         $held[] = $name;
     }
@@ -199,8 +199,8 @@ function tempora_stop_order(string $problem, ?string $coupon = null): never
     WC()->session->set('refresh_totals', true);
 
     throw new \Exception(esc_html($problem . ' ' . ($coupon !== null
-        ? __('We have removed it from the cart: check the total before paying.', 'tempora')
-        : __('The price is back to normal: check the total before paying.', 'tempora'))));
+        ? __('We have removed it from the cart: check the total before paying.', 'tempora-sole')
+        : __('The price is back to normal: check the total before paying.', 'tempora-sole'))));
 }
 
 /** Apunta en el pedido los cupones y descuentos que usa. Si alguno ya no se puede usar, no deja seguir. */
@@ -212,7 +212,7 @@ function tempora_take_uses(\WC_Order $order): void
     // El precio no puede subir sin avisar entre lo que vio y lo que paga.
     foreach (array_diff((array) (WC()->session?->get('tempora_offers') ?: []), array_keys($offers)) as $lost) {
         $row = array_values(array_filter(tempora_commerce_now()['discount'], static fn (array $row): bool => $row['key'] === $lost))[0] ?? null;
-        tempora_stop_order(($row === null ? '' : tempora_cart_problem($row)) ?: __('The offer in your cart has ended.', 'tempora'));
+        tempora_stop_order(($row === null ? '' : tempora_cart_problem($row)) ?: __('The offer in your cart has ended.', 'tempora-sole'));
     }
 
     $rows = [...array_filter(array_map('tempora_coupon_now', array_values($order->get_coupon_codes()))), ...array_values($offers)];

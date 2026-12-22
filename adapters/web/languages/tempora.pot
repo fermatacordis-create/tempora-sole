@@ -7,10 +7,10 @@ msgstr ""
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"POT-Creation-Date: 2026-12-22T06:12:39+00:00\n"
+"POT-Creation-Date: 2026-12-22T07:21:01+00:00\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "X-Generator: WP-CLI 2.12.0\n"
-"X-Domain: tempora\n"
+"X-Domain: tempora-sole\n"
 
 #: admin.php:14
 #: admin.php:787
@@ -1520,23 +1520,23 @@ msgctxt "weekday"
 msgid "Sunday"
 msgstr ""
 
-#: functions.php:408
+#: functions.php:419
 msgid "Type the name of a product"
 msgstr ""
 
-#: functions.php:408
+#: functions.php:419
 msgid "No product found"
 msgstr ""
 
-#: functions.php:408
+#: functions.php:419
 msgid "Remove"
 msgstr ""
 
-#: functions.php:459
+#: functions.php:470
 msgid "When time activates the experience. Notices, campaigns, effects, discounts and opening hours that appear and go away by themselves on their dates."
 msgstr ""
 
-#: functions.php:460
+#: functions.php:471
 msgid "When time activates the experience. Notices, campaigns, effects and opening hours that appear and go away by themselves on their dates."
 msgstr ""
 

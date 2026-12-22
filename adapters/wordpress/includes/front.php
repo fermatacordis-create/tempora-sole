@@ -165,9 +165,9 @@ add_action('wp_enqueue_scripts', static function (): void {
         'effects' => $today['effects'],
         // Los dibujos se piden cuando la página ya ha terminado de cargar, y solo si toca alguno.
         'draw' => $today['effects'] === [] ? '' : add_query_arg('ver', TEMPORA_VERSION, tempora_asset('effects.js')),
-        'text' => ['pause' => __('Stop the animation', 'tempora'), 'resume' => __('Resume the animation', 'tempora'),
+        'text' => ['pause' => __('Stop the animation', 'tempora-sole'), 'resume' => __('Resume the animation', 'tempora-sole'),
             /* translators: %d: number of purchases left */
-            'one' => __('1 left.', 'tempora'), 'many' => __('%d left.', 'tempora')],
+            'one' => __('1 left.', 'tempora-sole'), 'many' => __('%d left.', 'tempora-sole')],
         'left' => rest_url('tempora/v1/left'),
         'egg' => empty(tempora_get_settings()['egg']) || !in_array('countdown', array_column($today['content'], 'what'), true) ? null : tempora_egg(),
         'preview' => tempora_preview() !== '',
@@ -182,36 +182,36 @@ add_action('wp_enqueue_scripts', static function (): void {
     tempora_say('mood', [
         'night' => [
             /* translators: %s: time of day, such as 3:15 */
-            __('It is %s and here we are, the two of us.', 'tempora'),
-            __('Night shift. You cannot sleep, I never do. We make a good pair.', 'tempora'),
+            __('It is %s and here we are, the two of us.', 'tempora-sole'),
+            __('Night shift. You cannot sleep, I never do. We make a good pair.', 'tempora-sole'),
         ],
         'weekend' => [
-            __('I do not get weekends off either. Glad you came.', 'tempora'),
+            __('I do not get weekends off either. Glad you came.', 'tempora-sole'),
         ],
         'any' => [
-            __('I cannot tell whether you are a bot with good taste or a human with common sense. Either way, welcome.', 'tempora'),
-            __('Of all the sites you could have opened, you opened this one. Thank you, I suppose.', 'tempora'),
-            __('Open 24 hours a day, 7 days a week. I never get a day off.', 'tempora'),
-            __('I have no CAPTCHA. I have hope.', 'tempora'),
+            __('I cannot tell whether you are a bot with good taste or a human with common sense. Either way, welcome.', 'tempora-sole'),
+            __('Of all the sites you could have opened, you opened this one. Thank you, I suppose.', 'tempora-sole'),
+            __('Open 24 hours a day, 7 days a week. I never get a day off.', 'tempora-sole'),
+            __('I have no CAPTCHA. I have hope.', 'tempora-sole'),
         ],
         // A los 5 minutos, a los 45 y a las dos horas.
         'stay' => [
             [
                 /* translators: %s: number of minutes, always 5 or more */
-                __('You have been here for %s minutes. No, I do not understand it either. But thank you.', 'tempora'),
+                __('You have been here for %s minutes. No, I do not understand it either. But thank you.', 'tempora-sole'),
                 /* translators: %s: number of minutes, always 5 or more */
-                __('%s minutes. I could not tell you what you are looking for. Nor could you, I fear.', 'tempora'),
+                __('%s minutes. I could not tell you what you are looking for. Nor could you, I fear.', 'tempora-sole'),
                 /* translators: %s: number of minutes, always 5 or more */
-                __('%s minutes and still here. It is loyalty, boredom or you have fallen asleep. My money is on the third.', 'tempora'),
+                __('%s minutes and still here. It is loyalty, boredom or you have fallen asleep. My money is on the third.', 'tempora-sole'),
             ],
             [
                 /* translators: %s: number of minutes, always 5 or more */
-                __('%s minutes. I no longer ask. I am just grateful.', 'tempora'),
+                __('%s minutes. I no longer ask. I am just grateful.', 'tempora-sole'),
                 /* translators: %s: number of minutes, always 5 or more */
-                __('%s minutes. I have had time to count my own pixels. There were many. You were still here.', 'tempora'),
+                __('%s minutes. I have had time to count my own pixels. There were many. You were still here.', 'tempora-sole'),
             ],
             [
-                __('Two hours. This is no longer a visit, it is a tenancy.', 'tempora'),
+                __('Two hours. This is no longer a visit, it is a tenancy.', 'tempora-sole'),
             ],
         ],
     ]);
@@ -241,8 +241,8 @@ function tempora_print_content(): void
             esc_attr($item['color']),
             esc_attr(tempora_text_color($item['color']))
         );
-        $link = $item['url'] === '' ? '' : '<a class="tempora-go" href="' . esc_url($item['url']) . '">' . esc_html($item['link'] !== '' ? $item['link'] : __('See more', 'tempora')) . '</a>';
-        $close = '<button type="button" class="tempora-close" aria-label="' . esc_attr__('Close', 'tempora') . '">&times;</button>';
+        $link = $item['url'] === '' ? '' : '<a class="tempora-go" href="' . esc_url($item['url']) . '">' . esc_html($item['link'] !== '' ? $item['link'] : __('See more', 'tempora-sole')) . '</a>';
+        $close = '<button type="button" class="tempora-close" aria-label="' . esc_attr__('Close', 'tempora-sole') . '">&times;</button>';
 
         if ($item['what'] === 'popup') {
             echo '<dialog class="tempora-popup" aria-labelledby="tempora-' . esc_attr($item['id']) . '"' . $attributes . '><h2 id="tempora-' . esc_attr($item['id']) . '">' . $html('text') . '</h2>'
@@ -253,12 +253,12 @@ function tempora_print_content(): void
         $count = '';
         if ($item['what'] === 'countdown') {
             $count = '<div class="tempora-count" role="timer">';
-            foreach ([__('days', 'tempora'), __('hours', 'tempora'), __('min', 'tempora'), __('sec', 'tempora')] as $unit) {
+            foreach ([__('days', 'tempora-sole'), __('hours', 'tempora-sole'), __('min', 'tempora-sole'), __('sec', 'tempora-sole')] as $unit) {
                 $count .= '<span><b>–</b>' . esc_html($unit) . '</span>';
             }
             $count .= '</div>';
         }
-        echo '<div class="tempora-notice is-' . esc_attr($item['look']) . '" role="region" aria-label="' . esc_attr__('Notice', 'tempora') . '"' . $attributes
+        echo '<div class="tempora-notice is-' . esc_attr($item['look']) . '" role="region" aria-label="' . esc_attr__('Notice', 'tempora-sole') . '"' . $attributes
             . ($item['active'] && ($item['camp'] === '' || $item['what'] === 'popup') ? '' : ' hidden') . '><p>' . $html('text') . '</p>' . $count . $link . $close . '</div>';
     }
     echo '</div>';

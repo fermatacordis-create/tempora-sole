@@ -175,7 +175,7 @@ function get_option(string $key, mixed $default = false): mixed
 {
     if ($key === 'time_format') {
         /* translators: time of day, see https://www.php.net/date. Use "G:i" for the 24-hour clock. */
-        return _x('g:i a', 'time format', 'tempora');
+        return _x('g:i a', 'time format', 'tempora-sole');
     }
 
     return Kit::host()->get($key) ?? $default;
@@ -278,26 +278,26 @@ function wp_date(string $format, int $at, ?\DateTimeZone $zone = null): string
 function month_name(int $month): string
 {
     return [
-        1 => _x('January', 'month', 'tempora'), _x('February', 'month', 'tempora'), _x('March', 'month', 'tempora'), _x('April', 'month', 'tempora'),
-        _x('May', 'month', 'tempora'), _x('June', 'month', 'tempora'), _x('July', 'month', 'tempora'), _x('August', 'month', 'tempora'),
-        _x('September', 'month', 'tempora'), _x('October', 'month', 'tempora'), _x('November', 'month', 'tempora'), _x('December', 'month', 'tempora'),
+        1 => _x('January', 'month', 'tempora-sole'), _x('February', 'month', 'tempora-sole'), _x('March', 'month', 'tempora-sole'), _x('April', 'month', 'tempora-sole'),
+        _x('May', 'month', 'tempora-sole'), _x('June', 'month', 'tempora-sole'), _x('July', 'month', 'tempora-sole'), _x('August', 'month', 'tempora-sole'),
+        _x('September', 'month', 'tempora-sole'), _x('October', 'month', 'tempora-sole'), _x('November', 'month', 'tempora-sole'), _x('December', 'month', 'tempora-sole'),
     ][$month];
 }
 
 function month_short(int $month): string
 {
     return [
-        1 => _x('Jan', 'short month', 'tempora'), _x('Feb', 'short month', 'tempora'), _x('Mar', 'short month', 'tempora'), _x('Apr', 'short month', 'tempora'),
-        _x('May', 'short month', 'tempora'), _x('Jun', 'short month', 'tempora'), _x('Jul', 'short month', 'tempora'), _x('Aug', 'short month', 'tempora'),
-        _x('Sep', 'short month', 'tempora'), _x('Oct', 'short month', 'tempora'), _x('Nov', 'short month', 'tempora'), _x('Dec', 'short month', 'tempora'),
+        1 => _x('Jan', 'short month', 'tempora-sole'), _x('Feb', 'short month', 'tempora-sole'), _x('Mar', 'short month', 'tempora-sole'), _x('Apr', 'short month', 'tempora-sole'),
+        _x('May', 'short month', 'tempora-sole'), _x('Jun', 'short month', 'tempora-sole'), _x('Jul', 'short month', 'tempora-sole'), _x('Aug', 'short month', 'tempora-sole'),
+        _x('Sep', 'short month', 'tempora-sole'), _x('Oct', 'short month', 'tempora-sole'), _x('Nov', 'short month', 'tempora-sole'), _x('Dec', 'short month', 'tempora-sole'),
     ][$month];
 }
 
 function weekday_name(int $day): string
 {
     return [
-        1 => _x('Monday', 'weekday', 'tempora'), _x('Tuesday', 'weekday', 'tempora'), _x('Wednesday', 'weekday', 'tempora'), _x('Thursday', 'weekday', 'tempora'),
-        _x('Friday', 'weekday', 'tempora'), _x('Saturday', 'weekday', 'tempora'), _x('Sunday', 'weekday', 'tempora'),
+        1 => _x('Monday', 'weekday', 'tempora-sole'), _x('Tuesday', 'weekday', 'tempora-sole'), _x('Wednesday', 'weekday', 'tempora-sole'), _x('Thursday', 'weekday', 'tempora-sole'),
+        _x('Friday', 'weekday', 'tempora-sole'), _x('Saturday', 'weekday', 'tempora-sole'), _x('Sunday', 'weekday', 'tempora-sole'),
     ][$day];
 }
 
@@ -416,7 +416,7 @@ function tempora_picker_assets(): void
 function tempora_product_picker(string $name, string $id, array $chosen): void
 {
     $names = $chosen === [] ? [] : (Kit::shop()?->products($chosen) ?? []);
-    echo '<select multiple class="tp-picker" id="' . esc_attr($id) . '" name="' . esc_attr($name) . '[]" data-search="' . esc_url(Kit::host()->adminUrl([Kit::SEARCH => ''])) . '" data-placeholder="' . esc_attr__('Type the name of a product', 'tempora') . '" data-none="' . esc_attr__('No product found', 'tempora') . '" data-remove="' . esc_attr__('Remove', 'tempora') . '">';
+    echo '<select multiple class="tp-picker" id="' . esc_attr($id) . '" name="' . esc_attr($name) . '[]" data-search="' . esc_url(Kit::host()->adminUrl([Kit::SEARCH => ''])) . '" data-placeholder="' . esc_attr__('Type the name of a product', 'tempora-sole') . '" data-none="' . esc_attr__('No product found', 'tempora-sole') . '" data-remove="' . esc_attr__('Remove', 'tempora-sole') . '">';
     foreach ($chosen as $product) {
         echo '<option value="' . esc_attr((string) $product) . '" selected>' . esc_html($names[$product] ?? '#' . $product) . '</option>';
     }
@@ -467,6 +467,6 @@ function get_edit_post_link(int $id): string
 function tempora_description(): string
 {
     return tempora_has_shop()
-        ? __('When time activates the experience. Notices, campaigns, effects, discounts and opening hours that appear and go away by themselves on their dates.', 'tempora')
-        : __('When time activates the experience. Notices, campaigns, effects and opening hours that appear and go away by themselves on their dates.', 'tempora');
+        ? __('When time activates the experience. Notices, campaigns, effects, discounts and opening hours that appear and go away by themselves on their dates.', 'tempora-sole')
+        : __('When time activates the experience. Notices, campaigns, effects and opening hours that appear and go away by themselves on their dates.', 'tempora-sole');
 }

@@ -43,7 +43,7 @@ function tempora_tokens(array $row, array $rows, ?\DateTimeImmutable $end): arra
 /** «10 %» o «5», sin moneda, como se escribe en cada idioma. */
 function tempora_amount_text(array $row): string
 {
-    $amount = str_replace('.', _x('.', 'decimal separator', 'tempora'), $row['amount']);
+    $amount = str_replace('.', _x('.', 'decimal separator', 'tempora-sole'), $row['amount']);
 
     return $row['unit'] === 'percent' ? tempora_percent($amount) : $amount;
 }

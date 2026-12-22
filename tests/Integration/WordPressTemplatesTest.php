@@ -229,7 +229,7 @@ final class WordPressTemplatesTest extends TestCase
     /** Un texto sin traducir saldría en inglés en una web en español. */
     public function test_spanish_is_complete(): void
     {
-        $po = (string) file_get_contents(dirname(__DIR__, 2) . '/adapters/wordpress/languages/tempora-es_ES.po');
+        $po = (string) file_get_contents(dirname(__DIR__, 2) . '/adapters/wordpress/languages/tempora-sole-es_ES.po');
         preg_match_all('/\nmsgid ((?:"[^\n]*"\n)+)(?:msgid_plural [^\n]*\n)?msgstr(?:\[0\])? ""\n(?!")/', $po, $empty);
         $this->assertSame([], $empty[1]);
         $this->assertStringNotContainsString('#, fuzzy', $po);

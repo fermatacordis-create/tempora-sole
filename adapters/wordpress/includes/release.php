@@ -198,10 +198,10 @@ add_action('admin_notices', static function (): void {
     }
     echo '<div class="notice notice-info tempora-due"><p><strong>' . esc_html(sprintf(
         /* translators: %s: number of orders */
-        _n('%s pre-order to deliver', '%s pre-orders to deliver', $count, 'tempora'),
+        _n('%s pre-order to deliver', '%s pre-orders to deliver', $count, 'tempora-sole'),
         number_format_i18n($count)
-    )) . '</strong><br />' . esc_html__('The product is already out. When you complete each order, it leaves this notice.', 'tempora')
-        . '</p><p><a class="button" href="' . esc_url(tempora_due_url()) . '">' . esc_html__('See the orders', 'tempora') . '</a></p></div>';
+    )) . '</strong><br />' . esc_html__('The product is already out. When you complete each order, it leaves this notice.', 'tempora-sole')
+        . '</p><p><a class="button" href="' . esc_url(tempora_due_url()) . '">' . esc_html__('See the orders', 'tempora-sole') . '</a></p></div>';
 });
 
 /** «Ver los pedidos»: la lista de WooCommerce, solo con esos. */

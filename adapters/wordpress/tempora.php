@@ -1,15 +1,16 @@
 <?php
 /**
- * Plugin Name:       Tempora
+ * Plugin Name:       Tempora SOLΞ
  * Plugin URI:        https://opnv.systems/tempora
  * Description:       When time activates the experience. Notices, campaigns, effects, discounts, pre-orders, pages and opening hours that appear and go away by themselves on their dates.
- * Version:           0.20.0
+ * Version:           0.20.1
  * Requires at least: 6.5
  * Requires PHP:      8.2
- * Author:            Notorius Vision · OPNV Systems
+ * Author:            OPNV Systems
+ * Author URI:        https://opnv.systems
  * License:           GPL-2.0-or-later
  * License URI:       https://www.gnu.org/licenses/gpl-2.0.html
- * Text Domain:       tempora
+ * Text Domain:       tempora-sole
  * Domain Path:       /languages
  */
 
@@ -19,7 +20,7 @@ if (!defined('ABSPATH')) {
     exit;
 }
 
-define('TEMPORA_VERSION', '0.20.0');
+define('TEMPORA_VERSION', '0.20.1');
 define('TEMPORA_PLUGIN_FILE', __FILE__);
 
 // En el ZIP este archivo está en la raíz; en el repositorio, en adapters/wordpress/.
@@ -73,14 +74,14 @@ register_deactivation_hook(__FILE__, static function (): void {
 // wporg:strip-start (la copia de WordPress.org no lleva traducciones: las da translate.wordpress.org)
 add_action('init', static function (): void {
     // phpcs:ignore PluginCheck.CodeAnalysis.DiscouragedFunctions.load_plugin_textdomainFound -- The translations in the plugin itself need it before WordPress 6.8.
-    load_plugin_textdomain('tempora', false, dirname(plugin_basename(__FILE__)) . '/languages');
+    load_plugin_textdomain('tempora-sole', false, dirname(plugin_basename(__FILE__)) . '/languages');
 });
 
 /** Español de cualquier país: si no hay traducción propia, la de España. */
 add_filter('load_textdomain_mofile', static function (mixed $file, mixed $domain): mixed {
-    $own = TEMPORA_ROOT . '/languages/tempora-es_ES.mo';
+    $own = TEMPORA_ROOT . '/languages/tempora-sole-es_ES.mo';
 
-    return $domain === 'tempora' && is_string($file) && !is_readable($file) && preg_match('/tempora-es_[A-Z]{2}\.mo$/D', $file) === 1 && is_readable($own) ? $own : $file;
+    return $domain === 'tempora-sole' && is_string($file) && !is_readable($file) && preg_match('/tempora-sole-es_[A-Z]{2}\.mo$/D', $file) === 1 && is_readable($own) ? $own : $file;
 }, 10, 2);
 // wporg:strip-end
 

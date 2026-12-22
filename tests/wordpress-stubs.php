@@ -11,7 +11,7 @@ if (!function_exists('__')) {
         static $spanish = null;
         if ($spanish === null) {
             $spanish = [];
-            foreach (explode("\n\n", (string) file_get_contents(dirname(__DIR__) . '/adapters/wordpress/languages/tempora-es_ES.po')) as $entry) {
+            foreach (explode("\n\n", (string) file_get_contents(dirname(__DIR__) . '/adapters/wordpress/languages/tempora-sole-es_ES.po')) as $entry) {
                 $found = [];
                 $field = '';
                 foreach (explode("\n", $entry) as $line) {

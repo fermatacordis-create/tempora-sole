@@ -47,29 +47,29 @@ function tempora_presale_html(\WC_Product $product): string
 
     return $presale === null ? '' : '<p class="tempora-presale">' . wp_kses(sprintf(
         /* translators: %s: release date */
-        __('Pre-order. <strong>Available on %s.</strong> You pay the full amount when you order.', 'tempora'),
+        __('Pre-order. <strong>Available on %s.</strong> You pay the full amount when you order.', 'tempora-sole'),
         esc_html(tempora_release_text($presale['release']))
     ), ['strong' => []]) . '</p>';
 }
 
 add_filter('woocommerce_product_single_add_to_cart_text', static fn (mixed $text, mixed $product): mixed => $product instanceof \WC_Product && tempora_presale_open($product) !== null
-    ? _x('Pre-order', 'button', 'tempora')
+    ? _x('Pre-order', 'button', 'tempora-sole')
     : $text, 20, 2);
 
 // En el listado, un producto con variantes sigue diciendo «Seleccionar opciones».
 add_filter('woocommerce_product_add_to_cart_text', static fn (mixed $text, mixed $product): mixed => $product instanceof \WC_Product && !$product->is_type('variable') && tempora_presale_open($product) !== null
-    ? _x('Pre-order', 'button', 'tempora')
+    ? _x('Pre-order', 'button', 'tempora-sole')
     : $text, 20, 2);
 add_filter('woocommerce_product_add_to_cart_description', static fn (mixed $text, mixed $product): mixed => $product instanceof \WC_Product && !$product->is_type('variable') && tempora_presale_open($product) !== null
     /* translators: %s: product name */
-    ? sprintf(__('Pre-order: %s', 'tempora'), $product->get_name())
+    ? sprintf(__('Pre-order: %s', 'tempora-sole'), $product->get_name())
     : $text, 20, 2);
 
 /** En el carrito y al pagar, debajo del nombre. */
 add_filter('woocommerce_get_item_data', static function (mixed $data, mixed $item): mixed {
     $presale = is_array($data) && ($item['data'] ?? null) instanceof \WC_Product ? tempora_presale($item['data']) : null;
     if ($presale !== null) {
-        $data[] = ['key' => __('Available on', 'tempora'), 'value' => tempora_release_text($presale['release'])];
+        $data[] = ['key' => __('Available on', 'tempora-sole'), 'value' => tempora_release_text($presale['release'])];
     }
 
     return $data;
@@ -79,7 +79,7 @@ add_filter('woocommerce_get_item_data', static function (mixed $data, mixed $ite
 add_action('woocommerce_checkout_create_order_line_item', static function (mixed $item, mixed $key, mixed $values): void {
     $presale = $item instanceof \WC_Order_Item_Product && ($values['data'] ?? null) instanceof \WC_Product ? tempora_presale($values['data']) : null;
     if ($presale !== null) {
-        $item->update_meta_data(__('Available on', 'tempora'), tempora_release_text($presale['release']));
+        $item->update_meta_data(__('Available on', 'tempora-sole'), tempora_release_text($presale['release']));
         $item->update_meta_data('_tempora_release', $presale['release']->format('Y-m-d'));
         $item->update_meta_data('_tempora_presale', $presale['row']['key']);
         tempora_schedule_release($presale['release']->format('Y-m-d'));
@@ -148,7 +148,7 @@ add_action('woocommerce_download_product', static function (mixed $email, mixed 
     if ($item !== null) {
         $release = new \DateTimeImmutable((string) $item->get_meta('_tempora_release'), new \DateTimeZone(tempora_resolve_timezone(tempora_get_settings())));
         /* translators: %s: release date */
-        wp_die(esc_html(sprintf(__('You can download it from %s.', 'tempora'), tempora_release_text($release))), '', ['response' => 403]);
+        wp_die(esc_html(sprintf(__('You can download it from %s.', 'tempora-sole'), tempora_release_text($release))), '', ['response' => 403]);
     }
 }, 1, 6);
 

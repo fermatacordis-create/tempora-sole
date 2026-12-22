@@ -45,10 +45,10 @@ function tempora_lost_from_post(): array
 function tempora_lost_box(): void
 {
     $lost = tempora_lost();
-    echo '<div class="tp-box"><label class="tp-check"><input type="checkbox" name="tempora_lost[on]" value="1"' . checked($lost['on'], true, false) . ' /> ' . esc_html__('A “page not found” with a sense of humour', 'tempora') . '</label><p class="tp-help">' . esc_html__('It replaces the one of your theme: a sentence, a clock that tells the right time, a search box and the way home. It loads nothing else, so it is very light.', 'tempora') . '</p>';
-    echo '<div class="tp-grid tp-gap"><div class="tp-field"><label for="tp-lost-text">' . esc_html__('Your own sentence', 'tempora') . '</label><input type="text" id="tp-lost-text" name="tempora_lost[text]" maxlength="120" value="' . esc_attr($lost['text']) . '" /><p class="tp-help">' . esc_html__('If empty, Tempora picks one of its own.', 'tempora') . '</p></div>';
-    echo '<div class="tp-field"><label for="tp-lost-color">' . esc_html__('Background color', 'tempora') . '</label><input type="color" id="tp-lost-color" name="tempora_lost[color]" value="' . esc_attr($lost['color']) . '" /></div></div>';
-    echo '<p><a class="button" href="' . esc_url(add_query_arg('tempora_lost', '1', home_url('/'))) . '" target="_blank" rel="noopener">' . esc_html__('See it as it was saved', 'tempora') . '</a></p></div>';
+    echo '<div class="tp-box"><label class="tp-check"><input type="checkbox" name="tempora_lost[on]" value="1"' . checked($lost['on'], true, false) . ' /> ' . esc_html__('A “page not found” with a sense of humour', 'tempora-sole') . '</label><p class="tp-help">' . esc_html__('It replaces the one of your theme: a sentence, a clock that tells the right time, a search box and the way home. It loads nothing else, so it is very light.', 'tempora-sole') . '</p>';
+    echo '<div class="tp-grid tp-gap"><div class="tp-field"><label for="tp-lost-text">' . esc_html__('Your own sentence', 'tempora-sole') . '</label><input type="text" id="tp-lost-text" name="tempora_lost[text]" maxlength="120" value="' . esc_attr($lost['text']) . '" /><p class="tp-help">' . esc_html__('If empty, Tempora picks one of its own.', 'tempora-sole') . '</p></div>';
+    echo '<div class="tp-field"><label for="tp-lost-color">' . esc_html__('Background color', 'tempora-sole') . '</label><input type="color" id="tp-lost-color" name="tempora_lost[color]" value="' . esc_attr($lost['color']) . '" /></div></div>';
+    echo '<p><a class="button" href="' . esc_url(add_query_arg('tempora_lost', '1', home_url('/'))) . '" target="_blank" rel="noopener">' . esc_html__('See it as it was saved', 'tempora-sole') . '</a></p></div>';
 }
 
 /** Después de los demás: quien enciende esto quiere esta página, no la del tema ni la de un maquetador. */
@@ -71,9 +71,9 @@ function tempora_render_lost_page(): void
     $name = (string) get_bloginfo('name');
     $ink = tempora_text_color($lost['color']);
     $lines = [
-        __('This page went out for cigarettes.', 'tempora'),
-        __('There is nothing here. I looked twice.', 'tempora'),
-        __('This page belongs to another time.', 'tempora'),
+        __('This page went out for cigarettes.', 'tempora-sole'),
+        __('There is nothing here. I looked twice.', 'tempora-sole'),
+        __('This page belongs to another time.', 'tempora-sole'),
     ];
     $line = $lost['text'] !== '' ? $lost['text'] : $lines[wp_rand(0, count($lines) - 1)];
     $logo = (int) get_theme_mod('custom_logo');
@@ -83,7 +83,7 @@ function tempora_render_lost_page(): void
     status_header(404);
     header('Content-Type: text/html; charset=' . get_option('blog_charset'));
     // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- WordPress prepares the language attributes.
-    echo '<!DOCTYPE html><html ' . get_language_attributes() . '><head><meta charset="' . esc_attr((string) get_option('blog_charset')) . '"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><title>' . esc_html(__('Page not found', 'tempora') . ' – ' . $name) . '</title>';
+    echo '<!DOCTYPE html><html ' . get_language_attributes() . '><head><meta charset="' . esc_attr((string) get_option('blog_charset')) . '"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><title>' . esc_html(__('Page not found', 'tempora-sole') . ' – ' . $name) . '</title>';
     wp_site_icon();
     echo '<style>:root{--bg:' . esc_attr($lost['color']) . ';--ink:' . esc_attr($ink) . '}*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:18px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}'
         . 'main{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:22px;min-height:100vh;min-height:100svh;padding:40px 24px;text-align:center}'
@@ -101,13 +101,13 @@ function tempora_render_lost_page(): void
     foreach (preg_split('/(?<=[.?!…])\s+/u', $line) ?: [$line] as $sentence) {
         echo '<span>' . esc_html($sentence) . '</span> ';
     }
-    echo '</h1><p>' . esc_html__('The address does not exist or has changed. Search for what you wanted, or go back to the home page.', 'tempora') . '</p>';
-    echo '<form role="search" method="get" action="' . esc_url(home_url('/')) . '"><input type="search" name="s" required aria-label="' . esc_attr__('What were you looking for?', 'tempora') . '" placeholder="' . esc_attr__('What were you looking for?', 'tempora') . '"><button>' . esc_html__('Search', 'tempora') . '</button></form>';
-    echo '<nav><a href="' . esc_url(home_url('/')) . '">' . esc_html__('Go to the home page', 'tempora') . '</a>';
+    echo '</h1><p>' . esc_html__('The address does not exist or has changed. Search for what you wanted, or go back to the home page.', 'tempora-sole') . '</p>';
+    echo '<form role="search" method="get" action="' . esc_url(home_url('/')) . '"><input type="search" name="s" required aria-label="' . esc_attr__('What were you looking for?', 'tempora-sole') . '" placeholder="' . esc_attr__('What were you looking for?', 'tempora-sole') . '"><button>' . esc_html__('Search', 'tempora-sole') . '</button></form>';
+    echo '<nav><a href="' . esc_url(home_url('/')) . '">' . esc_html__('Go to the home page', 'tempora-sole') . '</a>';
     if ($shop > 0 && get_post_status($shop) === 'publish') {
         echo '<a href="' . esc_url((string) get_permalink($shop)) . '">' . esc_html(get_the_title($shop)) . '</a>';
     }
-    echo '</nav><p class="right" hidden>' . esc_html__('The clock, at least, is right.', 'tempora') . '</p></main>';
+    echo '</nav><p class="right" hidden>' . esc_html__('The clock, at least, is right.', 'tempora-sole') . '</p></main>';
     wp_print_inline_script_tag('(function(){var d=document,h=d.getElementById("h"),m=d.getElementById("m");function t(){var n=new Date(),i=n.getMinutes();m.setAttribute("transform","rotate("+i*6+")");h.setAttribute("transform","rotate("+(n.getHours()%12*30+i/2)+")")}t();setInterval(t,1000);d.querySelector(".right").hidden=false})()');
     echo '</body></html>';
 }

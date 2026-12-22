@@ -1,10 +1,10 @@
-=== Tempora ===
+=== Tempora SOLΞ ===
 Contributors: opnvsole
 Tags: scheduled content, opening hours, countdown, announcement bar, woocommerce discounts
 Requires at least: 6.5
 Tested up to: 7.2
 Requires PHP: 8.2
-Stable tag: 0.20.0
+Stable tag: 0.20.1
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -23,6 +23,8 @@ When time activates the experience. Tell Tempora what should happen and when. It
 * **What is coming**: a box on the dashboard and on top of the schedule with what starts in the next two weeks, the texts you still have to write and the dates that arrive with nothing prepared.
 
 Nothing is switched on when you install it.
+
+Tempora SOLΞ (also written Tempora SOLE) is developed by Notorius Vision and published by OPNV Systems. It is not related to any other company or product called Tempora.
 
 = For WooCommerce shops =
 
@@ -87,6 +89,11 @@ English and Spanish. Each notice has a single text for the whole site.
 6. What visitors see: the opening hours.
 
 == Changelog ==
+
+= 0.20.1 =
+* Addresses typed in forms only accept http, https or a path on your site.
+* The FAQ lists every feature that needs WooCommerce.
+* The plugin is now called Tempora SOLΞ, with the text domain “tempora-sole”.
 
 = 0.20.0 =
 * Whole campaigns, ready to use: Christmas from start to finish (days left until Christmas, a sign for Christmas Day saying you are closed, the end of the year and Three Kings' Day), Black Friday week (countdown the week before, an offer of the day from Monday to Thursday, the big day and Cyber Monday), Valentine's Day with a gift offer and a sign for the last minute, Halloween announced a week before and opening hours over Christmas.
@@ -165,6 +172,9 @@ English and Spanish. Each notice has a single text for the whole site.
 * Option to delete all data when the plugin is removed.
 
 == Upgrade Notice ==
+
+= 0.20.1 =
+Safer addresses in forms and the new name, Tempora SOLΞ.
 
 = 0.20.0 =
 Whole campaigns for Christmas, Black Friday week, Valentine's Day, the sales and more, holiday greetings, templates for restaurants and services, and “What is coming” on the dashboard.

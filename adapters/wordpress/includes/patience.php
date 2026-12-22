@@ -42,18 +42,18 @@ add_action('wp_enqueue_scripts', static function (): void {
         'steps' => [
             ['after' => 45, 'say' => [
                 /* translators: %s: number of seconds, always 45 or more */
-                __('You have been looking at the price for %s seconds. Still the same, right?', 'tempora'),
-                __('Staring at the price does not make it drop. We tried.', 'tempora'),
+                __('You have been looking at the price for %s seconds. Still the same, right?', 'tempora-sole'),
+                __('Staring at the price does not make it drop. We tried.', 'tempora-sole'),
             ]],
             ['after' => 300, 'say' => [
-                __('Five minutes. The price is still there. Take your time.', 'tempora'),
-                __('Five minutes. You will end up growing fond of this page.', 'tempora'),
+                __('Five minutes. The price is still there. Take your time.', 'tempora-sole'),
+                __('Five minutes. You will end up growing fond of this page.', 'tempora-sole'),
             ]],
             ['after' => 2700, 'say' => [
-                __('45 minutes together. By now the price knows you by name.', 'tempora'),
+                __('45 minutes together. By now the price knows you by name.', 'tempora-sole'),
             ],
                 /* translators: %d: units in stock */
-                'left' => __('45 minutes. The price is holding on. In stock: %d.', 'tempora')],
+                'left' => __('45 minutes. The price is holding on. In stock: %d.', 'tempora-sole')],
         ],
     ]);
 });
@@ -79,6 +79,6 @@ add_action('rest_api_init', static function (): void {
 add_action('woocommerce_thankyou', static function (mixed $id): void {
     $order = tempora_is_patient() ? wc_get_order($id) : null;
     if ($order instanceof \WC_Order && !$order->has_status(['failed', 'cancelled'])) {
-        echo '<p class="tempora-thanks">' . esc_html__('Thank you, truly. One decision less to make. If you like it, tell others; if you do not, tell us.', 'tempora') . '</p>';
+        echo '<p class="tempora-thanks">' . esc_html__('Thank you, truly. One decision less to make. If you like it, tell others; if you do not, tell us.', 'tempora-sole') . '</p>';
     }
 }, 5);

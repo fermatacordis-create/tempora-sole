@@ -11,7 +11,7 @@ msgstr ""
 "PO-Revision-Date: 2026-12-16T20:55:55+00:00\n"
 "Language: es_ES\n"
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
-"X-Domain: tempora\n"
+"X-Domain: tempora-sole\n"
 
 #: admin.php:14
 #: admin.php:787
@@ -136,7 +136,7 @@ msgstr "Cuenta atrás"
 msgid "Pop-up"
 msgstr "Ventana"
 
-#: functions.php:408
+#: functions.php:419
 msgid "Type the name of a product"
 msgstr "Escribe el nombre de un producto"
 
@@ -2112,7 +2112,7 @@ msgctxt "weekday"
 msgid "Sunday"
 msgstr "domingo"
 
-#: functions.php:460
+#: functions.php:471
 msgid "When time activates the experience. Notices, campaigns, effects and opening hours that appear and go away by themselves on their dates."
 msgstr "Cuando el tiempo activa la experiencia. Avisos, campañas, efectos y horario que aparecen y se van solos en sus fechas."
 
@@ -2120,15 +2120,15 @@ msgstr "Cuando el tiempo activa la experiencia. Avisos, campañas, efectos y hor
 msgid "A notice, a countdown, a pop-up, an effect or a discount"
 msgstr "Un aviso, una cuenta atrás, una ventana, un efecto o un descuento"
 
-#: functions.php:408
+#: functions.php:419
 msgid "No product found"
 msgstr "No hay ningún producto así"
 
-#: functions.php:408
+#: functions.php:419
 msgid "Remove"
 msgstr "Quitar"
 
-#: functions.php:459
+#: functions.php:470
 msgid "When time activates the experience. Notices, campaigns, effects, discounts and opening hours that appear and go away by themselves on their dates."
 msgstr "Cuando el tiempo activa la experiencia. Avisos, campañas, efectos, descuentos y horario que aparecen y se van solos en sus fechas."
 

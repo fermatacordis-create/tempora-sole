@@ -38,7 +38,7 @@ function tempora_left_html(\WC_Product $product): string
         $row = tempora_offer($candidate, (string) $candidate->get_price('edit'))['row'] ?? null;
         if ($row !== null && $row['show'] && $row['max'] !== '') {
             /* translators: %s: number of purchases */
-            return '<p class="tempora-left">' . esc_html(sprintf(_n('Price for the first %s purchase.', 'Price for the first %s purchases.', (int) $row['max'], 'tempora'), number_format_i18n((int) $row['max'])))
+            return '<p class="tempora-left">' . esc_html(sprintf(_n('Price for the first %s purchase.', 'Price for the first %s purchases.', (int) $row['max'], 'tempora-sole'), number_format_i18n((int) $row['max'])))
                 . ' <strong data-tempora-left="' . esc_attr($row['id']) . '"></strong></p>';
         }
     }

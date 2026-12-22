@@ -78,7 +78,7 @@ add_action('template_redirect', static function (): void {
     // 503: «vuelve luego». Los buscadores no borran lo que ya conocen.
     header('Retry-After: ' . ($site['until'] === null ? HOUR_IN_SECONDS : min(HOUR_IN_SECONDS, max(1, $site['until']->getTimestamp() - time()))));
     /* translators: %s: date */
-    tempora_works_screen($site['text'] ?: __('We are working on it', 'tempora'), 503, $site['until'], __('Estimated opening: %s', 'tempora'), false);
+    tempora_works_screen($site['text'] ?: __('We are working on it', 'tempora-sole'), 503, $site['until'], __('Estimated opening: %s', 'tempora-sole'), false);
     exit;
 }, PHP_INT_MIN);
 
@@ -86,7 +86,7 @@ add_action('template_redirect', static function (): void {
 add_filter('rest_request_before_callbacks', static function (mixed $response, mixed $handler, mixed $request): mixed {
     if (!is_wp_error($response) && $request instanceof \WP_REST_Request && tempora_site()['on'] && tempora_site()['scope'] === 'all' && !tempora_works_here()
         && preg_match('#^/(wp/v2|oembed/1\.0|wc/store(/v\d+)?/products)(/|$)#', $request->get_route()) === 1) {
-        return new \WP_Error('tempora_site_closed', __('This site is under construction. Please come back soon.', 'tempora'), ['status' => 503]);
+        return new \WP_Error('tempora_site_closed', __('This site is under construction. Please come back soon.', 'tempora-sole'), ['status' => 503]);
     }
 
     return $response;
@@ -98,7 +98,7 @@ add_action('admin_bar_menu', static function (\WP_Admin_Bar $bar): void {
     if ($site['on'] && tempora_works_here() && ($site['scope'] === 'all' || $site['pages'] !== [])) {
         $bar->add_node([
             'id' => 'tempora-site',
-            'title' => $site['scope'] === 'all' ? esc_html__('Site under construction: visitors cannot see it', 'tempora') : esc_html__('Some pages under construction: visitors cannot see them', 'tempora'),
+            'title' => $site['scope'] === 'all' ? esc_html__('Site under construction: visitors cannot see it', 'tempora-sole') : esc_html__('Some pages under construction: visitors cannot see them', 'tempora-sole'),
             'href' => current_user_can('manage_options') ? admin_url('admin.php?page=tempora') : false,
         ]);
     }
@@ -113,38 +113,38 @@ function tempora_site_box(): void
     wp_nonce_field('tempora_site');
     // El primer botón es el que pulsa la tecla Intro: que guarde la frase, no que cierre la web.
     echo '<input type="hidden" name="action" value="tempora_site" /><button name="do" value="save" hidden></button><div class="tp-site-main"><p><strong>'
-        . esc_html($site['on'] ? ($all ? __('Your site is under construction', 'tempora') : __('Some of your pages are under construction', 'tempora')) : __('Your site is open', 'tempora')) . '</strong>'
+        . esc_html($site['on'] ? ($all ? __('Your site is under construction', 'tempora-sole') : __('Some of your pages are under construction', 'tempora-sole')) : __('Your site is open', 'tempora-sole')) . '</strong>'
         . esc_html($site['on']
-            ? ($all ? __('Visitors only see the building site. You and whoever writes on the site still see everything.', 'tempora') : __('Visitors see the building site on the pages you chose. You and whoever writes on the site still see everything.', 'tempora'))
-            : __('With one click, visitors see an “under construction” page instead of yours. You keep seeing your site.', 'tempora'));
+            ? ($all ? __('Visitors only see the building site. You and whoever writes on the site still see everything.', 'tempora-sole') : __('Visitors see the building site on the pages you chose. You and whoever writes on the site still see everything.', 'tempora-sole'))
+            : __('With one click, visitors see an “under construction” page instead of yours. You keep seeing your site.', 'tempora-sole'));
     if (tempora_has_shop() && $all) {
-        echo ' ' . esc_html__('While it is closed, nobody new can come in to buy.', 'tempora');
+        echo ' ' . esc_html__('While it is closed, nobody new can come in to buy.', 'tempora-sole');
     }
-    echo '</p><a href="' . esc_url(add_query_arg('tempora_site', '1', home_url('/'))) . '" target="_blank" rel="noopener">' . esc_html__('See how it looks', 'tempora') . '</a>';
-    echo '<button name="do" value="' . ($site['on'] ? 'open' : 'close') . '">' . esc_html($site['on'] ? ($all ? __('Open the site', 'tempora') : __('Open the pages', 'tempora')) : ($all ? __('Put the whole site under construction', 'tempora') : __('Put the chosen pages under construction', 'tempora'))) . '</button></div>';
-    echo '<details open><summary>' . esc_html__('Pages, scene, messages, date and blur', 'tempora') . '</summary>';
+    echo '</p><a href="' . esc_url(add_query_arg('tempora_site', '1', home_url('/'))) . '" target="_blank" rel="noopener">' . esc_html__('See how it looks', 'tempora-sole') . '</a>';
+    echo '<button name="do" value="' . ($site['on'] ? 'open' : 'close') . '">' . esc_html($site['on'] ? ($all ? __('Open the site', 'tempora-sole') : __('Open the pages', 'tempora-sole')) : ($all ? __('Put the whole site under construction', 'tempora-sole') : __('Put the chosen pages under construction', 'tempora-sole'))) . '</button></div>';
+    echo '<details open><summary>' . esc_html__('Pages, scene, messages, date and blur', 'tempora-sole') . '</summary>';
 
-    echo '<fieldset class="tp-site-scope"><legend>' . esc_html__('What is under construction', 'tempora') . '</legend><label><input type="radio" name="scope" value="all"' . checked($all, true, false) . ' /> ' . esc_html__('The whole site', 'tempora') . '</label>'
-        . '<label><input type="radio" name="scope" value="pages"' . checked($all, false, false) . ' /> ' . esc_html__('Only the pages ticked below', 'tempora') . '</label><div class="tp-site-pages">';
+    echo '<fieldset class="tp-site-scope"><legend>' . esc_html__('What is under construction', 'tempora-sole') . '</legend><label><input type="radio" name="scope" value="all"' . checked($all, true, false) . ' /> ' . esc_html__('The whole site', 'tempora-sole') . '</label>'
+        . '<label><input type="radio" name="scope" value="pages"' . checked($all, false, false) . ' /> ' . esc_html__('Only the pages ticked below', 'tempora-sole') . '</label><div class="tp-site-pages">';
     $chosen = array_flip($site['pages']);
     foreach (get_pages(['sort_column' => 'menu_order,post_title', 'number' => 300]) as $page) {
         $depth = count(get_post_ancestors($page));
-        echo '<label><input type="checkbox" name="pages[]" value="' . esc_attr((string) $page->ID) . '"' . checked(isset($chosen[$page->ID]), true, false) . ' /> ' . esc_html(str_repeat('— ', $depth) . (get_the_title($page) ?: __('(no title)', 'tempora'))) . '</label>';
+        echo '<label><input type="checkbox" name="pages[]" value="' . esc_attr((string) $page->ID) . '"' . checked(isset($chosen[$page->ID]), true, false) . ' /> ' . esc_html(str_repeat('— ', $depth) . (get_the_title($page) ?: __('(no title)', 'tempora-sole'))) . '</label>';
     }
-    echo '</div><p class="tp-help">' . esc_html__('The other pages, the lists of posts and the shop stay open.', 'tempora') . '</p></fieldset>';
+    echo '</div><p class="tp-help">' . esc_html__('The other pages, the lists of posts and the shop stay open.', 'tempora-sole') . '</p></fieldset>';
 
-    echo '<div class="tp-grid tp-gap"><div class="tp-field"><label for="tp-site-scene">' . esc_html__('Scene', 'tempora') . '</label><select id="tp-site-scene" name="scene">';
-    foreach (tempora_works_scenes() + ['random' => __('A different one on each visit', 'tempora')] as $key => $label) {
+    echo '<div class="tp-grid tp-gap"><div class="tp-field"><label for="tp-site-scene">' . esc_html__('Scene', 'tempora-sole') . '</label><select id="tp-site-scene" name="scene">';
+    foreach (tempora_works_scenes() + ['random' => __('A different one on each visit', 'tempora-sole')] as $key => $label) {
         echo '<option value="' . esc_attr($key) . '"' . selected($site['scene'], $key, false) . '>' . esc_html($label) . '</option>';
     }
-    echo '</select><label class="tp-check"><input type="checkbox" name="picker" value="1"' . checked($site['picker'], true, false) . ' /> ' . esc_html__('Visitors can change the scene', 'tempora') . '</label></div>';
-    echo '<div class="tp-field"><label for="tp-site-title">' . esc_html__('Headline', 'tempora') . '</label><select id="tp-site-title" name="title" aria-describedby="tp-site-title-help">'
-        . '<option value="working"' . selected($site['title'], 'working', false) . '>' . esc_html__('We are working on it', 'tempora') . '</option>'
-        . '<option value="disaster"' . selected($site['title'], 'disaster', false) . '>' . esc_html(str_replace(['[', ']'], '', __('Disaster [in progress]', 'tempora'))) . '</option></select>'
-        . '<p class="tp-help" id="tp-site-title-help">' . esc_html__('Your own sentence, if you write one, goes in its place.', 'tempora') . '</p></div>';
-    echo '<div class="tp-field"><label for="tp-site-text">' . esc_html__('Your own sentence', 'tempora') . '</label><input type="text" id="tp-site-text" name="text" maxlength="120" placeholder="' . esc_attr__('We are working on it', 'tempora') . '" value="' . esc_attr($site['text']) . '" /></div>';
-    echo '<div class="tp-field"><label for="tp-site-until">' . esc_html__('Opening date', 'tempora') . '</label><input type="datetime-local" id="tp-site-until" name="until" aria-describedby="tp-site-until-help" value="' . esc_attr($site['until']?->format('Y-m-d\TH:i') ?? '') . '" /><p class="tp-help" id="tp-site-until-help">' . esc_html__('Adds the countdown, and the site opens by itself at that time. Leave it empty if you do not know yet.', 'tempora') . '</p></div>';
-    echo '<div class="tp-field"><label for="tp-site-blur">' . esc_html__('Background blur', 'tempora') . '</label><input type="range" id="tp-site-blur" name="blur" min="0" max="24" aria-describedby="tp-site-blur-help" value="' . esc_attr((string) $site['blur']) . '" /><p class="tp-help" id="tp-site-blur-help">' . esc_html__('All the way to the left, the drawing is seen in full detail.', 'tempora') . '</p></div></div>';
+    echo '</select><label class="tp-check"><input type="checkbox" name="picker" value="1"' . checked($site['picker'], true, false) . ' /> ' . esc_html__('Visitors can change the scene', 'tempora-sole') . '</label></div>';
+    echo '<div class="tp-field"><label for="tp-site-title">' . esc_html__('Headline', 'tempora-sole') . '</label><select id="tp-site-title" name="title" aria-describedby="tp-site-title-help">'
+        . '<option value="working"' . selected($site['title'], 'working', false) . '>' . esc_html__('We are working on it', 'tempora-sole') . '</option>'
+        . '<option value="disaster"' . selected($site['title'], 'disaster', false) . '>' . esc_html(str_replace(['[', ']'], '', __('Disaster [in progress]', 'tempora-sole'))) . '</option></select>'
+        . '<p class="tp-help" id="tp-site-title-help">' . esc_html__('Your own sentence, if you write one, goes in its place.', 'tempora-sole') . '</p></div>';
+    echo '<div class="tp-field"><label for="tp-site-text">' . esc_html__('Your own sentence', 'tempora-sole') . '</label><input type="text" id="tp-site-text" name="text" maxlength="120" placeholder="' . esc_attr__('We are working on it', 'tempora-sole') . '" value="' . esc_attr($site['text']) . '" /></div>';
+    echo '<div class="tp-field"><label for="tp-site-until">' . esc_html__('Opening date', 'tempora-sole') . '</label><input type="datetime-local" id="tp-site-until" name="until" aria-describedby="tp-site-until-help" value="' . esc_attr($site['until']?->format('Y-m-d\TH:i') ?? '') . '" /><p class="tp-help" id="tp-site-until-help">' . esc_html__('Adds the countdown, and the site opens by itself at that time. Leave it empty if you do not know yet.', 'tempora-sole') . '</p></div>';
+    echo '<div class="tp-field"><label for="tp-site-blur">' . esc_html__('Background blur', 'tempora-sole') . '</label><input type="range" id="tp-site-blur" name="blur" min="0" max="24" aria-describedby="tp-site-blur-help" value="' . esc_attr((string) $site['blur']) . '" /><p class="tp-help" id="tp-site-blur-help">' . esc_html__('All the way to the left, the drawing is seen in full detail.', 'tempora-sole') . '</p></div></div>';
 
     $quiet = array_flip($site['quiet']);
     $groups = tempora_works_phrases();
@@ -156,12 +156,12 @@ function tempora_site_box(): void
             $lit += isset($quiet[$item[0]]) ? 0 : 1;
         }
     }
-    $moments = ['start' => __('when someone comes in', 'tempora'), 'reload' => __('only after pressing F5', 'tempora'), 'back' => __('only when someone comes back', 'tempora'), 'mouse' => __('only when the mouse moves', 'tempora')];
+    $moments = ['start' => __('when someone comes in', 'tempora-sole'), 'reload' => __('only after pressing F5', 'tempora-sole'), 'back' => __('only when someone comes back', 'tempora-sole'), 'mouse' => __('only when the mouse moves', 'tempora-sole')];
     $names = tempora_works_scenes();
-    echo '<label class="tp-check"><input type="checkbox" name="say" value="1"' . checked($site['say'], true, false) . ' /> ' . esc_html__('Show messages in a speech bubble', 'tempora') . '</label>';
+    echo '<label class="tp-check"><input type="checkbox" name="say" value="1"' . checked($site['say'], true, false) . ' /> ' . esc_html__('Show messages in a speech bubble', 'tempora-sole') . '</label>';
     /* translators: 1: messages switched on, 2: all the messages */
-    echo '<details class="tp-say"><summary>' . esc_html(sprintf(__('Choose the messages (%1$d of %2$d on)', 'tempora'), $lit, $total)) . '</summary><p class="tp-help">'
-        . esc_html__('They take turns, jumping from one block to another. Untick any you do not want. The ones tied to a moment only appear when it really happens. If an assistant on your site listens to the “tempora:say” event, it can say them itself.', 'tempora') . '</p><input type="hidden" name="say_list" value="1" />';
+    echo '<details class="tp-say"><summary>' . esc_html(sprintf(__('Choose the messages (%1$d of %2$d on)', 'tempora-sole'), $lit, $total)) . '</summary><p class="tp-help">'
+        . esc_html__('They take turns, jumping from one block to another. Untick any you do not want. The ones tied to a moment only appear when it really happens. If an assistant on your site listens to the “tempora:say” event, it can say them itself.', 'tempora-sole') . '</p><input type="hidden" name="say_list" value="1" />';
     foreach ($groups as $group) {
         echo '<fieldset class="tp-say-block"><legend><label><input type="checkbox" class="tp-say-all" /> ' . esc_html($group['label']) . '</label></legend>';
         foreach ($group['items'] as $item) {
@@ -175,12 +175,12 @@ function tempora_site_box(): void
     wp_print_inline_script_tag("document.querySelectorAll('.tp-say-block').forEach((block) => {const all = block.querySelector('.tp-say-all'); const boxes = [...block.querySelectorAll('input[name=\"say_on[]\"]')];"
         . " const sync = () => {const on = boxes.filter((box) => box.checked).length; all.checked = on === boxes.length; all.indeterminate = on > 0 && on < boxes.length;};"
         . " all.addEventListener('change', () => boxes.forEach((box) => { box.checked = all.checked; })); boxes.forEach((box) => box.addEventListener('change', sync)); sync();});");
-    echo '<p class="tp-help">' . esc_html__('Search engines are told to come back later. Do not leave it for weeks: they could start removing your pages.', 'tempora') . '</p><button class="button" name="do" value="save">' . esc_html__('Save these changes', 'tempora') . '</button></details></form>';
+    echo '<p class="tp-help">' . esc_html__('Search engines are told to come back later. Do not leave it for weeks: they could start removing your pages.', 'tempora-sole') . '</p><button class="button" name="do" value="save">' . esc_html__('Save these changes', 'tempora-sole') . '</button></details></form>';
 }
 
 add_action('admin_post_tempora_site', static function (): void {
     if (!current_user_can('manage_options')) {
-        wp_die(esc_html__('You are not allowed to do this.', 'tempora'));
+        wp_die(esc_html__('You are not allowed to do this.', 'tempora-sole'));
     }
     check_admin_referer('tempora_site');
     $post = static fn (string $key): string => is_string($_POST[$key] ?? null) ? sanitize_text_field(wp_unslash($_POST[$key])) : '';

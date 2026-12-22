@@ -215,7 +215,7 @@ add_filter('rest_request_before_callbacks', static function (mixed $response, mi
     if (!is_wp_error($response) && $request instanceof \WP_REST_Request
         && preg_match('#^/wp/v2/pages/(\d+)#', $request->get_route(), $found) === 1
         && in_array((int) $found[1], tempora_closed_pages(), true) && !current_user_can('edit_post', (int) $found[1])) {
-        return new \WP_Error('rest_post_invalid_id', __('This page is not available right now.', 'tempora'), ['status' => 404]);
+        return new \WP_Error('rest_post_invalid_id', __('This page is not available right now.', 'tempora-sole'), ['status' => 404]);
     }
 
     return $response;
@@ -262,14 +262,14 @@ function tempora_render_closed_page(array $closed): void
 {
     ['row' => $row, 'start' => $start, 'ended' => $ended] = $closed;
     $title = match (true) {
-        $ended => $row['ended'] ?: __('This page has ended', 'tempora'),
-        $start !== null => $row['soon'] ?: ($row['works'] ? __('We are working on it', 'tempora') : __('Not open yet', 'tempora')),
-        default => __('This page is not available right now', 'tempora'),
+        $ended => $row['ended'] ?: __('This page has ended', 'tempora-sole'),
+        $start !== null => $row['soon'] ?: ($row['works'] ? __('We are working on it', 'tempora-sole') : __('Not open yet', 'tempora-sole')),
+        default => __('This page is not available right now', 'tempora-sole'),
     };
     $left = $ended || $start === null ? 0 : $start->getTimestamp() - time();
     if ($row['works'] && $left > 0) {
         /* translators: %s: date */
-        tempora_works_screen($title, 404, $start, __('Opens on %s.', 'tempora'), true);
+        tempora_works_screen($title, 404, $start, __('Opens on %s.', 'tempora-sole'), true);
 
         return;
     }
@@ -277,17 +277,17 @@ function tempora_render_closed_page(array $closed): void
         if ($left > 0) {
             $format = $start->format('Y') === wp_date('Y', null, $start->getTimezone()) ? 'day' : 'date';
             /* translators: %s: date */
-            echo '<p>' . esc_html(sprintf(__('Opens on %s.', 'tempora'), wp_date(tempora_format($format), $start->getTimestamp(), $start->getTimezone()))) . '</p>';
+            echo '<p>' . esc_html(sprintf(__('Opens on %s.', 'tempora-sole'), wp_date(tempora_format($format), $start->getTimestamp(), $start->getTimezone()))) . '</p>';
             if ($left < 90 * DAY_IN_SECONDS) {
                 echo '<div class="tempora-count" role="timer" data-left="' . esc_attr((string) $left) . '" hidden>';
-                foreach ([__('days', 'tempora'), __('hours', 'tempora'), __('min', 'tempora'), __('sec', 'tempora')] as $unit) {
+                foreach ([__('days', 'tempora-sole'), __('hours', 'tempora-sole'), __('min', 'tempora-sole'), __('sec', 'tempora-sole')] as $unit) {
                     echo '<span><b></b>' . esc_html($unit) . '</span>';
                 }
                 // Cuenta desde la hora del servidor; al llegar a cero, la página se abre sola.
                 echo '</div><script>(function(){var c=document.querySelector(".tempora-count"),b=c.querySelectorAll("b"),z=performance.now()+c.dataset.left*1000,done;function t(){var s=Math.max(0,Math.ceil((z-performance.now())/1000));[Math.floor(s/86400),Math.floor(s/3600)%24,Math.floor(s/60)%60,s%60].forEach(function(v,i){b[i].textContent=i?("0"+v).slice(-2):v});c.hidden=false;if(!s&&!done){done=1;setTimeout(function(){location.reload()},1500)}}t();setInterval(t,1000)})()</script>';
             }
         }
-        echo '<a class="tempora-go" href="' . esc_url(home_url('/')) . '">' . esc_html__('Go to the home page', 'tempora') . '</a>';
+        echo '<a class="tempora-go" href="' . esc_url(home_url('/')) . '">' . esc_html__('Go to the home page', 'tempora-sole') . '</a>';
     });
 }
 
@@ -320,12 +320,12 @@ function tempora_closed_screen(string $title, string $color, int $status, \Closu
 function tempora_works_scenes(): array
 {
     return [
-        'works' => __('Building site', 'tempora'),
-        'office' => __('Office', 'tempora'),
-        'clock' => __('Clockwork', 'tempora'),
-        'factory' => __('Factory', 'tempora'),
-        'sculptor' => __('Sculptor', 'tempora'),
-        'chapel' => __('Chapel', 'tempora'),
+        'works' => __('Building site', 'tempora-sole'),
+        'office' => __('Office', 'tempora-sole'),
+        'clock' => __('Clockwork', 'tempora-sole'),
+        'factory' => __('Factory', 'tempora-sole'),
+        'sculptor' => __('Sculptor', 'tempora-sole'),
+        'chapel' => __('Chapel', 'tempora-sole'),
     ];
 }
 
@@ -364,17 +364,17 @@ function tempora_works_screen(string $title, int $status, ?\DateTimeImmutable $o
     $left = $opens === null ? 0 : $opens->getTimestamp() - time();
     $scenes = array_keys(tempora_works_scenes());
     $scene = $site['scene'] === 'random' ? $scenes[wp_rand(0, count($scenes) - 1)] : $site['scene'];
-    $default = $title === __('We are working on it', 'tempora');
+    $default = $title === __('We are working on it', 'tempora-sole');
     $more = '';
     if ($default && $site['title'] === 'disaster') {
         /* translators: the words between [ and ] are highlighted; keep the brackets */
-        $big = __('Disaster [in progress]', 'tempora');
+        $big = __('Disaster [in progress]', 'tempora-sole');
         $title = trim(str_replace(['[', ']'], '', $big));
-        $headline = preg_replace('/\[(.+?)\]/u', '<span>$1</span>', esc_html($big)) . '<small>' . esc_html__('Welcome to the building site · come in and do not look too closely', 'tempora') . '</small>';
-        $more = __('A miracle. It happened. We will not do it again.', 'tempora');
+        $headline = preg_replace('/\[(.+?)\]/u', '<span>$1</span>', esc_html($big)) . '<small>' . esc_html__('Welcome to the building site · come in and do not look too closely', 'tempora-sole') . '</small>';
+        $more = __('A miracle. It happened. We will not do it again.', 'tempora-sole');
     } else {
         /* translators: this word is highlighted inside “We are working on it”, so write it exactly as it is there */
-        $word = __('working', 'tempora');
+        $word = __('working', 'tempora-sole');
         $headline = $default && $word !== '' ? str_replace(esc_html($word), '<span>' . esc_html($word) . '</span>', esc_html($title)) : esc_html($title);
     }
     $drawing = '';
@@ -391,23 +391,23 @@ function tempora_works_screen(string $title, int $status, ?\DateTimeImmutable $o
         . '<div class="scene" id="scene" aria-hidden="true">' . $drawing . '</div><div class="vignette"></div>';
     // phpcs:enable WordPress.Security.EscapeOutput.OutputNotEscaped
     if ($site['picker']) {
-        echo '<nav class="scene-picker" aria-label="' . esc_attr__('Scenes', 'tempora') . '">';
+        echo '<nav class="scene-picker" aria-label="' . esc_attr__('Scenes', 'tempora-sole') . '">';
         foreach (tempora_works_scenes() as $key => $label) {
             echo '<button type="button" data-scene="' . esc_attr($key) . '" aria-pressed="' . ($key === $scene ? 'true' : 'false') . '">' . esc_html($label) . '</button>';
         }
         echo '</nav>';
     }
-    echo '<p class="live-badge" aria-hidden="true"><span class="rec"></span>' . esc_html__('Live', 'tempora') . '</p>';
-    echo '<main class="overlay"><p class="site">' . esc_html($name) . '</p><div class="sign"><div class="sign-inner"><span class="dot"></span>' . esc_html__('Under construction', 'tempora') . '</div></div>'
+    echo '<p class="live-badge" aria-hidden="true"><span class="rec"></span>' . esc_html__('Live', 'tempora-sole') . '</p>';
+    echo '<main class="overlay"><p class="site">' . esc_html($name) . '</p><div class="sign"><div class="sign-inner"><span class="dot"></span>' . esc_html__('Under construction', 'tempora-sole') . '</div></div>'
         . '<h1 id="headline">' . wp_kses($headline, ['span' => [], 'small' => []]) . '</h1>';
     if ($left > 0) {
-        echo '<div class="countdown" id="countdown" role="timer" data-left="' . esc_attr((string) $left) . '" data-open="' . esc_attr__('We are open!', 'tempora') . '"' . ($more !== '' ? ' data-more="' . esc_attr($more) . '"' : '') . ' hidden>';
-        foreach ([__('days', 'tempora'), __('hours', 'tempora'), __('min', 'tempora'), __('sec', 'tempora')] as $unit) {
+        echo '<div class="countdown" id="countdown" role="timer" data-left="' . esc_attr((string) $left) . '" data-open="' . esc_attr__('We are open!', 'tempora-sole') . '"' . ($more !== '' ? ' data-more="' . esc_attr($more) . '"' : '') . ' hidden>';
+        foreach ([__('days', 'tempora-sole'), __('hours', 'tempora-sole'), __('min', 'tempora-sole'), __('sec', 'tempora-sole')] as $unit) {
             echo '<div class="cell"><b></b><small>' . esc_html($unit) . '</small></div>';
         }
         echo '</div><p class="sub">' . wp_kses(str_replace('%s', '<b>' . esc_html(wp_date(tempora_format('date'), $opens->getTimestamp(), $opens->getTimezone())) . '</b>', esc_html($when)), ['b' => []]) . '</p>';
     } else {
-        echo '<p class="sub">' . esc_html__('Please come back soon.', 'tempora') . '</p>';
+        echo '<p class="sub">' . esc_html__('Please come back soon.', 'tempora-sole') . '</p>';
     }
     $say = $site['say'] ? tempora_works_say($site['quiet']) : [];
     if ($say !== []) {
@@ -415,12 +415,12 @@ function tempora_works_screen(string $title, int $status, ?\DateTimeImmutable $o
         echo '<p class="ticker" id="ticker" hidden><span class="tag" id="tag"></span><span id="phrase"></span><span class="caret" aria-hidden="true">▌</span></p>';
     }
     if ($home) {
-        echo '<a class="home" href="' . esc_url(home_url('/')) . '">' . esc_html__('Go to the home page', 'tempora') . '</a>';
+        echo '<a class="home" href="' . esc_url(home_url('/')) . '">' . esc_html__('Go to the home page', 'tempora-sole') . '</a>';
     }
     /* translators: %s: two keys of the keyboard, [ and ] */
-    echo '</main><p class="hint" id="hint" aria-hidden="true">' . sprintf(esc_html__('Press %s to adjust the blur', 'tempora'), '<kbd>[</kbd> <kbd>]</kbd>')
-        . ($site['picker'] ? ' · ' . esc_html__('Change the scene at the top left', 'tempora') : '') . '</p>'
-        . '<button type="button" class="stop" id="stop" hidden data-other="' . esc_attr__('Resume the animation', 'tempora') . '">' . esc_html__('Stop the animation', 'tempora') . '</button>';
+    echo '</main><p class="hint" id="hint" aria-hidden="true">' . sprintf(esc_html__('Press %s to adjust the blur', 'tempora-sole'), '<kbd>[</kbd> <kbd>]</kbd>')
+        . ($site['picker'] ? ' · ' . esc_html__('Change the scene at the top left', 'tempora-sole') : '') . '</p>'
+        . '<button type="button" class="stop" id="stop" hidden data-other="' . esc_attr__('Resume the animation', 'tempora-sole') . '">' . esc_html__('Stop the animation', 'tempora-sole') . '</button>';
     if ($say !== []) {
         wp_print_inline_script_tag((string) wp_json_encode(['g' => $say], JSON_HEX_TAG | JSON_HEX_AMP | JSON_UNESCAPED_UNICODE), ['type' => 'application/json', 'id' => 'tempora-say']);
     }
@@ -441,14 +441,14 @@ function tempora_page_note(int $page): string
         return '';
     }
     if (isset($now['open'][$page])) {
-        return __('Tempora: open now', 'tempora');
+        return __('Tempora: open now', 'tempora-sole');
     }
     $closed = tempora_closed_page($page);
 
     return $closed['start'] === null
-        ? __('Tempora: closed', 'tempora')
+        ? __('Tempora: closed', 'tempora-sole')
         /* translators: %s: date */
-        : sprintf(__('Tempora: closed until %s', 'tempora'), wp_date(tempora_format('full'), $closed['start']->getTimestamp(), $closed['start']->getTimezone()));
+        : sprintf(__('Tempora: closed until %s', 'tempora-sole'), wp_date(tempora_format('full'), $closed['start']->getTimestamp(), $closed['start']->getTimezone()));
 }
 
 add_filter('display_post_states', static function (mixed $states, mixed $post): mixed {
@@ -463,7 +463,7 @@ add_action('admin_bar_menu', static function (\WP_Admin_Bar $bar): void {
     if ($page > 0 && in_array($page, tempora_closed_pages(), true)) {
         $bar->add_node([
             'id' => 'tempora-page',
-            'title' => esc_html(tempora_page_note($page) . '. ' . __('Visitors cannot see it', 'tempora')),
+            'title' => esc_html(tempora_page_note($page) . '. ' . __('Visitors cannot see it', 'tempora-sole')),
             'href' => current_user_can('manage_options') ? admin_url('admin.php?page=tempora') : false,
         ]);
     }

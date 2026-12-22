@@ -74,9 +74,9 @@ function tempora_coming(array $settings, \DateTimeImmutable $now): array
         $list[] = [
             'text' => $left <= 1
                 /* translators: 1: name of what starts, 2: date */
-                ? sprintf(__('“%1$s” starts tomorrow, %2$s.', 'tempora'), $item['title'], tempora_date($item['date']))
+                ? sprintf(__('“%1$s” starts tomorrow, %2$s.', 'tempora-sole'), $item['title'], tempora_date($item['date']))
                 /* translators: 1: name of what starts, 2: number of days, 3: date */
-                : sprintf(__('“%1$s” starts in %2$d days, on %3$s.', 'tempora'), $item['title'], $left, tempora_date($item['date'])),
+                : sprintf(__('“%1$s” starts in %2$d days, on %3$s.', 'tempora-sole'), $item['title'], $left, tempora_date($item['date'])),
             'url' => $agenda, 'kind' => 'next', 'at' => $item['at'],
         ];
     }
@@ -84,7 +84,7 @@ function tempora_coming(array $settings, \DateTimeImmutable $now): array
         $list[] = [
             'text' => sprintf(
                 /* translators: 1: campaign or notice name, 2: how many texts */
-                _n('“%1$s”: %2$d text is still for you to write. Until you do, it does not appear on the site.', '“%1$s”: %2$d texts are still for you to write. Until you do, they do not appear on the site.', $item['count'], 'tempora'),
+                _n('“%1$s”: %2$d text is still for you to write. Until you do, it does not appear on the site.', '“%1$s”: %2$d texts are still for you to write. Until you do, they do not appear on the site.', $item['count'], 'tempora-sole'),
                 $item['title'],
                 $item['count']
             ),
@@ -106,7 +106,7 @@ function tempora_coming(array $settings, \DateTimeImmutable $now): array
             $ideas[] = [
                 'text' => sprintf(
                     /* translators: 1: template name, such as “Halloween”, 2: number of days */
-                    __('“%1$s” starts in %2$d days and you have nothing ready. There is a template for it.', 'tempora'),
+                    __('“%1$s” starts in %2$d days and you have nothing ready. There is a template for it.', 'tempora-sole'),
                     $template['name'],
                     $days($now->setTimestamp($first))
                 ),
@@ -126,15 +126,15 @@ function tempora_render_coming(array $items, bool $hideEmpty): void
 {
     if ($items === []) {
         if (!$hideEmpty) {
-            echo '<p class="tp-coming-none">' . esc_html__('Nothing coming in the next two weeks.', 'tempora') . ' <a href="' . esc_url(tempora_wizard_url()) . '">' . esc_html__('Open the assistant', 'tempora') . '</a></p>';
+            echo '<p class="tp-coming-none">' . esc_html__('Nothing coming in the next two weeks.', 'tempora-sole') . ' <a href="' . esc_url(tempora_wizard_url()) . '">' . esc_html__('Open the assistant', 'tempora-sole') . '</a></p>';
         }
 
         return;
     }
     $links = [
-        'next' => __('See it in the schedule', 'tempora'),
-        'blank' => __('Write it', 'tempora'),
-        'idea' => __('Prepare it', 'tempora'),
+        'next' => __('See it in the schedule', 'tempora-sole'),
+        'blank' => __('Write it', 'tempora-sole'),
+        'idea' => __('Prepare it', 'tempora-sole'),
     ];
     echo '<ul class="tp-coming-list">';
     foreach ($items as $item) {
@@ -147,11 +147,11 @@ add_action('wp_dashboard_setup', static function (): void {
     if (!current_user_can('manage_options')) {
         return;
     }
-    wp_add_dashboard_widget('tempora_coming', __('Tempora: what is coming', 'tempora'), static function (): void {
+    wp_add_dashboard_widget('tempora_coming', __('Tempora: what is coming', 'tempora-sole'), static function (): void {
         $settings = tempora_get_settings();
         $now = new \DateTimeImmutable('now', new \DateTimeZone(tempora_resolve_timezone($settings)));
         $items = tempora_coming($settings, $now);
-        echo '<p>' . esc_html__('So you have time to get ready. Only you see this.', 'tempora') . '</p>';
+        echo '<p>' . esc_html__('So you have time to get ready. Only you see this.', 'tempora-sole') . '</p>';
         tempora_render_coming($items, false);
     });
 });

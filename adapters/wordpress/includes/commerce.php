@@ -55,7 +55,7 @@ function tempora_picker_assets(): void
 /** Buscador de productos. Sin JavaScript se ven los ya elegidos. @param list<int> $chosen */
 function tempora_product_picker(string $name, string $id, array $chosen): void
 {
-    echo '<select multiple class="wc-product-search" style="width:100%" id="' . esc_attr($id) . '" name="' . esc_attr($name) . '[]" data-placeholder="' . esc_attr__('Type the name of a product', 'tempora') . '" data-action="woocommerce_json_search_products">';
+    echo '<select multiple class="wc-product-search" style="width:100%" id="' . esc_attr($id) . '" name="' . esc_attr($name) . '[]" data-placeholder="' . esc_attr__('Type the name of a product', 'tempora-sole') . '" data-action="woocommerce_json_search_products">';
     foreach ($chosen as $product) {
         // Con su referencia, como en el buscador: puede haber dos con el mismo nombre.
         $item = tempora_has_shop() ? wc_get_product($product) : null;
@@ -265,9 +265,9 @@ add_filter('woocommerce_get_price_html', static function (mixed $html, mixed $pr
     // Con variantes de precios distintos, el de después lo dice cada una al elegirla.
     return '<span class="tempora-launch">' . (count($after) === 1
         /* translators: 1: launch price, 2: price afterwards */
-        ? sprintf(esc_html__('Launch price: %1$s. Then, %2$s.', 'tempora'), '<strong>' . $html . '</strong>', wc_price((float) array_key_first($after)))
+        ? sprintf(esc_html__('Launch price: %1$s. Then, %2$s.', 'tempora-sole'), '<strong>' . $html . '</strong>', wc_price((float) array_key_first($after)))
         /* translators: %s: launch price */
-        : sprintf(esc_html__('Launch price: %s', 'tempora'), '<strong>' . $html . '</strong>')) . '</span>';
+        : sprintf(esc_html__('Launch price: %s', 'tempora-sole'), '<strong>' . $html . '</strong>')) . '</span>';
 }, 20, 2);
 
 // Un cupón que no vale para productos rebajados tampoco vale sobre un precio de lanzamiento.
@@ -358,7 +358,7 @@ add_filter('woocommerce_coupon_error', static function (mixed $error, mixed $err
     return match (true) {
         !$known => $error,
         /* translators: %s: date */
-        $starts !== null => esc_html(sprintf(__('This coupon is valid from %s.', 'tempora'), wp_date(tempora_format('day'), $starts->getTimestamp(), $starts->getTimezone()))),
-        default => esc_html__('This coupon has ended.', 'tempora'),
+        $starts !== null => esc_html(sprintf(__('This coupon is valid from %s.', 'tempora-sole'), wp_date(tempora_format('day'), $starts->getTimestamp(), $starts->getTimezone()))),
+        default => esc_html__('This coupon has ended.', 'tempora-sole'),
     };
 }, 20, 3);

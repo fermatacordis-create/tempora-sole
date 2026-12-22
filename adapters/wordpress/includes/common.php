@@ -11,15 +11,15 @@ function tempora_format(string $name): string
 {
     return match ($name) {
         /* translators: date format with day and month, see https://www.php.net/date */
-        'day' => _x('F j', 'date format', 'tempora'),
+        'day' => _x('F j', 'date format', 'tempora-sole'),
         /* translators: date format with day, month and year, see https://www.php.net/date */
-        'date' => _x('F j, Y', 'date format', 'tempora'),
+        'date' => _x('F j, Y', 'date format', 'tempora-sole'),
         /* translators: date format with weekday, day and month, see https://www.php.net/date */
-        'today' => _x('l, F j', 'date format', 'tempora'),
+        'today' => _x('l, F j', 'date format', 'tempora-sole'),
         /* translators: short date format with day and month, see https://www.php.net/date */
-        'short' => _x('M j', 'date format', 'tempora'),
+        'short' => _x('M j', 'date format', 'tempora-sole'),
         /* translators: short date format with day, month and year, see https://www.php.net/date */
-        'full' => _x('M j, Y', 'date format', 'tempora'),
+        'full' => _x('M j, Y', 'date format', 'tempora-sole'),
         default => $name,
     };
 }
@@ -28,7 +28,7 @@ function tempora_format(string $name): string
 function tempora_percent(string $amount): string
 {
     /* translators: %s: number. Keep the double percent sign: it prints one. */
-    return sprintf(_x('%s%%', 'percentage', 'tempora'), $amount);
+    return sprintf(_x('%s%%', 'percentage', 'tempora-sole'), $amount);
 }
 
 function tempora_get_settings(): array
@@ -95,25 +95,25 @@ function tempora_text_color(string $background): string
 function tempora_egg(): array
 {
     return ['src' => add_query_arg('ver', TEMPORA_VERSION, tempora_asset('egg.js')), 'say' => [
-        __('Sorry, wrong century.', 'tempora'),
+        __('Sorry, wrong century.', 'tempora-sole'),
         /* translators: %s: current year. Said by a time traveller. */
-        __('Is it %s already? How time flies.', 'tempora'),
-        __('Don’t mind me, I only came to check the time.', 'tempora'),
-        __('I come from tomorrow. It goes well.', 'tempora'),
-        __('I have been counting for a hundred years. About time someone looked at me.', 'tempora'),
-        __('Chronos slips away. Kairos only shows up if you are paying attention.', 'tempora'),
-        __('The future is still being woven.', 'tempora'),
+        __('Is it %s already? How time flies.', 'tempora-sole'),
+        __('Don’t mind me, I only came to check the time.', 'tempora-sole'),
+        __('I come from tomorrow. It goes well.', 'tempora-sole'),
+        __('I have been counting for a hundred years. About time someone looked at me.', 'tempora-sole'),
+        __('Chronos slips away. Kairos only shows up if you are paying attention.', 'tempora-sole'),
+        __('The future is still being woven.', 'tempora-sole'),
     ],
         /* translators: said by a time traveller at dusk */
-        'dusk' => __('At this hour, even dates get lost.', 'tempora'),
-        'year' => __('Happy New Year!', 'tempora'),
+        'dusk' => __('At this hour, even dates get lost.', 'tempora-sole'),
+        'year' => __('Happy New Year!', 'tempora-sole'),
     ];
 }
 
 /** Las frases que la web puede decir, y el botón para que se calle. */
 function tempora_say(string $kind, array $lines): void
 {
-    $lines['hush'] = __('Do not disturb', 'tempora');
+    $lines['hush'] = __('Do not disturb', 'tempora-sole');
     wp_enqueue_script('tempora-aside', tempora_asset('aside.js'), [], TEMPORA_VERSION, ['in_footer' => true, 'strategy' => 'defer']);
     wp_add_inline_script('tempora-aside', '(window.TemporaAside=window.TemporaAside||{}).' . $kind . '=' . wp_json_encode($lines) . ';', 'before');
 }
