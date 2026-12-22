@@ -23,7 +23,7 @@
 .tp-now::before{content:"";position:absolute;top:0;left:-3px;width:8px;height:8px;border-radius:50%;background:var(--sun)}
 
 /* Pestañas */
-.tp-tabs{display:flex;gap:4px;margin:18px 0}
+.tp-tabs{display:flex;flex-wrap:wrap;justify-content:center;gap:4px;margin:18px 0}
 .tp-tabs button{padding:9px 18px;border:0;border-radius:99px;background:none;color:var(--ink);font-size:15px;font-weight:600;cursor:pointer}
 .tp-tabs button:hover{background:#e3e7ee}
 .tp-tabs button[aria-selected=true]{background:var(--ink);color:#fff}
@@ -91,7 +91,7 @@
 /* Solo se enseñan los campos que hacen falta */
 .tp-body:has(.tp-tile-effect :checked) .tp-for-content,.tp-body:not(:has(.tp-tile-effect :checked)) .tp-for-effect,
 .tp-body:has(.tp-field-when option:not([value=""]):checked) :is(.tp-field-from,.tp-field-to,.tp-field-yearly),
-.tp-body:has(.tp-field-when option[value=""]:checked) :is(.tp-field-before,.tp-field-after),
+.tp-body:has(.tp-field-when option[value=""]:checked) :is(.tp-field-before,.tp-field-after,.tp-field-shift),
 .tp-body:has([value=countdown]:checked) .tp-field-after,
 .tp-body:has([value=popup]:checked) .tp-field-look,
 .tp-body:not(:has([value=popup]:checked)) .tp-field-detail{display:none}
@@ -309,3 +309,20 @@
 .tp-hours:has([name$="[via]"][value=none]:checked) .tp-contact,.tp-hours:has([value=url]:checked) [data-not=url]{display:none}
 @media (max-width:1180px){.tp-hours{grid-template-columns:minmax(0,1fr)}.tp-hours-now{position:static}}
 @media (max-width:782px){.tp-day strong{width:100%}.tp-tabs{flex-wrap:wrap}}
+
+/* Centrado: en pantallas anchas la página queda en medio, no pegada a la izquierda */
+.wrap.tp{margin-left:auto;margin-right:auto;padding-right:20px}
+@media (max-width:782px){.wrap.tp{padding-right:10px}}
+.tp .tp-lead{margin-left:auto;margin-right:auto;text-align:center}
+/* La web en obras, avisada arriba mientras esté cerrada */
+.tp-site-alert{margin:14px 0 0;padding:12px 18px;border:1px solid var(--sun);border-radius:12px;background:#fff3df;color:var(--ink);font-size:14px;text-align:center}
+.tp-site-alert a{margin-left:6px;color:var(--ink);font-weight:600}
+.tp-badge.is-on{background:#b3261e;color:#fff}
+#tp-works .tp-site{margin-top:0}
+/* Lo que viene */
+.tp-coming{margin-bottom:14px;padding:14px 20px;border:1px solid var(--line);border-left:4px solid var(--sun);border-radius:12px;background:var(--paper)}
+.tp-coming .tp-label{margin:0 0 6px}
+.tp-coming-list{margin:0;padding:0;list-style:none}
+.tp-coming-list li{margin:6px 0;line-height:1.5}
+.tp-coming-list li.is-blank span{color:#8a4b00}
+.tp-coming-list a{color:var(--ink);font-weight:600}

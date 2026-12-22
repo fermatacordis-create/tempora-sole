@@ -49,6 +49,32 @@ final class WordPressAgendaTest extends TestCase
         $this->assertFalse($this->shows(self::SALE, '2026-10-16 00:00:00'));
     }
 
+    public function test_a_day_can_fall_some_days_before_its_date(): void
+    {
+        // Black Friday 2026 es el 27 de noviembre: la oferta del lunes cae el 23.
+        $monday = ['when' => 'black-friday', 'shift' => '-4', 'from' => '', 'to' => '', 'text' => 'Oferta del lunes'] + self::SALE;
+        $at = fn (string $now): bool => $this->visit($monday, $now, 0, ['commercial'])[0] === ['agenda-aaaaaaaa'];
+        $this->assertFalse($at('2026-11-22 23:59:59'));
+        $this->assertTrue($at('2026-11-23 10:00:00'));
+        $this->assertFalse($at('2026-11-24 00:00:01'));
+        $this->assertFalse($at('2026-11-27 10:00:00'));
+        // Moverlo y alargarlo a la vez: del lunes al miércoles.
+        $this->assertTrue($this->visit(['after' => '2'] + $monday, '2026-11-25 10:00:00', 0, ['commercial'])[0] === ['agenda-aaaaaaaa']);
+        $this->assertSame(-90, Agenda::normalize(['shift' => '-400'])['shift']);
+    }
+
+    public function test_a_text_left_to_write_never_reaches_the_site(): void
+    {
+        $blank = ['what' => 'popup', 'text' => 'Oferta de hoy', 'detail' => '[Escribe la oferta del lunes…]'] + self::SALE;
+        $this->assertTrue(Agenda::unfinished(Agenda::normalize($blank)));
+        $this->assertFalse($this->shows($blank, '2026-10-01 12:00:00'));
+        $done = ['detail' => 'Dos por uno en bufandas'] + $blank;
+        $this->assertFalse(Agenda::unfinished(Agenda::normalize($done)));
+        $this->assertTrue($this->shows($done, '2026-10-01 12:00:00'));
+        // Unos corchetes cualquiera no son un hueco.
+        $this->assertFalse(Agenda::unfinished(Agenda::normalize(['text' => 'Rebajas [solo online]'] + self::SALE)));
+    }
+
     public function test_sale_repeats_only_if_asked(): void
     {
         $this->assertFalse($this->shows(self::SALE, '2027-10-01 12:00:00'));

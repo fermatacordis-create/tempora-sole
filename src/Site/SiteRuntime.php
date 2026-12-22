@@ -61,7 +61,7 @@ final class SiteRuntime
             $entries[] = [$message, $message === null ? null : ($registry[$message->eventId] ?? null)];
         }
         foreach (Agenda::rows($settings) as $row) {
-            if ($row['on']) {
+            if ($row['on'] && !Agenda::unfinished($row)) {
                 $entries[] = [Agenda::message($row), Agenda::rule($row, $registry)];
             }
         }

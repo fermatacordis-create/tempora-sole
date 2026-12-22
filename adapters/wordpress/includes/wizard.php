@@ -255,11 +255,12 @@ function tempora_render_wizard_edit(array $card, array $in, array $errors, array
 
     $hasText = false;
     $hasBack = false;
+    $hasBlank = false;
     echo '<ul class="tw-pieces">';
     foreach ($card['pieces'] as $key => $piece) {
         $edited = is_array($in['p'][$key] ?? null) ? $in['p'][$key] : [];
         $field = static fn (string $k): string => $name('[p][' . $key . '][' . $k . ']');
-        echo '<li data-what="' . esc_attr($piece['what']) . '" data-look="' . esc_attr($piece['look'] ?? 'bar') . '"><label class="tp-check"><input type="checkbox" name="' . esc_attr($field('on')) . '" value="1"' . checked($in === [] ? empty($piece['off']) : !empty($edited['on']), true, false) . ' /> <strong>' . esc_html((tempora_content_names() + $effects + tempora_commerce_names() + tempora_page_names())[$piece['what']]) . '</strong></label><span class="tw-when">' . esc_html($card['when'][$key][1]) . '</span>';
+        echo '<li data-what="' . esc_attr($piece['what']) . '" data-look="' . esc_attr($piece['look'] ?? 'bar') . '"><label class="tp-check"><input type="checkbox" name="' . esc_attr($field('on')) . '" value="1"' . checked($in === [] ? empty($piece['off']) : !empty($edited['on']), true, false) . ' /> <strong>' . esc_html($piece['name'] ?? (tempora_content_names() + $effects + tempora_commerce_names() + tempora_page_names())[$piece['what']]) . '</strong></label><span class="tw-when">' . esc_html($card['when'][$key][1]) . '</span>';
         if (isset($piece['amount'])) {
             echo '<span class="tw-money">';
             if ($piece['what'] === 'coupon') {
@@ -286,6 +287,7 @@ function tempora_render_wizard_edit(array $card, array $in, array $errors, array
         } elseif (!isset($effects[$piece['what']])) {
             $hasText = true;
             $hasBack = $hasBack || str_contains(Templates::canon($piece['text'] . ($piece['detail'] ?? '')), Templates::BACK);
+            $hasBlank = $hasBlank || preg_match(Agenda::BLANK, $piece['text'] . ' ' . ($piece['detail'] ?? '')) === 1;
             echo '<input type="text" maxlength="200" data-k="text" name="' . esc_attr($field('text')) . '" aria-label="' . esc_attr__('Text', 'tempora') . '" value="' . esc_attr((string) ($edited['text'] ?? $piece['text'])) . '" />';
             if ($piece['what'] === 'popup') {
                 echo '<input type="text" maxlength="400" data-k="detail" name="' . esc_attr($field('detail')) . '" aria-label="' . esc_attr__('Explanation', 'tempora') . '" value="' . esc_attr((string) ($edited['detail'] ?? $piece['detail'])) . '" />';
@@ -296,6 +298,9 @@ function tempora_render_wizard_edit(array $card, array $in, array $errors, array
     echo '</ul>';
     if (array_filter($card['pieces'], static fn (array $piece): bool => $piece['what'] === 'discount') !== []) {
         echo '<p class="tp-help">' . esc_html(isset($card['products']) ? __('The discount really lowers the prices. To choose categories, open it in the schedule afterwards.', 'tempora') : __('The discount applies to the whole shop and really lowers the prices. To limit it to some products or categories, open it in the schedule afterwards.', 'tempora')) . '</p>';
+    }
+    if ($hasBlank) {
+        echo '<p class="tp-help">' . esc_html__('What is between [ and …] is for you to write. Until you do, that piece does not appear on the site, and Tempora reminds you a week before.', 'tempora') . '</p>';
     }
     if ($hasBack) {
         echo '<p class="tp-help">' . esc_html(isset($card['pieces']['presale'])

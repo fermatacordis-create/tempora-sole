@@ -4,7 +4,7 @@ Tags: scheduled content, opening hours, countdown, announcement bar, woocommerce
 Requires at least: 6.5
 Tested up to: 7.2
 Requires PHP: 8.2
-Stable tag: 0.19.1
+Stable tag: 0.20.0
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -19,7 +19,8 @@ When time activates the experience. Tell Tempora what should happen and when. It
 * **Seasonal effects**: snow, lights, fireworks, leaves, petals and more. They respect the reduced motion setting, and lasting ones have a stop button.
 * **Pages with dates**: a page opens and closes by itself. Outside its dates, visitors are told why or sent somewhere else.
 * **Opening hours**: "Open until 8:00 pm" or "Closed. We open tomorrow at 9:30 am", with your week and a button to write to you by WhatsApp, email or your contact page.
-* **Assistant**: ready-made templates for sales, holidays, vacations and changes of season. Nothing changes on your site until the last step.
+* **Assistant**: ready-made templates for sales, holidays, vacations and changes of season, and whole campaigns: Christmas from December 1 to Three Kings' Day, Black Friday week with an offer of the day, Valentine's Day, opening hours over Christmas and templates for restaurants. Nothing changes on your site until the last step.
+* **What is coming**: a box on the dashboard and on top of the schedule with what starts in the next two weeks, the texts you still have to write and the dates that arrive with nothing prepared.
 
 Nothing is switched on when you install it.
 
@@ -87,6 +88,16 @@ English and Spanish. Each notice has a single text for the whole site.
 
 == Changelog ==
 
+= 0.20.0 =
+* Whole campaigns, ready to use: Christmas from start to finish (days left until Christmas, a sign for Christmas Day saying you are closed, the end of the year and Three Kings' Day), Black Friday week (countdown the week before, an offer of the day from Monday to Thursday, the big day and Cyber Monday), Valentine's Day with a gift offer and a sign for the last minute, Halloween announced a week before and opening hours over Christmas.
+* New templates for restaurants and bars: tables for the holidays, take-away menu and Valentine's dinner.
+* Templates can leave a gap for you to write, such as “[Write Monday's offer…]”. Until you write it, that piece does not appear on the site.
+* A piece can fall some days before or after its date: “the Monday before Black Friday”.
+* “What is coming”: on the dashboard and on top of the schedule, what starts in the next two weeks, the texts still to write and the dates coming with nothing prepared.
+* “Under construction” has its own tab. While the site is closed, a notice on top says so.
+* The Tempora screen is centred on wide screens.
+* When a calendar is missing, the schedule says which one and gives the name of the day (“Christmas”), not its code.
+
 = 0.19.1 =
 * The “under construction” page has a hook, “tempora_works_footer”, so another plugin can show its site assistant there and let it say the messages.
 
@@ -151,6 +162,9 @@ English and Spanish. Each notice has a single text for the whole site.
 * Option to delete all data when the plugin is removed.
 
 == Upgrade Notice ==
+
+= 0.20.0 =
+Whole campaigns for Christmas, Black Friday week and Valentine's Day, templates for restaurants, and “What is coming” on the dashboard.
 
 = 0.19.1 =
 The site assistant of another plugin can now say the “under construction” messages.

@@ -7,6 +7,7 @@ if (!defined('ABSPATH')) {
 }
 
 require_once __DIR__ . '/wizard.php';
+require_once __DIR__ . '/coming.php';
 
 add_action('admin_menu', static function (): void {
     add_menu_page('Tempora', 'Tempora', 'manage_options', 'tempora', 'tempora_render_admin_page', 'dashicons-clock', 58);
@@ -228,6 +229,28 @@ function tempora_class_names(): array
     ];
 }
 
+/**
+ * Nombre de un día de calendario y el calendario que lo trae, aunque no esté marcado: «Navidad», «Cristianismo».
+ *
+ * @return array{0:string,1:string}
+ */
+function tempora_event_home(string $eventId): array
+{
+    static $map = null;
+    if ($map === null) {
+        $map = [];
+        $packs = tempora_packs();
+        foreach ($packs->available() as $pack) {
+            $info = $packs->describe($pack, get_locale());
+            foreach ($info['events'] as $id => $name) {
+                $map[(string) $id] ??= [$name, $info['title']];
+            }
+        }
+    }
+
+    return $map[$eventId] ?? [$eventId, ''];
+}
+
 function tempora_date(\DateTimeImmutable $date, string $format = 'full'): string
 {
     return (string) wp_date(tempora_format($format), $date->getTimestamp(), $date->getTimezone());
@@ -256,9 +279,13 @@ function tempora_agenda_status(array $row, ?\Tempora\Rules\Rule $rule, ?\Tempora
     return match (true) {
         !$row['on'] && $page === 'publish' => ['state' => 'off', 'label' => __('Off: always visible', 'tempora'), 'dates' => $dates],
         !$row['on'] => ['state' => 'off', 'label' => __('Off', 'tempora'), 'dates' => $dates],
+        \Tempora\Site\Agenda::unfinished($row) => ['state' => 'error', 'label' => __('Write its text', 'tempora'), 'dates' => $dates],
         \Tempora\Site\Agenda::isCommerce($row) && !in_array($row['what'], tempora_commerce_kinds(), true) => ['state' => 'error', 'label' => __('Needs WooCommerce', 'tempora'), 'dates' => $dates],
         in_array($page, ['gone', 'trash'], true) => ['state' => 'error', 'label' => __('The page no longer exists', 'tempora'), 'dates' => $dates],
-        $rule === null => ['state' => 'error', 'label' => __('Its calendar is missing', 'tempora'), 'dates' => __('Tick it in the Calendars tab', 'tempora')],
+        $rule === null => ['state' => 'error', 'label' => __('Its calendar is missing', 'tempora'), 'dates' => tempora_event_home($row['when'])[1] !== ''
+            /* translators: %s: calendar name, such as “Christianity” */
+            ? sprintf(__('Tick “%s” in the Calendars tab', 'tempora'), tempora_event_home($row['when'])[1])
+            : __('Tick it in the Calendars tab', 'tempora')],
         $next === null => ['state' => 'done', 'label' => __('Finished', 'tempora'), 'dates' => $dates],
         !in_array($page, ['', 'publish'], true) => ['state' => 'error', 'label' => __('The page is not published yet', 'tempora'), 'dates' => $dates],
         $next->contains($now) => ['state' => 'live', 'label' => __('Active now', 'tempora'), 'dates' => $dates],
@@ -285,7 +312,7 @@ function tempora_render_dates(string $name, string $id, array $row, array $event
         echo '</optgroup>';
     }
     if (!$known) {
-        echo '<option value="' . esc_attr($row['when']) . '" selected>' . esc_html($row['when']) . '</option>';
+        echo '<option value="' . esc_attr($row['when']) . '" selected>' . esc_html(tempora_event_home($row['when'])[0]) . '</option>';
     }
     echo '</select>';
     if ($events === []) {
@@ -298,6 +325,7 @@ function tempora_render_dates(string $name, string $id, array $row, array $event
     if ($margins) {
         $input('before', __('Start days before', 'tempora'), 'number', 'min="0" max="90"');
         $input('after', __('Continue days after', 'tempora'), 'number', 'min="0" max="90"');
+        $input('shift', __('Move it: days before (−) or after', 'tempora'), 'number', 'min="-90" max="90"');
     }
     echo '</div>';
 }
@@ -630,7 +658,7 @@ function tempora_render_admin_page(): void
         $items[] = [
             'row' => $plain[$i], 'status' => $status, 'tokens' => tempora_tokens($row, $effective, $next?->end), 'kind' => $titles[$row['what']],
             'title' => tempora_fill(tempora_row_title($row), tempora_tokens($row, $effective, $next?->end)), 'uses' => $uses,
-            'when' => $row['when'] === '' ? '' : ($names[$row['when']] ?? $row['when']),
+            'when' => $row['when'] === '' ? '' : ($names[$row['when']] ?? tempora_event_home($row['when'])[0]),
             'color' => match (true) {
                 $effect => '#f2a541',
                 \Tempora\Site\Agenda::isCommerce($row) => '#2f9e69',
@@ -712,8 +740,11 @@ function tempora_render_admin_page(): void
         echo '<div class="notice notice-warning"><p>' . esc_html(sprintf(__('The link with “%s” will do nothing: that event does not exist or its calendar is not ticked.', 'tempora'), $eventId)) . '</p></div>';
     }
 
-    if (tempora_has_pages()) {
-        tempora_site_box();
+    // La web en obras tiene su pestaña; mientras esté cerrada, se avisa aquí arriba.
+    $works = tempora_has_pages() ? tempora_site() : null;
+    if ($works !== null && $works['on']) {
+        echo '<p class="tp-site-alert"><strong>' . esc_html($works['scope'] === 'all' ? __('Your site is under construction', 'tempora') : __('Some of your pages are under construction', 'tempora')) . '</strong> '
+            . esc_html__('Visitors cannot see it.', 'tempora') . ' <a href="#works" data-tab="works">' . esc_html__('Open it or change it', 'tempora') . '</a></p>';
     }
 
     // Cabecera: el año a la vista.
@@ -753,10 +784,16 @@ function tempora_render_admin_page(): void
     echo '</div><span class="tp-now" style="left:' . esc_attr((string) $place($now->getTimestamp())) . '%"></span></div></div></header>';
 
     echo '<nav class="tp-tabs" role="tablist" aria-label="Tempora">';
-    foreach (['agenda' => __('Schedule', 'tempora'), 'hours' => __('Opening hours', 'tempora'), 'calendars' => __('Calendars', 'tempora'), 'settings' => __('Settings', 'tempora')] as $tab => $text) {
+    $tabs = ['agenda' => __('Schedule', 'tempora'), 'hours' => __('Opening hours', 'tempora'), 'calendars' => __('Calendars', 'tempora')]
+        + ($works !== null ? ['works' => __('Under construction', 'tempora')] : [])
+        + ['settings' => __('Settings', 'tempora')];
+    foreach ($tabs as $tab => $text) {
         echo '<button type="button" role="tab" id="tp-tab-' . esc_attr($tab) . '" aria-controls="tp-' . esc_attr($tab) . '" aria-selected="false">' . esc_html($text);
         if ($tab === 'calendars' && $enabled !== []) {
             echo ' <span class="tp-badge">' . count($enabled) . '</span>';
+        }
+        if ($tab === 'works' && $works['on']) {
+            echo ' <span class="tp-badge is-on">' . esc_html__('closed', 'tempora') . '</span>';
         }
         echo '</button>';
     }
@@ -768,6 +805,12 @@ function tempora_render_admin_page(): void
 
     // Agenda.
     echo '<section class="tp-panel" id="tp-agenda" role="tabpanel" aria-labelledby="tp-tab-agenda">';
+    $coming = tempora_coming($settings, $now);
+    if ($coming !== []) {
+        echo '<div class="tp-coming"><p class="tp-label">' . esc_html__('What is coming', 'tempora') . '</p>';
+        tempora_render_coming($coming, true);
+        echo '</div>';
+    }
     echo '<div class="tp-start"><p><strong>' . esc_html($items === [] ? __('Start with the assistant', 'tempora') : __('Add dates with the assistant', 'tempora')) . '</strong>' . esc_html__('Templates ready for Christmas, Black Friday, changes of season, vacations and more.', 'tempora') . '</p><a href="' . esc_url(tempora_wizard_url()) . '">' . esc_html__('Open the assistant', 'tempora') . '</a></div>';
     foreach ($entries as $entry) {
         if (isset($entry['campaign'])) {
@@ -879,6 +922,12 @@ function tempora_render_admin_page(): void
     echo '</details></section>';
 
     echo '<div class="tp-save"><button class="button button-primary button-hero">' . esc_html__('Save', 'tempora') . '</button></div><input type="hidden" name="tempora_end" value="1" /></form>';
+    // Fuera del formulario de la agenda: tiene el suyo y no guarda nada más.
+    if ($works !== null) {
+        echo '<section class="tp-panel" id="tp-works" role="tabpanel" aria-labelledby="tp-tab-works"><p class="tp-lead">' . esc_html__('A page that says you are working on the site, for the whole site or only some pages. You and whoever writes on the site keep seeing everything.', 'tempora') . '</p>';
+        tempora_site_box();
+        echo '</section>';
+    }
     tempora_render_foot();
     echo '</div>';
 }

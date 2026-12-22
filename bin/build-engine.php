@@ -52,7 +52,7 @@ foreach (new RecursiveIteratorIterator(new RecursiveDirectoryIterator($target . 
 file_put_contents($target . '/assets/admin.css', ".tempora-kit{\n" . file_get_contents($target . '/assets/admin.css') . "}\n");
 
 $guard = "if (!defined('ABSPATH')) {\n    exit;\n}\n";
-foreach (['common', 'campaigns', 'hours', 'front', 'admin', 'wizard', 'templates'] as $screen) {
+foreach (['common', 'campaigns', 'hours', 'front', 'admin', 'wizard', 'templates', 'coming'] as $screen) {
     $code = (string) file_get_contents($root . '/adapters/wordpress/includes/' . $screen . '.php');
     if (substr_count($code, $guard) !== 1 || substr_count($code, "declare(strict_types=1);\n") !== 1) {
         fwrite(STDERR, "$screen.php ha cambiado de forma: revisa bin/build-engine.php\n");

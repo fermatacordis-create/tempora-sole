@@ -122,7 +122,7 @@ function tempora_site_box(): void
     }
     echo '</p><a href="' . esc_url(add_query_arg('tempora_site', '1', home_url('/'))) . '" target="_blank" rel="noopener">' . esc_html__('See how it looks', 'tempora') . '</a>';
     echo '<button name="do" value="' . ($site['on'] ? 'open' : 'close') . '">' . esc_html($site['on'] ? ($all ? __('Open the site', 'tempora') : __('Open the pages', 'tempora')) : ($all ? __('Put the whole site under construction', 'tempora') : __('Put the chosen pages under construction', 'tempora'))) . '</button></div>';
-    echo '<details><summary>' . esc_html__('Pages, scene, messages, date and blur', 'tempora') . '</summary>';
+    echo '<details open><summary>' . esc_html__('Pages, scene, messages, date and blur', 'tempora') . '</summary>';
 
     echo '<fieldset class="tp-site-scope"><legend>' . esc_html__('What is under construction', 'tempora') . '</legend><label><input type="radio" name="scope" value="all"' . checked($all, true, false) . ' /> ' . esc_html__('The whole site', 'tempora') . '</label>'
         . '<label><input type="radio" name="scope" value="pages"' . checked($all, false, false) . ' /> ' . esc_html__('Only the pages ticked below', 'tempora') . '</label><div class="tp-site-pages">';
@@ -213,6 +213,6 @@ add_action('admin_post_tempora_site', static function (): void {
     ];
     update_option('tempora_settings', $settings);
     tempora_purge_page_cache();
-    wp_safe_redirect(admin_url('admin.php?page=tempora&saved=1'));
+    wp_safe_redirect(admin_url('admin.php?page=tempora&saved=1#works'));
     exit;
 });

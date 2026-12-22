@@ -17,6 +17,9 @@
             t.classList.toggle('active', on); // TYPO3 repasa las pestañas ajenas y solo respeta la que lleva esto.
             d.getElementById(t.getAttribute('aria-controls')).hidden = !on;
         });
+        // «Guardar» es de la agenda: en una pestaña con su propio formulario sobra.
+        var panel = d.getElementById(tab.getAttribute('aria-controls'));
+        all('.tp-save').forEach(function (s) { s.hidden = !panel.closest('form'); });
         if (focus) { tab.focus(); }
         try { sessionStorage.setItem('tempora-tab', tab.id); } catch (e) { /* sin almacenamiento */ }
         draw();
@@ -142,6 +145,13 @@
         try { if (sessionStorage.getItem(key)) { x.open = true; } } catch (e) { /* sin almacenamiento */ }
         x.addEventListener('toggle', function () {
             try { if (x.open) { sessionStorage.setItem(key, '1'); } else { sessionStorage.removeItem(key); } } catch (e) { /* sin almacenamiento */ }
+        });
+    });
+
+    all('a[data-tab]').forEach(function (a) {
+        a.addEventListener('click', function (e) {
+            var tab = d.getElementById('tp-tab-' + a.dataset.tab);
+            if (tab) { e.preventDefault(); open(tab, true); tab.scrollIntoView({ block: 'nearest' }); }
         });
     });
 

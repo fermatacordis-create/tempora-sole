@@ -14,6 +14,7 @@ function tempora_template_groups(): array
         'feasts' => __('Celebrations', 'tempora'),
         'seasons' => __('Change of season', 'tempora'),
         'closed' => __('Vacations and closed days', 'tempora'),
+        'food' => __('Restaurants and bars', 'tempora'),
         'cultures' => __('Other cultures', 'tempora'),
     ];
 }
@@ -28,6 +29,9 @@ function tempora_template_groups(): array
  * - loose: cada cosa va por su cuenta; las demás plantillas con varias cosas forman una campaña, en este orden.
  * - products: se eligen productos; true si hace falta alguno.
  * - repeat: se puede añadir más de una vez.
+ * - name (en una pieza): cómo se llama en el asistente, si el tipo no basta («Oferta del lunes»).
+ * - shift (en una pieza): cae unos días antes (negativo) o después de su fecha.
+ * - Un texto con «[…]» es un hueco para el administrador: esa pieza no sale en la web hasta que lo escribe.
  *
  * @return array<string, array<string, mixed>>
  */
@@ -44,6 +48,8 @@ function tempora_templates(string $country, string $hemisphere, \DateTimeImmutab
     $banner = static fn (string $when, string $text, int $before = 0, int $after = 0): array => ['what' => 'banner'] + compact('when', 'text', 'before', 'after');
     $popup = static fn (string $when, string $text, string $detail, int $before = 0): array => ['what' => 'popup'] + compact('when', 'text', 'detail', 'before');
     $count = static fn (string $when, string $text, int $before): array => ['what' => 'countdown', 'look' => 'card'] + compact('when', 'text', 'before');
+    // Reyes: solo donde es fiesta grande.
+    $kings = in_array($country, ['ES', 'MX'], true);
 
     // La página la escribe y la elige el administrador.
     $page = static fn (string $when, bool $off = true, int $before = 0): array => ['what' => 'page'] + compact('when', 'off', 'before');
@@ -55,13 +61,18 @@ function tempora_templates(string $country, string $hemisphere, \DateTimeImmutab
     $list = [
         // Ventas.
         'black-friday' => [
-            'group' => 'sales', 'name' => __('Black Friday', 'tempora'), 'for' => ['shop'], 'color' => '#111111', 'packs' => ['commercial'],
-            'help' => __('Countdown 15 days before, notice in the last week, pop-up in the final 48 hours and confetti on the day.', 'tempora'),
+            'group' => 'sales', 'name' => __('Black Friday week', 'tempora'), 'for' => ['shop'], 'color' => '#111111', 'packs' => ['commercial'],
+            'help' => __('The whole campaign: a countdown the week before, an offer of the day from Monday to Thursday, confetti and the big offer on Friday, the bar until Monday and Cyber Monday to close. You write the offers.', 'tempora'),
             'pieces' => [
+                'count' => ['shift' => -4] + $count('black-friday', __('Black Week starts in', 'tempora'), 7),
+                'mon' => ['shift' => -4, 'name' => __('Offer of the day: Monday', 'tempora')] + $popup('black-friday', __('Today\'s offer', 'tempora'), __('[Write Monday\'s offer…]', 'tempora')),
+                'tue' => ['shift' => -3, 'name' => __('Offer of the day: Tuesday', 'tempora')] + $popup('black-friday', __('Today\'s offer', 'tempora'), __('[Write Tuesday\'s offer…]', 'tempora')),
+                'wed' => ['shift' => -2, 'name' => __('Offer of the day: Wednesday', 'tempora')] + $popup('black-friday', __('Today\'s offer', 'tempora'), __('[Write Wednesday\'s offer…]', 'tempora')),
+                'thu' => ['shift' => -1, 'name' => __('Offer of the day: Thursday', 'tempora')] + $popup('black-friday', __('Today\'s offer', 'tempora'), __('[Write Thursday\'s offer…]', 'tempora')),
                 'party' => $effect('confetti', 'black-friday'),
-                'window' => $popup('black-friday', __('Black Friday is coming', 'tempora'), __('Take a look at the offers before they sell out.', 'tempora'), 2),
-                'count' => $count('black-friday', __('Black Friday starts in', 'tempora'), 15),
-                'notice' => $banner('black-friday', __('Black Friday: discounts across the site', 'tempora'), 7),
+                'window' => ['name' => __('The big day', 'tempora')] + $popup('black-friday', __('It is Black Friday', 'tempora'), __('[Write the big offer of the day…]', 'tempora')),
+                'cyber' => ['name' => __('Cyber Monday', 'tempora')] + $popup('cyber-monday', __('Cyber Monday: the last day', 'tempora'), __('[Write the last offer…]', 'tempora')),
+                'notice' => ['name' => __('Bar for the whole week', 'tempora')] + $banner('black-friday', __('Black Week: offers every day until Cyber Monday', 'tempora'), 4, 3),
                 'price' => $discount('black-friday', '20'),
                 'page' => $page('black-friday'),
             ],
@@ -163,6 +174,22 @@ function tempora_templates(string $country, string $hemisphere, \DateTimeImmutab
                 'snow' => $effect('snow', 'christmas', 'micro', 1),
             ],
         ],
+        'christmas-season' => [
+            'group' => 'feasts', 'name' => __('Christmas, from start to finish', 'tempora'), 'for' => ['shop', 'food', 'services', 'community'], 'color' => '#8a1c2c', 'packs' => ['commercial', 'religious-christian'],
+            'help' => $kings
+                ? __('From December 1 to January 6: how many days are left until Christmas, lights all along, snow, a sign for Christmas Day saying you are closed, another one for the end of the year and Three Kings\' Day to finish.', 'tempora')
+                : __('From December 1 to January 6: how many days are left until Christmas, lights all along, snow, a sign for Christmas Day saying you are closed and another one for the end of the year.', 'tempora'),
+            'pieces' => [
+                'count' => $count('christmas', __('Days left until Christmas', 'tempora'), 24),
+                'lights' => $effect('lights', 'christmas-campaign', 'persistent'),
+                'snow' => $effect('snow', 'christmas', 'micro', 1),
+                'xmas' => ['shut' => '1', 'name' => __('Christmas Day: closed', 'tempora')] + $popup('christmas', __('Merry Christmas!', 'tempora'), __('Today we are closed, spending it with our people. See you very soon.', 'tempora')),
+                'nye' => ['name' => __('End of the year', 'tempora')] + $banner('new-years-eve', __('Thank you for this year. See you in the next one!', 'tempora')),
+                'fireworks' => $effect('fireworks', 'new-years-eve', 'micro', 0, 1),
+                'newyear' => ['shut' => '1', 'name' => __('New Year\'s Day: closed', 'tempora')] + $popup('new-year', __('Happy New Year!', 'tempora'), __('Today we are closed. Thank you for one more year with us.', 'tempora')),
+                'kings' => ['off' => !$kings, 'name' => __('Three Kings\' Day', 'tempora')] + $banner('epiphany', __('Happy Three Kings\' Day!', 'tempora'), 1),
+            ],
+        ],
         'new-year' => [
             'group' => 'feasts', 'name' => __('New Year', 'tempora'), 'for' => ['food', 'community'], 'color' => '#14213d', 'packs' => ['commercial'],
             'help' => __('Fireworks and greetings on December 31 and January 1.', 'tempora'),
@@ -173,10 +200,12 @@ function tempora_templates(string $country, string $hemisphere, \DateTimeImmutab
         ],
         'valentine' => [
             'group' => 'feasts', 'name' => __('Valentine\'s Day', 'tempora'), 'for' => ['shop', 'food'], 'color' => '#b3264a', 'packs' => ['commercial'],
-            'help' => __('Notice in the week before and hearts on February 14.', 'tempora'),
+            'help' => __('Notice in the week before, a gift offer in the last days, a sign for those who leave it until the last minute and hearts on February 14.', 'tempora'),
             'pieces' => [
-                'notice' => $banner('valentine', __('Something special for Valentine\'s Day', 'tempora'), 7),
                 'hearts' => $effect('hearts', 'valentine'),
+                'gift' => ['name' => __('Gift offer', 'tempora')] + $popup('valentine', __('A gift for your Valentine', 'tempora'), __('[Write your gift offer…]', 'tempora'), 3),
+                'notice' => ['shift' => -2] + $banner('valentine', __('Something special for Valentine\'s Day', 'tempora'), 5),
+                'late' => ['name' => __('For the last minute', 'tempora')] + $banner('valentine', __('A disaster and we know it. That is why today we are open until [your closing time…]', 'tempora'), 1),
             ],
         ],
         'mothers-day' => [
@@ -193,10 +222,10 @@ function tempora_templates(string $country, string $hemisphere, \DateTimeImmutab
             'pieces' => ['notice' => $banner($father, __('Gifts for Father\'s Day', 'tempora'), 7)],
         ],
         'halloween' => [
-            'group' => 'feasts', 'name' => __('Halloween', 'tempora'), 'for' => ['food'], 'color' => '#b5460f', 'packs' => ['commercial'],
-            'help' => __('A notice in the days before and dry leaves on October 31.', 'tempora'),
+            'group' => 'feasts', 'name' => __('Halloween', 'tempora'), 'for' => ['shop', 'food'], 'color' => '#b5460f', 'packs' => ['commercial'],
+            'help' => __('A notice from a week before and dry leaves on October 31.', 'tempora'),
             'pieces' => [
-                'notice' => $banner('halloween', __('We are celebrating Halloween this week', 'tempora'), 5),
+                'notice' => $banner('halloween', __('Halloween is coming: we are getting ready', 'tempora'), 7),
                 'leaves' => $effect('leaves', 'halloween'),
             ],
         ],
@@ -233,6 +262,43 @@ function tempora_templates(string $country, string $hemisphere, \DateTimeImmutab
             'group' => 'closed', 'name' => __('Special hours', 'tempora'), 'for' => ['food', 'services'], 'color' => '#5b4100', 'packs' => [], 'dates' => ['', ''], 'repeat' => true,
             'help' => __('A notice with the hours for those days.', 'tempora'),
             'pieces' => ['notice' => $banner('', __('Special hours these days: 9 am to 2 pm', 'tempora'))],
+        ],
+        'holiday-hours' => [
+            'group' => 'closed', 'name' => __('Opening hours over Christmas', 'tempora'), 'for' => ['shop', 'food', 'services'], 'color' => '#14532d', 'packs' => ['commercial', 'religious-christian'], 'loose' => true,
+            'help' => __('A notice before each holiday saying if you open and until what time. The days you are closed also count as closed in your opening hours.', 'tempora'),
+            'pieces' => [
+                'eve' => ['name' => __('December 24', 'tempora')] + $banner('christmas-eve', __('On December 24 we are open until [your closing time…]', 'tempora'), 2),
+                'xmas' => ['shut' => '1', 'name' => __('December 25: closed', 'tempora')] + $banner('christmas', __('Closed on December 25. Merry Christmas!', 'tempora'), 1),
+                'nye' => ['name' => __('December 31', 'tempora')] + $banner('new-years-eve', __('On December 31 we are open until [your closing time…]', 'tempora'), 2),
+                'ny' => ['shut' => '1', 'name' => __('January 1: closed', 'tempora')] + $banner('new-year', __('Closed on January 1. Happy New Year!', 'tempora'), 1),
+                'kings' => ['shut' => '1', 'off' => !$kings, 'name' => __('January 6: closed', 'tempora')] + $banner('epiphany', __('Closed on January 6. Happy Three Kings\' Day!', 'tempora'), 1),
+            ],
+        ],
+
+        // Restaurantes y bares.
+        'table-christmas' => [
+            'group' => 'food', 'name' => __('Tables for the holidays', 'tempora'), 'for' => ['food'], 'color' => '#8a1c2c', 'packs' => ['commercial'],
+            'help' => __('All of December, a notice to book for Christmas Eve, Christmas and New Year\'s Eve, and the booking page if you have one.', 'tempora'),
+            'pieces' => [
+                'notice' => $banner('new-years-eve', __('Book your table for Christmas Eve, Christmas and New Year\'s Eve', 'tempora'), 30),
+                'page' => $page('new-years-eve', true, 30),
+            ],
+        ],
+        'takeaway' => [
+            'group' => 'food', 'name' => __('Take-away menu for the holidays', 'tempora'), 'for' => ['food'], 'color' => '#5b4100', 'packs' => ['commercial'],
+            'help' => __('From December 1 to January 6, a notice about your take-away menu, with its page if you have one.', 'tempora'),
+            'pieces' => [
+                'notice' => $banner('christmas-campaign', __('Our take-away menu for the holidays is ready', 'tempora')),
+                'page' => $page('christmas-campaign'),
+            ],
+        ],
+        'valentine-dinner' => [
+            'group' => 'food', 'name' => __('Valentine\'s dinner', 'tempora'), 'for' => ['food'], 'color' => '#b3264a', 'packs' => ['commercial'],
+            'help' => __('Two weeks before, a notice to book the dinner; hearts on the night.', 'tempora'),
+            'pieces' => [
+                'notice' => $banner('valentine', __('Valentine\'s dinner: book your table', 'tempora'), 14),
+                'hearts' => $effect('hearts', 'valentine'),
+            ],
         ],
 
         // Otras culturas.

@@ -14,7 +14,7 @@ cp "$out"/* adapters/wordpress/languages/
 # Los demás sistemas comparten un solo catálogo: el de las pantallas que usan. Lo ya traducido para WordPress se aprovecha.
 web=$(mktemp -d); chmod 777 "$web"; src=$(mktemp -d); chmod 755 "$src"; trap 'rm -rf "$out" "$web" "$src"' EXIT
 rm -rf "$out"/*; mkdir -p adapters/web/languages
-for screen in common campaigns hours front admin wizard templates; do cp "adapters/wordpress/includes/$screen.php" "$src/"; done
+for screen in common campaigns hours front admin wizard templates coming; do cp "adapters/wordpress/includes/$screen.php" "$src/"; done
 cp adapters/web/src/functions.php "$src/"
 cp adapters/web/languages/*.po "$out/" 2>/dev/null || cp adapters/wordpress/languages/*.po "$out/"
 chmod 666 "$out"/*

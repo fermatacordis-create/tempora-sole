@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace Tempora\Site;
 
 use Tempora\Actions\ActionMessage;
+use Tempora\Rules\OffsetDaysRule;
 use Tempora\Rules\Rule;
 use Tempora\Rules\RuleFactory;
 use Tempora\Rules\SpanRule;
@@ -97,6 +98,8 @@ final class Agenda
             'yearly' => !empty($row['yearly']),
             'before' => $days('before'),
             'after' => $days('after'),
+            // Cae unos días antes (negativo) o después de su fecha: «la oferta del lunes antes del Black Friday».
+            'shift' => max(-self::MAX_MARGIN, min(self::MAX_MARGIN, (int) $text('shift'))),
             'mode' => $text('mode') === 'micro' ? 'micro' : 'persistent',
             'text' => $text('text'),
             'detail' => $text('detail'),
@@ -134,6 +137,17 @@ final class Agenda
             'tagcolor' => self::color($text('tagcolor')),
             'color' => self::color($text('color')),
         ];
+    }
+
+    /**
+     * Hueco que las plantillas dejan para que lo escriba el administrador: «[escribe la oferta…]».
+     * Mientras quede uno, esa línea no sale en la web: nunca se enseña un texto a medias.
+     */
+    public const BLANK = '/\[[^\]]*…[^\]]*\]/u';
+
+    public static function unfinished(array $row): bool
+    {
+        return in_array($row['what'], ActionConsumer::CONTENT, true) && preg_match(self::BLANK, $row['text'] . ' ' . $row['detail']) === 1;
     }
 
     public static function isEffect(array $row): bool
@@ -245,6 +259,9 @@ final class Agenda
     {
         if ($row['when'] !== '') {
             $event = $registry[$row['when']] ?? null;
+            if ($event !== null && $row['shift'] !== 0) {
+                $event = new OffsetDaysRule($event, $row['shift']);
+            }
 
             return match (true) {
                 $event === null => null,

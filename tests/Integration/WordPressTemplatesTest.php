@@ -58,6 +58,46 @@ final class WordPressTemplatesTest extends TestCase
         }
     }
 
+    public function test_whole_campaigns_cover_the_season(): void
+    {
+        $root = dirname(__DIR__, 2);
+        $now = new \DateTimeImmutable('2026-10-01 12:00', new \DateTimeZone(self::TZ));
+        $runtime = new SiteRuntime(new PackLoader("$root/packs"));
+        $starts = static function (array $template, string $id) use ($runtime, $now): array {
+            $registry = $runtime->registry(['packs' => $template['packs']]);
+            $out = [];
+            foreach (Templates::rows($id, $template, [], true, static fn (\DateTimeImmutable $d): string => $d->format('j/n')) as $row) {
+                $next = $runtime->next(Agenda::rule($row, $registry), self::TZ, $now);
+                $out[explode(':', $row['tpl'])[1]] = $next->start->format('Y-m-d') . '/' . $next->end->format('Y-m-d');
+            }
+
+            return $out;
+        };
+
+        // Black Friday: cuenta atrás la semana antes del lunes, una oferta por día, el viernes, el lunes cibernético.
+        $bf = $starts(tempora_templates('ES', 'north', $now, true)['black-friday'], 'black-friday');
+        $this->assertSame('2026-11-16/2026-11-22', $bf['count']);
+        $this->assertSame('2026-11-23/2026-11-23', $bf['mon']);
+        $this->assertSame('2026-11-26/2026-11-26', $bf['thu']);
+        $this->assertSame('2026-11-27/2026-11-27', $bf['window']);
+        $this->assertSame('2026-11-30/2026-11-30', $bf['cyber']);
+        $this->assertSame('2026-11-23/2026-11-30', $bf['notice']);
+
+        // Navidad entera: de la cuenta atrás a Reyes, con Navidad y Año Nuevo cerrados.
+        $es = tempora_templates('ES', 'north', $now, false)['christmas-season'];
+        $xmas = $starts($es, 'christmas-season');
+        $this->assertSame('2026-12-01/2026-12-24', $xmas['count']);
+        $this->assertSame('2026-12-25/2026-12-25', $xmas['xmas']);
+        $this->assertSame('2027-01-05/2027-01-06', $xmas['kings']);
+        $this->assertSame('1', $es['pieces']['xmas']['shut']);
+        $this->assertTrue(tempora_templates('FR', 'north', $now, false)['christmas-season']['pieces']['kings']['off']);
+
+        // San Valentín: el aviso acaba antes de que salga el de última hora.
+        $val = $starts(tempora_templates('ES', 'north', $now, true)['valentine'], 'valentine');
+        $this->assertSame('2027-02-07/2027-02-12', $val['notice']);
+        $this->assertSame('2027-02-13/2027-02-14', $val['late']);
+    }
+
     public function test_launch_is_a_presale_with_its_price(): void
     {
         $template = tempora_templates('ES', 'north', new \DateTimeImmutable('2026-12-16'), true)['own-launch'];

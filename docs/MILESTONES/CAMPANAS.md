@@ -34,3 +34,37 @@ Plantilla nueva «Oferta para los primeros»: confeti, ventana, barra con las qu
 ## Cierre
 
 Comprobado el 16 de diciembre de 2026 con WooCommerce y navegador: orden completo, segunda visita, móvil, movimiento reducido, oferta agotada con una compra real, vista previa, edición entera de una campaña y errores. Repetidas las pruebas de ofertas, cupones, pantallas, tienda y páginas. Sin errores de JavaScript ni avisos de PHP. Sin probar con una caché de página real.
+
+# 0.20.0 — Campañas enteras y «Lo que viene»
+
+Petición del owner (22-dic-2026): plantillas que preparen la temporada entera, no una sola cosa, y que el administrador vea con tiempo lo que viene.
+
+## Plantillas nuevas o rehechas
+
+- **Navidad de principio a fin** (Fiestas): cuenta atrás «Faltan para Navidad» del 1 al 24 de diciembre, luces hasta Reyes, nieve en Nochebuena y Navidad, ventana «¡Feliz Navidad!» el 25 avisando de que se cierra, barra de fin de año, fuegos el 31 y el 1, ventana de Año Nuevo cerrado y «¡Felices Reyes!» el 5 y el 6 (marcada solo en España y México).
+- **Semana del Black Friday** (rehace «Black Friday»): cuenta atrás la semana antes del lunes, una ventana «La oferta de hoy» de lunes a jueves, confeti y la gran oferta el viernes, ventana del Cyber Monday y barra de lunes a lunes. Descuento y página, desmarcados como antes.
+- **San Valentín**: aviso la semana antes (acaba el 12), oferta de regalo los tres últimos días, cartel «Eres un desastre y lo sabemos. Por eso hoy abrimos hasta las [tu hora de cierre…]» el 13 y el 14, y corazones.
+- **Halloween**: el aviso empieza una semana antes; recomendada también a tiendas.
+- **Horario de Navidad** (Vacaciones y días cerrados, piezas sueltas): 24 y 31 con hora de cierre por escribir; 25, 1 y 6 cerrados, que cuentan como cerrados en el horario.
+- **Restaurantes y bares** (grupo nuevo): mesas para las fiestas (todo diciembre), menú para llevar en fiestas y cena de San Valentín.
+
+## Huecos por escribir
+
+Un texto con `[…]` (corchetes con puntos suspensivos dentro) es un hueco para el administrador. Esa línea no sale en la web hasta que se escribe (`Agenda::unfinished`, comprobado en `SiteRuntime::run`, así que vale para todos los CMS); en la agenda sale «Falta escribir su texto». Unos corchetes sin «…» no cuentan.
+
+## Días movidos
+
+Una línea con fecha de calendario puede caer unos días antes (negativo) o después: campo «Moverlo», `shift` en la agenda, de −90 a 90. Se monta con `OffsetDaysRule`, que ya existía; el contrato del Action Bus no cambia. Se combina con «Empieza días antes» y «Sigue días después».
+
+## Lo que viene
+
+Recuadro en el Escritorio de WordPress y arriba de la agenda, solo para quien administra. Una línea por campaña o por plantilla:
+- lo que empieza en los próximos 14 días (lo que ya está en marcha no se repite);
+- los huecos por escribir de lo que empieza en los próximos 30 días;
+- hasta tres plantillas cuyos calendarios están marcados y cuya fecha llega en 21 días sin nada preparado.
+
+## Pantalla
+
+- «En obras» tiene su pestaña, con su propio formulario; mientras la web esté cerrada, un aviso arriba lleva a ella. «Guardar» de la agenda no sale en esa pestaña.
+- La pantalla queda centrada en monitores anchos, con las pestañas en el medio.
+- Si falta un calendario, la línea dice el nombre del día («Navidad») y qué calendario marcar.
