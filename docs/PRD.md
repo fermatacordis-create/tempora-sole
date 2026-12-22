@@ -1,6 +1,6 @@
-# Tempora — PRD
+# Tempora SOLΞ — PRD
 
-**Producto:** Tempora
+**Producto:** Tempora SOLΞ (también escrito Tempora SOLE)
 **Lema:** «Cuando el tiempo activa la experiencia»
 **Autor:** Notorius Vision · OPNV Systems
 **Licencia:** GPL-2.0-or-later

@@ -1,4 +1,4 @@
-Tempora for OpenCart
+Tempora SOLΞ for OpenCart
 ====================
 
 OpenCart 4.1: Extensions > Installer, upload  opencart-4/tempora.ocmod.zip  and install it.

@@ -1,5 +1,18 @@
 # Preparar WordPress.org (0.11.0)
 
+## Revisión de la 0.13.1 (22-dic-2026)
+
+El equipo de WordPress.org dejó la 0.13.1 pendiente (hay 90 días para contestar). Qué pidieron y qué se hizo en la 0.20.1:
+
+- **Nombre:** «Tempora» se confunde con una agencia web de Houston. Decisión del dueño: el nombre es **Tempora SOLΞ** (también escrito Tempora SOLE), el slug y el dominio de traducción son `tempora-sole`. Autor: OPNV Systems; lo desarrolla Notorius Vision. La ficha dice que no tiene relación con nada más llamado Tempora. Por dentro (carpeta del ZIP de GitHub, prefijos, ajustes) sigue igual, para que las webs que ya lo tienen se actualicen sin perder nada.
+- **Propietario:** el correo de la cuenta `opnvsole` es de opnv.systems, igual que la web del plugin. Además, registro TXT `wordpressorg-opnvsole-verification` en la raíz de opnv.systems (DNS de Hostinger), añadido el 22-dic-2026.
+- **Direcciones de formularios:** `tempora_clean_url()` (esc_url_raw, solo http y https o relativas) en la agenda, el asistente y el horario.
+- **FAQ:** dice todo lo que necesita WooCommerce.
+- **Traducciones:** `bin/build-zip.sh --wporg` saca `dist/tempora-sole-<versión>.zip`: carpeta `tempora-sole`, sin `languages/` y sin `load_plugin_textdomain` (marcas `wporg:strip-start`/`end` en tempora.php). Las traducciones irán por translate.wordpress.org. El ZIP de GitHub sigue llevando el español.
+- **Avisos en el escritorio (norma 11):** solo para quien administra, solo en Escritorio, Plugins y Tempora, y solo cuando hay algo que hacer.
+
+Subir el ZIP y contestar el correo lo hace el dueño con su cuenta.
+
 Estado: preparado en el repositorio privado. **No se ha enviado ni publicado nada.**
 
 ## Qué cambia

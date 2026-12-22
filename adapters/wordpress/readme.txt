@@ -12,7 +12,7 @@ Your site changes by itself on its dates: notices, campaigns, seasonal effects, 
 
 == Description ==
 
-When time activates the experience. Tell Tempora what should happen and when. It appears on its date and goes away by itself.
+When time activates the experience. Tell Tempora SOLΞ what should happen and when. It appears on its date and goes away by itself.
 
 * **Notices, countdowns and pop-ups** between two dates, or around a day such as Christmas or Black Friday.
 * **Campaigns**: several things with the same dates, in order. Confetti falls, then the offer pops up and, once closed, a bar stays.
@@ -39,11 +39,11 @@ Tempora SOLΞ (also written Tempora SOLE) is developed by Notorius Vision and pu
 
 27 calendars are included, and none is ticked for you: public holidays in Spain, Mexico, France, Germany, the United States, China and Japan; Christian, Orthodox, Jewish, Islamic, Hindu, Sikh and Buddhist holidays; commercial dates, seasons in both hemispheres, and Chinese, Korean, Maori, Maya, Mapuche, Quechua, Navajo and Inuit celebrations.
 
-Some dates are announced or reviewed every year. Tempora tells you when a new version brings them.
+Some dates are announced or reviewed every year. Tempora SOLΞ tells you when a new version brings them.
 
 = Privacy =
 
-Tempora does not connect to any external service, does not load anything from other sites and does not track visitors. In the browser it only remembers, for that visit, which notices were closed. With purchase limits, it stores in each order which offer was used. If you add a WhatsApp button, the visitor only goes to WhatsApp when pressing it.
+Tempora SOLΞ does not connect to any external service, does not load anything from other sites and does not track visitors. In the browser it only remembers, for that visit, which notices were closed. With purchase limits, it stores in each order which offer was used. If you add a WhatsApp button, the visitor only goes to WhatsApp when pressing it.
 
 == Installation ==
 
