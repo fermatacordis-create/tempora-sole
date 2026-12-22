@@ -72,6 +72,6 @@ Sustituye a la escena de los relojes de la 0.16.0. Parte de la página que dise�
 - Pantalla completa: atardecer, grúa con gancho y baliza, excavadora, camión, andamio con un currante martilleando y tres más que cruzan con llave inglesa, pala y carretilla. Todo desenfocado; delante, el cartel de obra, la frase y la cuenta atrás.
 - Sigue al ratón, sube polvo del suelo y las teclas `[` y `]` cambian el desenfoque. El de partida se elige en el panel (de 0 a 24, viene en 8).
 - La web entera puede llevar fecha: enseña la cuenta atrás y se abre sola a esa hora. Sin fecha no hay cuenta atrás.
-- Los currantes llevan ropa de obra y piel de persona, no verdes, para que no se confundan con personajes de otros.
+- Los currantes son dibujo propio: piel de persona, ojos normales, chaleco reflectante y cascos de varios colores (0.18.1), para que no se confundan con personajes de otros.
 - Botón para pararla. Quien pide menos movimiento la ve quieta. No pide nada a la red: dibujo, estilos y código van dentro (`assets/works.svg`, `.css` y `.js`).
 - El color de fondo ya no se usa aquí: la escena tapa toda la pantalla.

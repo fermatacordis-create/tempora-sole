@@ -4,7 +4,7 @@ Tags: scheduled content, opening hours, countdown, announcement bar, woocommerce
 Requires at least: 6.5
 Tested up to: 7.2
 Requires PHP: 8.2
-Stable tag: 0.18.0
+Stable tag: 0.18.1
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -87,6 +87,9 @@ English and Spanish. Each notice has a single text for the whole site.
 
 == Changelog ==
 
+= 0.18.1 =
+* The workers on the “under construction” page are redrawn: everyday eyes, a high-visibility vest and helmets of several colours.
+
 = 0.18.0 =
 * A new “under construction” page, full screen: a blurred building site at sunset with a crane, a digger, a dump truck and workers with their tools, a construction sign and the countdown. It follows the mouse and can be stopped.
 * The whole site under construction can have an opening date: it shows the countdown and opens by itself.
@@ -137,6 +140,9 @@ English and Spanish. Each notice has a single text for the whole site.
 * Option to delete all data when the plugin is removed.
 
 == Upgrade Notice ==
+
+= 0.18.1 =
+The workers on the “under construction” page are redrawn.
 
 = 0.18.0 =
 A new full-screen “under construction” page, and an opening date for the whole site.
