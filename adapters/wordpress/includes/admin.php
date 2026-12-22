@@ -1071,9 +1071,8 @@ add_action('admin_post_tempora_save_settings', static function (): void {
             static fn (mixed $v): string|array => is_string($v) ? sanitize_text_field($v) : (is_array($v) ? array_map(absint(...), array_filter($v, 'is_scalar')) : ''),
             $raw
         ));
-        // sanitize_text_field borraría los «%20» de una dirección.
-        $row['url'] = is_string($raw['url'] ?? null) ? trim(wp_strip_all_tags($raw['url'])) : '';
-        $row['goto'] = is_string($raw['goto'] ?? null) ? trim(wp_strip_all_tags($raw['goto'])) : '';
+        $row['url'] = tempora_clean_url($raw['url'] ?? null);
+        $row['goto'] = tempora_clean_url($raw['goto'] ?? null);
         if (!isset($campaigns[$row['camp']])) {
             $row['camp'] = '';
         } else {

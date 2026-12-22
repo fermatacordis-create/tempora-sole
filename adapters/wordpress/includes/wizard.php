@@ -343,8 +343,7 @@ add_action('admin_post_tempora_wizard', static function (): void {
         if (!is_array($raw[$id] ?? null) || empty($raw[$id]['pick']) || (empty($template['repeat']) && in_array($id, $used, true))) {
             continue;
         }
-        // sanitize_text_field borraría los «%20» de una dirección.
-        $url = is_string($raw[$id]['url'] ?? null) ? trim(wp_strip_all_tags($raw[$id]['url'])) : '';
+        $url = tempora_clean_url($raw[$id]['url'] ?? null);
         $input[$id] = ['url' => $url] + map_deep($raw[$id], static fn (mixed $v): string => is_string($v) ? sanitize_text_field($v) : '');
         $input[$id]['p'] = is_array($input[$id]['p'] ?? null) ? $input[$id]['p'] : [];
 

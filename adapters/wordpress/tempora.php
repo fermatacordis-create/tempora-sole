@@ -70,6 +70,7 @@ register_deactivation_hook(__FILE__, static function (): void {
     }
 });
 
+// wporg:strip-start (la copia de WordPress.org no lleva traducciones: las da translate.wordpress.org)
 add_action('init', static function (): void {
     // phpcs:ignore PluginCheck.CodeAnalysis.DiscouragedFunctions.load_plugin_textdomainFound -- The translations in the plugin itself need it before WordPress 6.8.
     load_plugin_textdomain('tempora', false, dirname(plugin_basename(__FILE__)) . '/languages');
@@ -81,6 +82,13 @@ add_filter('load_textdomain_mofile', static function (mixed $file, mixed $domain
 
     return $domain === 'tempora' && is_string($file) && !is_readable($file) && preg_match('/tempora-es_[A-Z]{2}\.mo$/D', $file) === 1 && is_readable($own) ? $own : $file;
 }, 10, 2);
+// wporg:strip-end
+
+/** Una dirección enviada en un formulario: solo http(s) o relativa («/…»). sanitize_text_field borraría los «%20». */
+function tempora_clean_url(mixed $value): string
+{
+    return is_string($value) ? esc_url_raw(trim($value), ['http', 'https']) : '';
+}
 
 function tempora_asset(string $file): string
 {

@@ -59,7 +59,7 @@ Notices, campaigns and opening hours are decided in the browser, so they end on 
 
 = Do I need WooCommerce? =
 
-No. Only discounts, coupons and badges need it.
+No. Only the shop features need it: scheduled discounts, coupons, purchase limits, badges, pre-orders and launch prices. Notices, effects, opening hours, pages with dates and "under construction" work without it.
 
 = What happens if I deactivate it? =
 

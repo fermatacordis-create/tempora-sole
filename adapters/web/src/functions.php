@@ -353,6 +353,17 @@ function get_current_screen(): object
 
 /* Tempora */
 
+/** Como en WordPress: solo http(s) o relativa («/…»). */
+function tempora_clean_url(mixed $value): string
+{
+    if (!is_string($value)) {
+        return '';
+    }
+    $url = (string) preg_replace('/[\x00-\x20"<>\\\\^`{|}]+/', '', str_replace(' ', '%20', trim($value)));
+
+    return preg_match('#^[^/?\#]*:#', $url) === 1 && preg_match('#^https?://#i', $url) !== 1 ? '' : $url;
+}
+
 function tempora_asset(string $file): string
 {
     return Kit::host()->assetUrl($file);

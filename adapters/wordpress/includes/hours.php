@@ -286,11 +286,10 @@ function tempora_hours_from_post(): array
 {
     // phpcs:disable WordPress.Security.NonceVerification.Missing, WordPress.Security.ValidatedSanitizedInput -- The nonce is checked before calling; every field is cleaned here.
     $raw = is_array($_POST['tempora_hours'] ?? null) ? map_deep(wp_unslash($_POST['tempora_hours']), static fn (mixed $v): string => sanitize_text_field((string) $v)) : [];
-    $url = $_POST['tempora_hours']['to'] ?? null;
+    $url = is_string($_POST['tempora_hours']['to'] ?? null) ? tempora_clean_url(wp_unslash($_POST['tempora_hours']['to'])) : '';
     // phpcs:enable
-    if (($raw['via'] ?? '') === 'url' && is_string($url)) {
-        // sanitize_text_field borraría los «%20» de una dirección.
-        $raw['to'] = trim(wp_strip_all_tags(wp_unslash($url)));
+    if (($raw['via'] ?? '') === 'url') {
+        $raw['to'] = $url;
     }
 
     return Hours::normalize($raw);
