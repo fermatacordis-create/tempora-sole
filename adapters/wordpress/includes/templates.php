@@ -403,6 +403,24 @@ function tempora_templates(string $country, string $hemisphere, \DateTimeImmutab
         ],
 
         // Otras culturas.
+        // Saludar en su idioma: solo lo ve quien tiene el navegador en esa lengua. Los textos van ya escritos en ella.
+        'lunar-new-year-greetings' => [
+            'group' => 'cultures', 'name' => __('Lunar New Year in the visitor\'s language', 'tempora-sole'), 'for' => [], 'color' => '#a3161b', 'packs' => ['culture-chinese', 'culture-korean'], 'loose' => true,
+            'help' => __('On Lunar New Year, a greeting in Chinese, Korean or Vietnamese, only for visitors whose browser is in that language. Everyone else sees nothing.', 'tempora-sole'),
+            'pieces' => [
+                'zh' => ['name' => '中文', 'langs' => ['zh']] + $banner('chinese-new-year', '新年快乐！', 0, 1),
+                'ko' => ['name' => '한국어', 'langs' => ['ko']] + $banner('seollal', '새해 복 많이 받으세요!', 0, 1),
+                'vi' => ['name' => 'Tiếng Việt', 'langs' => ['vi']] + $banner('chinese-new-year', 'Chúc mừng năm mới!', 0, 1),
+            ],
+        ],
+        'mid-autumn-greetings' => [
+            'group' => 'cultures', 'name' => __('Mid-Autumn and Chuseok in the visitor\'s language', 'tempora-sole'), 'for' => [], 'color' => '#b5651d', 'packs' => ['culture-chinese', 'culture-korean'], 'loose' => true,
+            'help' => __('A greeting in Chinese on the Mid-Autumn Festival and in Korean on Chuseok, only for visitors whose browser is in that language.', 'tempora-sole'),
+            'pieces' => [
+                'zh' => ['name' => '中文', 'langs' => ['zh']] + $banner('mid-autumn', '中秋节快乐！'),
+                'ko' => ['name' => '한국어', 'langs' => ['ko']] + $banner('chuseok', '즐거운 추석 보내세요!'),
+            ],
+        ],
         'chinese-new-year' => [
             'group' => 'cultures', 'name' => __('Chinese New Year', 'tempora-sole'), 'for' => [], 'color' => '#a3161b', 'packs' => ['culture-chinese'],
             'help' => __('Lanterns and greetings.', 'tempora-sole'),

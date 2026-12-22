@@ -21,6 +21,21 @@
     var notices = [].slice.call(d.querySelectorAll('.tempora-notice'));
     var popups = [].slice.call(d.querySelectorAll('.tempora-popup'));
 
+    /* «Solo para quien lee en…»: los idiomas del navegador de esta visita. No se guarda ni se envía. */
+    var nav = w.navigator || {};
+    var tongues = (nav.languages && nav.languages.length ? [].slice.call(nav.languages) : [nav.language || '']).map(function (l) { return String(l).toLowerCase(); });
+    function speaks(langs) {
+        var list = typeof langs === 'string' ? langs.split(' ') : (langs || []);
+        if (data.preview || !list.length || !list[0]) { return true; }
+        return list.some(function (code) {
+            var names = code === 'no' ? ['no', 'nb', 'nn'] : [code];
+            return tongues.some(function (t) { return names.some(function (c) { return t === c || t.indexOf(c + '-') === 0; }); });
+        });
+    }
+    notices = notices.filter(function (n) { return speaks(n.dataset.langs); });
+    popups = popups.filter(function (p) { return speaks(p.dataset.langs); });
+    data.effects = (data.effects || []).filter(function (e) { return speaks(e.langs); });
+
     notices.slice().reverse().forEach(function (n) {
         // Temas sin wp_body_open: se imprime al final y se sube al principio.
         if (n.classList.contains('is-bar') && n.parentNode.dataset.late) { d.body.insertBefore(n, d.body.firstChild); }

@@ -326,3 +326,6 @@
 .tp-coming-list li{margin:6px 0;line-height:1.5}
 .tp-coming-list li.is-blank span{color:#8a4b00}
 .tp-coming-list a{color:var(--ink);font-weight:600}
+.tp-body:has(.tp-tile-commerce :checked) .tp-for-shown,.tp-body:has(.tp-tile-page :checked) .tp-for-shown,.tp-body:not(:has(.tp-tile :checked)) .tp-for-shown{display:none}
+.tp-langs>summary{cursor:pointer;font-weight:600;margin:2px 0 10px}
+.tp-lang-list{flex-wrap:wrap;gap:6px}

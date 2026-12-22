@@ -136,7 +136,34 @@ final class Agenda
             'tag' => $text('tag'),
             'tagcolor' => self::color($text('tagcolor')),
             'color' => self::color($text('color')),
+            // Solo para quien tiene el navegador en estos idiomas; vacío, para todos. Lo decide el navegador.
+            'langs' => self::langs($row['langs'] ?? null),
         ];
+    }
+
+    /** Idiomas que se pueden elegir, con su nombre en su propia lengua. */
+    public const LANGUAGES = [
+        'es' => 'Español', 'en' => 'English', 'fr' => 'Français', 'de' => 'Deutsch', 'it' => 'Italiano', 'pt' => 'Português',
+        'ca' => 'Català', 'eu' => 'Euskara', 'gl' => 'Galego', 'nl' => 'Nederlands', 'sv' => 'Svenska', 'da' => 'Dansk',
+        'no' => 'Norsk', 'fi' => 'Suomi', 'pl' => 'Polski', 'cs' => 'Čeština', 'hu' => 'Magyar', 'ro' => 'Română',
+        'el' => 'Ελληνικά', 'ru' => 'Русский', 'uk' => 'Українська', 'tr' => 'Türkçe', 'ar' => 'العربية', 'he' => 'עברית',
+        'fa' => 'فارسی', 'hi' => 'हिन्दी', 'bn' => 'বাংলা', 'ur' => 'اردو', 'zh' => '中文', 'ja' => '日本語',
+        'ko' => '한국어', 'vi' => 'Tiếng Việt', 'th' => 'ไทย', 'id' => 'Bahasa Indonesia', 'ms' => 'Bahasa Melayu',
+    ];
+
+    /** @return list<string> códigos conocidos, sin repetir */
+    public static function langs(mixed $value): array
+    {
+        $list = is_array($value) ? $value : preg_split('/[\s,]+/', is_scalar($value) ? (string) $value : '');
+        $out = [];
+        foreach ((array) $list as $code) {
+            $code = is_scalar($code) ? strtolower(trim((string) $code)) : '';
+            if (isset(self::LANGUAGES[$code])) {
+                $out[$code] = $code;
+            }
+        }
+
+        return array_values($out);
     }
 
     /**

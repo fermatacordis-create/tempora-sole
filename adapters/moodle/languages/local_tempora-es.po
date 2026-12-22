@@ -202,8 +202,8 @@ msgid "Starts tomorrow at {$a->time}"
 msgstr "Empieza mañana a las {$a->time}"
 
 msgctxt "pluginname"
-msgid "Tempora"
-msgstr "Tempora"
+msgid "Tempora SOLΞ"
+msgstr "Tempora SOLΞ"
 
 msgctxt "privacy:cmid"
 msgid "The exam or assignment"

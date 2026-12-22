@@ -75,6 +75,15 @@ final class WordPressAgendaTest extends TestCase
         $this->assertFalse(Agenda::unfinished(Agenda::normalize(['text' => 'Rebajas [solo online]'] + self::SALE)));
     }
 
+    public function test_languages_are_known_codes_without_repeats(): void
+    {
+        $this->assertSame([], Agenda::normalize(self::SALE)['langs']);
+        $this->assertSame(['zh', 'ko'], Agenda::normalize(['langs' => ['ZH', 'xx', 'ko', 'zh', ['vi']]] + self::SALE)['langs']);
+        $this->assertSame(['vi', 'en'], Agenda::normalize(['langs' => 'vi, en <b>'] + self::SALE)['langs']);
+        // Elegir idioma no cambia las fechas: lo decide el navegador.
+        $this->assertTrue($this->shows(['langs' => ['zh']] + self::SALE, '2026-10-01 12:00:00'));
+    }
+
     public function test_sale_repeats_only_if_asked(): void
     {
         $this->assertFalse($this->shows(self::SALE, '2027-10-01 12:00:00'));

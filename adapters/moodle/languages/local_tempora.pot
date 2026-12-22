@@ -202,7 +202,7 @@ msgid "Starts tomorrow at {$a->time}"
 msgstr ""
 
 msgctxt "pluginname"
-msgid "Tempora"
+msgid "Tempora SOLΞ"
 msgstr ""
 
 msgctxt "privacy:cmid"

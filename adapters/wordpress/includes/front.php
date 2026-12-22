@@ -105,6 +105,7 @@ function tempora_today(): array
                 'end' => $window->end->getTimestamp(),
                 'camp' => $rows[$message->eventId]['camp'] ?? '',
                 'step' => $rows[$message->eventId]['step'] ?? 0,
+                'langs' => $rows[$message->eventId]['langs'] ?? [],
             ];
         }
         $today = $found;
@@ -232,12 +233,13 @@ function tempora_print_content(): void
         // Si cambian el texto o las fechas, es otro aviso: vuelve a salir a quien lo cerró.
         $html = static fn (string $key): string => tempora_fill_html($item[$key], $item['tokens'], tempora_preview() !== '');
         $attributes = sprintf(
-            ' data-id="%s" data-camp="%s" data-step="%d" data-start="%d" data-end="%d" style="--tp-bg:%s;--tp-ink:%s"',
+            ' data-id="%s" data-camp="%s" data-step="%d" data-start="%d" data-end="%d"%s style="--tp-bg:%s;--tp-ink:%s"',
             esc_attr(substr(md5((string) wp_json_encode([$item['id'], $item['text'], $item['detail'], $item['start'], $item['end']])), 0, 12)),
             esc_attr($item['camp']),
             $item['step'],
             $item['start'],
             $item['end'],
+            ($item['langs'] ?? []) === [] ? '' : ' data-langs="' . esc_attr(implode(' ', $item['langs'])) . '"',
             esc_attr($item['color']),
             esc_attr(tempora_text_color($item['color']))
         );
@@ -259,7 +261,7 @@ function tempora_print_content(): void
             $count .= '</div>';
         }
         echo '<div class="tempora-notice is-' . esc_attr($item['look']) . '" role="region" aria-label="' . esc_attr__('Notice', 'tempora-sole') . '"' . $attributes
-            . ($item['active'] && ($item['camp'] === '' || $item['what'] === 'popup') ? '' : ' hidden') . '><p>' . $html('text') . '</p>' . $count . $link . $close . '</div>';
+            . ($item['active'] && ($item['langs'] ?? []) === [] && ($item['camp'] === '' || $item['what'] === 'popup') ? '' : ' hidden') . '><p>' . $html('text') . '</p>' . $count . $link . $close . '</div>';
     }
     echo '</div>';
     // phpcs:enable

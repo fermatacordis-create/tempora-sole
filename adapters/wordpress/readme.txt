@@ -4,7 +4,7 @@ Tags: scheduled content, opening hours, countdown, announcement bar, woocommerce
 Requires at least: 6.5
 Tested up to: 7.2
 Requires PHP: 8.2
-Stable tag: 0.20.1
+Stable tag: 0.21.0
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -21,6 +21,8 @@ When time activates the experience. Tell Tempora SOLΞ what should happen and wh
 * **Opening hours**: "Open until 8:00 pm" or "Closed. We open tomorrow at 9:30 am", with your week and a button to write to you by WhatsApp, email or your contact page.
 * **Assistant**: ready-made templates for sales, holidays, vacations and changes of season, and whole campaigns: Christmas from December 1 to Three Kings' Day, Black Friday week with an offer of the day, Valentine's Day, opening hours over Christmas and templates for restaurants. Nothing changes on your site until the last step.
 * **What is coming**: a box on the dashboard and on top of the schedule with what starts in the next two weeks, the texts you still have to write and the dates that arrive with nothing prepared.
+
+* **In the visitor's language**: a notice or an effect can be only for visitors whose browser is in some languages, such as a greeting in Chinese, Korean or Vietnamese on Lunar New Year. The browser decides: Tempora does not look up where visitors are.
 
 Nothing is switched on when you install it.
 
@@ -89,6 +91,10 @@ English and Spanish. Each notice has a single text for the whole site.
 6. What visitors see: the opening hours.
 
 == Changelog ==
+
+= 0.21.0 =
+* A notice, a pop-up or an effect can be only for visitors whose browser is in some languages. The browser decides on each visit: Tempora does not look up where the visitor is and keeps nothing.
+* Two templates that greet in the visitor's language: Lunar New Year (Chinese, Korean and Vietnamese) and Mid-Autumn / Chuseok (Chinese and Korean).
 
 = 0.20.1 =
 * Addresses typed in forms only accept http, https or a path on your site.
@@ -172,6 +178,9 @@ English and Spanish. Each notice has a single text for the whole site.
 * Option to delete all data when the plugin is removed.
 
 == Upgrade Notice ==
+
+= 0.21.0 =
+Greet visitors in their own language, decided by their browser.
 
 = 0.20.1 =
 Safer addresses in forms and the new name, Tempora SOLΞ.

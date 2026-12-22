@@ -114,6 +114,18 @@ final class WordPressTemplatesTest extends TestCase
         $this->assertSame('2026-12-13/2026-12-20', $dates['window']);
     }
 
+    public function test_greetings_in_the_visitor_language(): void
+    {
+        $all = tempora_templates('ES', 'north', new \DateTimeImmutable('2026-10-01'), false);
+        $pieces = $all['lunar-new-year-greetings']['pieces'];
+        $this->assertSame(['zh', 'ko', 'vi'], array_keys($pieces));
+        foreach ($pieces as $code => $piece) {
+            $this->assertSame([$code], Agenda::normalize($piece)['langs']);
+        }
+        $this->assertSame('seollal', $pieces['ko']['when']);
+        $this->assertSame(['chuseok'], array_column(array_filter($all['mid-autumn-greetings']['pieces'], static fn (array $p): bool => $p['langs'] === ['ko']), 'when'));
+    }
+
     public function test_greetings_and_easter_respect_each_country(): void
     {
         $now = new \DateTimeImmutable('2026-10-01 12:00', new \DateTimeZone(self::TZ));

@@ -406,6 +406,13 @@ function tempora_render_fields(int $i, array $row, array $errors, array $events,
     $radio('look', 'card', '<span>' . esc_html__('Card in the corner', 'tempora-sole') . '</span>', 'tp-pill');
     echo '</div></div></div><p class="tp-label">' . esc_html__('How it will look', 'tempora-sole') . '</p><div class="tp-preview" aria-hidden="true"></div></fieldset>';
 
+    echo '<fieldset class="tp-for-shown"><legend>' . esc_html__('Who sees it', 'tempora-sole') . '</legend><details class="tp-langs"' . ($row['langs'] !== [] ? ' open' : '') . '><summary>'
+        . esc_html__('Only visitors whose browser is in these languages', 'tempora-sole') . '</summary><div class="tp-choice tp-lang-list">';
+    foreach (\Tempora\Site\Agenda::LANGUAGES as $code => $native) {
+        echo '<label class="tp-pill"><input type="checkbox" name="' . esc_attr($name('langs')) . '[]" value="' . esc_attr($code) . '"' . checked(in_array($code, $row['langs'], true), true, false) . ' /><span lang="' . esc_attr($code) . '">' . esc_html($native) . '</span></label>';
+    }
+    echo '</div><p class="tp-help">' . esc_html__('If you tick none, everyone sees it. Each visitor\'s browser decides, using the languages chosen in it: Tempora does not look up where the visitor is and keeps nothing.', 'tempora-sole') . '</p></details></fieldset>';
+
     if ($commerce) {
         echo '<fieldset class="tp-for-money"><legend>' . esc_html__('How much is taken off', 'tempora-sole') . '</legend><div class="tp-grid">';
         echo '<div class="tp-only-coupon">';
@@ -1073,6 +1080,7 @@ add_action('admin_post_tempora_save_settings', static function (): void {
         ));
         $row['url'] = tempora_clean_url($raw['url'] ?? null);
         $row['goto'] = tempora_clean_url($raw['goto'] ?? null);
+        $row['langs'] = \Tempora\Site\Agenda::langs(is_array($raw['langs'] ?? null) ? array_map(sanitize_key(...), array_filter($raw['langs'], 'is_string')) : []);
         if (!isset($campaigns[$row['camp']])) {
             $row['camp'] = '';
         } else {
