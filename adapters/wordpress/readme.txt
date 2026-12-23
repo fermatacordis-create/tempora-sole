@@ -4,7 +4,7 @@ Tags: scheduled content, opening hours, countdown, announcement bar, woocommerce
 Requires at least: 6.5
 Tested up to: 7.2
 Requires PHP: 8.2
-Stable tag: 0.21.0
+Stable tag: 0.21.1
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -92,6 +92,10 @@ English and Spanish. Each notice has a single text for the whole site.
 
 == Changelog ==
 
+= 0.21.1 =
+* On phones, the "Stop the animation" button, corner notices and the floating opening hours no longer cover the site's own bars fixed at the bottom of the screen, such as a mobile menu: they move up above them. The button is also smaller on phones.
+* The bar at the top also moves Moodle's fixed menu down, like other fixed headers.
+
 = 0.21.0 =
 * A notice, a pop-up or an effect can be only for visitors whose browser is in some languages. The browser decides on each visit: Tempora does not look up where the visitor is and keeps nothing.
 * Two templates that greet in the visitor's language: Lunar New Year (Chinese, Korean and Vietnamese) and Mid-Autumn / Chuseok (Chinese and Korean).
@@ -178,6 +182,9 @@ English and Spanish. Each notice has a single text for the whole site.
 * Option to delete all data when the plugin is removed.
 
 == Upgrade Notice ==
+
+= 0.21.1 =
+On phones, Tempora's button and notices no longer cover the site's bottom menu.
 
 = 0.21.0 =
 Greet visitors in their own language, decided by their browser.

@@ -167,6 +167,39 @@
         w.addEventListener('load', clear);
     }
 
+    /* Barras fijas abajo (los menús de móvil y otras): el botón de parar, las tarjetas y el horario suben para no taparlas.
+       La misma pieza está en hours.js; la que carga primero se queda. */
+    var liftSoon = w.TemporaLift || (w.TemporaLift = (function () {
+        var lifted = '', busy = false, mine = '.tempora-pause, .tempora-notice, .tempora-popup, .tempora-hours, .tempora-effect, .tempora-aside, .tempora-hush';
+        function lift() {
+            busy = false;
+            if (!d.elementsFromPoint || !d.body) { return; }
+            var h = w.innerHeight, most = 0;
+            [8, w.innerWidth / 2, w.innerWidth - 8].forEach(function (x) {
+                d.elementsFromPoint(x, h - 3).forEach(function (el) {
+                    if (el.closest(mine)) { return; }
+                    for (var n = el; n && n !== d.body && n !== d.documentElement; n = n.parentElement) {
+                        var pos = w.getComputedStyle(n).position;
+                        if (pos === 'fixed' || pos === 'sticky') {
+                            var r = n.getBoundingClientRect();
+                            if (r.width > w.innerWidth * 0.5 && r.top > h * 0.5 && r.bottom >= h - 4) { most = Math.max(most, h - r.top); }
+                            return;
+                        }
+                    }
+                });
+            });
+            var v = Math.round(most) + 'px';
+            if (v !== lifted) { lifted = v; d.documentElement.style.setProperty('--tempora-lift', v); }
+        }
+        function soon() { if (!busy) { busy = true; (w.requestAnimationFrame || setTimeout)(lift); } }
+        w.addEventListener('resize', soon);
+        w.addEventListener('scroll', soon, { passive: true });
+        w.addEventListener('load', soon);
+        setInterval(soon, 1500);
+        soon();
+        return soon;
+    })());
+
     function update() {
         notices.forEach(function (n) {
             n.hidden = seen(n.dataset.id) || !inside(n.dataset.start, n.dataset.end) || known(n) !== 'yes' || !turn(n.dataset.camp, n.dataset.step);
@@ -179,6 +212,7 @@
         });
         clear();
         effects();
+        liftSoon();
     }
 
     /* El guiño: tres toques seguidos en una cuenta atrás. Sale una vez por visita y se descarga en ese momento. */
