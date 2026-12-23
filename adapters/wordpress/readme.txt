@@ -4,7 +4,7 @@ Tags: scheduled content, opening hours, countdown, announcement bar, woocommerce
 Requires at least: 6.5
 Tested up to: 7.2
 Requires PHP: 8.2
-Stable tag: 0.21.1
+Stable tag: 0.21.2
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -91,6 +91,9 @@ English and Spanish. Each notice has a single text for the whole site.
 6. What visitors see: the opening hours.
 
 == Changelog ==
+
+= 0.21.2 =
+* The "Stop the animation" button and the "N left" notice can now be translated by translation plugins: their texts are also in the page as hidden text, not only inside a script.
 
 = 0.21.1 =
 * On phones, the "Stop the animation" button, corner notices and the floating opening hours no longer cover the site's own bars fixed at the bottom of the screen, such as a mobile menu: they move up above them. The button is also smaller on phones.
@@ -182,6 +185,9 @@ English and Spanish. Each notice has a single text for the whole site.
 * Option to delete all data when the plugin is removed.
 
 == Upgrade Notice ==
+
+= 0.21.2 =
+On translated pages, the "Stop the animation" button shows in the visitor's language.
 
 = 0.21.1 =
 On phones, Tempora's button and notices no longer cover the site's bottom menu.

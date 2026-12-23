@@ -114,6 +114,8 @@ final class KitTest extends TestCase
         $this->assertMatchesRegularExpression('~<BODY class="a"><style nonce="n0">.*?</style><div class="tempora-slot">~s', $html);
         $this->assertStringContainsString('Rebajas &lt;b&gt;ya&lt;/b&gt;', $html);
         $this->assertStringContainsString('"type":"snow"', $html);
+        // Los textos del botón también van en la página, para que los traduzcan los traductores de webs.
+        $this->assertStringContainsString('<div id="tempora-text" hidden><span data-k="pause">Parar la animación</span><span data-k="resume">', $html);
         $this->assertStringContainsString('src="/modulo/assets/front.js?v=9.9.9" nonce="n0"', $html);
         $this->assertStringContainsString('src="/modulo/assets/hours.js?v=9.9.9"', $html);
         // El horario entero sustituye al código, menos dentro de etiquetas y campos; y además está el flotante.

@@ -162,6 +162,7 @@ add_action('wp_enqueue_scripts', static function (): void {
 
     tempora_front_style();
     wp_enqueue_script('tempora', tempora_asset('front.js'), [], TEMPORA_VERSION, ['in_footer' => true, 'strategy' => 'defer']);
+    add_action('wp_footer', static function (): void { tempora_front_words(); }, 5);
     wp_add_inline_script('tempora', 'window.TemporaData=' . wp_json_encode([
         'effects' => $today['effects'],
         // Los dibujos se piden cuando la página ya ha terminado de cargar, y solo si toca alguno.
@@ -174,6 +175,22 @@ add_action('wp_enqueue_scripts', static function (): void {
         'preview' => tempora_preview() !== '',
     ]) . ';', 'before');
 });
+
+/**
+ * The button and stock texts, also as hidden page text. Translation plugins translate the text
+ * of the page but not the data inside scripts, so front.js reads these first.
+ */
+function tempora_front_words(): void
+{
+    $words = ['pause' => __('Stop the animation', 'tempora-sole'), 'resume' => __('Resume the animation', 'tempora-sole'),
+        /* translators: %d: number of purchases left */
+        'one' => __('1 left.', 'tempora-sole'), 'many' => __('%d left.', 'tempora-sole')];
+    echo '<div id="tempora-text" hidden>';
+    foreach ($words as $key => $text) {
+        echo '<span data-k="' . esc_attr($key) . '">' . esc_html($text) . '</span>';
+    }
+    echo "</div>\n";
+}
 
 /* La web comenta algo. Solo dice lo que sabe: la hora, el día, cuánto rato lleva abierta y que ella no libra nunca. */
 add_action('wp_enqueue_scripts', static function (): void {

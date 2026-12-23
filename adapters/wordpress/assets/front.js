@@ -133,7 +133,14 @@
         }
         if (button) { button.hidden = !lasting; }
     }
-    function label() { button.textContent = paused ? data.text.resume : data.text.pause; }
+    /* Los textos van también en la página (#tempora-text) para que los traduzcan los traductores de webs,
+       que no tocan los datos de los scripts. Si falta o llega roto, se usan los de TemporaData. */
+    function word(k) {
+        var el = d.querySelector('#tempora-text [data-k="' + k + '"]'), t = el ? el.textContent.trim() : '';
+        if (!t || (k === 'many' && t.indexOf('%d') < 0)) { return data.text[k]; }
+        return t;
+    }
+    function label() { button.textContent = paused ? word('resume') : word('pause'); }
 
     /* Cabeceras fijas (Divi, el menú de Moodle y otras): mientras la barra se ve, bajan lo que ocupa para no taparla. */
     var bars = notices.filter(function (n) { return n.classList.contains('is-bar'); }), heads = [];
@@ -263,7 +270,7 @@
             left.forEach(function (n) {
                 var many = counts[n.dataset.temporaLeft];
                 if (many === 0 || many === undefined) { n.parentNode.hidden = true; return; }
-                n.textContent = many === 1 ? data.text.one : data.text.many.replace('%d', many);
+                n.textContent = many === 1 ? word('one') : word('many').replace('%d', many);
             });
             numbers.forEach(function (n) {
                 var many = counts[n.dataset.temporaN];
