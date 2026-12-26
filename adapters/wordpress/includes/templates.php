@@ -13,6 +13,9 @@ function tempora_template_groups(): array
         'sales' => __('Sales', 'tempora-sole'),
         'feasts' => __('Celebrations', 'tempora-sole'),
         'seasons' => __('Change of season', 'tempora-sole'),
+        'year' => __('Throughout the year', 'tempora-sole'),
+        'school' => __('School year', 'tempora-sole'),
+        'local' => __('Local festivities and tourism', 'tempora-sole'),
         'closed' => __('Vacations and closed days', 'tempora-sole'),
         'food' => __('Restaurants and bars', 'tempora-sole'),
         'services' => __('Services and appointments', 'tempora-sole'),
@@ -66,6 +69,25 @@ function tempora_templates(string $country, string $hemisphere, \DateTimeImmutab
 
     // Las fiestas de Navidad en curso o, si ya han pasado, las siguientes.
     $christmas = (int) $now->format('Y') - ($now->format('m-d') > '01-06' ? 0 : 1);
+
+    // Unas fechas de partida que el administrador cambia: las que están en curso o, si ya han pasado, las siguientes.
+    $span = static function (string $from, string $to) use ($now): array {
+        $year = (int) $now->format('Y');
+        foreach ([$year - 1, $year, $year + 1] as $start) {
+            $end = $start + ($to < $from ? 1 : 0);
+            if ("$end-$to" >= $now->format('Y-m-d')) {
+                return ["$start-$from", "$end-$to"];
+            }
+        }
+
+        return ['', ''];
+    };
+    $springStart = $south ? 'equinox-september' : 'equinox-march';
+    $autumnStart = $south ? 'equinox-march' : 'equinox-september';
+    $spain = $country === 'ES';
+    // El fin de curso cae en junio en el norte, en julio en México y en diciembre en el sur.
+    $schoolEnd = $south ? 'school-year-end-south' : ($country === 'MX' ? 'school-year-end-mx' : 'school-year-end');
+    $grand = ['ES' => 'grandparents-day-es', 'MX' => 'grandparents-day-mx', 'US' => 'grandparents-day-us'][$country] ?? '';
 
     $list = [
         // Ventas.
@@ -297,6 +319,195 @@ function tempora_templates(string $country, string $hemisphere, \DateTimeImmutab
                 'party' => $effect('confetti', ''),
             ],
         ],
+        'carnival' => [
+            'group' => 'feasts', 'name' => __('Carnival', 'tempora-sole'), 'for' => ['shop', 'food', 'community'], 'color' => '#6a1b9a', 'packs' => ['commercial'], ...$pick,
+            'help' => __('From five days before Fat Thursday until Shrove Tuesday: a notice with your costumes, party or menu, and confetti during the carnival days. A badge if you want one.', 'tempora-sole'),
+            'pieces' => [
+                'notice' => $banner('carnival', __('Carnival is here! [Tell your costumes, party or menu…]', 'tempora-sole'), 5),
+                'party' => $effect('confetti', 'carnival'),
+                'tag' => $tag('carnival', __('For carnival', 'tempora-sole'), 5),
+            ],
+        ],
+        'easter-campaign' => [
+            'group' => 'feasts', 'name' => __('Easter', 'tempora-sole'), 'for' => ['shop', 'food', 'services'], 'color' => '#5b4100', 'packs' => ['religious-christian'], ...$pick,
+            'help' => __('From a week before Palm Sunday: a notice with your getaways, sweets or menu, and petals on Easter Sunday. A badge and a coupon if you want them. Your opening hours go in “Opening hours at Easter”.', 'tempora-sole'),
+            'pieces' => [
+                'notice' => $banner('holy-week', __('Easter is coming. [Tell your getaways, sweets or menu…]', 'tempora-sole'), 7),
+                'petals' => $effect('petals', 'easter'),
+                'tag' => $tag('holy-week', __('For Easter', 'tempora-sole'), 7),
+                'coupon' => $coupon('holy-week', __('EASTER10', 'tempora-sole'), 7),
+            ],
+        ],
+        'grandparents-day' => [
+            'group' => 'feasts', 'name' => __('Grandparents\' Day', 'tempora-sole'), 'for' => ['shop', 'food', 'community'], 'color' => '#7a3e9d', 'packs' => ['commercial'], ...$pick,
+            'help' => __('A notice the week before with your proposal and greetings on the day. A badge and a coupon if you want them.', 'tempora-sole'),
+            'pieces' => [
+                'notice' => ['shift' => -1] + $banner($grand, __('Grandparents\' Day is coming. [Write your proposal…]', 'tempora-sole'), 6),
+                'day' => ['name' => __('On the day', 'tempora-sole')] + $banner($grand, __('Happy Grandparents\' Day!', 'tempora-sole')),
+                'tag' => $tag($grand, __('To give as a gift', 'tempora-sole'), 7),
+                'coupon' => $coupon($grand, __('FAMILY10', 'tempora-sole'), 7),
+            ],
+        ],
+
+        // A lo largo del año.
+        'new-year-plans' => [
+            'group' => 'year', 'name' => __('New year, new plans', 'tempora-sole'), 'for' => ['services', 'community', 'shop'], 'color' => '#1f5f4a', 'packs' => ['commercial'], ...$pick,
+            'help' => __('From January 1 to 15, a notice for those who start something: a course, a sport, a habit. A coupon and a page if you want them.', 'tempora-sole'),
+            'pieces' => [
+                'notice' => $banner('new-year', __('New year, new plans. [Tell what you offer to get started…]', 'tempora-sole'), 0, 14),
+                'coupon' => $coupon('new-year', __('START10', 'tempora-sole'), 0, 14),
+                'page' => ['after' => 14] + $page('new-year'),
+            ],
+        ],
+        'blue-monday' => [
+            'group' => 'year', 'name' => __('Blue Monday', 'tempora-sole'), 'for' => ['shop', 'food', 'services'], 'color' => '#1d3fbf', 'packs' => ['commercial'], ...$pick,
+            'help' => __('On the third Monday of January, a notice with a touch of humour and, if you want, a coupon to cheer up the day.', 'tempora-sole'),
+            'pieces' => [
+                'notice' => $banner('blue-monday', __('They say today is the saddest day of the year. An advertising campaign said so, not science. Just in case: [Write your plan to cheer it up…]', 'tempora-sole')),
+                'coupon' => $coupon('blue-monday', __('SMILE10', 'tempora-sole')),
+            ],
+        ],
+        'spring-garden' => [
+            'group' => 'year', 'name' => __('Spring in the garden', 'tempora-sole'), 'for' => ['shop', 'services'], 'color' => '#2e7d32', 'packs' => ['seasonal-astronomical'], ...$pick,
+            'help' => __('From a week before spring until a month after: a notice for plants, seeds and garden work, petals on the first day and a badge if you want one.', 'tempora-sole'),
+            'pieces' => [
+                'notice' => $banner($springStart, __('Spring is coming to the garden. [Tell what you have: plants, seeds, work…]', 'tempora-sole'), 7, 30),
+                'petals' => $effect('petals', $springStart),
+                'tag' => ['after' => 30] + $tag($springStart, __('For the garden', 'tempora-sole'), 7),
+            ],
+        ],
+        'wardrobe' => [
+            'group' => 'year', 'name' => __('Wardrobe change', 'tempora-sole'), 'for' => ['shop', 'services'], 'color' => '#7a3e9d', 'packs' => ['seasonal-astronomical'], 'loose' => true,
+            'help' => __('A notice for a month when spring starts and another when autumn starts: new clothes, alterations, cleaning or storage. Untick the one you do not need.', 'tempora-sole'),
+            'pieces' => [
+                'spring' => ['name' => __('Spring', 'tempora-sole')] + $banner($springStart, __('Time to change the wardrobe. [Tell what is new for spring…]', 'tempora-sole'), 0, 30),
+                'autumn' => ['name' => __('Autumn', 'tempora-sole')] + $banner($autumnStart, __('Time to change the wardrobe. [Tell what is new for autumn…]', 'tempora-sole'), 0, 30),
+            ],
+        ],
+        'summer-ready' => [
+            'group' => 'year', 'name' => __('Getting ready for summer', 'tempora-sole'), 'for' => ['shop', 'services'], 'color' => '#b5460f', 'packs' => ['seasonal-astronomical'],
+            'help' => __('Six weeks before summer: a notice for sun care, sport, check-ups or whatever you prepare, and a coupon if you want one.', 'tempora-sole'),
+            'pieces' => [
+                'notice' => $banner($summerStart, __('Getting ready for summer? [Tell what you offer: sun care, sport, check-ups…]', 'tempora-sole'), 42),
+                'coupon' => $coupon($summerStart, __('SUMMER10', 'tempora-sole'), 42),
+            ],
+        ],
+        'cold-ready' => [
+            'group' => 'year', 'name' => __('Getting ready for the cold', 'tempora-sole'), 'for' => ['shop', 'services'], 'color' => '#1f4e79', 'packs' => ['seasonal-astronomical'],
+            'help' => __('From two months before winter: a notice for heating, insulation, warm clothes or saving energy at home, and a coupon if you want one.', 'tempora-sole'),
+            'pieces' => [
+                'notice' => $banner($winterStart, __('The cold is coming. [Tell how you help: heating, insulation, warm clothes, saving energy…]', 'tempora-sole'), 60),
+                'coupon' => $coupon($winterStart, __('WARM10', 'tempora-sole'), 60),
+            ],
+        ],
+        'snow-season' => [
+            'group' => 'year', 'name' => __('Snow season', 'tempora-sole'), 'for' => ['shop', 'food', 'services', 'community'], 'color' => '#37474f', 'packs' => [], 'yearly' => true,
+            'dates' => $south ? $span('06-15', '09-30') : $span('12-01', '03-31'),
+            'help' => __('A notice for the whole season: conditions, rentals, opening hours. Change the dates to those of your area.', 'tempora-sole'),
+            'pieces' => ['notice' => $banner('', __('The snow season is open. [Tell your conditions, rentals or opening hours…]', 'tempora-sole'))],
+        ],
+        'nature-days' => [
+            'group' => 'year', 'name' => __('Earth, environment and animals', 'tempora-sole'), 'for' => ['community', 'services', 'shop', 'food'], 'color' => '#2e7d32', 'packs' => ['commercial'], 'loose' => true,
+            'help' => __('A notice in the two days before Earth Day (April 22), World Environment Day (June 5) and World Animal Day (October 4), with your activity or your message. Untick the ones you do not want.', 'tempora-sole'),
+            'pieces' => [
+                'earth' => ['name' => __('Earth Day', 'tempora-sole')] + $banner('earth-day', __('Earth Day: [Share your activity or message…]', 'tempora-sole'), 2),
+                'environment' => ['name' => __('World Environment Day', 'tempora-sole')] + $banner('environment-day', __('World Environment Day: [Share your activity or message…]', 'tempora-sole'), 2),
+                'animals' => ['name' => __('World Animal Day', 'tempora-sole')] + $banner('animals-day', __('World Animal Day: [Share your activity, adoption day or message…]', 'tempora-sole'), 2),
+            ],
+        ],
+        'big-match' => [
+            'group' => 'year', 'name' => __('A big sports event', 'tempora-sole'), 'for' => ['food', 'shop', 'community'], 'color' => '#14532d', 'packs' => [], 'dates' => ['', ''], 'repeat' => true,
+            'help' => __('For a final, a championship or a race, with the dates you choose: a notice, a countdown and a coupon if you want them. The official names and logos of competitions are usually protected: describe it in your own words.', 'tempora-sole'),
+            'pieces' => [
+                'notice' => $banner('', __('We are watching it here. [Tell where, when and what you offer…]', 'tempora-sole')),
+                'count' => ['off' => true] + $count('', __('It starts in', 'tempora-sole'), 0),
+                'coupon' => $coupon('', __('MATCH10', 'tempora-sole')),
+            ],
+        ],
+
+        // Curso escolar.
+        'school-year-end' => [
+            'group' => 'school', 'name' => __('End of the school year', 'tempora-sole'), 'for' => ['shop', 'services', 'community', 'food'], 'color' => '#1f5f4a', 'packs' => ['commercial'], ...$pick,
+            'help' => __('Around the end of classes: gifts for teachers, graduations, summer camps and courses, enrolment for next year and revision over the summer. Untick what you do not offer and move the date to your area\'s.', 'tempora-sole'),
+            'pieces' => [
+                'gifts' => ['off' => !$shop, 'name' => __('Gifts for teachers', 'tempora-sole')] + $banner($schoolEnd, __('Gifts to thank the teachers. [Tell what you have…]', 'tempora-sole'), 10),
+                'party' => ['off' => true, 'name' => __('Graduations and end-of-year parties', 'tempora-sole')] + $banner($schoolEnd, __('Graduations and end-of-year parties: [Tell your menus, rooms or photos…]', 'tempora-sole'), 21),
+                'summer' => ['after' => 14, 'name' => __('Summer camps and courses', 'tempora-sole')] + $popup($schoolEnd, __('Summer camps and courses', 'tempora-sole'), __('[Tell dates, ages, places and how to sign up…]', 'tempora-sole'), 21),
+                'confetti' => $effect('confetti', $schoolEnd),
+                'enrol' => ['name' => __('Enrolment for next year', 'tempora-sole')] + $banner($schoolEnd, __('Enrolment for next year is open. [Tell the deadline and the advantages of signing up early…]', 'tempora-sole'), 0, 30),
+                'revision' => ['off' => true, 'name' => __('Revision over the summer', 'tempora-sole')] + $banner($schoolEnd, __('Revision classes over the summer. [Tell subjects, timetables and prices…]', 'tempora-sole'), 0, 45),
+                'coupon' => $coupon($schoolEnd, __('ENROL10', 'tempora-sole'), 0, 30),
+                'page' => $page($schoolEnd, true, 21),
+            ],
+        ],
+        'term-ends' => [
+            'group' => 'school', 'name' => __('End of each term', 'tempora-sole'), 'for' => ['services', 'community'], 'color' => '#3f4b63', 'packs' => ['religious-christian', 'commercial'], 'loose' => true,
+            'help' => __('A notice the week before the Christmas break, the Easter break and the end of the year: marks, extra support and signing up for the next term. Move the dates to your area\'s.', 'tempora-sole'),
+            'pieces' => [
+                'christmas' => ['shift' => -3, 'name' => __('Before the Christmas break', 'tempora-sole')] + $banner('christmas', __('The term is ending. [Tell about extra support or signing up for the next term…]', 'tempora-sole'), 7),
+                'easter' => ['name' => __('Before the Easter break', 'tempora-sole')] + $banner('palm-sunday', __('The term is ending. [Tell about extra support or signing up for the next term…]', 'tempora-sole'), 7),
+                'year' => ['name' => __('End of the year', 'tempora-sole')] + $banner($schoolEnd, __('The school year is ending. [Tell about the summer or signing up for next year…]', 'tempora-sole'), 7),
+            ],
+        ],
+
+        // Fiestas locales y turismo.
+        'book-day' => [
+            'group' => 'local', 'name' => $spain ? __('Sant Jordi and Book Day', 'tempora-sole') : __('World Book Day', 'tempora-sole'), 'for' => ['shop', 'food', 'community'], 'color' => '#b3261e', 'packs' => [$spain ? 'regional-es' : 'commercial'], ...$pick,
+            'help' => $spain
+                ? __('On April 23, roses and books: a notice from three days before, petals on the day, and a badge and a coupon if you want them.', 'tempora-sole')
+                : __('On April 23: a notice from three days before, and a badge and a coupon if you want them.', 'tempora-sole'),
+            'pieces' => [
+                'notice' => $spain
+                    ? $banner('es-sant-jordi', __('Sant Jordi: a rose and a book. [Write your proposal…]', 'tempora-sole'), 3)
+                    : $banner('book-day', __('World Book Day: [Write your proposal…]', 'tempora-sole'), 3),
+                'petals' => ['off' => !$spain] + $effect('petals', $spain ? 'es-sant-jordi' : 'book-day'),
+                'tag' => $tag($spain ? 'es-sant-jordi' : 'book-day', __('For April 23', 'tempora-sole'), 3),
+                'coupon' => $coupon($spain ? 'es-sant-jordi' : 'book-day', __('BOOK10', 'tempora-sole'), 3),
+            ],
+        ],
+        'sant-joan' => [
+            'group' => 'local', 'name' => __('Night of Sant Joan', 'tempora-sole'), 'for' => ['food', 'shop', 'community'], 'color' => '#b5460f', 'packs' => ['regional-es'],
+            'help' => __('On June 23 and 24: a notice from five days before with your hours, menu or plan, and fireworks those two days.', 'tempora-sole'),
+            'pieces' => [
+                'notice' => $banner('es-sant-joan', __('Sant Joan: [Tell your hours, menu or plan for the night…]', 'tempora-sole'), 5),
+                'fireworks' => $effect('fireworks', 'es-sant-joan'),
+            ],
+        ],
+        'town-festivities' => [
+            'group' => 'local', 'name' => __('Town festivities', 'tempora-sole'), 'for' => ['food', 'shop', 'services', 'community'], 'color' => '#a23b72', 'packs' => [], 'dates' => ['', ''], 'repeat' => true, 'yearly' => true,
+            'help' => __('For the festivities of your town or neighbourhood, with the dates you choose: a notice with your hours, menu or closed days, and confetti.', 'tempora-sole'),
+            'pieces' => [
+                'notice' => $banner('', __('Our town is celebrating! [Tell your hours, menu or closed days…]', 'tempora-sole')),
+                'party' => $effect('confetti', ''),
+            ],
+        ],
+        'festival' => [
+            'group' => 'local', 'name' => __('A festival or fair nearby', 'tempora-sole'), 'for' => ['food', 'shop', 'services', 'community'], 'color' => '#6a1b9a', 'packs' => [], 'dates' => ['', ''], 'repeat' => true,
+            'help' => __('For a festival, a fair or a concert near you, with the dates you choose: a notice and a countdown if you want one. The official names and logos are usually protected: describe it in your own words.', 'tempora-sole'),
+            'pieces' => [
+                'notice' => $banner('', __('These are festival days. [Tell your hours, offer or plan for those days…]', 'tempora-sole')),
+                'count' => ['off' => true] + $count('', __('It starts in', 'tempora-sole'), 0),
+            ],
+        ],
+        'season-opening' => [
+            'group' => 'local', 'name' => __('Start of the tourist season', 'tempora-sole'), 'for' => ['food', 'shop', 'services'], 'color' => '#0f4c5c', 'packs' => [], 'yearly' => true,
+            'dates' => $south ? $span('11-01', '11-15') : $span('05-01', '05-15'),
+            'help' => __('For the first two weeks of the season: a pop-up saying you are open again and a bar with your hours. Change the dates to yours.', 'tempora-sole'),
+            'pieces' => [
+                'window' => $popup('', __('We are open again', 'tempora-sole'), __('[Tell your hours and what is new this season…]', 'tempora-sole')),
+                'notice' => $banner('', __('Season open. [Write your hours…]', 'tempora-sole')),
+            ],
+        ],
+        'season-closing' => [
+            'group' => 'local', 'name' => __('End of the tourist season', 'tempora-sole'), 'for' => ['food', 'shop', 'services'], 'color' => '#8a3b12', 'packs' => [], 'yearly' => true,
+            'dates' => $south ? $span('04-01', '04-30') : $span('10-01', '10-31'),
+            'help' => __('At the end of the season: a notice with the day you close and, if you want, an offer for the people who live here all year. Change the dates to yours.', 'tempora-sole'),
+            'pieces' => [
+                'notice' => $banner('', __('End of the season: we close from {back}. [Tell your last opening hours…]', 'tempora-sole')),
+                'locals' => ['off' => true, 'name' => __('Offer for residents', 'tempora-sole')] + $popup('', __('For those who are here all year', 'tempora-sole'), __('[Write your offer for residents…]', 'tempora-sole')),
+                'coupon' => $coupon('', __('LOCAL10', 'tempora-sole')),
+            ],
+        ],
 
         // Cierres.
         'holidays' => [
@@ -381,6 +592,11 @@ function tempora_templates(string $country, string $hemisphere, \DateTimeImmutab
                 'hearts' => $effect('hearts', 'valentine'),
             ],
         ],
+        'all-saints-sweets' => [
+            'group' => 'food', 'name' => __('All Saints\' sweets', 'tempora-sole'), 'for' => ['food', 'shop'], 'color' => '#8a3b12', 'packs' => ['religious-christian'],
+            'help' => __('From ten days before November 1: a notice for chestnuts and the sweets of the season.', 'tempora-sole'),
+            'pieces' => ['notice' => $banner('all-saints', __('Chestnuts and All Saints\' sweets are here. [Tell what you have…]', 'tempora-sole'), 10)],
+        ],
 
         // Servicios y citas.
         'appointments-christmas' => [
@@ -399,6 +615,32 @@ function tempora_templates(string $country, string $hemisphere, \DateTimeImmutab
                 'summer' => ['name' => __('Before summer', 'tempora-sole')] + $banner($summerStart, __('Get ready for summer: book your check-up. [Tell what you check…]', 'tempora-sole'), 14),
                 'winter' => ['name' => __('Before winter', 'tempora-sole')] + $banner($winterStart, __('Get ready for winter: book your check-up. [Tell what you check…]', 'tempora-sole'), 14),
                 'coupon' => $coupon($summerStart, __('CHECK10', 'tempora-sole'), 14),
+            ],
+        ],
+        'communions' => [
+            'group' => 'services', 'name' => __('First communions', 'tempora-sole'), 'for' => ['food', 'shop', 'services'], 'color' => '#5b4100', 'packs' => [], 'yearly' => true,
+            'dates' => $south ? $span('10-15', '12-15') : $span('04-15', '06-15'),
+            'help' => __('In communion season: a notice to book menus, outfits, photos or gifts in time, and its page if you have one. Change the dates to those of your area.', 'tempora-sole'),
+            'pieces' => [
+                'notice' => $banner('', __('Communions: book in time. [Tell what you offer: menus, outfits, photos, gifts…]', 'tempora-sole')),
+                'page' => $page(''),
+            ],
+        ],
+        'weddings' => [
+            'group' => 'services', 'name' => __('Wedding season', 'tempora-sole'), 'for' => ['food', 'shop', 'services'], 'color' => '#a23b72', 'packs' => [], 'yearly' => true,
+            'dates' => $south ? $span('10-01', '03-31') : $span('04-01', '09-30'),
+            'help' => __('In the months with the most weddings: a notice for couples and guests, and its page if you have one. Change the dates to yours.', 'tempora-sole'),
+            'pieces' => [
+                'notice' => $banner('', __('Getting married this year? [Tell what you offer and how to book…]', 'tempora-sole')),
+                'page' => $page(''),
+            ],
+        ],
+        'tax-return-es' => [
+            'group' => 'services', 'name' => __('Income tax return', 'tempora-sole'), 'for' => ['services'], 'color' => '#1f4e79', 'packs' => [], 'dates' => ['', ''],
+            'help' => __('For advisers: a notice for the whole income tax campaign and a pop-up with what to bring. The tax agency sets the dates every year: write them in.', 'tempora-sole'),
+            'pieces' => [
+                'notice' => $banner('', __('The income tax campaign is open. [Tell how to book an appointment…]', 'tempora-sole')),
+                'window' => ['off' => true] + $popup('', __('Your income tax return', 'tempora-sole'), __('[Explain deadlines, prices and the documents to bring…]', 'tempora-sole')),
             ],
         ],
 
@@ -481,6 +723,39 @@ function tempora_templates(string $country, string $hemisphere, \DateTimeImmutab
     }
     if ($father === '') {
         unset($list['fathers-day']);
+    }
+    if ($grand === '') {
+        unset($list['grandparents-day']);
+    }
+    // Los trimestres siguen el calendario del norte: Navidad y Semana Santa.
+    if ($south) {
+        unset($list['term-ends']);
+    }
+    if (!$spain) {
+        unset($list['sant-joan'], $list['tax-return-es']);
+    } else {
+        // Fiestas de las comunidades: cada uno marca las de su zona.
+        $info = tempora_packs()->describe('regional-es', get_locale(), $hemisphere);
+        $greet = [];
+        foreach ($info['events'] as $eventId => $title) {
+            $greet[$eventId] = ['name' => $title, 'off' => true] + $banner($eventId, sprintf(__('Happy %s!', 'tempora-sole'), $title));
+        }
+        $list['regional-greetings-es'] = [
+            'group' => 'local', 'name' => sprintf(__('Greetings: %s', 'tempora-sole'), $info['title']), 'for' => ['community', 'services', 'food', 'shop'], 'color' => '#7a3e9d', 'packs' => ['regional-es'], 'pieces' => $greet, 'loose' => true,
+            'help' => __('A short greeting on the celebrations of your region. They all come unticked: tick yours and change the words if you like.', 'tempora-sole'),
+        ];
+
+        // Los festivos que suelen dar un fin de semana largo.
+        $civicInfo = tempora_packs()->describe('civic-es', get_locale(), $hemisphere);
+        $away = [];
+        foreach (['es-labour', 'es-assumption', 'es-national', 'es-all-saints', 'es-constitution'] as $eventId) {
+            /* translators: %s: holiday name, such as “National Day of Spain” */
+            $away[$eventId] = ['name' => $civicInfo['events'][$eventId] ?? $eventId] + $banner($eventId, sprintf(__('%s: [Write your getaway, menu or plan for those days…]', 'tempora-sole'), $civicInfo['events'][$eventId] ?? $eventId), 7, $eventId === 'es-constitution' ? 2 : 0);
+        }
+        $list['getaways-es'] = [
+            'group' => 'local', 'name' => __('Getaways on public holidays', 'tempora-sole'), 'for' => ['food', 'services', 'shop'], 'color' => '#0f4c5c', 'packs' => ['civic-es'], 'pieces' => $away, 'loose' => true,
+            'help' => __('A week before the public holidays that often make a long weekend, a notice with your getaway, menu or plan. December 6 lasts until December 8. Untick the ones you do not need.', 'tempora-sole'),
+        ];
     }
 
     // Un aviso por cada festivo del país, la víspera y el propio día.

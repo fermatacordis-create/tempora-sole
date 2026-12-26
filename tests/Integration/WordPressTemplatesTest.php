@@ -267,4 +267,67 @@ final class WordPressTemplatesTest extends TestCase
         $this->assertSame(['2026-12-24', '2027-01-06'], $dates('2027-01-03'));
         $this->assertSame(['2027-12-24', '2028-01-06'], $dates('2027-01-07'));
     }
+
+    public function test_year_round_templates_fall_on_their_days(): void
+    {
+        $root = dirname(__DIR__, 2);
+        $now = new \DateTimeImmutable('2026-12-16 12:00', new \DateTimeZone(self::TZ));
+        $runtime = new SiteRuntime(new PackLoader("$root/packs"));
+        $starts = static function (string $country, string $hemisphere, string $id, bool $shop = false) use ($runtime, $now): array {
+            $template = tempora_templates($country, $hemisphere, $now, $shop)[$id];
+            $registry = $runtime->registry(['packs' => $template['packs']]);
+            $out = [];
+            foreach (Templates::rows($id, $template, [], true, self::day(...)) as $row) {
+                $next = $runtime->next(Agenda::rule($row, $registry), self::TZ, $now);
+                $out[explode(':', $row['tpl'])[1]] = $next->start->format('Y-m-d') . '/' . $next->end->format('Y-m-d');
+            }
+
+            return $out;
+        };
+
+        // Blue Monday: el tercer lunes de enero. Carnaval: del Jueves Lardero al Martes de Carnaval (Pascua de 2027, 28 de marzo).
+        $this->assertSame('2027-01-18/2027-01-18', $starts('ES', 'north', 'blue-monday')['notice']);
+        $this->assertSame('2027-01-30/2027-02-09', $starts('ES', 'north', 'carnival')['notice']);
+        $this->assertSame('2027-02-04/2027-02-09', $starts('ES', 'north', 'carnival')['party']);
+
+        // Fin de curso: junio en el norte, julio en México, diciembre en el sur.
+        $school = $starts('ES', 'north', 'school-year-end');
+        $this->assertSame('2027-05-30/2027-07-04', $school['summer']);
+        $this->assertSame('2027-06-20/2027-07-20', $school['enrol']);
+        $this->assertArrayNotHasKey('gifts', $school);
+        $this->assertArrayHasKey('gifts', $starts('ES', 'north', 'school-year-end', true));
+        $this->assertSame('2027-07-15/2027-07-15', $starts('MX', 'north', 'school-year-end')['confetti']);
+        $this->assertSame('2027-12-15/2027-12-15', $starts('ES', 'south', 'school-year-end')['confetti']);
+        $this->assertSame('2026-12-15/2026-12-22', $starts('ES', 'north', 'term-ends')['christmas']);
+        $this->assertArrayNotHasKey('term-ends', tempora_templates('ES', 'south', $now));
+
+        // Abuelos: 26 de julio en España; en Estados Unidos, el domingo después del Día del Trabajo.
+        $grand = $starts('ES', 'north', 'grandparents-day');
+        $this->assertSame('2027-07-19/2027-07-25', $grand['notice']);
+        $this->assertSame('2027-07-26/2027-07-26', $grand['day']);
+        $this->assertSame('2027-09-12/2027-09-12', $starts('US', 'north', 'grandparents-day')['day']);
+        $this->assertArrayNotHasKey('grandparents-day', tempora_templates('FR', 'north', $now));
+
+        // Solo en España: Sant Joan, la renta, las escapadas y las fiestas de las comunidades, que vienen desmarcadas.
+        $this->assertSame('2027-06-18/2027-06-24', $starts('ES', 'north', 'sant-joan')['notice']);
+        $book = $starts('ES', 'north', 'book-day');
+        $this->assertSame('2027-04-20/2027-04-23', $book['notice']);
+        $this->assertSame('2027-04-23/2027-04-23', $book['petals']);
+        $this->assertSame('2027-04-20/2027-04-23', $starts('FR', 'north', 'book-day')['notice']);
+        $this->assertArrayNotHasKey('petals', $starts('FR', 'north', 'book-day'));
+        $this->assertSame('2027-11-29/2027-12-08', $starts('ES', 'north', 'getaways-es')['es-constitution']);
+        $this->assertSame([], $starts('ES', 'north', 'regional-greetings-es'));
+        $all = tempora_templates('FR', 'north', $now);
+        foreach (['sant-joan', 'tax-return-es', 'getaways-es', 'regional-greetings-es'] as $id) {
+            $this->assertArrayNotHasKey($id, $all, $id);
+        }
+
+        // Fechas de partida que se cambian: la temporada en curso o la siguiente, según el hemisferio.
+        $snow = tempora_templates('ES', 'north', $now)['snow-season'];
+        $this->assertSame(['2026-12-01', '2027-03-31'], $snow['dates']);
+        $this->assertSame(['2027-06-15', '2027-09-30'], tempora_templates('ES', 'south', $now)['snow-season']['dates']);
+        $closing = tempora_templates('ES', 'north', $now)['season-closing'];
+        $this->assertSame(['2027-10-01', '2027-10-31'], $closing['dates']);
+        $this->assertStringContainsString('1/11', Templates::rows('season-closing', $closing, [], true, self::day(...))[0]['text']);
+    }
 }

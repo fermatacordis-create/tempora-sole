@@ -81,3 +81,67 @@ Recuadro en el Escritorio de WordPress y arriba de la agenda, solo para quien ad
 - «En obras» tiene su pestaña, con su propio formulario; mientras la web esté cerrada, un aviso arriba lleva a ella. «Guardar» de la agenda no sale en esa pestaña.
 - La pantalla queda centrada en monitores anchos, con las pestañas en el medio.
 - Si falta un calendario, la línea dice el nombre del día («Navidad») y qué calendario marcar.
+
+# Sin versión todavía — Plantillas de todo el año
+
+Petición del owner (26-dic-2026): las fechas de campaña que faltaban, con el fin de curso como idea suya. Solo en el repositorio: no sale versión mientras siga en revisión la 0.20.1 en WordPress.org.
+
+## Fechas nuevas en «Comercio y días señalados»
+
+- Blue Monday (tercer lunes de enero).
+- Carnaval: del Jueves Lardero al Martes de Carnaval, según la Pascua.
+- Día de la Tierra (22 de abril), Día Mundial del Libro (23 de abril), Día Mundial del Medio Ambiente (5 de junio) y Día Mundial de los Animales (4 de octubre).
+- Día de los Abuelos:
+  - España, 26 de julio;
+  - México, 28 de agosto;
+  - Estados Unidos, el domingo después del primer lunes de septiembre.
+- Fin de curso. Es aproximado, y el título lo dice para que se mueva a la fecha de cada zona:
+  - hacia el 20 de junio;
+  - en México, hacia el 15 de julio;
+  - en el hemisferio sur, hacia el 15 de diciembre.
+
+## Plantillas nuevas
+
+- **Fiestas:**
+  - Carnaval;
+  - Semana Santa como campaña (escapadas, dulces, pétalos el Domingo de Pascua);
+  - Día de los Abuelos, solo donde tiene fecha.
+- **A lo largo del año** (grupo nuevo):
+  - año nuevo, planes nuevos (1–15 de enero);
+  - Blue Monday, con humor y cosas ciertas: lo inventó una campaña de publicidad, no la ciencia;
+  - primavera en el jardín;
+  - cambio de armario (primavera y otoño);
+  - preparar el verano;
+  - preparar el frío;
+  - temporada de nieve, con fechas que se cambian;
+  - Tierra, medio ambiente y animales;
+  - un gran acontecimiento deportivo, con fechas propias: avisa de que nombres y logotipos oficiales suelen estar protegidos.
+- **Curso escolar** (grupo nuevo):
+  - fin de curso: regalos para profesores (marcado solo en tiendas), graduaciones (desmarcado), campamentos y cursos de verano, confeti, matrícula del curso siguiente, repaso en verano (desmarcado), cupón y página;
+  - fin de cada trimestre: Navidad, Semana Santa y final; solo en el hemisferio norte.
+- **Fiestas locales y turismo** (grupo nuevo):
+  - Sant Jordi y Día del Libro: en España con rosas y pétalos; en otros países, Día Mundial del Libro;
+  - noche de Sant Joan, solo en España;
+  - fiestas del pueblo y festival o feria cerca, con fechas propias;
+  - inicio y cierre de la temporada turística, con fechas de partida que se cambian y oferta para residentes desmarcada;
+  - en España, además:
+    - felicitar las fiestas de las comunidades, todas desmarcadas para que cada uno marque la suya;
+    - escapadas en los festivos: 1 de mayo, 15 de agosto, 12 de octubre, 1 de noviembre y del 6 al 8 de diciembre.
+- **Restaurantes y bares:** dulces de Todos los Santos.
+- **Servicios y citas:**
+  - primeras comuniones y temporada de bodas, con fechas de partida;
+  - declaración de la renta, solo en España. Sin fechas puestas, porque Hacienda las fija cada año.
+
+## Reglas que se mantienen
+
+- Nada se aplica solo.
+- Descuentos, cupones y etiquetas vienen desmarcados.
+- Los huecos «[…]» no salen hasta que se escriben.
+- Las fechas de partida (nieve, temporada, comuniones, bodas) son la temporada en curso o la siguiente, y se repiten cada año si se deja marcado.
+
+## Comprobado
+
+- Todas las plantillas dan líneas válidas con fecha en los 7 países y en los dos hemisferios.
+- Una prueba nueva fija los días de 2027: Blue Monday el 18 de enero, Carnaval del 4 al 9 de febrero, fin de curso, abuelos, escapadas de diciembre, nieve y cierre de temporada.
+- Textos en inglés, traducidos al español en todos los catálogos.
+- Sin probar todavía en un WordPress de verdad.
