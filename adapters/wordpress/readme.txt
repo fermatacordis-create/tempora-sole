@@ -19,7 +19,7 @@ When time activates the experience. Tell Tempora SOLΞ what should happen and wh
 * **Seasonal effects**: snow, lights, fireworks, leaves, petals and more. They respect the reduced motion setting, and lasting ones have a stop button.
 * **Pages with dates**: a page opens and closes by itself. Outside its dates, visitors are told why or sent somewhere else.
 * **Opening hours**: "Open until 8:00 pm" or "Closed. We open tomorrow at 9:30 am", with your week and a button to write to you by WhatsApp, email or your contact page.
-* **Assistant**: ready-made templates for sales, holidays, vacations and changes of season, and whole campaigns: Christmas from December 1 to Three Kings' Day, Black Friday week with an offer of the day, Valentine's Day, opening hours over Christmas and templates for restaurants. Nothing changes on your site until the last step.
+* **Assistant**: ready-made templates for the whole year: sales, holidays, vacations, changes of season, the school year, local festivities and tourism, and whole campaigns: Christmas from December 1 to Three Kings' Day, Black Friday week with an offer of the day, Valentine's Day, the end of the school year, opening hours over Christmas and templates for restaurants and services. Nothing changes on your site until the last step.
 * **What is coming**: a box on the dashboard and on top of the schedule with what starts in the next two weeks, the texts you still have to write and the dates that arrive with nothing prepared.
 
 * **In the visitor's language**: a notice or an effect can be only for visitors whose browser is in some languages, such as a greeting in Chinese, Korean or Vietnamese on Lunar New Year. The browser decides: Tempora does not look up where visitors are.
@@ -91,6 +91,12 @@ English and Spanish. Each notice has a single text for the whole site.
 6. What visitors see: the opening hours.
 
 == Changelog ==
+
+= 0.22.0 =
+* Templates for the whole year, in three new groups. Throughout the year: new year plans, Blue Monday, spring in the garden, wardrobe change, getting ready for summer and for the cold, snow season, Earth, environment and animal days, and a big sports event. School year: the end of the school year (gifts for teachers, graduations, summer camps and courses, enrolment and revision) and the end of each term. Local festivities and tourism: World Book Day (Sant Jordi in Spain), Sant Joan, town festivities, a festival or fair nearby, and the start and end of the tourist season.
+* More new templates: Carnival, Easter as a campaign, Grandparents' Day (Spain, Mexico and the United States), All Saints' sweets, first communions and the wedding season. In Spain, also the income tax return, getaways on public holidays and greetings for the celebrations of each region.
+* New dates in the commercial calendar: Blue Monday, Carnival, Earth Day, World Book Day, World Environment Day, World Animal Day, Grandparents' Day and an approximate end of the school year, which follows the hemisphere.
+* As always, discounts, coupons and badges come unticked, and the gaps for you to write do not appear on the site until you write them.
 
 = 0.21.2 =
 * The "Stop the animation" button and the "N left" notice can now be translated by translation plugins: their texts are also in the page as hidden text, not only inside a script.
@@ -185,6 +191,9 @@ English and Spanish. Each notice has a single text for the whole site.
 * Option to delete all data when the plugin is removed.
 
 == Upgrade Notice ==
+
+= 0.22.0 =
+Templates for the whole year: carnival, the end of the school year, local festivities, the tourist season and more.
 
 = 0.21.2 =
 On translated pages, the "Stop the animation" button shows in the visitor's language.
