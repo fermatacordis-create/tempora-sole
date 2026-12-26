@@ -82,9 +82,9 @@ Recuadro en el Escritorio de WordPress y arriba de la agenda, solo para quien ad
 - La pantalla queda centrada en monitores anchos, con las pestañas en el medio.
 - Si falta un calendario, la línea dice el nombre del día («Navidad») y qué calendario marcar.
 
-# Sin versión todavía — Plantillas de todo el año
+# 0.22.0 — Plantillas de todo el año
 
-Petición del owner (26-dic-2026): las fechas de campaña que faltaban, con el fin de curso como idea suya. Solo en el repositorio: no sale versión mientras siga en revisión la 0.20.1 en WordPress.org.
+Petición del owner (26-dic-2026): las fechas de campaña que faltaban, con el fin de curso como idea suya. Publicada en GitHub; no va a WordPress.org mientras siga en revisión la 0.20.1.
 
 ## Fechas nuevas en «Comercio y días señalados»
 
@@ -144,4 +144,4 @@ Petición del owner (26-dic-2026): las fechas de campaña que faltaban, con el f
 - Todas las plantillas dan líneas válidas con fecha en los 7 países y en los dos hemisferios.
 - Una prueba nueva fija los días de 2027: Blue Monday el 18 de enero, Carnaval del 4 al 9 de febrero, fin de curso, abuelos, escapadas de diciembre, nieve y cierre de temporada.
 - Textos en inglés, traducidos al español en todos los catálogos.
-- Sin probar todavía en un WordPress de verdad.
+- Probado el 26 de diciembre de 2026 en WordPress 6.7 con WooCommerce: asistente en España, Francia y el hemisferio sur, 18 líneas añadidas a la agenda, aviso escrito en la web, huecos sin salir y móvil a 390 px. Sin errores de JavaScript ni avisos de PHP.

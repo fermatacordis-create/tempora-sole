@@ -11,7 +11,7 @@ Tempora SOLΞ hace que una web cambie sola en sus fechas: avisos, efectos, campa
 | Parte | Dónde | Estado |
 |---|---|---|
 | Núcleo: fechas, calendarios y Action Bus. No depende de ningún sistema | `src/`, `packs/`, `data/` | En uso |
-| WordPress y WooCommerce | `adapters/wordpress/` | 0.21.2 en GitHub; en WordPress.org, revisión de la 0.13.1 contestada con la 0.20.1 como «Tempora SOLΞ», slug tempora-sole |
+| WordPress y WooCommerce | `adapters/wordpress/` | 0.22.0 en GitHub; en WordPress.org, revisión de la 0.13.1 contestada con la 0.20.1 como «Tempora SOLΞ», slug tempora-sole |
 | Moodle: exámenes, entregas y la agenda del campus | `adapters/moodle/` | 0.3.0, con la agenda, publicada en GitHub |
 | PrestaShop | `adapters/prestashop/` | 0.4.0, con descuentos, publicada en GitHub |
 | OpenCart 3 y 4 | `adapters/opencart/` | 0.4.0, con descuentos, publicada en GitHub |
