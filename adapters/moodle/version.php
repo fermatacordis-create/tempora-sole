@@ -15,9 +15,9 @@
 defined('MOODLE_INTERNAL') || die();
 
 $plugin->component = 'local_tempora';
-$plugin->version = 2026122200;
+$plugin->version = 2026122700;
 $plugin->requires = 2024100700; // Moodle 4.5.
 $plugin->supported = [405, 503];
 $plugin->maturity = MATURITY_BETA;
-$plugin->release = '0.3.0';
+$plugin->release = '0.4.0';
 $plugin->dependencies = ['mod_quiz' => 2024100700, 'mod_assign' => 2024100700];

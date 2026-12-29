@@ -51,6 +51,7 @@ Desde la 0.3.0, Moodle lleva también la agenda de los demás sistemas, con las 
 - **0.1.0:** exámenes (cuestionarios).
 - **0.2.1:** entregas de tareas.
 - **0.3.0:** la agenda del campus, con campañas y el saludo en el idioma de la visita. Probada el 22 de diciembre de 2026 en Moodle 4.5.17 y 5.3.2: panel, aviso solo para el chino (lo ve un alumno con el navegador en chino, no uno en castellano), asistente con las rebajas de enero y la felicitación del Año Nuevo lunar, «Lo que viene», ver una campaña antes de su fecha y limpieza, 0 fallos; las pruebas de exámenes y entregas, 0 fallos.
+- **0.4.0:** las plantillas de todo el año (Carnaval, fin de curso y de trimestre, Blue Monday, fiestas…) y el texto oculto del botón, como en WordPress 0.22.0. Probada el 29 de diciembre de 2026 en Moodle 4.5.17 y 5.3.2: el aviso solo para el chino, la cuenta atrás de un examen, los tres grupos nuevos y seis plantillas en el asistente, añadir el Carnaval, el fin de curso y el Blue Monday, el Carnaval atado a su fiesta y visto antes de su fecha, y limpieza, 0 fallos. En los laboratorios, el servidor web pasa a Moodle el puerto del contenedor: sin la cabecera `X-Forwarded-Port` con el de la dirección, Moodle se redirige a sí mismo sin parar.
 
 ## Cierre
 
