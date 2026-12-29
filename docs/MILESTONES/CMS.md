@@ -1,4 +1,10 @@
-# Tempora en PrestaShop, OpenCart y Magento (0.4.0), Drupal, Joomla y TYPO3 (0.3.0)
+# Tempora en PrestaShop, OpenCart y Magento (0.5.0), Drupal, Joomla y TYPO3 (0.4.0)
+
+**La tanda del 27 de diciembre de 2026 (0.5.0 las tiendas, 0.4.0 los demás), en local, sin publicar:** lo de WordPress 0.21.1, 0.21.2 y 0.22.0.
+
+- **Plantillas de todo el año en el asistente:** Carnaval, Semana Santa, abuelos, Blue Monday, jardín, cambio de armario, verano y frío, nieve, días de la Tierra, del medio ambiente y de los animales, deporte, fin de curso y de trimestre, Sant Jordi, Sant Joan, fiestas del pueblo y de las comunidades, festivales, temporada turística, escapadas en festivos, Todos los Santos, comuniones, bodas y la renta, en tres grupos nuevos: «A lo largo del año», «Curso escolar» y «Fiestas locales y turismo».
+- **No tapar el menú del móvil** y **botón traducible:** los textos del botón «Parar la animación» y de «Quedan N» van también en la página como texto oculto (`#tempora-text`), para que los traduzcan los traductores de webs.
+- No cambia nada más: el código propio de cada sistema es el mismo de la tanda anterior.
 
 **La tanda del 22 de diciembre de 2026 (0.4.0 las tiendas, 0.3.0 los demás), publicada en GitHub:** lo de WordPress 0.20 y 0.21.
 
@@ -138,6 +144,8 @@ En el ZIP de Magento, las clases del motor terminan en `.inc`. Al compilar, Mage
 La tanda 0.4.0 y 0.3.0 (22-dic), en las mismas once instalaciones, actualizando desde lo publicado: el recorrido anterior, 0 fallos, y uno nuevo: un aviso solo para el chino (lo ve un navegador en chino, no uno en castellano), el asistente añade las rebajas de enero y la felicitación del Año Nuevo lunar con su idioma, «Lo que viene» las anuncia, la campaña se ve en la web antes de su fecha con su enlace firmado, y todo se borra al acabar. 0 fallos en las once.
 
 La tanda 0.3.0 y 0.2.0, actualizando desde lo publicado en las once versiones: el mismo recorrido y, además, el JSON de ida y vuelta, los comentarios con su botón de silencio, la nieve nueva y todo apagado otra vez, 0 fallos. PrestaShop repite sus 1.307 comprobaciones de precio en cada versión. Magento, compilado y en modo producción.
+
+La tanda 0.5.0 y 0.4.0 (27 al 29-dic), en las mismas once instalaciones, actualizando desde lo publicado: el aviso solo para el chino, el texto oculto del botón en la página, los tres grupos nuevos y ocho plantillas en el asistente (Carnaval, fin de curso, Sant Jordi, Blue Monday, Sant Joan, escapadas, fiestas del pueblo y cierre de temporada), añadir el Carnaval, el fin de curso y el Blue Monday, el Carnaval atado a su fiesta, verlo en la web antes de su fecha con el enlace firmado, y todo borrado al acabar. 0 fallos en las once. En PrestaShop, vaciar la caché como administrador del contenedor deja la carpeta sin permiso para la web: hay que devolvérsela (`chown www-data var`).
 
 ## Límites
 
