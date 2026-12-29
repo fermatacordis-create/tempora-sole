@@ -12,11 +12,11 @@ Tempora SOLΞ hace que una web cambie sola en sus fechas: avisos, efectos, campa
 |---|---|---|
 | Núcleo: fechas, calendarios y Action Bus. No depende de ningún sistema | `src/`, `packs/`, `data/` | En uso |
 | WordPress y WooCommerce | `adapters/wordpress/` | 0.22.0 en GitHub; en WordPress.org, revisión de la 0.13.1 contestada con la 0.20.1 como «Tempora SOLΞ», slug tempora-sole |
-| Moodle: exámenes, entregas y la agenda del campus | `adapters/moodle/` | 0.3.0, con la agenda, publicada en GitHub; 0.4.0 en local |
-| PrestaShop | `adapters/prestashop/` | 0.4.0, con descuentos, publicada en GitHub; 0.5.0 en local |
-| OpenCart 3 y 4 | `adapters/opencart/` | 0.4.0, con descuentos, publicada en GitHub; 0.5.0 en local |
-| Magento 2.4 | `adapters/magento/` | 0.4.0, con descuentos, publicada en GitHub; 0.5.0 en local |
-| Drupal, Joomla y TYPO3 | `adapters/drupal/`, `joomla/`, `typo3/`; lo común a todos, en `adapters/web/` | 0.3.0, publicada en GitHub; 0.4.0 en local |
+| Moodle: exámenes, entregas y la agenda del campus | `adapters/moodle/` | 0.4.0, con la agenda y las plantillas de todo el año, publicada en GitHub |
+| PrestaShop | `adapters/prestashop/` | 0.5.0, con descuentos, publicada en GitHub |
+| OpenCart 3 y 4 | `adapters/opencart/` | 0.5.0, con descuentos, publicada en GitHub |
+| Magento 2.4 | `adapters/magento/` | 0.5.0, con descuentos, publicada en GitHub |
+| Drupal, Joomla y TYPO3 | `adapters/drupal/`, `joomla/`, `typo3/`; lo común a todos, en `adapters/web/` | 0.4.0, publicada en GitHub |
 
 El núcleo dice qué está pasando; cada adaptador decide cómo se ve. El contrato entre los dos está en `docs/ACTION-BUS.md` y está congelado.
 

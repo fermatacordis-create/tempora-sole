@@ -1,6 +1,6 @@
 # Tempora en PrestaShop, OpenCart y Magento (0.5.0), Drupal, Joomla y TYPO3 (0.4.0)
 
-**La tanda del 27 de diciembre de 2026 (0.5.0 las tiendas, 0.4.0 los demás), en local, sin publicar:** lo de WordPress 0.21.1, 0.21.2 y 0.22.0.
+**La tanda del 27 de diciembre de 2026 (0.5.0 las tiendas, 0.4.0 los demás), publicada en GitHub el 29 de diciembre:** lo de WordPress 0.21.1, 0.21.2 y 0.22.0.
 
 - **Plantillas de todo el año en el asistente:** Carnaval, Semana Santa, abuelos, Blue Monday, jardín, cambio de armario, verano y frío, nieve, días de la Tierra, del medio ambiente y de los animales, deporte, fin de curso y de trimestre, Sant Jordi, Sant Joan, fiestas del pueblo y de las comunidades, festivales, temporada turística, escapadas en festivos, Todos los Santos, comuniones, bodas y la renta, en tres grupos nuevos: «A lo largo del año», «Curso escolar» y «Fiestas locales y turismo».
 - **No tapar el menú del móvil** y **botón traducible:** los textos del botón «Parar la animación» y de «Quedan N» van también en la página como texto oculto (`#tempora-text`), para que los traduzcan los traductores de webs.
