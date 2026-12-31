@@ -292,4 +292,24 @@ final class KitTest extends TestCase
         \Tempora\Web\Offers::forget();
         $this->assertSame([0.0, ''], [\Tempora\Web\Offers::share(7, $cats(1)), \Tempora\Web\Offers::mark()]);
     }
+
+    /** Una barra de campaña sin nada delante sale ya puesta: si la enseñara front.js, la página daría un salto. */
+    public function test_a_campaign_bar_with_nothing_before_it_is_printed_visible(): void
+    {
+        $camp = ['camp' => 'c0ffee01'];
+        $this->host->set('tempora_settings', ['agenda' => [
+            self::row($camp + ['id' => 'aaaaaaa1', 'text' => 'Primera']),
+            self::row($camp + ['id' => 'aaaaaaa2', 'what' => 'fireworks', 'mode' => 'micro']),
+            self::row($camp + ['id' => 'aaaaaaa3', 'text' => 'Despues']),
+        ]]);
+        Kit::start($this->host);
+        $html = Kit::front('<html><head></head><body></body></html>');
+        preg_match_all('~<div class="tempora-notice[^>]*>~', $html, $bars);
+        $this->assertCount(2, $bars[0]);
+        $this->assertStringNotContainsString(' hidden', $bars[0][0]);
+        $this->assertStringNotContainsString('data-waits', $bars[0][0]);
+        // La segunda espera a los fuegos: el navegador sabe a qué, y la enseña ya puesta si esa visita los vio.
+        $this->assertStringContainsString(' hidden', $bars[0][1]);
+        $this->assertStringContainsString('m-agenda-aaaaaaa2', $bars[0][1]);
+    }
 }
