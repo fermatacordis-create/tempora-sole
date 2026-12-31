@@ -225,4 +225,13 @@ final class WordPressAgendaTest extends TestCase
         $this->assertTrue(Agenda::isBlank(Agenda::normalize(['what' => 'banner', 'on' => '1', 'color' => '#000000'])));
         $this->assertFalse(Agenda::isBlank(Agenda::normalize(self::SALE)));
     }
+
+    /** Uno de cada cuarenta códigos es todo cifras. */
+    public function test_a_campaign_whose_code_is_all_digits_can_be_switched_off(): void
+    {
+        foreach (['35721748', '0ba7ec69'] as $id) {
+            $settings = ['agenda' => [['camp' => $id] + self::SALE], 'campaigns' => [['id' => $id, 'name' => 'Otoño', 'on' => '', 'from' => '2026-09-20', 'to' => '2026-10-15']]];
+            $this->assertSame([false], array_column(Agenda::rows($settings), 'on'), $id);
+        }
+    }
 }
