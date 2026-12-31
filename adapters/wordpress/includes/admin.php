@@ -684,7 +684,9 @@ function tempora_render_admin_page(): void
             $entries[] = ['items' => [$i => $item]] + $item;
         }
     }
-    foreach ($campaigns as $id => $campaign) {
+    foreach ($campaigns as $campaign) {
+        // El código, de la campaña y no de la clave: PHP vuelve número una clave que es todo cifras, y sus líneas no salían.
+        $id = $campaign['id'];
         $inside = array_filter($items, static fn (array $item): bool => $item['row']['camp'] === $id);
         $base = \Tempora\Site\Agenda::normalize($campaign + ['text' => $campaign['name']]);
         $rule = \Tempora\Site\Agenda::rule($base, $registry);
@@ -821,7 +823,7 @@ function tempora_render_admin_page(): void
     echo '<div class="tp-start"><p><strong>' . esc_html($items === [] ? __('Start with the assistant', 'tempora-sole') : __('Add dates with the assistant', 'tempora-sole')) . '</strong>' . esc_html__('Templates ready for Christmas, Black Friday, changes of season, vacations and more.', 'tempora-sole') . '</p><a href="' . esc_url(tempora_wizard_url()) . '">' . esc_html__('Open the assistant', 'tempora-sole') . '</a></div>';
     foreach ($entries as $entry) {
         if (isset($entry['campaign'])) {
-            tempora_render_campaign($entry, $agendaErrors, $campErrors[$entry['campaign']['id']] ?? [], $events, $campaigns, count($items) + 1 + (int) array_search($entry['campaign']['id'], array_keys($campaigns), true));
+            tempora_render_campaign($entry, $agendaErrors, $campErrors[$entry['campaign']['id']] ?? [], $events, $campaigns, count($items) + 1 + (int) array_search($entry['campaign']['id'], array_column($campaigns, 'id'), true));
             continue;
         }
         tempora_render_item((int) array_key_first($entry['items']), $entry, $agendaErrors, $events, $campaigns);
