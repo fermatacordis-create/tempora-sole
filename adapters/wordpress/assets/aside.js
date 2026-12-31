@@ -6,6 +6,16 @@
     try { muted = !!localStorage.getItem('tempora-silencio'); } catch (e) { /* Sin memoria, se sigue. */ }
     if (muted) { return; }
 
+    /* Las frases van también en la página (.tempora-lines) para que las traduzcan los traductores de webs, que no tocan
+       los datos de los guiones. Si una falta o ha perdido el hueco del número, se queda la original. */
+    [].forEach.call(d.querySelectorAll('.tempora-lines [data-k]'), function (el) {
+        var path = el.getAttribute('data-k').split('.'), last = path.pop();
+        var list = path.reduce(function (o, k) { return o && o[k]; }, all), was = list && list[last];
+        var text = el.textContent.trim().replace(/[%\u066a\uff05]\s?([sd])(?![a-z])/gi, function (m, k) { return '%' + k.toLowerCase(); });
+        var gap = typeof was === 'string' && was.match(/%[sd]/);
+        if (typeof was === 'string' && text && (!gap || text.indexOf(gap[0]) >= 0)) { list[last] = text; }
+    });
+
     function store(key, value) {
         try {
             if (value !== undefined) { sessionStorage.setItem('tempora-' + key, value); }
@@ -17,6 +27,31 @@
         var a = d.activeElement;
         return busy || muted || +store('dichas') > 3 || Date.now() - store('ultima') < 90000 || d.querySelector('dialog[open]') || (a && (/^(INPUT|TEXTAREA|SELECT)$/.test(a.tagName) || a.isContentEditable));
     }
+    // Un aviso de cookies o una ventana abierta va primero: la frase espera a que se cierre.
+    function covered() {
+        if (!d.elementFromPoint) { return false; }
+        var h = w.innerHeight, x = w.innerWidth / 2, side = Math.min(170, x - 24);
+        return [h / 4, h / 2, h * 0.75, h - 170, h - 110].some(function (y) {
+            return [x, x - side, x + side].some(function (at) {
+                for (var n = d.elementFromPoint(at, y); n && n !== d.body && n !== d.documentElement; n = n.parentElement) {
+                    if (/(^|\s)tempora-/.test(n.getAttribute('class') || '')) { return false; }
+                    // Hay webs enteras dentro de una caja fija: eso no es un aviso.
+                    if (w.getComputedStyle(n).position === 'fixed') { return !n.querySelector('main, [role="main"], h1'); }
+                }
+                return false;
+            });
+        });
+    }
+    // Encima de la barra fija de abajo, del botón de parar y del horario, si coinciden con el bocadillo.
+    function floor() {
+        var up = Math.max(92, (parseInt(d.documentElement.style.getPropertyValue('--tempora-lift'), 10) || 0) + 28);
+        var half = Math.min(210, w.innerWidth / 2 - 14), x = w.innerWidth / 2;
+        [].forEach.call(d.querySelectorAll('.tempora-pause, .tempora-hours'), function (el) {
+            var r = el.getBoundingClientRect();
+            if (r.width && w.getComputedStyle(el).position === 'fixed' && r.top > w.innerHeight / 2 && r.right > x - half && r.left < x + half) { up = Math.max(up, Math.round(w.innerHeight - r.top) + 18); }
+        });
+        return up;
+    }
     function pick(list) { return list[Math.floor(Math.random() * list.length)]; }
 
     /* Un comentario a los 20 segundos, según la hora de quien mira, y otro para quien se queda 5 minutos, 45 o dos horas.
@@ -26,7 +61,7 @@
             if (d.hidden) { return; }
             store('visita', ++been);
             var level = been < 20 ? -1 : been < 300 ? 0 : been < 2700 ? 1 : been < 7200 ? 2 : 3;
-            if (data || level <= said || occupied()) { return; }
+            if (data || level <= said || occupied() || covered()) { return; }
             store('voz', said = level);
             var now = new Date(), h = now.getHours();
             var list = level ? mood.stay[level - 1] : h < 6 ? mood.night : now.getDay() % 6 ? mood.any : mood.weekend.concat(mood.any);
@@ -55,7 +90,7 @@
         if (!sight || d.hidden) { return; }
         time += dt;
         store('rato-' + data.id, Math.round(time));
-        if (occupied()) { return; }
+        if (occupied() || covered()) { return; }
         var step = -1;
         data.steps.forEach(function (s, i) { if (time >= s.after) { step = i; } });
         if (step < 0 || shown[step] || store('paciencia-' + step)) { return; }
@@ -102,7 +137,7 @@
         store('ultima', Date.now());
         // Un bocadillo con su reloj: lo dice Tempora, no un aviso del sistema. Los colores van aquí para que el tema no los cambie.
         box.className = 'tempora-aside-box';
-        box.style.cssText = 'box-sizing:border-box;position:fixed;left:50%;bottom:92px;z-index:99990;display:flex;align-items:center;gap:14px;width:max-content;max-width:min(420px,calc(100vw - 28px));margin:0;padding:14px 20px 10px 14px;transform:translateX(-50%);border:2px solid #ffc23d;border-radius:24px;background:#1b2a63;background:linear-gradient(125deg,#14213d,#2b3a8c 60%,#6a2c91);color:#fff;text-align:start;box-shadow:0 18px 44px rgba(10,16,30,.42),0 0 0 6px rgba(255,194,61,.18);pointer-events:none';
+        box.style.cssText = 'box-sizing:border-box;position:fixed;left:50%;bottom:' + floor() + 'px;z-index:99990;display:flex;align-items:center;gap:14px;width:max-content;max-width:min(420px,calc(100vw - 28px));margin:0;padding:14px 20px 10px 14px;transform:translateX(-50%);border:2px solid #ffc23d;border-radius:24px;background:#1b2a63;background:linear-gradient(125deg,#14213d,#2b3a8c 60%,#6a2c91);color:#fff;text-align:start;box-shadow:0 18px 44px rgba(10,16,30,.42),0 0 0 6px rgba(255,194,61,.18);pointer-events:none';
         var tail = d.createElement('span'), side = d.createElement('div'), clock = face(calm);
         tail.setAttribute('aria-hidden', 'true');
         tail.style.cssText = 'position:absolute;inset-inline-start:34px;bottom:-9px;width:14px;height:14px;transform:rotate(45deg);border:solid #ffc23d;border-width:0 2px 2px 0;background:#17244a';

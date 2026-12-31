@@ -101,6 +101,23 @@ final class KitTest extends TestCase
         $this->assertStringContainsString('Volvemos el {vuelta}.', Kit::admin());
     }
 
+    /** Uno de cada cuarenta códigos es todo cifras. Sin sus líneas en la pantalla, al guardar se perdían. */
+    public function test_a_campaign_whose_code_is_all_digits_shows_its_lines(): void
+    {
+        $camp = static fn (string $id): array => ['id' => $id, 'name' => 'Campaña ' . $id, 'on' => '1', 'from' => '2027-08-01', 'to' => '2027-08-31'];
+        $this->host->set('tempora_settings', [
+            'agenda' => [self::row(['camp' => '0ba7ec69', 'text' => 'Línea primera']), self::row(['id' => 'abcdef02', 'camp' => '35721748', 'text' => 'Línea segunda'])],
+            'campaigns' => [$camp('0ba7ec69'), $camp('35721748')],
+        ]);
+        Kit::start($this->host, true);
+        $html = Kit::admin();
+        $this->assertStringContainsString('Línea primera', $html);
+        $this->assertStringContainsString('Línea segunda', $html);
+        // Cada hueco para añadir lleva su número: si dos lo comparten, uno pisa al otro.
+        preg_match_all('/name="tempora_agenda\[(\d+)\]\[id\]"/', $html, $m);
+        $this->assertSame(count($m[1]), count(array_unique($m[1])), implode(',', $m[1]));
+    }
+
     public function test_site_gets_the_notice_the_effects_and_the_hours(): void
     {
         $this->host->set('tempora_settings', [
@@ -137,6 +154,10 @@ final class KitTest extends TestCase
         $html = Kit::front($page);
         $this->assertStringContainsString('aside.js', $html);
         $this->assertStringContainsString('.mood={"night":', $html);
+        // Las frases van también en la página, para que las traduzcan los traductores de webs.
+        $this->assertMatchesRegularExpression('~<div class="tempora-lines" hidden data-nosnippet><span data-k="mood\.night\.0">[^<]*%s[^<]*</span>~', $html);
+        $this->assertStringContainsString('<span data-k="mood.stay.2.0">', $html);
+        $this->assertStringContainsString('<span data-k="mood.hush">', $html);
     }
 
     /** Lo guardado vuelve a la pantalla tal cual: si no, el siguiente «Guardar» lo estropea. */
