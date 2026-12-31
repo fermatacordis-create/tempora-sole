@@ -116,4 +116,31 @@ function tempora_say(string $kind, array $lines): void
     $lines['hush'] = __('Do not disturb', 'tempora-sole');
     wp_enqueue_script('tempora-aside', tempora_asset('aside.js'), [], TEMPORA_VERSION, ['in_footer' => true, 'strategy' => 'defer']);
     wp_add_inline_script('tempora-aside', '(window.TemporaAside=window.TemporaAside||{}).' . $kind . '=' . wp_json_encode($lines) . ';', 'before');
+    add_action('wp_footer', static function () use ($kind, $lines): void {
+        echo '<div class="tempora-lines" hidden data-nosnippet>';
+        foreach (tempora_texts($lines, $kind) as $key => $text) {
+            echo '<span data-k="' . esc_attr($key) . '">' . esc_html($text) . '</span>';
+        }
+        echo "</div>\n";
+    }, 5);
+}
+
+/**
+ * The same comments as hidden page text, each with its place in the list. Translation plugins translate
+ * the text of the page but not the data inside scripts, so aside.js reads these first.
+ *
+ * @return array<string,string>
+ */
+function tempora_texts(array $lines, string $path): array
+{
+    $texts = [];
+    foreach ($lines as $key => $value) {
+        if (is_array($value)) {
+            $texts += tempora_texts($value, "$path.$key");
+        } elseif (is_string($value) && $key !== 'stock') {
+            $texts["$path.$key"] = $value;
+        }
+    }
+
+    return $texts;
 }

@@ -137,6 +137,10 @@ final class KitTest extends TestCase
         $html = Kit::front($page);
         $this->assertStringContainsString('aside.js', $html);
         $this->assertStringContainsString('.mood={"night":', $html);
+        // Las frases van también en la página, para que las traduzcan los traductores de webs.
+        $this->assertMatchesRegularExpression('~<div class="tempora-lines" hidden data-nosnippet><span data-k="mood\.night\.0">[^<]*%s[^<]*</span>~', $html);
+        $this->assertStringContainsString('<span data-k="mood.stay.2.0">', $html);
+        $this->assertStringContainsString('<span data-k="mood.hush">', $html);
     }
 
     /** Lo guardado vuelve a la pantalla tal cual: si no, el siguiente «Guardar» lo estropea. */
