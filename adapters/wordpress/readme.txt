@@ -4,7 +4,7 @@ Tags: scheduled content, opening hours, countdown, announcement bar, woocommerce
 Requires at least: 6.5
 Tested up to: 7.2
 Requires PHP: 8.2
-Stable tag: 0.22.1
+Stable tag: 0.23.0
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -91,6 +91,9 @@ English and Spanish. Each notice has a single text for the whole site.
 6. What visitors see: the opening hours.
 
 == Changelog ==
+
+= 0.23.0 =
+* The comments your site makes now come out in a speech bubble with a little clock that shows the visitor's own time. Larger text, and it stays readable whatever the theme. Visitors who ask for less motion see it without animation.
 
 = 0.22.1 =
 * The notice bars of a campaign no longer push the page down while it loads: they are there from the start. A bar that waits for confetti, fireworks or a window still comes out after them.
@@ -195,6 +198,9 @@ English and Spanish. Each notice has a single text for the whole site.
 * Option to delete all data when the plugin is removed.
 
 == Upgrade Notice ==
+
+= 0.23.0 =
+The comments your site makes now come out in a speech bubble with a little clock.
 
 = 0.22.1 =
 The notice bars of a campaign no longer push the page down while it loads.

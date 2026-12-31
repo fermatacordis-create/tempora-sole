@@ -57,7 +57,7 @@
         /* Barras fijas abajo (los menús de móvil y otras): el horario flotante sube para no taparlas.
            La misma pieza está en front.js; la que carga primero se queda. */
         var liftSoon = w.TemporaLift || (w.TemporaLift = (function () {
-            var lifted = '', busy = false, mine = '.tempora-pause, .tempora-notice, .tempora-popup, .tempora-hours, .tempora-effect, .tempora-aside, .tempora-hush';
+            var lifted = '', busy = false, mine = '.tempora-pause, .tempora-notice, .tempora-popup, .tempora-hours, .tempora-effect, .tempora-aside-box, .tempora-hush';
             function lift() {
                 busy = false;
                 if (!d.elementsFromPoint || !d.body) { return; }

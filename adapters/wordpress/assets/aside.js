@@ -73,20 +73,47 @@
             .then(function (now) { say(now.left ? step.left.replace('%d', now.left) : text); })
             .catch(function () { say(text); });
     }
+    /* El reloj del bocadillo: marca la hora de quien mira y la aguja larga da una vuelta despacio. */
+    function face(calm) {
+        var ns = 'http://www.w3.org/2000/svg', svg = d.createElementNS(ns, 'svg'), now = new Date(), m = now.getMinutes();
+        function part(name, attrs) { var el = d.createElementNS(ns, name); Object.keys(attrs).forEach(function (k) { el.setAttribute(k, attrs[k]); }); svg.appendChild(el); return el; }
+        function hand(y, turn, wide) { return part('line', { x1: 24, y1: 24, x2: 24, y2: y, stroke: '#14213d', 'stroke-width': wide, 'stroke-linecap': 'round', transform: 'rotate(' + turn + ' 24 24)' }); }
+        svg.setAttribute('viewBox', '0 0 48 48');
+        svg.setAttribute('aria-hidden', 'true');
+        svg.style.cssText = 'flex:none;display:block;width:52px;height:52px;max-width:none;margin:0;overflow:visible';
+        part('circle', { cx: 24, cy: 24, r: 22, fill: '#ffc23d' });
+        part('circle', { cx: 24, cy: 24, r: 17.5, fill: '#fff8e6' });
+        [0, 90, 180, 270].forEach(function (a) { part('line', { x1: 24, y1: 9, x2: 24, y2: 11.5, stroke: '#b57900', 'stroke-width': 2, 'stroke-linecap': 'round', transform: 'rotate(' + a + ' 24 24)' }); });
+        hand(16, now.getHours() % 12 * 30 + m / 2, 3.4);
+        var long = hand(11.5, m * 6, 2.4);
+        part('circle', { cx: 24, cy: 24, r: 2.4, fill: '#d9480f' });
+        if (!calm && long.animate) {
+            long.removeAttribute('transform');
+            long.style.transformOrigin = '24px 24px';
+            long.animate([{ transform: 'rotate(' + m * 6 + 'deg)' }, { transform: 'rotate(' + (m * 6 + 360) + 'deg)' }], { duration: 8000, fill: 'forwards' });
+        }
+        return svg;
+    }
     function say(text) {
         var calm = w.matchMedia && w.matchMedia('(prefers-reduced-motion: reduce)').matches;
         var box = d.createElement('div'), line = d.createElement('p'), off = d.createElement('button');
         busy = true;
         store('dichas', +store('dichas') + 1);
         store('ultima', Date.now());
-        box.style.cssText = 'box-sizing:border-box;position:fixed;left:50%;bottom:88px;z-index:99990;width:max-content;max-width:min(340px,calc(100vw - 32px));margin:0;padding:12px 20px 6px;transform:translateX(-50%);border-radius:18px;background:#14213d;color:#fff;font-size:16px;line-height:1.4;text-align:center;box-shadow:0 12px 34px rgba(10,16,30,.3);pointer-events:none';
+        // Un bocadillo con su reloj: lo dice Tempora, no un aviso del sistema. Los colores van aquí para que el tema no los cambie.
+        box.className = 'tempora-aside-box';
+        box.style.cssText = 'box-sizing:border-box;position:fixed;left:50%;bottom:92px;z-index:99990;display:flex;align-items:center;gap:14px;width:max-content;max-width:min(420px,calc(100vw - 28px));margin:0;padding:14px 20px 10px 14px;transform:translateX(-50%);border:2px solid #ffc23d;border-radius:24px;background:#1b2a63;background:linear-gradient(125deg,#14213d,#2b3a8c 60%,#6a2c91);color:#fff;text-align:start;box-shadow:0 18px 44px rgba(10,16,30,.42),0 0 0 6px rgba(255,194,61,.18);pointer-events:none';
+        var tail = d.createElement('span'), side = d.createElement('div'), clock = face(calm);
+        tail.setAttribute('aria-hidden', 'true');
+        tail.style.cssText = 'position:absolute;inset-inline-start:34px;bottom:-9px;width:14px;height:14px;transform:rotate(45deg);border:solid #ffc23d;border-width:0 2px 2px 0;background:#17244a';
+        side.style.cssText = 'min-width:0;text-align:start!important';
         line.className = 'tempora-aside';
         line.setAttribute('role', 'status');
-        line.style.cssText = 'margin:0;color:inherit;font-size:inherit;line-height:inherit';
+        line.style.cssText = 'margin:0!important;padding:0;color:#fff!important;font-size:17px!important;text-align:start!important;font-weight:600;line-height:1.4;overflow-wrap:break-word';
         off.type = 'button';
         off.className = 'tempora-hush';
         off.textContent = (mood || data).hush;
-        off.style.cssText = 'all:unset;box-sizing:border-box;min-height:32px;padding:5px 12px;color:#cfd8ea;font-size:14px;line-height:22px;text-decoration:underline;cursor:pointer;pointer-events:auto';
+        off.style.cssText = 'all:unset;box-sizing:border-box;min-height:30px;padding:4px 0;color:#dfe5ff!important;font-size:13px;line-height:22px;text-decoration:underline;cursor:pointer;pointer-events:auto';
         off.onfocus = function () { off.style.outline = '2px solid #fff'; };
         off.onblur = function () { off.style.outline = 'none'; };
         // Se recuerda en este navegador porque lo ha pedido quien mira. No se guarda nada más.
@@ -95,13 +122,20 @@
             try { localStorage.setItem('tempora-silencio', 1); } catch (e) { /* Al menos calla en esta página. */ }
             gone();
         };
-        box.appendChild(line);
-        box.appendChild(off);
+        side.appendChild(line);
+        side.appendChild(off);
+        box.appendChild(tail);
+        box.appendChild(clock);
+        box.appendChild(side);
         d.body.appendChild(box);
         // El lector de pantalla necesita que el hueco ya exista cuando llega el texto.
         setTimeout(function () { line.textContent = text; }, 60);
         var away = { opacity: 0, transform: calm ? 'translateX(-50%)' : 'translate(-50%,14px)' }, here = { opacity: 1, transform: 'translateX(-50%)' };
-        if (box.animate) { box.animate([away, here], 400); }
+        if (box.animate) {
+            // Entra con un pequeño bote; quien pide menos movimiento lo ve aparecer sin más.
+            box.animate(calm ? [away, here] : [{ opacity: 0, transform: 'translate(-50%,40px) scale(.86)' }, { opacity: 1, transform: 'translate(-50%,-8px) scale(1.03)', offset: 0.65 }, here], { duration: calm ? 400 : 620, easing: 'ease-out' });
+            if (!calm) { clock.animate([{ transform: 'rotate(0)' }, { transform: 'rotate(-14deg)' }, { transform: 'rotate(12deg)' }, { transform: 'rotate(-7deg)' }, { transform: 'rotate(0)' }], { duration: 700, delay: 560 }); }
+        }
         function gone() {
             if (box.animate) { box.animate([here, away], { duration: 400, fill: 'forwards' }); }
             setTimeout(function () { box.remove(); busy = false; }, 400);
