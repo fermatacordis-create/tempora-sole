@@ -235,10 +235,43 @@ add_action('wp_enqueue_scripts', static function (): void {
     ]);
 });
 
+/** El nombre con el que el navegador recuerda un aviso. Si cambian el texto o las fechas, es otro: vuelve a salir a quien lo cerró. */
+function tempora_notice_id(array $item): string
+{
+    return substr(md5((string) wp_json_encode([$item['id'], $item['text'], $item['detail'], $item['start'], $item['end']])), 0, 12);
+}
+
+/**
+ * Lo que tiene que acabar antes de que salga este aviso: los efectos breves y las ventanas anteriores de su campaña.
+ *
+ * @param array{content:list<array>,effects:list<array>} $today
+ * @return list<array{0:string,1:int,2:int,3:string}> nombre que se recuerda, principio, fin e idiomas
+ */
+function tempora_waits(array $item, array $today): array
+{
+    $waits = [];
+    if ($item['camp'] === '') {
+        return $waits;
+    }
+    foreach ($today['effects'] as $effect) {
+        if ($effect['camp'] === $item['camp'] && $effect['mode'] === 'micro' && $effect['step'] < $item['step']) {
+            $waits[] = ['m-' . $effect['id'], $effect['start'], $effect['end'], implode(' ', $effect['langs'] ?? [])];
+        }
+    }
+    foreach ($today['content'] as $other) {
+        if ($other['camp'] === $item['camp'] && $other['what'] === 'popup' && $other['step'] < $item['step']) {
+            $waits[] = [tempora_notice_id($other), $other['start'], $other['end'], implode(' ', $other['langs'] ?? [])];
+        }
+    }
+
+    return $waits;
+}
+
 function tempora_print_content(): void
 {
     static $printed = false;
-    $items = tempora_today()['content'];
+    $today = tempora_today();
+    $items = $today['content'];
     if ($printed || $items === []) {
         return;
     }
@@ -247,11 +280,11 @@ function tempora_print_content(): void
     // phpcs:disable WordPress.Security.EscapeOutput.OutputNotEscaped -- $html, $attributes, $link, $close and $count are built and escaped in this function.
     echo '<div class="tempora-slot"' . (doing_action('wp_footer') ? ' data-late="1"' : '') . '>';
     foreach ($items as $item) {
-        // Si cambian el texto o las fechas, es otro aviso: vuelve a salir a quien lo cerró.
+        $waits = $item['what'] === 'popup' ? [] : tempora_waits($item, $today);
         $html = static fn (string $key): string => tempora_fill_html($item[$key], $item['tokens'], tempora_preview() !== '');
         $attributes = sprintf(
             ' data-id="%s" data-camp="%s" data-step="%d" data-start="%d" data-end="%d"%s style="--tp-bg:%s;--tp-ink:%s"',
-            esc_attr(substr(md5((string) wp_json_encode([$item['id'], $item['text'], $item['detail'], $item['start'], $item['end']])), 0, 12)),
+            esc_attr(tempora_notice_id($item)),
             esc_attr($item['camp']),
             $item['step'],
             $item['start'],
@@ -278,13 +311,26 @@ function tempora_print_content(): void
             $count .= '</div>';
         }
         echo '<div class="tempora-notice is-' . esc_attr($item['look']) . '" role="region" aria-label="' . esc_attr__('Notice', 'tempora-sole') . '"' . $attributes
-            . ($item['active'] && ($item['langs'] ?? []) === [] && ($item['camp'] === '' || $item['what'] === 'popup') ? '' : ' hidden') . '><p>' . $html('text') . '</p>' . $count . $link . $close . '</div>';
+            . ($waits === [] ? '' : ' data-waits="' . esc_attr((string) wp_json_encode($waits)) . '"')
+            . ($item['active'] && ($item['langs'] ?? []) === [] && $waits === [] ? '' : ' hidden') . '><p>' . $html('text') . '</p>' . $count . $link . $close . '</div>';
     }
     echo '</div>';
     // phpcs:enable
     if (tempora_preview() === '') {
-        // Una barra ya cerrada, o de una página guardada, se quita antes de pintar: así la página no da un salto.
-        wp_print_inline_script_tag("(function(s){[].forEach.call(s.querySelectorAll('.is-bar:not([hidden])'),function(n){var t=Date.now()/1000,c=null;try{c=sessionStorage.getItem('tempora-'+n.dataset.id);}catch(e){}if(c==='1'||t<+n.dataset.start||t>=+n.dataset.end+1||n.querySelector('[data-tempora-n]:empty')){n.hidden=true;}});})(document.currentScript.previousElementSibling);");
+        // Qué barras tocan se decide antes de pintar, con las mismas reglas que front.js: así la página no da un salto.
+        wp_print_inline_script_tag(<<<'JS'
+(function(s){
+var t=Date.now()/1000,tongues=(navigator.languages&&navigator.languages.length?[].slice.call(navigator.languages):[navigator.language||'']).map(function(l){return String(l).toLowerCase();});
+function seen(k){try{return sessionStorage.getItem('tempora-'+k)==='1';}catch(e){return false;}}
+function inside(a,b){return t>=+a&&t<+b+1;}
+function speaks(l){return !l||l.split(' ').some(function(c){return (c==='no'?['no','nb','nn']:[c]).some(function(x){return tongues.some(function(g){return g===x||g.indexOf(x+'-')===0;});});});}
+[].forEach.call(s.querySelectorAll('.is-bar'),function(n){var x=n.dataset;
+n.hidden=seen(x.id)||!inside(x.start,x.end)||!speaks(x.langs)||!!n.querySelector('[data-tempora-n]:empty')||JSON.parse(x.waits||'[]').some(function(w){return !seen(w[0])&&inside(w[1],w[2])&&speaks(w[3]);});
+var b=n.querySelectorAll('.tempora-count b'),r=Math.max(0,Math.floor(+x.end+1-t));
+if(b.length===4){[Math.floor(r/86400),Math.floor(r/3600)%24,Math.floor(r/60)%60,r%60].forEach(function(v,i){b[i].textContent=i?('0'+v).slice(-2):String(v);});}
+});
+})(document.currentScript.previousElementSibling);
+JS);
     }
 }
 add_action('wp_body_open', tempora_print_content(...), 5);

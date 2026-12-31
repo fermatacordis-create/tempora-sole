@@ -30,7 +30,8 @@ final class Agenda
      */
     public static function rows(array $settings): array
     {
-        $off = array_keys(array_filter(self::campaigns($settings), static fn (array $campaign): bool => !$campaign['on']));
+        // El código sale de la campaña y no de la clave: PHP vuelve número una clave que es todo cifras, y entonces no se apagaba.
+        $off = array_column(array_filter(self::campaigns($settings), static fn (array $campaign): bool => !$campaign['on']), 'id');
 
         return array_map(
             static fn (array $row): array => ['on' => $row['on'] && !in_array($row['camp'], $off, true)] + $row,
