@@ -4,7 +4,7 @@ Tags: scheduled content, opening hours, countdown, announcement bar, woocommerce
 Requires at least: 6.5
 Tested up to: 7.2
 Requires PHP: 8.2
-Stable tag: 0.22.0
+Stable tag: 0.22.1
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -91,6 +91,10 @@ English and Spanish. Each notice has a single text for the whole site.
 6. What visitors see: the opening hours.
 
 == Changelog ==
+
+= 0.22.1 =
+* The notice bars of a campaign no longer push the page down while it loads: they are there from the start. A bar that waits for confetti, fireworks or a window still comes out after them.
+* Fixed: switching off a campaign did nothing when its internal code happened to be all digits.
 
 = 0.22.0 =
 * Templates for the whole year, in three new groups. Throughout the year: new year plans, Blue Monday, spring in the garden, wardrobe change, getting ready for summer and for the cold, snow season, Earth, environment and animal days, and a big sports event. School year: the end of the school year (gifts for teachers, graduations, summer camps and courses, enrolment and revision) and the end of each term. Local festivities and tourism: World Book Day (Sant Jordi in Spain), Sant Joan, town festivities, a festival or fair nearby, and the start and end of the tourist season.
@@ -191,6 +195,9 @@ English and Spanish. Each notice has a single text for the whole site.
 * Option to delete all data when the plugin is removed.
 
 == Upgrade Notice ==
+
+= 0.22.1 =
+The notice bars of a campaign no longer push the page down while it loads.
 
 = 0.22.0 =
 Templates for the whole year: carnival, the end of the school year, local festivities, the tourist season and more.
