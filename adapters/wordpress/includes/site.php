@@ -36,6 +36,7 @@ function tempora_site(): array
         'title' => ($site['title'] ?? '') === 'disaster' ? 'disaster' : 'working',
         'say' => !array_key_exists('say', $site) || !empty($site['say']),
         'quiet' => is_array($site['quiet'] ?? null) ? array_values(array_filter($site['quiet'], 'is_string')) : TEMPORA_WORKS_QUIET,
+        'own' => is_array($site['own'] ?? null) ? tempora_works_own_clean($site['own']) : [],
     ];
 }
 
@@ -147,7 +148,7 @@ function tempora_site_box(): void
     echo '<div class="tp-field"><label for="tp-site-blur">' . esc_html__('Background blur', 'tempora-sole') . '</label><input type="range" id="tp-site-blur" name="blur" min="0" max="24" aria-describedby="tp-site-blur-help" value="' . esc_attr((string) $site['blur']) . '" /><p class="tp-help" id="tp-site-blur-help">' . esc_html__('All the way to the left, the drawing is seen in full detail.', 'tempora-sole') . '</p></div></div>';
 
     $quiet = array_flip($site['quiet']);
-    $groups = tempora_works_phrases();
+    $groups = tempora_works_groups($site['own']);
     $total = 0;
     $lit = 0;
     foreach ($groups as $group) {
@@ -159,6 +160,9 @@ function tempora_site_box(): void
     $moments = ['start' => __('when someone comes in', 'tempora-sole'), 'reload' => __('only after pressing F5', 'tempora-sole'), 'back' => __('only when someone comes back', 'tempora-sole'), 'mouse' => __('only when the mouse moves', 'tempora-sole')];
     $names = tempora_works_scenes();
     echo '<label class="tp-check"><input type="checkbox" name="say" value="1"' . checked($site['say'], true, false) . ' /> ' . esc_html__('Show messages in a speech bubble', 'tempora-sole') . '</label>';
+    echo '<div class="tp-field"><label for="tp-site-own">' . esc_html__('Your own phrases', 'tempora-sole') . '</label><textarea id="tp-site-own" name="own" rows="5" aria-describedby="tp-site-own-help">' . esc_textarea(implode("\n", $site['own'])) . '</textarea><p class="tp-help" id="tp-site-own-help">'
+        /* translators: 1: how many phrases, 2: how many characters each */
+        . esc_html(sprintf(__('One per line, up to %1$d phrases of up to %2$d characters. One of yours comes right after the welcome, and then one in every three. You can switch them off like the others.', 'tempora-sole'), TEMPORA_WORKS_OWN_MAX, TEMPORA_WORKS_OWN_LENGTH)) . '</p></div>';
     /* translators: 1: messages switched on, 2: all the messages */
     echo '<details class="tp-say"><summary>' . esc_html(sprintf(__('Choose the messages (%1$d of %2$d on)', 'tempora-sole'), $lit, $total)) . '</summary><p class="tp-help">'
         . esc_html__('They take turns, jumping from one block to another. Untick any you do not want. The ones tied to a moment only appear when it really happens. If an assistant on your site listens to the “tempora:say” event, it can say them itself.', 'tempora-sole') . '</p><input type="hidden" name="say_list" value="1" />';
@@ -191,10 +195,14 @@ add_action('admin_post_tempora_site', static function (): void {
     $pages = isset($_POST['pages']) && is_array($_POST['pages']) ? array_map('absint', wp_unslash($_POST['pages'])) : [];
     $on = isset($_POST['say_on']) && is_array($_POST['say_on']) ? array_map('sanitize_key', wp_unslash($_POST['say_on'])) : [];
     // phpcs:enable WordPress.Security.ValidatedSanitizedInput.InputNotSanitized
+    $listed = $post('say_list') === '1';
+    $before = tempora_site();
+    // Las que había en la lista al guardar; una frase propia recién escrita no estaba, y entra encendida.
     $ids = [];
-    foreach (tempora_works_phrases() as $group) {
+    foreach (tempora_works_groups($before['own']) as $group) {
         $ids = array_merge($ids, array_column($group['items'], 0));
     }
+    $own = $listed && is_string($_POST['own'] ?? null) ? tempora_works_own_clean(sanitize_textarea_field(wp_unslash($_POST['own']))) : $before['own'];
     $scene = $post('scene');
     $settings['site'] = [
         'on' => $do === 'close' || ($do !== 'open' && tempora_site()['on']),
@@ -209,7 +217,8 @@ add_action('admin_post_tempora_site', static function (): void {
         'title' => $post('title') === 'disaster' ? 'disaster' : 'working',
         'say' => $post('say') === '1',
         // Sin la lista (otro formulario), se quedan las que había.
-        'quiet' => $post('say_list') === '1' ? array_values(array_diff($ids, $on)) : tempora_site()['quiet'],
+        'quiet' => $listed ? array_values(array_diff($ids, $on)) : $before['quiet'],
+        'own' => $own,
     ];
     update_option('tempora_settings', $settings);
     tempora_purge_page_cache();

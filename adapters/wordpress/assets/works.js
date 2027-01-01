@@ -96,19 +96,28 @@
         };
         const bags = groups.map(() => []);
         // Los bloques, barajados en cada visita: así el tono salta y no salen seguidos los de un mismo tema.
-        const order = shuffle(groups.map((_, i) => i));
+        // Las frases propias de la web («o») no entran en la baraja: abren y luego sale una cada tres.
+        const own = groups.findIndex((group) => group.o);
+        const order = shuffle(groups.map((_, i) => i).filter((i) => i !== own));
         let turn = 0;
+        let said = 0;
+        const from = (g) => {
+            const pool = groups[g].i.filter((x) => x[2] === '' && fits(x));
+            if (pool.length === 0) { return null; }
+            bags[g] = bags[g].filter(fits);
+            if (bags[g].length === 0) { bags[g] = shuffle(pool); }
+            return [groups[g].l, bags[g].pop()[0]];
+        };
         const next = () => {
-            for (let tries = 0; tries < groups.length; tries++) {
+            const mine = own >= 0 && said++ % 3 === 0 ? from(own) : null;
+            if (mine) { return mine; }
+            for (let tries = 0; tries < order.length; tries++) {
                 const g = order[turn];
                 turn = (turn + 1) % order.length;
-                const pool = groups[g].i.filter((x) => x[2] === '' && fits(x));
-                if (pool.length === 0) { continue; }
-                bags[g] = bags[g].filter(fits);
-                if (bags[g].length === 0) { bags[g] = shuffle(pool); }
-                return [groups[g].l, bags[g].pop()[0]];
+                const line = from(g);
+                if (line) { return line; }
             }
-            return null;
+            return own >= 0 ? from(own) : null;
         };
         const moment = (when) => {
             for (const group of groups) {

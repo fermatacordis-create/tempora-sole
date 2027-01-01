@@ -832,3 +832,80 @@ function tempora_works_phrases(): array
         ]],
     ];
 }
+
+/** How many phrases of their own a site can write, and how long each one can be. */
+const TEMPORA_WORKS_OWN_MAX = 30;
+const TEMPORA_WORKS_OWN_LENGTH = 160;
+
+/**
+ * The site's own phrases, one per line: plain text, no blank or repeated lines, within the limits.
+ *
+ * @param string|list<mixed> $raw
+ * @return list<string>
+ */
+function tempora_works_own_clean(string|array $raw): array
+{
+    $lines = is_array($raw) ? $raw : preg_split('/\R/u', $raw);
+    $own = [];
+    foreach ($lines === false ? [] : $lines as $line) {
+        if (!is_string($line)) {
+            continue;
+        }
+        $line = trim((string) preg_replace('/\s+/u', ' ', strip_tags($line)));
+        $line = mb_substr($line, 0, TEMPORA_WORKS_OWN_LENGTH);
+        if ($line !== '' && !in_array($line, $own, true)) {
+            $own[] = $line;
+        }
+        if (count($own) === TEMPORA_WORKS_OWN_MAX) {
+            break;
+        }
+    }
+
+    return $own;
+}
+
+/** A phrase of the site's own keeps the same id while its text stays the same, so switching it off sticks. */
+function tempora_works_own_id(string $text): string
+{
+    return 'own-' . substr(md5($text), 0, 12);
+}
+
+/**
+ * Every block of phrases: the site's own first, then Tempora's, then any that another plugin adds
+ * with the «tempora_works_phrases» filter. Blocks or phrases that come back malformed are left out.
+ *
+ * @param list<string> $own
+ * @return list<array{key:string,label:string,items:list<array{0:string,1:string,2:list<string>,3:string}>}>
+ */
+function tempora_works_groups(array $own = []): array
+{
+    $groups = tempora_works_phrases();
+    if ($own !== []) {
+        array_unshift($groups, ['key' => 'own', 'label' => __('In our own words', 'tempora-sole'), 'items' => array_map(
+            static fn (string $text): array => [tempora_works_own_id($text), $text, [], ''],
+            $own
+        )]);
+    }
+    $groups = function_exists('apply_filters') ? apply_filters('tempora_works_phrases', $groups) : $groups;
+
+    $clean = [];
+    $seen = [];
+    foreach (is_array($groups) ? $groups : [] as $group) {
+        if (!is_array($group) || !is_string($group['key'] ?? null) || !is_string($group['label'] ?? null) || !is_array($group['items'] ?? null)) {
+            continue;
+        }
+        $items = [];
+        foreach ($group['items'] as $item) {
+            if (!is_array($item) || !is_string($item[0] ?? null) || !is_string($item[1] ?? null) || trim($item[1]) === '' || isset($seen[$item[0]])) {
+                continue;
+            }
+            $seen[$item[0]] = true;
+            $items[] = [$item[0], $item[1], is_array($item[2] ?? null) ? array_values(array_filter($item[2], 'is_string')) : [], is_string($item[3] ?? null) ? $item[3] : ''];
+        }
+        if ($items !== []) {
+            $clean[] = ['key' => $group['key'], 'label' => $group['label'], 'items' => $items];
+        }
+    }
+
+    return $clean;
+}
