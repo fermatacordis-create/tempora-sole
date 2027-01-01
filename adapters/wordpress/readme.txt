@@ -93,7 +93,7 @@ English and Spanish. Each notice has a single text for the whole site.
 == Changelog ==
 
 = 0.24.0 =
-* Your own phrases on the “under construction” page: write them one per line, up to 30. They come first in the speech bubble, take turns with Tempora’s and can be switched off like them.
+* Your own phrases on the “under construction” page: write them one per line, up to 30. One of yours comes right after the welcome, then one in every three; you can switch them off like the others.
 * Other plugins can add their own blocks of phrases with the `tempora_works_phrases` filter.
 
 = 0.23.2 =

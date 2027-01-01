@@ -347,7 +347,8 @@ function tempora_works_say(array $quiet, array $own = []): array
             }
         }
         if ($items !== []) {
-            $groups[] = ['l' => $group['label'], 'i' => $items];
+            // «o»: las de la web; works.js abre con una de ellas y luego saca una cada tres.
+            $groups[] = ['l' => $group['label'], 'i' => $items] + ($group['key'] === 'own' ? ['o' => 1] : []);
         }
     }
 

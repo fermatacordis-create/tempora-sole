@@ -160,12 +160,12 @@ function tempora_site_box(): void
     $moments = ['start' => __('when someone comes in', 'tempora-sole'), 'reload' => __('only after pressing F5', 'tempora-sole'), 'back' => __('only when someone comes back', 'tempora-sole'), 'mouse' => __('only when the mouse moves', 'tempora-sole')];
     $names = tempora_works_scenes();
     echo '<label class="tp-check"><input type="checkbox" name="say" value="1"' . checked($site['say'], true, false) . ' /> ' . esc_html__('Show messages in a speech bubble', 'tempora-sole') . '</label>';
+    echo '<div class="tp-field"><label for="tp-site-own">' . esc_html__('Your own phrases', 'tempora-sole') . '</label><textarea id="tp-site-own" name="own" rows="5" aria-describedby="tp-site-own-help">' . esc_textarea(implode("\n", $site['own'])) . '</textarea><p class="tp-help" id="tp-site-own-help">'
+        /* translators: 1: how many phrases, 2: how many characters each */
+        . esc_html(sprintf(__('One per line, up to %1$d phrases of up to %2$d characters. One of yours comes right after the welcome, and then one in every three. You can switch them off like the others.', 'tempora-sole'), TEMPORA_WORKS_OWN_MAX, TEMPORA_WORKS_OWN_LENGTH)) . '</p></div>';
     /* translators: 1: messages switched on, 2: all the messages */
     echo '<details class="tp-say"><summary>' . esc_html(sprintf(__('Choose the messages (%1$d of %2$d on)', 'tempora-sole'), $lit, $total)) . '</summary><p class="tp-help">'
         . esc_html__('They take turns, jumping from one block to another. Untick any you do not want. The ones tied to a moment only appear when it really happens. If an assistant on your site listens to the “tempora:say” event, it can say them itself.', 'tempora-sole') . '</p><input type="hidden" name="say_list" value="1" />';
-    echo '<div class="tp-field"><label for="tp-site-own">' . esc_html__('Your own phrases', 'tempora-sole') . '</label><textarea id="tp-site-own" name="own" rows="5" aria-describedby="tp-site-own-help">' . esc_textarea(implode("\n", $site['own'])) . '</textarea><p class="tp-help" id="tp-site-own-help">'
-        /* translators: 1: how many phrases, 2: how many characters each */
-        . esc_html(sprintf(__('One per line, up to %1$d phrases of up to %2$d characters. They come first, take turns with the others and can be switched off like them.', 'tempora-sole'), TEMPORA_WORKS_OWN_MAX, TEMPORA_WORKS_OWN_LENGTH)) . '</p></div>';
     foreach ($groups as $group) {
         echo '<fieldset class="tp-say-block"><legend><label><input type="checkbox" class="tp-say-all" /> ' . esc_html($group['label']) . '</label></legend>';
         foreach ($group['items'] as $item) {

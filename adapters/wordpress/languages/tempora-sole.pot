@@ -9,7 +9,7 @@ msgstr ""
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"POT-Creation-Date: 2027-01-01T12:02:03+00:00\n"
+"POT-Creation-Date: 2027-01-01T12:16:44+00:00\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "X-Generator: WP-CLI 2.12.0\n"
 "X-Domain: tempora-sole\n"
@@ -58,7 +58,7 @@ msgstr ""
 #: includes/admin.php:46
 #: includes/front.php:308
 #: includes/pages.php:283
-#: includes/pages.php:410
+#: includes/pages.php:411
 msgid "days"
 msgstr ""
 
@@ -66,7 +66,7 @@ msgstr ""
 #: includes/admin.php:46
 #: includes/front.php:308
 #: includes/pages.php:283
-#: includes/pages.php:410
+#: includes/pages.php:411
 msgid "hours"
 msgstr ""
 
@@ -74,7 +74,7 @@ msgstr ""
 #: includes/admin.php:46
 #: includes/front.php:308
 #: includes/pages.php:283
-#: includes/pages.php:410
+#: includes/pages.php:411
 msgid "min"
 msgstr ""
 
@@ -82,7 +82,7 @@ msgstr ""
 #: includes/admin.php:46
 #: includes/front.php:308
 #: includes/pages.php:283
-#: includes/pages.php:410
+#: includes/pages.php:411
 msgid "sec"
 msgstr ""
 
@@ -888,7 +888,7 @@ msgid "Calendars"
 msgstr ""
 
 #: includes/admin.php:797
-#: includes/pages.php:406
+#: includes/pages.php:407
 msgid "Under construction"
 msgstr ""
 
@@ -1354,13 +1354,13 @@ msgstr ""
 
 #: includes/front.php:170
 #: includes/front.php:185
-#: includes/pages.php:428
+#: includes/pages.php:429
 msgid "Stop the animation"
 msgstr ""
 
 #: includes/front.php:170
 #: includes/front.php:185
-#: includes/pages.php:428
+#: includes/pages.php:429
 msgid "Resume the animation"
 msgstr ""
 
@@ -1728,7 +1728,7 @@ msgstr ""
 
 #: includes/lost.php:106
 #: includes/pages.php:290
-#: includes/pages.php:423
+#: includes/pages.php:424
 msgid "Go to the home page"
 msgstr ""
 
@@ -1742,7 +1742,7 @@ msgstr ""
 
 #. translators: %s: date
 #: includes/pages.php:266
-#: includes/pages.php:372
+#: includes/pages.php:373
 #: includes/site.php:82
 #: includes/site.php:143
 #: includes/site.php:146
@@ -1785,65 +1785,65 @@ msgid "Chapel"
 msgstr ""
 
 #. translators: the words between [ and ] are highlighted; keep the brackets
-#: includes/pages.php:376
+#: includes/pages.php:377
 #: includes/site.php:144
 msgid "Disaster [in progress]"
 msgstr ""
 
-#: includes/pages.php:378
+#: includes/pages.php:379
 msgid "Welcome to the building site · come in and do not look too closely"
 msgstr ""
 
-#: includes/pages.php:379
+#: includes/pages.php:380
 msgid "A miracle. It happened. We will not do it again."
 msgstr ""
 
 #. translators: this word is highlighted inside “We are working on it”, so write it exactly as it is there
-#: includes/pages.php:382
+#: includes/pages.php:383
 msgid "working"
 msgstr ""
 
-#: includes/pages.php:399
+#: includes/pages.php:400
 msgid "Scenes"
 msgstr ""
 
-#: includes/pages.php:405
+#: includes/pages.php:406
 msgid "Live"
 msgstr ""
 
-#: includes/pages.php:409
+#: includes/pages.php:410
 msgid "We are open!"
 msgstr ""
 
-#: includes/pages.php:415
+#: includes/pages.php:416
 msgid "Please come back soon."
 msgstr ""
 
 #. translators: %s: two keys of the keyboard, [ and ]
-#: includes/pages.php:426
+#: includes/pages.php:427
 #, php-format
 msgid "Press %s to adjust the blur"
 msgstr ""
 
-#: includes/pages.php:427
+#: includes/pages.php:428
 msgid "Change the scene at the top left"
 msgstr ""
 
-#: includes/pages.php:449
+#: includes/pages.php:450
 msgid "Tempora: open now"
 msgstr ""
 
-#: includes/pages.php:454
+#: includes/pages.php:455
 msgid "Tempora: closed"
 msgstr ""
 
 #. translators: %s: date
-#: includes/pages.php:456
+#: includes/pages.php:457
 #, php-format
 msgid "Tempora: closed until %s"
 msgstr ""
 
-#: includes/pages.php:471
+#: includes/pages.php:472
 msgid "Visitors cannot see it"
 msgstr ""
 
@@ -2063,24 +2063,24 @@ msgstr ""
 msgid "Show messages in a speech bubble"
 msgstr ""
 
-#. translators: 1: messages switched on, 2: all the messages
-#: includes/site.php:164
-#, php-format
-msgid "Choose the messages (%1$d of %2$d on)"
-msgstr ""
-
-#: includes/site.php:165
-msgid "They take turns, jumping from one block to another. Untick any you do not want. The ones tied to a moment only appear when it really happens. If an assistant on your site listens to the “tempora:say” event, it can say them itself."
-msgstr ""
-
-#: includes/site.php:166
+#: includes/site.php:163
 msgid "Your own phrases"
 msgstr ""
 
 #. translators: 1: how many phrases, 2: how many characters each
-#: includes/site.php:168
+#: includes/site.php:165
 #, php-format
-msgid "One per line, up to %1$d phrases of up to %2$d characters. They come first, take turns with the others and can be switched off like them."
+msgid "One per line, up to %1$d phrases of up to %2$d characters. One of yours comes right after the welcome, and then one in every three. You can switch them off like the others."
+msgstr ""
+
+#. translators: 1: messages switched on, 2: all the messages
+#: includes/site.php:167
+#, php-format
+msgid "Choose the messages (%1$d of %2$d on)"
+msgstr ""
+
+#: includes/site.php:168
+msgid "They take turns, jumping from one block to another. Untick any you do not want. The ones tied to a moment only appear when it really happens. If an assistant on your site listens to the “tempora:say” event, it can say them itself."
 msgstr ""
 
 #: includes/site.php:182
