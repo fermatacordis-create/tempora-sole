@@ -329,12 +329,17 @@ function tempora_works_scenes(): array
     ];
 }
 
-/** Las frases encendidas, por bloques. @return list<array{l:string,i:list<array{0:string,1:list<string>,2:string}>}> */
-function tempora_works_say(array $quiet): array
+/**
+ * Las frases encendidas, por bloques, con las propias de la web delante.
+ *
+ * @param list<string> $own
+ * @return list<array{l:string,i:list<array{0:string,1:list<string>,2:string}>}>
+ */
+function tempora_works_say(array $quiet, array $own = []): array
 {
     $quiet = array_flip($quiet);
     $groups = [];
-    foreach (tempora_works_phrases() as $group) {
+    foreach (tempora_works_groups($own) as $group) {
         $items = [];
         foreach ($group['items'] as $item) {
             if (!isset($quiet[$item[0]])) {
@@ -409,7 +414,7 @@ function tempora_works_screen(string $title, int $status, ?\DateTimeImmutable $o
     } else {
         echo '<p class="sub">' . esc_html__('Please come back soon.', 'tempora-sole') . '</p>';
     }
-    $say = $site['say'] ? tempora_works_say($site['quiet']) : [];
+    $say = $site['say'] ? tempora_works_say($site['quiet'], $site['own']) : [];
     if ($say !== []) {
         // Sin aria-live: una frase nueva cada pocos segundos no se le lee a nadie.
         echo '<p class="ticker" id="ticker" hidden><span class="tag" id="tag"></span><span id="phrase"></span><span class="caret" aria-hidden="true">▌</span></p>';

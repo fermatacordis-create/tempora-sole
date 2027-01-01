@@ -4,7 +4,7 @@ Tags: scheduled content, opening hours, countdown, announcement bar, woocommerce
 Requires at least: 6.5
 Tested up to: 7.2
 Requires PHP: 8.2
-Stable tag: 0.23.2
+Stable tag: 0.24.0
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -91,6 +91,10 @@ English and Spanish. Each notice has a single text for the whole site.
 6. What visitors see: the opening hours.
 
 == Changelog ==
+
+= 0.24.0 =
+* Your own phrases on the “under construction” page: write them one per line, up to 30. They come first in the speech bubble, take turns with Tempora’s and can be switched off like them.
+* Other plugins can add their own blocks of phrases with the `tempora_works_phrases` filter.
 
 = 0.23.2 =
 * The comments on the “under construction” page come in one block per theme: the short ones and the last words go with their theme, so the label in the speech bubble no longer jumps from “Let us fix the SEO” to “Button and cookies: short ones”. What you had switched off stays off.
@@ -206,6 +210,9 @@ English and Spanish. Each notice has a single text for the whole site.
 * Option to delete all data when the plugin is removed.
 
 == Upgrade Notice ==
+
+= 0.24.0 =
+Write your own phrases for the “under construction” page.
 
 = 0.23.1 =
 The comments your site makes are translated with the page and wait for the cookie notice.
