@@ -146,3 +146,89 @@ function tempora_texts(array $lines, string $path): array
 
     return $texts;
 }
+
+/** Con qué palabras habla la web: las suyas o las de los santos y doctores de la Iglesia. @return array<string, string> */
+function tempora_voices(): array
+{
+    return [
+        '' => __('Its own, with a touch of humour', 'tempora-sole'),
+        'saints' => __('Saints and Doctors of the Church', 'tempora-sole'),
+    ];
+}
+
+/** La voz elegida en los ajustes; '' es la de Tempora. */
+function tempora_voice(): string
+{
+    $voice = (string) (tempora_get_settings()['words'] ?? '');
+
+    return isset(tempora_voices()[$voice]) ? $voice : '';
+}
+
+/**
+ * Las citas de una voz para un momento, en el idioma del sitio. Cada una lleva su autor y su fuente.
+ * Momentos: any, night, weekend, stay1, stay2, stay3, lost (ver data/voices/).
+ *
+ * @return list<array{text: string, author: string, source: string}>
+ */
+function tempora_voice_quotes(string $voice, string $when): array
+{
+    static $data = [];
+    if ($voice === '' || !isset(tempora_voices()[$voice])) {
+        return [];
+    }
+    $data[$voice] ??= json_decode((string) file_get_contents(TEMPORA_ROOT . '/data/voices/' . $voice . '.json'), true) ?: [];
+    $lang = str_starts_with(get_locale(), 'es') ? 'es' : 'en';
+    $out = [];
+    foreach ($data[$voice]['lines'] ?? [] as $line) {
+        if (in_array($when, $line['when'] ?? [], true)) {
+            $out[] = ['text' => (string) $line['text'][$lang], 'author' => (string) $line['author'][$lang], 'source' => (string) $line['source'][$lang]];
+        }
+    }
+
+    return $out;
+}
+
+/** La cita entre comillas y su autor, como se dice en voz alta. */
+function tempora_quote(array $quote): string
+{
+    /* translators: 1: a quotation, 2: its author, such as “Saint Augustine”. Use the quotation marks of your language. */
+    return sprintf(__('“%1$s” %2$s', 'tempora-sole'), $quote['text'], $quote['author']);
+}
+
+/**
+ * Lo que celebra la Iglesia hoy y los dos días siguientes, con el calendario católico de los ajustes.
+ * Tres días, porque una caché puede guardar la página; el navegador dice cuál es hoy.
+ * Solo solemnidades, fiestas, memorias, domingos y días grandes: no las ferias ni las memorias libres.
+ *
+ * @return array<string, string> Y-m-d => texto
+ */
+function tempora_voice_days(\DateTimeImmutable $now): array
+{
+    $region = (string) (tempora_get_settings()['liturgy'] ?? 'general');
+    $lang = str_starts_with(get_locale(), 'es') ? 'es' : 'en';
+    $key = 'tempora_days_' . md5($now->format('Y-m-d') . $region . $lang . (defined('TEMPORA_VERSION') ? TEMPORA_VERSION : ''));
+    $cached = function_exists('get_transient') ? get_transient($key) : false;
+    if (is_array($cached)) {
+        return $cached;
+    }
+
+    $calendar = \Tempora\Liturgy\RomanCalendar::fromFile(TEMPORA_ROOT . '/data/liturgy/roman.json');
+    $region = isset($calendar->regions()[$region]) ? $region : 'general';
+    $years = [];
+    $out = [];
+    for ($i = 0; $i < 3; $i++) {
+        $day = $now->modify("+$i days");
+        $year = (int) $day->format('Y');
+        $years[$year] ??= $calendar->year($year, $region, $lang);
+        $first = $years[$year][$day->format('Y-m-d')][0] ?? null;
+        if ($first !== null && (in_array($first['rank'], ['S', 'F', 'M'], true) || $first['level'] <= 60)) {
+            /* translators: %s: name of a liturgical celebration, such as “Saint Anthony, abbot” */
+            $out[$day->format('Y-m-d')] = sprintf(__('Today the Church celebrates: %s.', 'tempora-sole'), $first['title']);
+        }
+    }
+    if (function_exists('set_transient')) {
+        set_transient($key, $out, 86400);
+    }
+
+    return $out;
+}

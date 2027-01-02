@@ -199,6 +199,20 @@ add_action('wp_enqueue_scripts', static function (): void {
     if (empty(tempora_get_settings()['voice']) || tempora_is_excluded_request()) {
         return;
     }
+    // Con la voz de los santos: citas con su autor, y lo que celebra hoy la Iglesia en lugar del primer comentario.
+    $voice = tempora_voice();
+    if ($voice !== '') {
+        $say = static fn (string $when): array => array_map(tempora_quote(...), tempora_voice_quotes($voice, $when));
+        tempora_say('mood', [
+            'night' => $say('night'),
+            'weekend' => $say('weekend'),
+            'any' => $say('any'),
+            'stay' => [$say('stay1'), $say('stay2'), $say('stay3')],
+            'day' => tempora_voice_days(new \DateTimeImmutable('now', new \DateTimeZone(tempora_resolve_timezone(tempora_get_settings())))),
+        ]);
+
+        return;
+    }
     tempora_say('mood', [
         'night' => [
             /* translators: %s: time of day, such as 3:15 */
