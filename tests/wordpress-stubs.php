@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 // Lo mínimo de WordPress para leer las plantillas sin WordPress, con los textos en español.
 defined('ABSPATH') || define('ABSPATH', __DIR__);
+defined('TEMPORA_ROOT') || define('TEMPORA_ROOT', dirname(__DIR__));
 
 if (!function_exists('__')) {
     function _x(string $text, string $context): string

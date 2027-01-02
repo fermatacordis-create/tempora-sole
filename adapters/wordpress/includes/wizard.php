@@ -33,7 +33,20 @@ function tempora_site_kinds(): array
         'food' => [__('Restaurant or accommodation', 'tempora-sole'), __('I receive customers at my premises', 'tempora-sole')],
         'services' => [__('Services', 'tempora-sole'), __('Practice, workshop, office, academy…', 'tempora-sole')],
         'community' => [__('Blog or association', 'tempora-sole'), __('I inform people or bring them together', 'tempora-sole')],
+        'faith' => [__('Parish or religious community', 'tempora-sole'), __('Church, temple, brotherhood, school of faith…', 'tempora-sole')],
     ];
+}
+
+/**
+ * La religión y la región del calendario católico que se eligen en el paso 1.
+ *
+ * @return array{0: string, 1: string}
+ */
+function tempora_wizard_faith(string $faith, string $region): array
+{
+    $faith = isset(tempora_faiths()[$faith]) ? $faith : '';
+
+    return [$faith, $faith === 'catholic' && isset(tempora_liturgy_regions()[$region]) ? $region : 'general'];
 }
 
 function tempora_render_wizard(): void
@@ -58,7 +71,8 @@ function tempora_render_wizard(): void
         tempora_render_wizard_start($settings);
     } else {
         $country = strtoupper($query('pais'));
-        tempora_render_wizard_choose($settings, $kind, isset(tempora_countries()[$country]) ? $country : '', $query('hemisferio') === 'south' ? 'south' : 'north');
+        [$faith, $region] = tempora_wizard_faith($query('fe'), $query('rito'));
+        tempora_render_wizard_choose($settings, $kind, isset(tempora_countries()[$country]) ? $country : '', $query('hemisferio') === 'south' ? 'south' : 'north', $faith, $region);
     }
     tempora_render_foot();
     echo '</div>';
@@ -84,6 +98,19 @@ function tempora_render_wizard_start(array $settings): void
         echo '<option value="' . esc_attr($value) . '"' . selected((string) ($settings['hemisphere'] ?? ''), $value, false) . '>' . esc_html($name) . '</option>';
     }
     echo '</select><p class="tp-help">' . esc_html__('So that each season starts when it should.', 'tempora-sole') . '</p></div></div></fieldset>';
+
+    // La religión es opcional: sin ella, el asistente no enseña ningún calendario religioso propio.
+    echo '<fieldset><legend>' . esc_html__('Does your community follow a religious calendar?', 'tempora-sole') . '</legend><div class="tp-grid">';
+    echo '<div class="tp-field"><label for="tw-faith">' . esc_html__('Religion', 'tempora-sole') . '</label><select id="tw-faith" name="fe"><option value="">' . esc_html__('None', 'tempora-sole') . '</option>';
+    foreach (tempora_faiths() as $value => [$name]) {
+        echo '<option value="' . esc_attr($value) . '"' . selected((string) ($settings['faith'] ?? ''), $value, false) . '>' . esc_html($name) . '</option>';
+    }
+    echo '</select><p class="tp-help">' . esc_html__('Its whole year is set up for you, its new year included.', 'tempora-sole') . '</p></div>';
+    echo '<div class="tp-field"><label for="tw-region">' . esc_html__('Catholic calendar', 'tempora-sole') . '</label><select id="tw-region" name="rito">';
+    foreach (tempora_liturgy_regions() as $value => $name) {
+        echo '<option value="' . esc_attr($value) . '"' . selected((string) ($settings['liturgy'] ?? 'general'), $value, false) . '>' . esc_html($name) . '</option>';
+    }
+    echo '</select><p class="tp-help">' . esc_html__('Only for the Catholic calendar: it adds the saints and feasts of your country and diocese.', 'tempora-sole') . '</p></div></div></fieldset>';
     echo '<div class="tw-nav"><a class="tw-back" href="' . esc_url(admin_url('admin.php?page=tempora')) . '">' . esc_html__('Exit', 'tempora-sole') . '</a><button class="button button-primary button-hero">' . esc_html__('See templates', 'tempora-sole') . '</button></div></form>';
 }
 
@@ -93,10 +120,10 @@ function tempora_render_wizard_start(array $settings): void
  * @param array<string, \Tempora\Rules\Rule> $registry
  * @return array{0:int,1:string}
  */
-function tempora_piece_dates(array $piece, array $registry, \DateTimeImmutable $now): array
+function tempora_piece_dates(array $piece, array $registry, \DateTimeImmutable $now, ?\Tempora\Site\SiteRuntime $runtime = null): array
 {
     $rule = Agenda::rule(Agenda::normalize($piece), $registry);
-    $next = $rule === null ? null : tempora_runtime()->next($rule, $now->getTimezone()->getName(), $now);
+    $next = $rule === null ? null : ($runtime ?? tempora_runtime())->next($rule, $now->getTimezone()->getName(), $now);
     if ($next === null) {
         return [PHP_INT_MAX, ''];
     }
@@ -111,7 +138,7 @@ function tempora_piece_dates(array $piece, array $registry, \DateTimeImmutable $
 }
 
 /** Pasos 2 a 4: un solo formulario. Sin JavaScript se ve entero y funciona igual. */
-function tempora_render_wizard_choose(array $settings, string $kind, string $country, string $hemisphere): void
+function tempora_render_wizard_choose(array $settings, string $kind, string $country, string $hemisphere, string $faith = '', string $region = 'general'): void
 {
     $now = new \DateTimeImmutable('now', new \DateTimeZone(tempora_resolve_timezone($settings)));
     $packs = tempora_packs();
@@ -125,16 +152,18 @@ function tempora_render_wizard_choose(array $settings, string $kind, string $cou
     delete_transient($draftKey);
 
     $cards = [];
-    foreach (tempora_templates($country, $hemisphere, $now, tempora_has_shop()) as $id => $template) {
+    $runtime = tempora_runtime($region);
+    foreach (tempora_templates($country, $hemisphere, $now, tempora_has_shop(), $faith, $region) as $id => $template) {
         $registry = [];
         foreach ($template['packs'] as $pack) {
             $registry += $packs->load($pack);
         }
         $when = array_map(
-            static fn (array $piece): array => isset($template['dates']) ? [0, ''] : tempora_piece_dates($piece, $registry, $now),
+            static fn (array $piece): array => isset($template['dates']) ? [0, ''] : tempora_piece_dates($piece, $registry, $now, $runtime),
             $template['pieces']
         );
-        if (str_starts_with($id, 'public-holidays-')) {
+        // Los festivos y el año de cada religión, por orden de fecha.
+        if (str_starts_with($id, 'public-holidays-') || $template['group'] === 'faith') {
             asort($when);
             $template['pieces'] = array_replace($when, $template['pieces']);
         }
@@ -150,7 +179,7 @@ function tempora_render_wizard_choose(array $settings, string $kind, string $cou
     }
     echo '<form method="post" action="' . esc_url(admin_url('admin-post.php')) . '" class="tw-form" data-step="' . ($draft['errors'] !== [] ? 3 : 2) . '">';
     wp_nonce_field('tempora_wizard', 'tempora_nonce');
-    foreach (['action' => 'tempora_wizard', 'tipo' => $kind, 'pais' => $country, 'hemisferio' => $hemisphere] as $key => $value) {
+    foreach (['action' => 'tempora_wizard', 'tipo' => $kind, 'pais' => $country, 'hemisferio' => $hemisphere, 'fe' => $faith, 'rito' => $region] as $key => $value) {
         echo '<input type="hidden" name="' . esc_attr($key) . '" value="' . esc_attr($value) . '" />';
     }
 
@@ -327,6 +356,7 @@ add_action('admin_post_tempora_wizard', static function (): void {
     $post = static fn (string $key): string => is_string($_POST[$key] ?? null) ? sanitize_text_field(wp_unslash($_POST[$key])) : '';
     $country = isset(tempora_countries()[$post('pais')]) ? $post('pais') : '';
     $hemisphere = $post('hemisferio') === 'south' ? 'south' : 'north';
+    [$faith, $region] = tempora_wizard_faith(sanitize_key($post('fe')), sanitize_key($post('rito')));
     $settings = tempora_get_settings();
     $agenda = Agenda::plain($settings);
     $used = Templates::used($agenda);
@@ -339,7 +369,7 @@ add_action('admin_post_tempora_wizard', static function (): void {
     $rows = [];
     $campaigns = [];
     $enable = [];
-    foreach (tempora_templates($country, $hemisphere, $now, tempora_has_shop()) as $id => $template) {
+    foreach (tempora_templates($country, $hemisphere, $now, tempora_has_shop(), $faith, $region) as $id => $template) {
         if (!is_array($raw[$id] ?? null) || empty($raw[$id]['pick']) || (empty($template['repeat']) && in_array($id, $used, true))) {
             continue;
         }
@@ -384,12 +414,18 @@ add_action('admin_post_tempora_wizard', static function (): void {
         if ($errors !== []) {
             set_transient('tempora_wizard_' . get_current_user_id(), compact('input', 'errors'), 5 * MINUTE_IN_SECONDS);
         }
-        wp_safe_redirect(tempora_wizard_url(['tipo' => sanitize_key($post('tipo')), 'pais' => $country, 'hemisferio' => $hemisphere]));
+        wp_safe_redirect(tempora_wizard_url(['tipo' => sanitize_key($post('tipo')), 'pais' => $country, 'hemisferio' => $hemisphere, 'fe' => $faith, 'rito' => $region]));
         exit;
     }
 
     $settings['country'] = $country;
     $settings['hemisphere'] = $hemisphere;
+    if ($faith !== '') {
+        $settings['faith'] = $faith;
+    }
+    if ($faith === 'catholic') {
+        $settings['liturgy'] = $region;
+    }
     $settings['packs'] = array_values(array_unique([...(is_array($settings['packs'] ?? null) ? $settings['packs'] : []), ...$enable]));
     $settings['agenda'] = [...$agenda, ...$rows];
     $settings['campaigns'] = [...array_values(Agenda::campaigns($settings)), ...$campaigns];

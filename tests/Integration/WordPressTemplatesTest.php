@@ -10,6 +10,7 @@ use Tempora\Site\PackLoader;
 use Tempora\Site\SiteRuntime;
 use Tempora\Site\Templates;
 use Tempora\Authority\AuthorityProviders;
+use Tempora\Liturgy\LiturgyAuthority;
 use Tempora\Resolver\Resolver;
 use Tempora\Rules\RuleEngine;
 
@@ -56,6 +57,57 @@ final class WordPressTemplatesTest extends TestCase
                 }
             }
         }
+    }
+
+    public function test_each_religion_gets_its_year(): void
+    {
+        $root = dirname(__DIR__, 2);
+        $now = new \DateTimeImmutable('2027-01-02 12:00', new \DateTimeZone(self::TZ));
+        $runtimes = [];
+        $runtime = static function (string $region) use ($root, &$runtimes): SiteRuntime {
+            if (!isset($runtimes[$region])) {
+                $authority = AuthorityProviders::fromDirectory("$root/data/authority");
+                LiturgyAuthority::register($authority, $region);
+                $runtimes[$region] = new SiteRuntime(new PackLoader("$root/packs"), new Resolver(new RuleEngine(), $authority));
+            }
+
+            return $runtimes[$region];
+        };
+        // Sin religión, el asistente no enseña ningún calendario religioso propio.
+        $this->assertSame([], array_filter(tempora_templates('ES', 'north', $now), static fn (array $t): bool => $t['group'] === 'faith'));
+
+        foreach (array_keys(tempora_faiths()) as $faith) {
+            foreach (['general', 'es-menorca'] as $region) {
+                $templates = array_filter(tempora_templates('ES', 'north', $now, false, $faith, $region), static fn (array $t): bool => $t['group'] === 'faith');
+                $this->assertNotSame([], $templates, $faith);
+                foreach ($templates as $id => $template) {
+                    $registry = $runtime($region)->registry(['packs' => $template['packs']]);
+                    foreach (Templates::rows($id, $template, [], true, self::day(...)) as $row) {
+                        $label = "$faith $region {$row['tpl']}";
+                        $this->assertSame([], Agenda::errors($row), $label);
+                        $this->assertNotNull($runtime($region)->next(Agenda::rule($row, $registry), self::TZ, $now), $label);
+                    }
+                }
+            }
+        }
+
+        // El año católico de Menorca: sus propios, lo que viene marcado y los textos.
+        $year = tempora_templates('ES', 'north', $now, false, 'catholic', 'es-menorca')['liturgical-year'];
+        $this->assertSame(['liturgy-roman', 'liturgy-roman-europe', 'liturgy-roman-es', 'liturgy-roman-es-menorca'], $year['packs']);
+        $this->assertArrayHasKey('roman-our-lady-of-toro', $year['pieces']);
+        $this->assertFalse($year['pieces']['roman-saint-anthony-abbot']['off'], 'Solemnidad en Menorca');
+        $this->assertTrue($year['pieces']['roman-saint-andrew-apostle']['off'], 'Fiesta');
+        $this->assertFalse($year['pieces']['roman-christmas']['off']);
+        $this->assertSame('¡Feliz Navidad!', $year['pieces']['roman-christmas']['text']);
+        $this->assertSame('Hoy: Viernes Santo en la Pasión del Señor', $year['pieces']['roman-good-friday']['text']);
+        $this->assertStringStartsWith('Hoy celebramos: ', $year['pieces']['roman-the-assumption-of-the-blessed-virgin-mary']['text']);
+        $this->assertArrayNotHasKey('roman-our-lady-of-toro', tempora_templates('ES', 'north', $now, false, 'catholic', 'es')['liturgical-year']['pieces']);
+
+        $registry = $runtime('es-menorca')->registry(['packs' => $year['packs']]);
+        $next = static fn (string $event): string => $runtime('es-menorca')->next(Agenda::rule(Agenda::normalize(['what' => 'banner', 'when' => $event, 'text' => 'x']), $registry), self::TZ, $now)->start->format('Y-m-d');
+        $this->assertSame('2027-01-17', $next('roman-saint-anthony-abbot'));
+        $this->assertSame('2027-03-28', $next('roman-easter'));
+        $this->assertSame('2027-11-28', $next('roman-new-year'));
     }
 
     public function test_whole_campaigns_cover_the_season(): void

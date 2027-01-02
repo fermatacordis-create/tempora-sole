@@ -64,14 +64,16 @@ function tempora_packs(): \Tempora\Site\PackLoader
     return new \Tempora\Site\PackLoader(TEMPORA_ROOT . '/packs');
 }
 
-function tempora_runtime(): \Tempora\Site\SiteRuntime
+/** @param ?string $liturgy región del calendario católico; sin ella, la de los ajustes */
+function tempora_runtime(?string $liturgy = null): \Tempora\Site\SiteRuntime
 {
+    $authority = \Tempora\Authority\AuthorityProviders::fromDirectory(TEMPORA_ROOT . '/data/authority');
+    // El calendario litúrgico se calcula con la diócesis o el país elegido; solo si algún paquete lo pide.
+    \Tempora\Liturgy\LiturgyAuthority::register($authority, $liturgy ?? (string) (tempora_get_settings()['liturgy'] ?? 'general'), TEMPORA_ROOT . '/data/liturgy/roman.json');
+
     return new \Tempora\Site\SiteRuntime(
         tempora_packs(),
-        new \Tempora\Resolver\Resolver(
-            new \Tempora\Rules\RuleEngine(),
-            \Tempora\Authority\AuthorityProviders::fromDirectory(TEMPORA_ROOT . '/data/authority')
-        )
+        new \Tempora\Resolver\Resolver(new \Tempora\Rules\RuleEngine(), $authority)
     );
 }
 
