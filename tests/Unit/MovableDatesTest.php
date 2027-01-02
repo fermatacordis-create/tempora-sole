@@ -34,6 +34,31 @@ final class MovableDatesTest extends TestCase
         }
     }
 
+    public function test_julian_dates_in_the_civil_calendar(): void
+    {
+        $g = static fn (int $y, int $m, int $d): string => vsprintf('%04d-%02d-%02d', MovableDates::julianToGregorian($y, $m, $d));
+        // El día siguiente al 4 de octubre juliano de 1582 fue el 15 de octubre gregoriano.
+        $this->assertSame('1582-10-15', $g(1582, 10, 5));
+        $this->assertSame('2028-01-07', $g(2027, 12, 25));
+        $this->assertSame('2027-09-14', $g(2027, 9, 1));
+        // El 29 de febrero de 1900 existe en el juliano; desde 1900 la diferencia es de 13 días, desde 2100 de 14.
+        $this->assertSame('1900-03-13', $g(1900, 2, 29));
+        $this->assertSame('2100-03-14', $g(2100, 2, 29));
+
+        $engine = new \Tempora\Rules\RuleEngine();
+        $at = static fn (int $m, int $d, int $year): array => array_map(
+            static fn ($o): string => $o->start->format('Y-m-d'),
+            $engine->resolve(new \Tempora\Rules\FixedRule($m, $d, true), $year, 'UTC')
+        );
+        // La Navidad juliana de 2026 cae en enero de 2027; la de 2027, en 2028.
+        $this->assertSame(['2027-01-07'], $at(12, 25, 2027));
+        $this->assertSame(['2027-01-19'], $at(1, 6, 2027));
+        // El 29 de febrero juliano solo cae en años juliano-bisiestos: 2028 sí, 2027 no.
+        $this->assertSame(['2028-03-13'], $at(2, 29, 2028));
+        $this->assertSame([], $at(2, 29, 2027));
+        $this->assertEquals(new \Tempora\Rules\FixedRule(12, 25, true), \Tempora\Rules\RuleFactory::fromArray(['type' => 'fixed', 'month' => 12, 'day' => 25, 'calendar' => 'julian']));
+    }
+
     public function test_equinoxes_and_solstices(): void
     {
         foreach ([

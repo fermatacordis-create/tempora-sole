@@ -789,7 +789,7 @@ function tempora_templates(string $country, string $hemisphere, \DateTimeImmutab
 
 /**
  * Las religiones cuyo año puede montar el asistente, con los calendarios que usa cada una.
- * El católico lleva además los de su país y su diócesis: tempora_liturgy_packs().
+ * Las que no traen ninguno se eligen con el calendario: tempora_faith_packs().
  *
  * @return array<string, array{0: string, 1: list<string>}>
  */
@@ -797,7 +797,8 @@ function tempora_faiths(): array
 {
     return [
         'catholic' => [__('Catholic (Roman rite)', 'tempora-sole'), []],
-        'orthodox' => [__('Orthodox Christian', 'tempora-sole'), ['religious-orthodox']],
+        'eastern-catholic' => [__('Catholic (Byzantine rite)', 'tempora-sole'), []],
+        'orthodox' => [__('Orthodox Christian', 'tempora-sole'), []],
         'jewish' => [__('Jewish', 'tempora-sole'), ['religious-judaism']],
         'muslim' => [__('Muslim', 'tempora-sole'), ['religious-islam']],
         'hindu' => [__('Hindu', 'tempora-sole'), ['religious-hinduism']],
@@ -840,6 +841,45 @@ function tempora_liturgy_packs(string $region): array
     return array_values(array_intersect($packs, tempora_packs()->available()));
 }
 
+/** @return array<string, string> calendario del rito bizantino (su paquete) => nombre */
+function tempora_byzantine_calendars(): array
+{
+    $names = [];
+    foreach (['byzantine-new', 'byzantine-old', 'byzantine-gregorian'] as $pack) {
+        $names[$pack] = tempora_packs()->describe($pack, get_locale())['title'];
+    }
+
+    return $names;
+}
+
+/** El calendario que sigue una religión: la región católica, uno bizantino o ninguno. Lo que no vale, al de siempre. */
+function tempora_faith_calendar(string $faith, string $calendar): string
+{
+    return match ($faith) {
+        'catholic' => isset(tempora_liturgy_regions()[$calendar]) ? $calendar : 'general',
+        'orthodox', 'eastern-catholic' => isset(tempora_byzantine_calendars()[$calendar]) ? $calendar : 'byzantine-new',
+        default => '',
+    };
+}
+
+/** El calendario guardado en los ajustes para la religión guardada. */
+function tempora_settings_calendar(array $settings): string
+{
+    $faith = (string) ($settings['faith'] ?? '');
+
+    return tempora_faith_calendar($faith, (string) ($faith === 'catholic' ? ($settings['liturgy'] ?? '') : ($settings['eastern'] ?? '')));
+}
+
+/** @return list<string> los paquetes de una religión con su calendario */
+function tempora_faith_packs(string $faith, string $calendar): array
+{
+    return match ($faith) {
+        'catholic' => tempora_liturgy_packs(tempora_faith_calendar($faith, $calendar)),
+        'orthodox', 'eastern-catholic' => [tempora_faith_calendar($faith, $calendar)],
+        default => tempora_faiths()[$faith][1] ?? [],
+    };
+}
+
 /**
  * Plantillas del año de una religión. Los textos dicen lo que se celebra, con el nombre que le da su calendario.
  *
@@ -855,16 +895,24 @@ function tempora_faith_templates(string $faith, string $region, \Closure $banner
 
     if ($faith !== 'catholic') {
         $list = [];
-        foreach (tempora_faiths()[$faith][1] as $pack) {
+        // Rito bizantino: los saludos de siempre en Pascua y Navidad; los ayunos y las semanas se nombran sin más.
+        $byzantine = [
+            'pascha' => __('Christ is risen! Truly he is risen!', 'tempora-sole'),
+            'nativity' => __('Christ is born! Glorify him!', 'tempora-sole'),
+        ];
+        $spans = ['nativity-fast', 'dormition-fast', 'clean-monday', 'great-lent', 'holy-week', 'bright-week'];
+        foreach (tempora_faith_packs($faith, $region) as $pack) {
             $info = tempora_packs()->describe($pack, $locale);
             $pieces = [];
             foreach ($info['events'] as $eventId => $title) {
+                $key = str_starts_with($pack, 'byzantine-') ? (string) preg_replace('/^byz-[a-z]+-/', '', $eventId) : '';
                 /* translators: %s: name of a religious feast, such as “Rosh Hashanah” */
-                $pieces[$eventId] = ['name' => $title] + $banner($eventId, sprintf(__('Today: %s', 'tempora-sole'), $title));
+                $text = $byzantine[$key] ?? (in_array($key, $spans, true) ? $title : sprintf(__('Today: %s', 'tempora-sole'), $title));
+                $pieces[$eventId] = ['name' => $title] + $banner($eventId, $text);
             }
             $list['faith-year-' . $pack] = [
                 /* translators: %s: name of a religion's calendar, such as “Judaism” */
-                'group' => 'faith', 'name' => sprintf(__('Feasts: %s', 'tempora-sole'), $info['title']), 'for' => ['faith'], 'color' => '#3f4b63', 'packs' => [$pack], 'pieces' => $pieces, 'loose' => true,
+                'group' => 'faith', 'name' => str_starts_with($pack, 'byzantine-') ? __('The year of the Byzantine rite', 'tempora-sole') : sprintf(__('Feasts: %s', 'tempora-sole'), $info['title']), 'for' => ['faith'], 'color' => '#3f4b63', 'packs' => [$pack], 'pieces' => $pieces, 'loose' => true,
                 'help' => __('A notice on each great feast of the year, its new year included, with the name it has in its calendar. Untick the ones you do not want and change the words if you like.', 'tempora-sole'),
             ];
         }

@@ -12,6 +12,18 @@
     var country = d.getElementById('tw-country');
     if (country) {
         country.addEventListener('change', function () { if (country.value) { d.getElementById('tw-hemisphere').value = 'north'; } });
+        // El calendario solo ofrece los de la religión elegida; sin religión, no hace falta.
+        var faith = d.getElementById('tw-faith'), cal = d.getElementById('tw-region');
+        if (faith && cal) {
+            var fit = function () {
+                var groups = all('optgroup', cal), mine = groups.filter(function (g) { return g.dataset.faith.split(' ').indexOf(faith.value) >= 0; });
+                groups.forEach(function (g) { g.hidden = g.disabled = mine.indexOf(g) < 0; });
+                cal.closest('.tp-field').hidden = !mine.length;
+                if (mine.length && cal.selectedOptions[0] && cal.selectedOptions[0].parentNode !== mine[0]) { cal.value = mine[0].querySelector('option').value; }
+            };
+            faith.addEventListener('change', fit);
+            fit();
+        }
         return;
     }
 

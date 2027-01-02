@@ -1,0 +1,51 @@
+{
+    "id": "byzantine-old",
+    "class": "religious",
+    "titles": {
+        "es_ES": "Rito bizantino: calendario antiguo (juliano)",
+        "es_MX": "Rito bizantino: calendario antiguo (juliano)",
+        "en_US": "Byzantine rite: old (Julian) calendar"
+    },
+    "sources": [
+        "Calendario juliano pasado al civil (número de día juliano)",
+        "Cómputo juliano de Pascua",
+        "Doce grandes fiestas y ciclo pascual del rito bizantino"
+    ],
+    "note": {
+        "es": "Fiestas fijas en el calendario juliano, trece días después (Navidad el 7 de enero), y Pascua con el cómputo oriental. Lo siguen las Iglesias ortodoxas de Rusia y Serbia y el Monte Athos, entre otras.",
+        "en": "Fixed feasts on the Julian calendar, thirteen days later (Christmas on January 7), and Easter by the Eastern reckoning. Followed by the Orthodox Churches of Russia and Serbia and Mount Athos, among others."
+    },
+    "rules": [
+        {"id":"byz-old-church-new-year","type":"fixed","month":9,"day":1,"calendar":"julian","titles":{"es":"Año nuevo eclesiástico (Indicción)","en":"Church New Year (Indiction)"}},
+        {"id":"byz-old-nativity-of-the-theotokos","type":"fixed","month":9,"day":8,"calendar":"julian","titles":{"es":"Natividad de la Madre de Dios","en":"Nativity of the Theotokos"}},
+        {"id":"byz-old-exaltation-of-the-cross","type":"fixed","month":9,"day":14,"calendar":"julian","titles":{"es":"Exaltación de la Santa Cruz","en":"Exaltation of the Holy Cross"}},
+        {"id":"byz-old-nativity-fast","type":"period","from":{"type":"fixed","month":11,"day":15,"calendar":"julian"},"to":{"type":"fixed","month":12,"day":24,"calendar":"julian"},"titles":{"es":"Ayuno de Navidad","en":"Nativity Fast"}},
+        {"id":"byz-old-entry-of-the-theotokos","type":"fixed","month":11,"day":21,"calendar":"julian","titles":{"es":"Entrada de la Madre de Dios en el Templo","en":"Entry of the Theotokos into the Temple"}},
+        {"id":"byz-old-saint-nicholas","type":"fixed","month":12,"day":6,"calendar":"julian","titles":{"es":"San Nicolás de Mira","en":"Saint Nicholas of Myra"}},
+        {"id":"byz-old-nativity","type":"fixed","month":12,"day":25,"calendar":"julian","titles":{"es":"Natividad de Cristo","en":"Nativity of Christ"}},
+        {"id":"byz-old-circumcision-saint-basil","type":"fixed","month":1,"day":1,"calendar":"julian","titles":{"es":"Circuncisión del Señor y San Basilio el Grande","en":"Circumcision of the Lord and Saint Basil the Great"}},
+        {"id":"byz-old-theophany","type":"fixed","month":1,"day":6,"calendar":"julian","titles":{"es":"Teofanía (Bautismo del Señor)","en":"Theophany (Baptism of the Lord)"}},
+        {"id":"byz-old-three-hierarchs","type":"fixed","month":1,"day":30,"calendar":"julian","titles":{"es":"Los Tres Santos Jerarcas","en":"The Three Holy Hierarchs"}},
+        {"id":"byz-old-meeting-of-the-lord","type":"fixed","month":2,"day":2,"calendar":"julian","titles":{"es":"Encuentro del Señor en el Templo","en":"Meeting of the Lord in the Temple"}},
+        {"id":"byz-old-annunciation","type":"fixed","month":3,"day":25,"calendar":"julian","titles":{"es":"Anunciación de la Madre de Dios","en":"Annunciation of the Theotokos"}},
+        {"id":"byz-old-nativity-of-the-forerunner","type":"fixed","month":6,"day":24,"calendar":"julian","titles":{"es":"Natividad de San Juan el Precursor","en":"Nativity of Saint John the Forerunner"}},
+        {"id":"byz-old-peter-and-paul","type":"fixed","month":6,"day":29,"calendar":"julian","titles":{"es":"Santos Pedro y Pablo, apóstoles","en":"Saints Peter and Paul, Apostles"}},
+        {"id":"byz-old-dormition-fast","type":"period","from":{"type":"fixed","month":8,"day":1,"calendar":"julian"},"to":{"type":"fixed","month":8,"day":14,"calendar":"julian"},"titles":{"es":"Ayuno de la Dormición","en":"Dormition Fast"}},
+        {"id":"byz-old-transfiguration","type":"fixed","month":8,"day":6,"calendar":"julian","titles":{"es":"Transfiguración del Señor","en":"Transfiguration of the Lord"}},
+        {"id":"byz-old-dormition","type":"fixed","month":8,"day":15,"calendar":"julian","titles":{"es":"Dormición de la Madre de Dios","en":"Dormition of the Theotokos"}},
+        {"id":"byz-old-beheading-of-the-forerunner","type":"fixed","month":8,"day":29,"calendar":"julian","titles":{"es":"Degollación de San Juan el Precursor","en":"Beheading of Saint John the Forerunner"}},
+        {"id":"byz-old-clean-monday","type":"relative","relative":"offset_days","offset_days":-48,"base":{"type":"easter","rite":"orthodox"},"titles":{"es":"Lunes Limpio: empieza la Gran Cuaresma","en":"Clean Monday: Great Lent begins"}},
+        {"id":"byz-old-great-lent","type":"period","from":{"type":"relative","relative":"offset_days","offset_days":-48,"base":{"type":"easter","rite":"orthodox"}},"to":{"type":"relative","relative":"offset_days","offset_days":-9,"base":{"type":"easter","rite":"orthodox"}},"titles":{"es":"Gran Cuaresma","en":"Great Lent"}},
+        {"id":"byz-old-sunday-of-orthodoxy","type":"relative","relative":"offset_days","offset_days":-42,"base":{"type":"easter","rite":"orthodox"},"titles":{"es":"Domingo de la Ortodoxia","en":"Sunday of Orthodoxy"}},
+        {"id":"byz-old-lazarus-saturday","type":"relative","relative":"offset_days","offset_days":-8,"base":{"type":"easter","rite":"orthodox"},"titles":{"es":"Sábado de Lázaro","en":"Lazarus Saturday"}},
+        {"id":"byz-old-palm-sunday","type":"relative","relative":"offset_days","offset_days":-7,"base":{"type":"easter","rite":"orthodox"},"titles":{"es":"Domingo de Ramos (Entrada del Señor en Jerusalén)","en":"Palm Sunday (Entry of the Lord into Jerusalem)"}},
+        {"id":"byz-old-holy-week","type":"period","from":{"type":"relative","relative":"offset_days","offset_days":-6,"base":{"type":"easter","rite":"orthodox"}},"to":{"type":"relative","relative":"offset_days","offset_days":-1,"base":{"type":"easter","rite":"orthodox"}},"titles":{"es":"Gran Semana Santa","en":"Holy and Great Week"}},
+        {"id":"byz-old-holy-thursday","type":"relative","relative":"offset_days","offset_days":-3,"base":{"type":"easter","rite":"orthodox"},"titles":{"es":"Jueves Santo","en":"Holy Thursday"}},
+        {"id":"byz-old-holy-friday","type":"relative","relative":"offset_days","offset_days":-2,"base":{"type":"easter","rite":"orthodox"},"titles":{"es":"Viernes Santo","en":"Holy Friday"}},
+        {"id":"byz-old-pascha","type":"easter","rite":"orthodox","titles":{"es":"Santa Pascua de la Resurrección","en":"Holy Pascha"}},
+        {"id":"byz-old-bright-week","type":"period","from":{"type":"easter","rite":"orthodox"},"to":{"type":"relative","relative":"offset_days","offset_days":6,"base":{"type":"easter","rite":"orthodox"}},"titles":{"es":"Semana Luminosa","en":"Bright Week"}},
+        {"id":"byz-old-ascension","type":"relative","relative":"offset_days","offset_days":39,"base":{"type":"easter","rite":"orthodox"},"titles":{"es":"Ascensión del Señor","en":"Ascension of the Lord"}},
+        {"id":"byz-old-pentecost","type":"relative","relative":"offset_days","offset_days":49,"base":{"type":"easter","rite":"orthodox"},"titles":{"es":"Pentecostés (Santísima Trinidad)","en":"Pentecost (Holy Trinity)"}},
+        {"id":"byz-old-all-saints","type":"relative","relative":"offset_days","offset_days":56,"base":{"type":"easter","rite":"orthodox"},"titles":{"es":"Domingo de Todos los Santos","en":"Sunday of All Saints"}}
+    ]
+}

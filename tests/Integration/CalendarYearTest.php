@@ -59,7 +59,7 @@ final class CalendarYearTest extends TestCase
         // La diócesis más concreta contiene todas las regiones del calendario litúrgico.
         LiturgyAuthority::register($authority, 'es-menorca');
         $resolver = new Resolver(new RuleEngine(), $authority);
-        $this->assertCount(31, $loader->available());
+        $this->assertCount(34, $loader->available());
 
         foreach ($loader->available() as $pack) {
             $rules = $loader->load($pack);
