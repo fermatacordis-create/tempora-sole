@@ -1,0 +1,3246 @@
+{
+ "id": "roman",
+ "titles": {
+  "es": "Calendario litúrgico romano",
+  "en": "Roman liturgical calendar"
+ },
+ "sources": [
+  "Calendario Romano General (Normas universales sobre el año litúrgico y el calendario)",
+  "Calendario litúrgico propio de España",
+  "Calendario propio de la diócesis de Menorca",
+  "Comprobado día a día con GCatholic.org, 2027 y 2028"
+ ],
+ "regions": {
+  "general": {
+   "titles": {
+    "es": "Calendario general",
+    "en": "General calendar"
+   }
+  },
+  "europe": {
+   "parent": "general",
+   "titles": {
+    "es": "Europa",
+    "en": "Europe"
+   }
+  },
+  "es": {
+   "parent": "europe",
+   "titles": {
+    "es": "España",
+    "en": "Spain"
+   },
+   "options": {
+    "ascension_sunday": true,
+    "corpus_sunday": true,
+    "high_priest": true
+   }
+  },
+  "es-menorca": {
+   "parent": "es",
+   "titles": {
+    "es": "Diócesis de Menorca",
+    "en": "Diocese of Menorca"
+   }
+  }
+ },
+ "names": {
+  "es": {
+   "weekdays": [
+    "Lunes",
+    "Martes",
+    "Miércoles",
+    "Jueves",
+    "Viernes",
+    "Sábado",
+    "Domingo"
+   ],
+   "months": [
+    "enero",
+    "febrero",
+    "marzo",
+    "abril",
+    "mayo",
+    "junio",
+    "julio",
+    "agosto",
+    "septiembre",
+    "octubre",
+    "noviembre",
+    "diciembre"
+   ],
+   "ot_sunday": "{n} Domingo del Tiempo Ordinario",
+   "ot_weekday": "{dow} de la {n} Semana del Tiempo Ordinario",
+   "advent_sunday": "{n} Domingo de Adviento",
+   "advent_sunday_3": "III Domingo de Adviento «Gaudete»",
+   "advent_weekday": "{dow} de la {n} Semana de Adviento",
+   "advent_late": "Feria de Adviento ({day} de diciembre)",
+   "christmas": "La Natividad del Señor",
+   "octave_day": "Día {n} dentro de la Octava de la Natividad del Señor",
+   "holy_family": "La Sagrada Familia de Jesús, María y José",
+   "christmas_sunday": "II Domingo de Natividad",
+   "christmas_week": "{dow} de la II Semana de Navidad",
+   "christmas_day": "Feria de Navidad ({day} de enero)",
+   "after_epiphany": "{dow} después de la Epifanía",
+   "baptism": "El Bautismo del Señor",
+   "ash_wednesday": "Miércoles de Ceniza",
+   "after_ash": "{dow} después de Ceniza",
+   "lent_sunday": "{n} Domingo de Cuaresma",
+   "lent_sunday_4": "IV Domingo de Cuaresma «Laetare»",
+   "lent_weekday": "{dow} de la {n} Semana de Cuaresma",
+   "palm_sunday": "Domingo de Ramos en la Pasión del Señor",
+   "holy_week": "{dow} Santo",
+   "holy_thursday": "Jueves Santo en la Cena del Señor",
+   "good_friday": "Viernes Santo en la Pasión del Señor",
+   "holy_saturday": "Sábado Santo de la Sepultura del Señor",
+   "easter": "Domingo de Pascua de la Resurrección del Señor",
+   "easter_octave": "{dow} de la Octava de Pascua",
+   "easter_sunday_2": "II Domingo de Pascua o de la Divina Misericordia",
+   "easter_sunday": "{n} Domingo de Pascua",
+   "easter_weekday": "{dow} de la {n} Semana de Pascua",
+   "ascension": "La Ascensión del Señor",
+   "pentecost": "Domingo de Pentecostés",
+   "mother_church": "Bienaventurada Virgen María, Madre de la Iglesia",
+   "high_priest": "Nuestro Señor Jesucristo, Sumo y Eterno Sacerdote",
+   "trinity": "La Santísima Trinidad",
+   "corpus": "El Cuerpo y la Sangre Santísimos de Cristo",
+   "sacred_heart": "El Sagrado Corazón de Jesús",
+   "immaculate_heart": "Inmaculado Corazón de la Bienaventurada Virgen María",
+   "christ_king": "Nuestro Señor Jesucristo, Rey del Universo",
+   "all_souls": "Conmemoración de todos los Fieles Difuntos",
+   "saturday_mary": "Santa María en sábado"
+  },
+  "en": {
+   "weekdays": [
+    "Monday",
+    "Tuesday",
+    "Wednesday",
+    "Thursday",
+    "Friday",
+    "Saturday",
+    "Sunday"
+   ],
+   "months": [
+    "January",
+    "February",
+    "March",
+    "April",
+    "May",
+    "June",
+    "July",
+    "August",
+    "September",
+    "October",
+    "November",
+    "December"
+   ],
+   "ot_sunday": "{ord} Sunday in Ordinary Time",
+   "ot_weekday": "{dow} in the {ord} Week in Ordinary Time",
+   "advent_sunday": "{ord} Sunday of Advent",
+   "advent_sunday_3": "3rd Sunday of Advent (Gaudete)",
+   "advent_weekday": "{dow} in the {ord} Week of Advent",
+   "advent_late": "Advent Weekday (December {day})",
+   "christmas": "The Nativity of the Lord (Christmas)",
+   "octave_day": "{ord} Day in the Octave of Christmas",
+   "holy_family": "The Holy Family of Jesus, Mary and Joseph",
+   "christmas_sunday": "Second Sunday of Christmas",
+   "christmas_week": "{dow} of Christmas Time",
+   "christmas_day": "Christmas Weekday (January {day})",
+   "after_epiphany": "{dow} after Epiphany",
+   "baptism": "The Baptism of the Lord",
+   "ash_wednesday": "Ash Wednesday",
+   "after_ash": "{dow} after Ash Wednesday",
+   "lent_sunday": "{ord} Sunday of Lent",
+   "lent_sunday_4": "4th Sunday of Lent (Laetare)",
+   "lent_weekday": "{dow} in the {ord} Week of Lent",
+   "palm_sunday": "Palm Sunday of the Lord’s Passion",
+   "holy_week": "{dow} of Holy Week",
+   "holy_thursday": "Holy Thursday of the Lord’s Supper",
+   "good_friday": "Good Friday of the Lord’s Passion",
+   "holy_saturday": "Holy Saturday",
+   "easter": "Easter Sunday of the Lord’s Resurrection",
+   "easter_octave": "{dow} in the Octave of Easter",
+   "easter_sunday_2": "2nd Sunday of Easter (Divine Mercy)",
+   "easter_sunday": "{ord} Sunday of Easter",
+   "easter_weekday": "{dow} in the {ord} Week of Easter",
+   "ascension": "Ascension of the Lord",
+   "pentecost": "Pentecost Sunday",
+   "mother_church": "The Blessed Virgin Mary, Mother of the Church",
+   "high_priest": "Our Lord Jesus Christ, the Eternal High Priest",
+   "trinity": "The Most Holy Trinity",
+   "corpus": "The Most Holy Body and Blood of Christ",
+   "sacred_heart": "The Most Sacred Heart of Jesus",
+   "immaculate_heart": "The Immaculate Heart of the Blessed Virgin Mary",
+   "christ_king": "Our Lord Jesus Christ, King of the Universe",
+   "all_souls": "The Commemoration of all the Faithful Departed (All Souls)",
+   "saturday_mary": "The Blessed Virgin Mary on Saturday"
+  }
+ },
+ "sanctorale": [
+  {
+   "id": "the-blessed-virgin-mary-the-mother-of-god",
+   "month": 1,
+   "day": 1,
+   "rank": "S",
+   "color": "white",
+   "titles": {
+    "es": "Santa María, Madre de Dios",
+    "en": "The Blessed Virgin Mary, the Mother of God"
+   },
+   "region": "general"
+  },
+  {
+   "id": "saint-basil-the-great-and-saint-gregory-nazianzen-bishops-and-doctors-of-the-church",
+   "month": 1,
+   "day": 2,
+   "rank": "M",
+   "color": "white",
+   "titles": {
+    "es": "Santos Basilio Magno y Gregorio de Nacianzo, obispos y doctores de la Iglesia",
+    "en": "Saint Basil the Great and Saint Gregory Nazianzen, bishops and doctors of the Church"
+   },
+   "region": "general"
+  },
+  {
+   "id": "the-most-holy-name-of-jesus",
+   "month": 1,
+   "day": 3,
+   "rank": "m",
+   "color": "white",
+   "titles": {
+    "es": "El Santísimo Nombre de Jesús",
+    "en": "The Most Holy Name of Jesus"
+   },
+   "region": "general"
+  },
+  {
+   "id": "the-epiphany-of-the-lord",
+   "month": 1,
+   "day": 6,
+   "rank": "S",
+   "color": "white",
+   "titles": {
+    "es": "La Epifanía del Señor",
+    "en": "The Epiphany of the Lord"
+   },
+   "region": "general"
+  },
+  {
+   "id": "saint-raymond-of-penyafort-priest",
+   "month": 1,
+   "day": 7,
+   "rank": "m",
+   "color": "white",
+   "titles": {
+    "es": "San Raimundo de Peñafort, presbítero",
+    "en": "Saint Raymond of Penyafort, priest"
+   },
+   "region": "general"
+  },
+  {
+   "id": "saint-hilary-bishop-and-doctor-of-the-church",
+   "month": 1,
+   "day": 13,
+   "rank": "m",
+   "color": "white",
+   "titles": {
+    "es": "San Hilario, obispo y doctor de la Iglesia",
+    "en": "Saint Hilary, bishop and doctor of the Church"
+   },
+   "region": "general"
+  },
+  {
+   "id": "saint-anthony-abbot",
+   "month": 1,
+   "day": 17,
+   "rank": "M",
+   "color": "white",
+   "titles": {
+    "es": "San Antonio, abad",
+    "en": "Saint Anthony, abbot"
+   },
+   "region": "general"
+  },
+  {
+   "id": "saint-fabian-pope-and-martyr",
+   "month": 1,
+   "day": 20,
+   "rank": "m",
+   "color": "red",
+   "titles": {
+    "es": "San Fabián, papa y mártir",
+    "en": "Saint Fabian, pope and martyr"
+   },
+   "region": "general"
+  },
+  {
+   "id": "saint-sebastian-martyr",
+   "month": 1,
+   "day": 20,
+   "rank": "m",
+   "color": "red",
+   "titles": {
+    "es": "San Sebastián, mártir",
+    "en": "Saint Sebastian, martyr"
+   },
+   "region": "general"
+  },
+  {
+   "id": "saint-agnes-virgin-and-martyr",
+   "month": 1,
+   "day": 21,
+   "rank": "M",
+   "color": "red",
+   "titles": {
+    "es": "Santa Inés, virgen y mártir",
+    "en": "Saint Agnes, virgin and martyr"
+   },
+   "region": "general"
+  },
+  {
+   "id": "saint-vincent-deacon-and-martyr",
+   "month": 1,
+   "day": 22,
+   "rank": "m",
+   "color": "red",
+   "titles": {
+    "es": "San Vicente, diácono y mártir",
+    "en": "Saint Vincent, deacon and martyr"
+   },
+   "region": "general"
+  },
+  {
+   "id": "saint-francis-de-sales-bishop-and-doctor-of-the-church",
+   "month": 1,
+   "day": 24,
+   "rank": "M",
+   "color": "white",
+   "titles": {
+    "es": "San Francisco de Sales, obispo y doctor de la Iglesia",
+    "en": "Saint Francis de Sales, bishop and doctor of the Church"
+   },
+   "region": "general"
+  },
+  {
+   "id": "the-conversion-of-saint-paul-apostle",
+   "month": 1,
+   "day": 25,
+   "rank": "F",
+   "color": "white",
+   "titles": {
+    "es": "La Conversión de San Pablo, apóstol",
+    "en": "The Conversion of Saint Paul, apostle"
+   },
+   "region": "general"
+  },
+  {
+   "id": "saint-timothy-and-saint-titus-bishops",
+   "month": 1,
+   "day": 26,
+   "rank": "M",
+   "color": "white",
+   "titles": {
+    "es": "Santos Timoteo y Tito, obispos",
+    "en": "Saint Timothy and Saint Titus, bishops"
+   },
+   "region": "general"
+  },
+  {
+   "id": "saint-angela-merici-virgin",
+   "month": 1,
+   "day": 27,
+   "rank": "m",
+   "color": "white",
+   "titles": {
+    "es": "Santa Ángela Merici, virgen",
+    "en": "Saint Angela Merici, virgin"
+   },
+   "region": "general"
+  },
+  {
+   "id": "saint-thomas-aquinas-priest-and-doctor-of-the-church",
+   "month": 1,
+   "day": 28,
+   "rank": "M",
+   "color": "white",
+   "titles": {
+    "es": "Santo Tomás de Aquino, presbítero y doctor de la Iglesia",
+    "en": "Saint Thomas Aquinas, priest and doctor of the Church"
+   },
+   "region": "general"
+  },
+  {
+   "id": "saint-john-bosco-priest",
+   "month": 1,
+   "day": 31,
+   "rank": "M",
+   "color": "white",
+   "titles": {
+    "es": "San Juan Bosco, presbítero",
+    "en": "Saint John Bosco, priest"
+   },
+   "region": "general"
+  },
+  {
+   "id": "the-presentation-of-the-lord",
+   "month": 2,
+   "day": 2,
+   "rank": "F",
+   "color": "white",
+   "titles": {
+    "es": "La Presentación del Señor",
+    "en": "The Presentation of the Lord"
+   },
+   "lord": true,
+   "region": "general"
+  },
+  {
+   "id": "saint-blase-bishop-and-martyr",
+   "month": 2,
+   "day": 3,
+   "rank": "m",
+   "color": "red",
+   "titles": {
+    "es": "San Blas, obispo y mártir",
+    "en": "Saint Blase, bishop and martyr"
+   },
+   "region": "general"
+  },
+  {
+   "id": "saint-ansgar-bishop",
+   "month": 2,
+   "day": 3,
+   "rank": "m",
+   "color": "white",
+   "titles": {
+    "es": "San Óscar, obispo",
+    "en": "Saint Ansgar, bishop"
+   },
+   "region": "general"
+  },
+  {
+   "id": "saint-agatha-virgin-and-martyr",
+   "month": 2,
+   "day": 5,
+   "rank": "M",
+   "color": "red",
+   "titles": {
+    "es": "Santa Águeda, virgen y mártir",
+    "en": "Saint Agatha, virgin and martyr"
+   },
+   "region": "general"
+  },
+  {
+   "id": "saint-paul-miki-and-companions-martyrs",
+   "month": 2,
+   "day": 6,
+   "rank": "M",
+   "color": "red",
+   "titles": {
+    "es": "Santos Pablo Miki y compañeros, mártires",
+    "en": "Saint Paul Miki and companions, martyrs"
+   },
+   "region": "general"
+  },
+  {
+   "id": "saint-jerome-emiliani",
+   "month": 2,
+   "day": 8,
+   "rank": "m",
+   "color": "white",
+   "titles": {
+    "es": "San Jerónimo Emiliano",
+    "en": "Saint Jerome Emiliani"
+   },
+   "region": "general"
+  },
+  {
+   "id": "saint-josephine-bakhita-virgin",
+   "month": 2,
+   "day": 8,
+   "rank": "m",
+   "color": "white",
+   "titles": {
+    "es": "Santa Josefina Bakhita, virgen",
+    "en": "Saint Josephine Bakhita, virgin"
+   },
+   "region": "general"
+  },
+  {
+   "id": "saint-scholastica-virgin",
+   "month": 2,
+   "day": 10,
+   "rank": "M",
+   "color": "white",
+   "titles": {
+    "es": "Santa Escolástica, virgen",
+    "en": "Saint Scholastica, virgin"
+   },
+   "region": "general"
+  },
+  {
+   "id": "our-lady-of-lourdes",
+   "month": 2,
+   "day": 11,
+   "rank": "m",
+   "color": "white",
+   "titles": {
+    "es": "Bienaventurada Virgen María de Lourdes",
+    "en": "Our Lady of Lourdes"
+   },
+   "region": "general"
+  },
+  {
+   "id": "saint-cyril-monk-and-saint-methodius-bishop",
+   "month": 2,
+   "day": 14,
+   "rank": "M",
+   "color": "white",
+   "titles": {
+    "es": "Santos Cirilo, monje, y Metodio, obispo",
+    "en": "Saint Cyril, monk, and Saint Methodius, bishop"
+   },
+   "region": "general"
+  },
+  {
+   "id": "the-seven-founders-of-the-order-of-servites-religious",
+   "month": 2,
+   "day": 17,
+   "rank": "m",
+   "color": "white",
+   "titles": {
+    "es": "Los Santos Siete Fundadores de la Orden de los Servitas",
+    "en": "The Seven Founders of the Order of Servites, religious"
+   },
+   "region": "general"
+  },
+  {
+   "id": "saint-peter-damian-bishop-and-doctor-of-the-church",
+   "month": 2,
+   "day": 21,
+   "rank": "m",
+   "color": "white",
+   "titles": {
+    "es": "San Pedro Damiani, obispo y doctor de la Iglesia",
+    "en": "Saint Peter Damian, bishop and doctor of the Church"
+   },
+   "region": "general"
+  },
+  {
+   "id": "the-chair-of-saint-peter-apostle",
+   "month": 2,
+   "day": 22,
+   "rank": "F",
+   "color": "white",
+   "titles": {
+    "es": "La Cátedra de San Pedro, apóstol",
+    "en": "The Chair of Saint Peter, apostle"
+   },
+   "region": "general"
+  },
+  {
+   "id": "saint-polycarp-bishop-and-martyr",
+   "month": 2,
+   "day": 23,
+   "rank": "M",
+   "color": "red",
+   "titles": {
+    "es": "San Policarpo, obispo y mártir",
+    "en": "Saint Polycarp, bishop and martyr"
+   },
+   "region": "general"
+  },
+  {
+   "id": "saint-gregory-of-narek-abbot-and-doctor-of-the-church",
+   "month": 2,
+   "day": 27,
+   "rank": "m",
+   "color": "white",
+   "titles": {
+    "es": "San Gregorio de Narek, abad y doctor de la Iglesia",
+    "en": "Saint Gregory of Narek, abbot and doctor of the Church"
+   },
+   "region": "general"
+  },
+  {
+   "id": "saint-casimir",
+   "month": 3,
+   "day": 4,
+   "rank": "m",
+   "color": "white",
+   "titles": {
+    "es": "San Casimiro",
+    "en": "Saint Casimir"
+   },
+   "region": "general"
+  },
+  {
+   "id": "saint-perpetua-and-saint-felicity-martyrs",
+   "month": 3,
+   "day": 7,
+   "rank": "M",
+   "color": "red",
+   "titles": {
+    "es": "Santas Perpetua y Felicidad, mártires",
+    "en": "Saint Perpetua and Saint Felicity, martyrs"
+   },
+   "region": "general"
+  },
+  {
+   "id": "saint-john-of-god-religious",
+   "month": 3,
+   "day": 8,
+   "rank": "m",
+   "color": "white",
+   "titles": {
+    "es": "San Juan de Dios, religioso",
+    "en": "Saint John of God, religious"
+   },
+   "region": "general"
+  },
+  {
+   "id": "saint-frances-of-rome-religious",
+   "month": 3,
+   "day": 9,
+   "rank": "m",
+   "color": "white",
+   "titles": {
+    "es": "Santa Francisca Romana, religiosa",
+    "en": "Saint Frances of Rome, religious"
+   },
+   "region": "general"
+  },
+  {
+   "id": "saint-patrick-bishop",
+   "month": 3,
+   "day": 17,
+   "rank": "m",
+   "color": "white",
+   "titles": {
+    "es": "San Patricio, obispo",
+    "en": "Saint Patrick, bishop"
+   },
+   "region": "general"
+  },
+  {
+   "id": "saint-cyril-of-jerusalem-bishop-and-doctor-of-the-church",
+   "month": 3,
+   "day": 18,
+   "rank": "m",
+   "color": "white",
+   "titles": {
+    "es": "San Cirilo de Jerusalén, obispo y doctor de la Iglesia",
+    "en": "Saint Cyril of Jerusalem, bishop and doctor of the Church"
+   },
+   "region": "general"
+  },
+  {
+   "id": "saint-joseph-husband-of-mary",
+   "month": 3,
+   "day": 19,
+   "rank": "S",
+   "color": "white",
+   "titles": {
+    "es": "San José, esposo de la Bienaventurada Virgen María",
+    "en": "Saint Joseph, husband of Mary"
+   },
+   "region": "general"
+  },
+  {
+   "id": "saint-turibius-de-mongrovejo-bishop",
+   "month": 3,
+   "day": 23,
+   "rank": "m",
+   "color": "white",
+   "titles": {
+    "es": "Santo Toribio de Mogrovejo, obispo",
+    "en": "Saint Turibius de Mongrovejo, bishop"
+   },
+   "region": "general"
+  },
+  {
+   "id": "the-annunciation-of-the-lord",
+   "month": 3,
+   "day": 25,
+   "rank": "S",
+   "color": "white",
+   "titles": {
+    "es": "La Anunciación del Señor",
+    "en": "The Annunciation of the Lord"
+   },
+   "region": "general"
+  },
+  {
+   "id": "saint-francis-of-paola-hermit",
+   "month": 4,
+   "day": 2,
+   "rank": "m",
+   "color": "white",
+   "titles": {
+    "es": "San Francisco de Paula, ermitaño",
+    "en": "Saint Francis of Paola, hermit"
+   },
+   "region": "general"
+  },
+  {
+   "id": "saint-isidore-bishop-and-doctor-of-the-church",
+   "month": 4,
+   "day": 4,
+   "rank": "M",
+   "color": "white",
+   "titles": {
+    "es": "San Isidoro, obispo y doctor de la Iglesia",
+    "en": "Saint Isidore, bishop and doctor of the Church"
+   },
+   "region": "general"
+  },
+  {
+   "id": "saint-vincent-ferrer-priest",
+   "month": 4,
+   "day": 5,
+   "rank": "m",
+   "color": "white",
+   "titles": {
+    "es": "San Vicente Ferrer, presbítero",
+    "en": "Saint Vincent Ferrer, priest"
+   },
+   "region": "general"
+  },
+  {
+   "id": "saint-john-baptist-de-la-salle-priest",
+   "month": 4,
+   "day": 7,
+   "rank": "M",
+   "color": "white",
+   "titles": {
+    "es": "San Juan Bautista de La Salle, presbítero",
+    "en": "Saint John Baptist de la Salle, priest"
+   },
+   "region": "general"
+  },
+  {
+   "id": "saint-stanislaus-bishop-and-martyr",
+   "month": 4,
+   "day": 11,
+   "rank": "M",
+   "color": "red",
+   "titles": {
+    "es": "San Estanislao, obispo y mártir",
+    "en": "Saint Stanislaus, bishop and martyr"
+   },
+   "region": "general"
+  },
+  {
+   "id": "saint-martin-i-pope-and-martyr",
+   "month": 4,
+   "day": 13,
+   "rank": "m",
+   "color": "red",
+   "titles": {
+    "es": "San Martín I, papa y mártir",
+    "en": "Saint Martin I, pope and martyr"
+   },
+   "region": "general"
+  },
+  {
+   "id": "saint-anselm-bishop-and-doctor-of-the-church",
+   "month": 4,
+   "day": 21,
+   "rank": "m",
+   "color": "white",
+   "titles": {
+    "es": "San Anselmo, obispo y doctor de la Iglesia",
+    "en": "Saint Anselm, bishop and doctor of the Church"
+   },
+   "region": "general"
+  },
+  {
+   "id": "saint-adalbert-bishop-and-martyr",
+   "month": 4,
+   "day": 23,
+   "rank": "m",
+   "color": "red",
+   "titles": {
+    "es": "San Adalberto, obispo y mártir",
+    "en": "Saint Adalbert, bishop and martyr"
+   },
+   "region": "general"
+  },
+  {
+   "id": "saint-george-martyr",
+   "month": 4,
+   "day": 23,
+   "rank": "m",
+   "color": "red",
+   "titles": {
+    "es": "San Jorge, mártir",
+    "en": "Saint George, martyr"
+   },
+   "region": "general"
+  },
+  {
+   "id": "saint-fidelis-of-sigmaringen-priest-and-martyr",
+   "month": 4,
+   "day": 24,
+   "rank": "m",
+   "color": "red",
+   "titles": {
+    "es": "San Fidel de Sigmaringa, presbítero y mártir",
+    "en": "Saint Fidelis of Sigmaringen, priest and martyr"
+   },
+   "region": "general"
+  },
+  {
+   "id": "saint-mark-evangelist",
+   "month": 4,
+   "day": 25,
+   "rank": "F",
+   "color": "red",
+   "titles": {
+    "es": "San Marcos, evangelista",
+    "en": "Saint Mark, evangelist"
+   },
+   "region": "general"
+  },
+  {
+   "id": "saint-louis-grignion-de-montfort-priest",
+   "month": 4,
+   "day": 28,
+   "rank": "m",
+   "color": "white",
+   "titles": {
+    "es": "San Luis María Grignion de Montfort, presbítero",
+    "en": "Saint Louis Grignion de Montfort, priest"
+   },
+   "region": "general"
+  },
+  {
+   "id": "saint-peter-chanel-priest-and-martyr",
+   "month": 4,
+   "day": 28,
+   "rank": "m",
+   "color": "red",
+   "titles": {
+    "es": "San Pedro Chanel, presbítero y mártir",
+    "en": "Saint Peter Chanel, priest and martyr"
+   },
+   "region": "general"
+  },
+  {
+   "id": "saint-catherine-of-siena-virgin-and-doctor-of-the-church",
+   "month": 4,
+   "day": 29,
+   "rank": "M",
+   "color": "white",
+   "titles": {
+    "es": "Santa Catalina de Siena, virgen y doctora de la Iglesia",
+    "en": "Saint Catherine of Siena, virgin and doctor of the Church"
+   },
+   "region": "general"
+  },
+  {
+   "id": "saint-pius-v-pope",
+   "month": 4,
+   "day": 30,
+   "rank": "m",
+   "color": "white",
+   "titles": {
+    "es": "San Pío V, papa",
+    "en": "Saint Pius V, pope"
+   },
+   "region": "general"
+  },
+  {
+   "id": "saint-joseph-the-worker",
+   "month": 5,
+   "day": 1,
+   "rank": "m",
+   "color": "white",
+   "titles": {
+    "es": "San José Obrero",
+    "en": "Saint Joseph the Worker"
+   },
+   "region": "general"
+  },
+  {
+   "id": "saint-athanasius-bishop-and-doctor-of-the-church",
+   "month": 5,
+   "day": 2,
+   "rank": "M",
+   "color": "white",
+   "titles": {
+    "es": "San Atanasio, obispo y doctor de la Iglesia",
+    "en": "Saint Athanasius, bishop and doctor of the Church"
+   },
+   "region": "general"
+  },
+  {
+   "id": "saint-philip-and-saint-james-apostles",
+   "month": 5,
+   "day": 3,
+   "rank": "F",
+   "color": "red",
+   "titles": {
+    "es": "Santos Felipe y Santiago, apóstoles",
+    "en": "Saint Philip and Saint James, apostles"
+   },
+   "region": "general"
+  },
+  {
+   "id": "saint-john-of-avila-priest-and-doctor-of-the-church",
+   "month": 5,
+   "day": 10,
+   "rank": "m",
+   "color": "white",
+   "titles": {
+    "es": "San Juan de Ávila, presbítero y doctor de la Iglesia",
+    "en": "Saint John of Avila, priest and doctor of the Church"
+   },
+   "region": "general"
+  },
+  {
+   "id": "saint-pancras-martyr",
+   "month": 5,
+   "day": 12,
+   "rank": "m",
+   "color": "red",
+   "titles": {
+    "es": "San Pancracio, mártir",
+    "en": "Saint Pancras, martyr"
+   },
+   "region": "general"
+  },
+  {
+   "id": "saint-nereus-and-saint-achilleus-martyrs",
+   "month": 5,
+   "day": 12,
+   "rank": "m",
+   "color": "red",
+   "titles": {
+    "es": "Santos Nereo y Aquileo, mártires",
+    "en": "Saint Nereus and Saint Achilleus, martyrs"
+   },
+   "region": "general"
+  },
+  {
+   "id": "our-lady-of-fatima",
+   "month": 5,
+   "day": 13,
+   "rank": "m",
+   "color": "white",
+   "titles": {
+    "es": "Bienaventurada Virgen María de Fátima",
+    "en": "Our Lady of Fatima"
+   },
+   "region": "general"
+  },
+  {
+   "id": "saint-matthias-apostle",
+   "month": 5,
+   "day": 14,
+   "rank": "F",
+   "color": "red",
+   "titles": {
+    "es": "San Matías, apóstol",
+    "en": "Saint Matthias, apostle"
+   },
+   "region": "general"
+  },
+  {
+   "id": "saint-john-i-pope-and-martyr",
+   "month": 5,
+   "day": 18,
+   "rank": "m",
+   "color": "red",
+   "titles": {
+    "es": "San Juan I, papa y mártir",
+    "en": "Saint John I, pope and martyr"
+   },
+   "region": "general"
+  },
+  {
+   "id": "saint-bernardine-of-siena-priest",
+   "month": 5,
+   "day": 20,
+   "rank": "m",
+   "color": "white",
+   "titles": {
+    "es": "San Bernardino de Siena, presbítero",
+    "en": "Saint Bernardine of Siena, priest"
+   },
+   "region": "general"
+  },
+  {
+   "id": "saint-christopher-magallanes-priest-and-companions-martyrs",
+   "month": 5,
+   "day": 21,
+   "rank": "m",
+   "color": "red",
+   "titles": {
+    "es": "Santos Cristóbal Magallanes, presbítero, y compañeros, mártires",
+    "en": "Saint Christopher Magallanes, priest, and companions, martyrs"
+   },
+   "region": "general"
+  },
+  {
+   "id": "saint-rita-of-cassia-religious",
+   "month": 5,
+   "day": 22,
+   "rank": "m",
+   "color": "white",
+   "titles": {
+    "es": "Santa Rita de Casia, religiosa",
+    "en": "Saint Rita of Cassia, religious"
+   },
+   "region": "general"
+  },
+  {
+   "id": "saint-bede-the-venerable-priest-and-doctor-of-the-church",
+   "month": 5,
+   "day": 25,
+   "rank": "m",
+   "color": "white",
+   "titles": {
+    "es": "San Beda el Venerable, presbítero y doctor de la Iglesia",
+    "en": "Saint Bede the Venerable, priest and doctor of the Church"
+   },
+   "region": "general"
+  },
+  {
+   "id": "saint-gregory-vii-pope",
+   "month": 5,
+   "day": 25,
+   "rank": "m",
+   "color": "white",
+   "titles": {
+    "es": "San Gregorio VII, papa",
+    "en": "Saint Gregory VII, pope"
+   },
+   "region": "general"
+  },
+  {
+   "id": "saint-mary-magdalene-de-pazzi-virgin",
+   "month": 5,
+   "day": 25,
+   "rank": "m",
+   "color": "white",
+   "titles": {
+    "es": "Santa María Magdalena de Pazzi, virgen",
+    "en": "Saint Mary Magdalene de Pazzi, virgin"
+   },
+   "region": "general"
+  },
+  {
+   "id": "saint-philip-neri-priest",
+   "month": 5,
+   "day": 26,
+   "rank": "M",
+   "color": "white",
+   "titles": {
+    "es": "San Felipe Neri, presbítero",
+    "en": "Saint Philip Neri, priest"
+   },
+   "region": "general"
+  },
+  {
+   "id": "saint-augustine-of-canterbury-bishop",
+   "month": 5,
+   "day": 27,
+   "rank": "m",
+   "color": "white",
+   "titles": {
+    "es": "San Agustín de Canterbury, obispo",
+    "en": "Saint Augustine of Canterbury, bishop"
+   },
+   "region": "general"
+  },
+  {
+   "id": "saint-paul-vi-pope",
+   "month": 5,
+   "day": 29,
+   "rank": "m",
+   "color": "white",
+   "titles": {
+    "es": "San Paolo VI, papa",
+    "en": "Saint Paul VI, pope"
+   },
+   "region": "general"
+  },
+  {
+   "id": "the-visitation-of-the-blessed-virgin-mary",
+   "month": 5,
+   "day": 31,
+   "rank": "F",
+   "color": "white",
+   "titles": {
+    "es": "La Visitación de la Bienaventurada Virgen María",
+    "en": "The Visitation of the Blessed Virgin Mary"
+   },
+   "region": "general"
+  },
+  {
+   "id": "saint-justin-martyr",
+   "month": 6,
+   "day": 1,
+   "rank": "M",
+   "color": "red",
+   "titles": {
+    "es": "San Justino, mártir",
+    "en": "Saint Justin, martyr"
+   },
+   "region": "general"
+  },
+  {
+   "id": "saint-marcellinus-and-saint-peter-martyrs",
+   "month": 6,
+   "day": 2,
+   "rank": "m",
+   "color": "red",
+   "titles": {
+    "es": "Santos Marcelino y Pedro, mártires",
+    "en": "Saint Marcellinus and Saint Peter, martyrs"
+   },
+   "region": "general"
+  },
+  {
+   "id": "saint-charles-lwanga-and-companions-martyrs",
+   "month": 6,
+   "day": 3,
+   "rank": "M",
+   "color": "red",
+   "titles": {
+    "es": "Santos Carlos Luanga y compañeros, mártires",
+    "en": "Saint Charles Lwanga and companions, martyrs"
+   },
+   "region": "general"
+  },
+  {
+   "id": "saint-boniface-bishop-and-martyr",
+   "month": 6,
+   "day": 5,
+   "rank": "M",
+   "color": "red",
+   "titles": {
+    "es": "San Bonifacio, obispo y mártir",
+    "en": "Saint Boniface, bishop and martyr"
+   },
+   "region": "general"
+  },
+  {
+   "id": "saint-norbert-bishop",
+   "month": 6,
+   "day": 6,
+   "rank": "m",
+   "color": "white",
+   "titles": {
+    "es": "San Norberto, obispo",
+    "en": "Saint Norbert, bishop"
+   },
+   "region": "general"
+  },
+  {
+   "id": "saint-ephrem-deacon-and-doctor-of-the-church",
+   "month": 6,
+   "day": 9,
+   "rank": "m",
+   "color": "white",
+   "titles": {
+    "es": "San Efrén, diácono y doctor de la Iglesia",
+    "en": "Saint Ephrem, deacon and doctor of the Church"
+   },
+   "region": "general"
+  },
+  {
+   "id": "saint-barnabas-apostle",
+   "month": 6,
+   "day": 11,
+   "rank": "M",
+   "color": "red",
+   "titles": {
+    "es": "San Bernabé, apóstol",
+    "en": "Saint Barnabas, apostle"
+   },
+   "region": "general"
+  },
+  {
+   "id": "saint-anthony-of-padua-priest-and-doctor-of-the-church",
+   "month": 6,
+   "day": 13,
+   "rank": "M",
+   "color": "white",
+   "titles": {
+    "es": "San Antonio de Padua, presbítero y doctor de la Iglesia",
+    "en": "Saint Anthony of Padua, priest and doctor of the Church"
+   },
+   "region": "general"
+  },
+  {
+   "id": "saint-romuald-abbot",
+   "month": 6,
+   "day": 19,
+   "rank": "m",
+   "color": "white",
+   "titles": {
+    "es": "San Romualdo, abad",
+    "en": "Saint Romuald, abbot"
+   },
+   "region": "general"
+  },
+  {
+   "id": "saint-aloysius-gonzaga-religious",
+   "month": 6,
+   "day": 21,
+   "rank": "M",
+   "color": "white",
+   "titles": {
+    "es": "San Luis Gonzaga, religioso",
+    "en": "Saint Aloysius Gonzaga, religious"
+   },
+   "region": "general"
+  },
+  {
+   "id": "saint-paulinus-of-nola-bishop",
+   "month": 6,
+   "day": 22,
+   "rank": "m",
+   "color": "white",
+   "titles": {
+    "es": "San Paulino de Nola, obispo",
+    "en": "Saint Paulinus of Nola, bishop"
+   },
+   "region": "general"
+  },
+  {
+   "id": "saint-john-fisher-bishop-and-saint-thomas-more-martyrs",
+   "month": 6,
+   "day": 22,
+   "rank": "m",
+   "color": "red",
+   "titles": {
+    "es": "Santos Juan Fisher, obispo, y Tomás Moro, mártires",
+    "en": "Saint John Fisher, bishop, and Saint Thomas More, martyrs"
+   },
+   "region": "general"
+  },
+  {
+   "id": "the-nativity-of-saint-john-the-baptist",
+   "month": 6,
+   "day": 24,
+   "rank": "S",
+   "color": "white",
+   "titles": {
+    "es": "El Nacimiento de San Juan Bautista",
+    "en": "The Nativity of Saint John the Baptist"
+   },
+   "region": "general"
+  },
+  {
+   "id": "saint-cyril-of-alexandria-bishop-and-doctor-of-the-church",
+   "month": 6,
+   "day": 27,
+   "rank": "m",
+   "color": "white",
+   "titles": {
+    "es": "San Cirilo de Alejandría, obispo y doctor de la Iglesia",
+    "en": "Saint Cyril of Alexandria, bishop and doctor of the Church"
+   },
+   "region": "general"
+  },
+  {
+   "id": "saint-irenaeus-bishop-martyr-and-doctor-of-the-church",
+   "month": 6,
+   "day": 28,
+   "rank": "M",
+   "color": "red",
+   "titles": {
+    "es": "San Ireneo, obispo, mártir y doctor de la Iglesia",
+    "en": "Saint Irenaeus, bishop, martyr and doctor of the Church"
+   },
+   "region": "general"
+  },
+  {
+   "id": "saint-peter-and-saint-paul-apostles",
+   "month": 6,
+   "day": 29,
+   "rank": "S",
+   "color": "red",
+   "titles": {
+    "es": "Santos Pedro y Pablo, apóstoles",
+    "en": "Saint Peter and Saint Paul, apostles"
+   },
+   "region": "general"
+  },
+  {
+   "id": "the-first-martyrs-of-the-church-of-rome",
+   "month": 6,
+   "day": 30,
+   "rank": "m",
+   "color": "red",
+   "titles": {
+    "es": "Santos Protomártires de la Iglesia Romana",
+    "en": "The First Martyrs of the Church of Rome"
+   },
+   "region": "general"
+  },
+  {
+   "id": "saint-thomas-apostle",
+   "month": 7,
+   "day": 3,
+   "rank": "F",
+   "color": "red",
+   "titles": {
+    "es": "Santo Tomás, apóstol",
+    "en": "Saint Thomas, apostle"
+   },
+   "region": "general"
+  },
+  {
+   "id": "saint-elizabeth-of-portugal",
+   "month": 7,
+   "day": 4,
+   "rank": "m",
+   "color": "white",
+   "titles": {
+    "es": "Santa Isabel de Portugal",
+    "en": "Saint Elizabeth of Portugal"
+   },
+   "region": "general"
+  },
+  {
+   "id": "saint-anthony-mary-zaccaria-priest",
+   "month": 7,
+   "day": 5,
+   "rank": "m",
+   "color": "white",
+   "titles": {
+    "es": "San Antonio María Zaccaria, presbítero",
+    "en": "Saint Anthony Mary Zaccaria, priest"
+   },
+   "region": "general"
+  },
+  {
+   "id": "saint-maria-goretti-virgin-and-martyr",
+   "month": 7,
+   "day": 6,
+   "rank": "m",
+   "color": "red",
+   "titles": {
+    "es": "Santa María Goretti, virgen y mártir",
+    "en": "Saint Maria Goretti, virgin and martyr"
+   },
+   "region": "general"
+  },
+  {
+   "id": "saint-augustine-zhao-rong-priest-and-companions-martyrs",
+   "month": 7,
+   "day": 9,
+   "rank": "m",
+   "color": "red",
+   "titles": {
+    "es": "Santos Agustín Zhao Rong, presbítero, y compañeros, mártires",
+    "en": "Saint Augustine Zhao Rong, priest, and companions, martyrs"
+   },
+   "region": "general"
+  },
+  {
+   "id": "saint-benedict-abbot",
+   "month": 7,
+   "day": 11,
+   "rank": "M",
+   "color": "white",
+   "titles": {
+    "es": "San Benito, abad",
+    "en": "Saint Benedict, abbot"
+   },
+   "region": "general"
+  },
+  {
+   "id": "saint-henry",
+   "month": 7,
+   "day": 13,
+   "rank": "m",
+   "color": "white",
+   "titles": {
+    "es": "San Enrique",
+    "en": "Saint Henry"
+   },
+   "region": "general"
+  },
+  {
+   "id": "saint-camillus-de-lellis-priest",
+   "month": 7,
+   "day": 14,
+   "rank": "m",
+   "color": "white",
+   "titles": {
+    "es": "San Camilo de Lellis, presbítero",
+    "en": "Saint Camillus de Lellis, priest"
+   },
+   "region": "general"
+  },
+  {
+   "id": "saint-bonaventure-bishop-and-doctor-of-the-church",
+   "month": 7,
+   "day": 15,
+   "rank": "M",
+   "color": "white",
+   "titles": {
+    "es": "San Buenaventura, obispo y doctor de la Iglesia",
+    "en": "Saint Bonaventure, bishop and doctor of the Church"
+   },
+   "region": "general"
+  },
+  {
+   "id": "our-lady-of-mount-carmel",
+   "month": 7,
+   "day": 16,
+   "rank": "m",
+   "color": "white",
+   "titles": {
+    "es": "Bienaventurada Virgen María del Monte Carmelo",
+    "en": "Our Lady of Mount Carmel"
+   },
+   "region": "general"
+  },
+  {
+   "id": "saint-apollinaris-bishop-and-martyr",
+   "month": 7,
+   "day": 20,
+   "rank": "m",
+   "color": "red",
+   "titles": {
+    "es": "San Apolinar, obispo y mártir",
+    "en": "Saint Apollinaris, bishop and martyr"
+   },
+   "region": "general"
+  },
+  {
+   "id": "saint-lawrence-of-brindisi-priest-and-doctor-of-the-church",
+   "month": 7,
+   "day": 21,
+   "rank": "m",
+   "color": "white",
+   "titles": {
+    "es": "San Lorenzo de Brindis, presbítero y doctor de la Iglesia",
+    "en": "Saint Lawrence of Brindisi, priest and doctor of the Church"
+   },
+   "region": "general"
+  },
+  {
+   "id": "saint-mary-magdalene",
+   "month": 7,
+   "day": 22,
+   "rank": "F",
+   "color": "white",
+   "titles": {
+    "es": "Santa María Magdalena",
+    "en": "Saint Mary Magdalene"
+   },
+   "region": "general"
+  },
+  {
+   "id": "saint-bridget-religious",
+   "month": 7,
+   "day": 23,
+   "rank": "m",
+   "color": "white",
+   "titles": {
+    "es": "Santa Brígida de Suecia, religiosa",
+    "en": "Saint Bridget, religious"
+   },
+   "region": "general"
+  },
+  {
+   "id": "saint-sharbel-makhluf-priest",
+   "month": 7,
+   "day": 24,
+   "rank": "m",
+   "color": "white",
+   "titles": {
+    "es": "San Sarbelio Makhlûf, presbítero",
+    "en": "Saint Sharbel Makhluf, priest"
+   },
+   "region": "general"
+  },
+  {
+   "id": "saint-james-apostle",
+   "month": 7,
+   "day": 25,
+   "rank": "F",
+   "color": "red",
+   "titles": {
+    "es": "Santiago, apóstol",
+    "en": "Saint James, apostle"
+   },
+   "region": "general"
+  },
+  {
+   "id": "saint-joachim-and-saint-anne-parents-of-the-blessed-virgin-mary",
+   "month": 7,
+   "day": 26,
+   "rank": "M",
+   "color": "white",
+   "titles": {
+    "es": "Santos Joaquín y Ana, padres de la bienaventurada Virgen María",
+    "en": "Saint Joachim and Saint Anne, parents of the Blessed Virgin Mary"
+   },
+   "region": "general"
+  },
+  {
+   "id": "saint-martha-saint-mary-and-saint-lazarus",
+   "month": 7,
+   "day": 29,
+   "rank": "M",
+   "color": "white",
+   "titles": {
+    "es": "Santos Marta, María y Lázaro",
+    "en": "Saint Martha, Saint Mary and Saint Lazarus"
+   },
+   "region": "general"
+  },
+  {
+   "id": "saint-peter-chrysologus-bishop-and-doctor-of-the-church",
+   "month": 7,
+   "day": 30,
+   "rank": "m",
+   "color": "white",
+   "titles": {
+    "es": "San Pedro Crisólogo, obispo y doctor de la Iglesia",
+    "en": "Saint Peter Chrysologus, bishop and doctor of the Church"
+   },
+   "region": "general"
+  },
+  {
+   "id": "saint-ignatius-of-loyola-priest",
+   "month": 7,
+   "day": 31,
+   "rank": "M",
+   "color": "white",
+   "titles": {
+    "es": "San Ignacio de Loyola, presbítero",
+    "en": "Saint Ignatius of Loyola, priest"
+   },
+   "region": "general"
+  },
+  {
+   "id": "saint-alphonsus-liguori-bishop-and-doctor-of-the-church",
+   "month": 8,
+   "day": 1,
+   "rank": "M",
+   "color": "white",
+   "titles": {
+    "es": "San Alfonso María de Ligorio, obispo y doctor de la Iglesia",
+    "en": "Saint Alphonsus Liguori, bishop and doctor of the Church"
+   },
+   "region": "general"
+  },
+  {
+   "id": "saint-eusebius-of-vercelli-bishop",
+   "month": 8,
+   "day": 2,
+   "rank": "m",
+   "color": "white",
+   "titles": {
+    "es": "San Eusebio de Vercelli, obispo",
+    "en": "Saint Eusebius of Vercelli, bishop"
+   },
+   "region": "general"
+  },
+  {
+   "id": "saint-peter-julian-eymard-priest",
+   "month": 8,
+   "day": 2,
+   "rank": "m",
+   "color": "white",
+   "titles": {
+    "es": "San Pedro Julián Eymard, presbítero",
+    "en": "Saint Peter Julian Eymard, priest"
+   },
+   "region": "general"
+  },
+  {
+   "id": "saint-john-vianney-priest",
+   "month": 8,
+   "day": 4,
+   "rank": "M",
+   "color": "white",
+   "titles": {
+    "es": "San Juan María Vianney, presbítero",
+    "en": "Saint John Vianney, priest"
+   },
+   "region": "general"
+  },
+  {
+   "id": "the-dedication-of-the-basilica-of-saint-mary-major-in-rome",
+   "month": 8,
+   "day": 5,
+   "rank": "m",
+   "color": "white",
+   "titles": {
+    "es": "La Dedicación de la Basílica de Santa María",
+    "en": "The Dedication of the Basilica of Saint Mary Major in Rome"
+   },
+   "region": "general"
+  },
+  {
+   "id": "the-transfiguration-of-the-lord",
+   "month": 8,
+   "day": 6,
+   "rank": "F",
+   "color": "white",
+   "titles": {
+    "es": "La Transfiguración del Señor",
+    "en": "The Transfiguration of the Lord"
+   },
+   "lord": true,
+   "region": "general"
+  },
+  {
+   "id": "saint-cajetan-priest",
+   "month": 8,
+   "day": 7,
+   "rank": "m",
+   "color": "white",
+   "titles": {
+    "es": "San Cayetano, presbítero",
+    "en": "Saint Cajetan, priest"
+   },
+   "region": "general"
+  },
+  {
+   "id": "saint-sixtus-ii-pope-and-companions-martyrs",
+   "month": 8,
+   "day": 7,
+   "rank": "m",
+   "color": "red",
+   "titles": {
+    "es": "Santos Sixto II, papa, y compañeros, mártires",
+    "en": "Saint Sixtus II, pope, and companions, martyrs"
+   },
+   "region": "general"
+  },
+  {
+   "id": "saint-dominic-priest",
+   "month": 8,
+   "day": 8,
+   "rank": "M",
+   "color": "white",
+   "titles": {
+    "es": "Santo Domingo de Guzmán, presbítero",
+    "en": "Saint Dominic, priest"
+   },
+   "region": "general"
+  },
+  {
+   "id": "saint-teresa-benedicta-of-the-cross-virgin-and-martyr",
+   "month": 8,
+   "day": 9,
+   "rank": "m",
+   "color": "red",
+   "titles": {
+    "es": "Santa Teresa Benedicta de la Cruz, virgen y mártir",
+    "en": "Saint Teresa Benedicta of the Cross, virgin and martyr"
+   },
+   "region": "general"
+  },
+  {
+   "id": "saint-lawrence-deacon-and-martyr",
+   "month": 8,
+   "day": 10,
+   "rank": "F",
+   "color": "red",
+   "titles": {
+    "es": "San Lorenzo, diácono y mártir",
+    "en": "Saint Lawrence, deacon and martyr"
+   },
+   "region": "general"
+  },
+  {
+   "id": "saint-clare-virgin",
+   "month": 8,
+   "day": 11,
+   "rank": "M",
+   "color": "white",
+   "titles": {
+    "es": "Santa Clara, virgen",
+    "en": "Saint Clare, virgin"
+   },
+   "region": "general"
+  },
+  {
+   "id": "saint-jane-frances-de-chantal-religious",
+   "month": 8,
+   "day": 12,
+   "rank": "m",
+   "color": "white",
+   "titles": {
+    "es": "Santa Juana Francisca de Chantal, religiosa",
+    "en": "Saint Jane Frances de Chantal, religious"
+   },
+   "region": "general"
+  },
+  {
+   "id": "saint-pontian-pope-and-saint-hippolytus-priest-martyrs",
+   "month": 8,
+   "day": 13,
+   "rank": "m",
+   "color": "red",
+   "titles": {
+    "es": "Santos Ponciano, papa, e Hipólito, presbítero, mártires",
+    "en": "Saint Pontian, pope, and Saint Hippolytus, priest, martyrs"
+   },
+   "region": "general"
+  },
+  {
+   "id": "saint-maximilian-kolbe-priest-and-martyr",
+   "month": 8,
+   "day": 14,
+   "rank": "M",
+   "color": "red",
+   "titles": {
+    "es": "San Maximiliano María Kolbe, presbítero y mártir",
+    "en": "Saint Maximilian Kolbe, priest and martyr"
+   },
+   "region": "general"
+  },
+  {
+   "id": "the-assumption-of-the-blessed-virgin-mary",
+   "month": 8,
+   "day": 15,
+   "rank": "S",
+   "color": "white",
+   "titles": {
+    "es": "La Asunción de la Bienaventurada Virgen María",
+    "en": "The Assumption of the Blessed Virgin Mary"
+   },
+   "region": "general"
+  },
+  {
+   "id": "saint-stephen-of-hungary",
+   "month": 8,
+   "day": 16,
+   "rank": "m",
+   "color": "white",
+   "titles": {
+    "es": "San Esteban de Hungría",
+    "en": "Saint Stephen of Hungary"
+   },
+   "region": "general"
+  },
+  {
+   "id": "saint-john-eudes-priest",
+   "month": 8,
+   "day": 19,
+   "rank": "m",
+   "color": "white",
+   "titles": {
+    "es": "San Juan Eudes, presbítero",
+    "en": "Saint John Eudes, priest"
+   },
+   "region": "general"
+  },
+  {
+   "id": "saint-bernard-abbot-and-doctor-of-the-church",
+   "month": 8,
+   "day": 20,
+   "rank": "M",
+   "color": "white",
+   "titles": {
+    "es": "San Bernardo, abad y doctor de la Iglesia",
+    "en": "Saint Bernard, abbot and doctor of the Church"
+   },
+   "region": "general"
+  },
+  {
+   "id": "saint-pius-x-pope",
+   "month": 8,
+   "day": 21,
+   "rank": "M",
+   "color": "white",
+   "titles": {
+    "es": "San Pío X, papa",
+    "en": "Saint Pius X, pope"
+   },
+   "region": "general"
+  },
+  {
+   "id": "the-queenship-of-the-blessed-virgin-mary",
+   "month": 8,
+   "day": 22,
+   "rank": "M",
+   "color": "white",
+   "titles": {
+    "es": "Bienaventurada Virgen María Reina",
+    "en": "The Queenship of the Blessed Virgin Mary"
+   },
+   "region": "general"
+  },
+  {
+   "id": "saint-rose-of-lima-virgin",
+   "month": 8,
+   "day": 23,
+   "rank": "m",
+   "color": "white",
+   "titles": {
+    "es": "Santa Rosa de Lima, virgen",
+    "en": "Saint Rose of Lima, virgin"
+   },
+   "region": "general"
+  },
+  {
+   "id": "saint-bartholomew-apostle",
+   "month": 8,
+   "day": 24,
+   "rank": "F",
+   "color": "red",
+   "titles": {
+    "es": "San Bartolomé, apóstol",
+    "en": "Saint Bartholomew, apostle"
+   },
+   "region": "general"
+  },
+  {
+   "id": "saint-joseph-calasanz-priest",
+   "month": 8,
+   "day": 25,
+   "rank": "m",
+   "color": "white",
+   "titles": {
+    "es": "San José de Calasanz, presbítero",
+    "en": "Saint Joseph Calasanz, priest"
+   },
+   "region": "general"
+  },
+  {
+   "id": "saint-louis",
+   "month": 8,
+   "day": 25,
+   "rank": "m",
+   "color": "white",
+   "titles": {
+    "es": "San Luis de Francia",
+    "en": "Saint Louis"
+   },
+   "region": "general"
+  },
+  {
+   "id": "saint-monica",
+   "month": 8,
+   "day": 27,
+   "rank": "M",
+   "color": "white",
+   "titles": {
+    "es": "Santa Mónica",
+    "en": "Saint Monica"
+   },
+   "region": "general"
+  },
+  {
+   "id": "saint-augustine-bishop-and-doctor-of-the-church",
+   "month": 8,
+   "day": 28,
+   "rank": "M",
+   "color": "white",
+   "titles": {
+    "es": "San Agustín, obispo y doctor de la Iglesia",
+    "en": "Saint Augustine, bishop and doctor of the Church"
+   },
+   "region": "general"
+  },
+  {
+   "id": "the-passion-of-saint-john-the-baptist-martyr",
+   "month": 8,
+   "day": 29,
+   "rank": "M",
+   "color": "red",
+   "titles": {
+    "es": "El Martirio de San Juan Bautista",
+    "en": "The Passion of Saint John the Baptist, martyr"
+   },
+   "region": "general"
+  },
+  {
+   "id": "saint-gregory-the-great-pope-and-doctor-of-the-church",
+   "month": 9,
+   "day": 3,
+   "rank": "M",
+   "color": "white",
+   "titles": {
+    "es": "San Gregorio Magno, papa y doctor de la Iglesia",
+    "en": "Saint Gregory the Great, pope and doctor of the Church"
+   },
+   "region": "general"
+  },
+  {
+   "id": "saint-teresa-of-calcutta-virgin",
+   "month": 9,
+   "day": 5,
+   "rank": "m",
+   "color": "white",
+   "titles": {
+    "es": "Santa Teresa de Calcuta, virgen",
+    "en": "Saint Teresa of Calcutta, virgin"
+   },
+   "region": "general"
+  },
+  {
+   "id": "the-nativity-of-the-blessed-virgin-mary",
+   "month": 9,
+   "day": 8,
+   "rank": "F",
+   "color": "white",
+   "titles": {
+    "es": "La Natividad de la Bienaventurada Virgen María",
+    "en": "The Nativity of the Blessed Virgin Mary"
+   },
+   "region": "general"
+  },
+  {
+   "id": "saint-peter-claver-priest",
+   "month": 9,
+   "day": 9,
+   "rank": "m",
+   "color": "white",
+   "titles": {
+    "es": "San Pedro Claver, presbítero",
+    "en": "Saint Peter Claver, priest"
+   },
+   "region": "general"
+  },
+  {
+   "id": "the-most-holy-name-of-mary",
+   "month": 9,
+   "day": 12,
+   "rank": "m",
+   "color": "white",
+   "titles": {
+    "es": "El Dulce Nombre de María",
+    "en": "The Most Holy Name of Mary"
+   },
+   "region": "general"
+  },
+  {
+   "id": "saint-john-chrysostom-bishop-and-doctor-of-the-church",
+   "month": 9,
+   "day": 13,
+   "rank": "M",
+   "color": "white",
+   "titles": {
+    "es": "San Juan Crisóstomo, obispo y doctor de la Iglesia",
+    "en": "Saint John Chrysostom, bishop and doctor of the Church"
+   },
+   "region": "general"
+  },
+  {
+   "id": "the-exaltation-of-the-holy-cross",
+   "month": 9,
+   "day": 14,
+   "rank": "F",
+   "color": "red",
+   "titles": {
+    "es": "La Exaltación de la Santa Cruz",
+    "en": "The Exaltation of the Holy Cross"
+   },
+   "lord": true,
+   "region": "general"
+  },
+  {
+   "id": "our-lady-of-sorrows",
+   "month": 9,
+   "day": 15,
+   "rank": "M",
+   "color": "white",
+   "titles": {
+    "es": "Bienaventurada Virgen María de los Dolores",
+    "en": "Our Lady of Sorrows"
+   },
+   "region": "general"
+  },
+  {
+   "id": "saint-cornelius-pope-and-saint-cyprian-bishop-martyrs",
+   "month": 9,
+   "day": 16,
+   "rank": "M",
+   "color": "red",
+   "titles": {
+    "es": "Santos Cornelio, papa, y Cipriano, obispo, mártires",
+    "en": "Saint Cornelius, pope, and Saint Cyprian, bishop, martyrs"
+   },
+   "region": "general"
+  },
+  {
+   "id": "saint-robert-bellarmine-bishop-and-doctor-of-the-church",
+   "month": 9,
+   "day": 17,
+   "rank": "m",
+   "color": "white",
+   "titles": {
+    "es": "San Roberto Belarmino, obispo y doctor de la Iglesia",
+    "en": "Saint Robert Bellarmine, bishop and doctor of the Church"
+   },
+   "region": "general"
+  },
+  {
+   "id": "saint-hildegard-of-bingen-virgin-and-doctor-of-the-church",
+   "month": 9,
+   "day": 17,
+   "rank": "m",
+   "color": "white",
+   "titles": {
+    "es": "Santa Hildegarda de Bingen, virgen y doctora de la Iglesia",
+    "en": "Saint Hildegard of Bingen, virgin and doctor of the Church"
+   },
+   "region": "general"
+  },
+  {
+   "id": "saint-januarius-bishop-and-martyr",
+   "month": 9,
+   "day": 19,
+   "rank": "m",
+   "color": "red",
+   "titles": {
+    "es": "San Jenaro, obispo y mártir",
+    "en": "Saint Januarius, bishop and martyr"
+   },
+   "region": "general"
+  },
+  {
+   "id": "saint-andrew-kim-taegon-priest-saint-paul-chong-hasang-and-companions-martyrs",
+   "month": 9,
+   "day": 20,
+   "rank": "M",
+   "color": "red",
+   "titles": {
+    "es": "Santos Andrés Kim Taegon, presbítero, Pablo Chong Hasang, y compañeros, mártires",
+    "en": "Saint Andrew Kim Taegŏn, priest, Saint Paul Chŏng Hasang and companions, martyrs"
+   },
+   "region": "general"
+  },
+  {
+   "id": "saint-matthew-apostle-and-evangelist",
+   "month": 9,
+   "day": 21,
+   "rank": "F",
+   "color": "red",
+   "titles": {
+    "es": "San Mateo, apóstol y evangelista",
+    "en": "Saint Matthew, apostle and evangelist"
+   },
+   "region": "general"
+  },
+  {
+   "id": "saint-pius-of-pietrelcina-priest",
+   "month": 9,
+   "day": 23,
+   "rank": "M",
+   "color": "white",
+   "titles": {
+    "es": "San Pío de Pietrelcina, presbítero",
+    "en": "Saint Pius of Pietrelcina, priest"
+   },
+   "region": "general"
+  },
+  {
+   "id": "saint-cosmas-and-saint-damian-martyrs",
+   "month": 9,
+   "day": 26,
+   "rank": "m",
+   "color": "red",
+   "titles": {
+    "es": "Santos Cosme y Damián, mártires",
+    "en": "Saint Cosmas and Saint Damian, martyrs"
+   },
+   "region": "general"
+  },
+  {
+   "id": "saint-vincent-de-paul-priest",
+   "month": 9,
+   "day": 27,
+   "rank": "M",
+   "color": "white",
+   "titles": {
+    "es": "San Vicente de Paúl, presbítero",
+    "en": "Saint Vincent de Paul, priest"
+   },
+   "region": "general"
+  },
+  {
+   "id": "saint-wenceslaus-martyr",
+   "month": 9,
+   "day": 28,
+   "rank": "m",
+   "color": "red",
+   "titles": {
+    "es": "San Wenceslao, mártir",
+    "en": "Saint Wenceslaus, martyr"
+   },
+   "region": "general"
+  },
+  {
+   "id": "saint-lawrence-ruiz-and-companions-martyrs",
+   "month": 9,
+   "day": 28,
+   "rank": "m",
+   "color": "red",
+   "titles": {
+    "es": "Santos Lorenzo Ruiz y compañeros, mártires",
+    "en": "Saint Lawrence Ruiz and companions, martyrs"
+   },
+   "region": "general"
+  },
+  {
+   "id": "saint-michael-saint-gabriel-and-saint-raphael-archangels",
+   "month": 9,
+   "day": 29,
+   "rank": "F",
+   "color": "white",
+   "titles": {
+    "es": "Santos Arcángeles Miguel, Gabriel y Rafael",
+    "en": "Saint Michael, Saint Gabriel, and Saint Raphael, archangels"
+   },
+   "region": "general"
+  },
+  {
+   "id": "saint-jerome-priest-and-doctor-of-the-church",
+   "month": 9,
+   "day": 30,
+   "rank": "M",
+   "color": "white",
+   "titles": {
+    "es": "San Jerónimo, presbítero y doctor de la Iglesia",
+    "en": "Saint Jerome, priest and doctor of the Church"
+   },
+   "region": "general"
+  },
+  {
+   "id": "saint-therese-of-the-child-jesus-virgin-and-doctor-of-the-church",
+   "month": 10,
+   "day": 1,
+   "rank": "M",
+   "color": "white",
+   "titles": {
+    "es": "Santa Teresa del Niño Jesús, virgen y doctora de la Iglesia",
+    "en": "Saint Thérèse of the Child Jesus, virgin and doctor of the Church"
+   },
+   "region": "general"
+  },
+  {
+   "id": "the-holy-guardian-angels",
+   "month": 10,
+   "day": 2,
+   "rank": "M",
+   "color": "white",
+   "titles": {
+    "es": "Los Santos Ángeles Custodios",
+    "en": "The Holy Guardian Angels"
+   },
+   "region": "general"
+  },
+  {
+   "id": "saint-francis-of-assisi-religious",
+   "month": 10,
+   "day": 4,
+   "rank": "M",
+   "color": "white",
+   "titles": {
+    "es": "San Francisco de Asís, religioso",
+    "en": "Saint Francis of Assisi, religious"
+   },
+   "region": "general"
+  },
+  {
+   "id": "saint-faustina-kowalska-virgin",
+   "month": 10,
+   "day": 5,
+   "rank": "m",
+   "color": "white",
+   "titles": {
+    "es": "Santa Faustina Kowalska, virgen",
+    "en": "Saint Faustina Kowalska, virgin"
+   },
+   "region": "general"
+  },
+  {
+   "id": "saint-bruno-priest",
+   "month": 10,
+   "day": 6,
+   "rank": "m",
+   "color": "white",
+   "titles": {
+    "es": "San Bruno, presbítero",
+    "en": "Saint Bruno, priest"
+   },
+   "region": "general"
+  },
+  {
+   "id": "our-lady-of-the-rosary",
+   "month": 10,
+   "day": 7,
+   "rank": "M",
+   "color": "white",
+   "titles": {
+    "es": "Bienaventurada Virgen María del Rosario",
+    "en": "Our Lady of the Rosary"
+   },
+   "region": "general"
+  },
+  {
+   "id": "saint-john-henry-newman-priest-and-doctor-of-the-church",
+   "month": 10,
+   "day": 9,
+   "rank": "m",
+   "color": "white",
+   "titles": {
+    "es": "San Juan Enrique Newman, presbítero y doctor de la Iglesia",
+    "en": "Saint John Henry Newman, priest and doctor of the Church"
+   },
+   "region": "general"
+  },
+  {
+   "id": "saint-john-leonardi-priest",
+   "month": 10,
+   "day": 9,
+   "rank": "m",
+   "color": "white",
+   "titles": {
+    "es": "San Juan Leonardi, presbítero",
+    "en": "Saint John Leonardi, priest"
+   },
+   "region": "general"
+  },
+  {
+   "id": "saint-denis-bishop-and-companions-martyrs",
+   "month": 10,
+   "day": 9,
+   "rank": "m",
+   "color": "red",
+   "titles": {
+    "es": "Santos Dionisio, obispo, y compañeros, mártires",
+    "en": "Saint Denis, bishop, and companions, martyrs"
+   },
+   "region": "general"
+  },
+  {
+   "id": "saint-john-xxiii-pope",
+   "month": 10,
+   "day": 11,
+   "rank": "m",
+   "color": "white",
+   "titles": {
+    "es": "San Juan XXIII, papa",
+    "en": "Saint John XXIII, pope"
+   },
+   "region": "general"
+  },
+  {
+   "id": "saint-callistus-i-pope-and-martyr",
+   "month": 10,
+   "day": 14,
+   "rank": "m",
+   "color": "red",
+   "titles": {
+    "es": "San Calixto I, papa y mártir",
+    "en": "Saint Callistus I, pope and martyr"
+   },
+   "region": "general"
+  },
+  {
+   "id": "saint-teresa-of-jesus-virgin-and-doctor-of-the-church",
+   "month": 10,
+   "day": 15,
+   "rank": "M",
+   "color": "white",
+   "titles": {
+    "es": "Santa Teresa de Jesús, virgen y doctora de la Iglesia",
+    "en": "Saint Teresa of Jesus, virgin and doctor of the Church"
+   },
+   "region": "general"
+  },
+  {
+   "id": "saint-hedwig-religious",
+   "month": 10,
+   "day": 16,
+   "rank": "m",
+   "color": "white",
+   "titles": {
+    "es": "Santa Eduviges, religiosa",
+    "en": "Saint Hedwig, religious"
+   },
+   "region": "general"
+  },
+  {
+   "id": "saint-margaret-mary-alacoque-virgin",
+   "month": 10,
+   "day": 16,
+   "rank": "m",
+   "color": "white",
+   "titles": {
+    "es": "Santa Margarita María de Alacoque, virgen",
+    "en": "Saint Margaret Mary Alacoque, virgin"
+   },
+   "region": "general"
+  },
+  {
+   "id": "saint-ignatius-of-antioch-bishop-and-martyr",
+   "month": 10,
+   "day": 17,
+   "rank": "M",
+   "color": "red",
+   "titles": {
+    "es": "San Ignacio de Antioquía, obispo y mártir",
+    "en": "Saint Ignatius of Antioch, bishop and martyr"
+   },
+   "region": "general"
+  },
+  {
+   "id": "saint-luke-evangelist",
+   "month": 10,
+   "day": 18,
+   "rank": "F",
+   "color": "red",
+   "titles": {
+    "es": "San Lucas, evangelista",
+    "en": "Saint Luke, evangelist"
+   },
+   "region": "general"
+  },
+  {
+   "id": "saint-paul-of-the-cross-priest",
+   "month": 10,
+   "day": 19,
+   "rank": "m",
+   "color": "white",
+   "titles": {
+    "es": "San Pablo de la Cruz, presbítero",
+    "en": "Saint Paul of the Cross, priest"
+   },
+   "region": "general"
+  },
+  {
+   "id": "saint-john-de-brebeuf-saint-isaac-jogues-priests-and-companions-martyrs",
+   "month": 10,
+   "day": 19,
+   "rank": "m",
+   "color": "red",
+   "titles": {
+    "es": "Santos Juan de Brébeuf e Isaac Jogues, presbíteros, y compañeros, mártires",
+    "en": "Saint John de Brébeuf, Saint Isaac Jogues, priests, and companions, martyrs"
+   },
+   "region": "general"
+  },
+  {
+   "id": "saint-john-paul-ii-pope",
+   "month": 10,
+   "day": 22,
+   "rank": "m",
+   "color": "white",
+   "titles": {
+    "es": "San Juan Pablo II, papa",
+    "en": "Saint John Paul II, pope"
+   },
+   "region": "general"
+  },
+  {
+   "id": "saint-john-of-capistrano-priest",
+   "month": 10,
+   "day": 23,
+   "rank": "m",
+   "color": "white",
+   "titles": {
+    "es": "San Juan de Capistrano, presbítero",
+    "en": "Saint John of Capistrano, priest"
+   },
+   "region": "general"
+  },
+  {
+   "id": "saint-anthony-mary-claret-bishop",
+   "month": 10,
+   "day": 24,
+   "rank": "m",
+   "color": "white",
+   "titles": {
+    "es": "San Antonio María Claret, obispo",
+    "en": "Saint Anthony Mary Claret, bishop"
+   },
+   "region": "general"
+  },
+  {
+   "id": "saint-simon-and-saint-jude-apostles",
+   "month": 10,
+   "day": 28,
+   "rank": "F",
+   "color": "red",
+   "titles": {
+    "es": "Santos Simón y Judas, apóstoles",
+    "en": "Saint Simon and Saint Jude, apostles"
+   },
+   "region": "general"
+  },
+  {
+   "id": "all-saints",
+   "month": 11,
+   "day": 1,
+   "rank": "S",
+   "color": "white",
+   "titles": {
+    "es": "Todos los Santos",
+    "en": "All Saints"
+   },
+   "region": "general"
+  },
+  {
+   "id": "saint-martin-de-porres-religious",
+   "month": 11,
+   "day": 3,
+   "rank": "m",
+   "color": "white",
+   "titles": {
+    "es": "San Martín de Porres, religioso",
+    "en": "Saint Martin de Porres, religious"
+   },
+   "region": "general"
+  },
+  {
+   "id": "saint-charles-borromeo-bishop",
+   "month": 11,
+   "day": 4,
+   "rank": "M",
+   "color": "white",
+   "titles": {
+    "es": "San Carlos Borromeo, obispo",
+    "en": "Saint Charles Borromeo, bishop"
+   },
+   "region": "general"
+  },
+  {
+   "id": "the-dedication-of-the-lateran-basilica-in-rome",
+   "month": 11,
+   "day": 9,
+   "rank": "F",
+   "color": "white",
+   "titles": {
+    "es": "La Dedicación de la Basílica de Letrán",
+    "en": "The Dedication of the Lateran Basilica in Rome"
+   },
+   "lord": true,
+   "region": "general"
+  },
+  {
+   "id": "saint-leo-the-great-pope-and-doctor-of-the-church",
+   "month": 11,
+   "day": 10,
+   "rank": "M",
+   "color": "white",
+   "titles": {
+    "es": "San León Magno, papa y doctor de la Iglesia",
+    "en": "Saint Leo the Great, pope and doctor of the Church"
+   },
+   "region": "general"
+  },
+  {
+   "id": "saint-martin-of-tours-bishop",
+   "month": 11,
+   "day": 11,
+   "rank": "M",
+   "color": "white",
+   "titles": {
+    "es": "San Martín de Tours, obispo",
+    "en": "Saint Martin of Tours, bishop"
+   },
+   "region": "general"
+  },
+  {
+   "id": "saint-josaphat-bishop-and-martyr",
+   "month": 11,
+   "day": 12,
+   "rank": "M",
+   "color": "red",
+   "titles": {
+    "es": "San Josafat, obispo y mártir",
+    "en": "Saint Josaphat, bishop and martyr"
+   },
+   "region": "general"
+  },
+  {
+   "id": "saint-albert-the-great-bishop-and-doctor-of-the-church",
+   "month": 11,
+   "day": 15,
+   "rank": "m",
+   "color": "white",
+   "titles": {
+    "es": "San Alberto Magno, obispo y doctor de la Iglesia",
+    "en": "Saint Albert the Great, bishop and doctor of the Church"
+   },
+   "region": "general"
+  },
+  {
+   "id": "saint-gertrude-virgin",
+   "month": 11,
+   "day": 16,
+   "rank": "m",
+   "color": "white",
+   "titles": {
+    "es": "Santa Gertrudis, virgen",
+    "en": "Saint Gertrude, virgin"
+   },
+   "region": "general"
+  },
+  {
+   "id": "saint-margaret-of-scotland",
+   "month": 11,
+   "day": 16,
+   "rank": "m",
+   "color": "white",
+   "titles": {
+    "es": "Santa Margarita de Escocia",
+    "en": "Saint Margaret of Scotland"
+   },
+   "region": "general"
+  },
+  {
+   "id": "saint-elizabeth-of-hungary-religious",
+   "month": 11,
+   "day": 17,
+   "rank": "M",
+   "color": "white",
+   "titles": {
+    "es": "Santa Isabel de Hungría, religiosa",
+    "en": "Saint Elizabeth of Hungary, religious"
+   },
+   "region": "general"
+  },
+  {
+   "id": "the-dedication-of-the-basilicas-of-saint-peter-and-saint-paul-in-rome-apostles",
+   "month": 11,
+   "day": 18,
+   "rank": "m",
+   "color": "white",
+   "titles": {
+    "es": "La Dedicación de las Basílicas de los Santos Pedro y Pablo, apóstoles",
+    "en": "The Dedication of the Basilicas of Saint Peter and Saint Paul in Rome, apostles"
+   },
+   "region": "general"
+  },
+  {
+   "id": "the-presentation-of-the-blessed-virgin-mary",
+   "month": 11,
+   "day": 21,
+   "rank": "M",
+   "color": "white",
+   "titles": {
+    "es": "La Presentación de la Bienaventurada Virgen María",
+    "en": "The Presentation of the Blessed Virgin Mary"
+   },
+   "region": "general"
+  },
+  {
+   "id": "saint-cecilia-virgin-and-martyr",
+   "month": 11,
+   "day": 22,
+   "rank": "M",
+   "color": "red",
+   "titles": {
+    "es": "Santa Cecilia, virgen y mártir",
+    "en": "Saint Cecilia, virgin and martyr"
+   },
+   "region": "general"
+  },
+  {
+   "id": "saint-clement-i-pope-and-martyr",
+   "month": 11,
+   "day": 23,
+   "rank": "m",
+   "color": "red",
+   "titles": {
+    "es": "San Clemente I, papa y mártir",
+    "en": "Saint Clement I, pope and martyr"
+   },
+   "region": "general"
+  },
+  {
+   "id": "saint-columban-abbot",
+   "month": 11,
+   "day": 23,
+   "rank": "m",
+   "color": "white",
+   "titles": {
+    "es": "San Columbano, abad",
+    "en": "Saint Columban, abbot"
+   },
+   "region": "general"
+  },
+  {
+   "id": "saint-andrew-dung-lac-priest-and-companions-martyrs",
+   "month": 11,
+   "day": 24,
+   "rank": "M",
+   "color": "red",
+   "titles": {
+    "es": "Santos Andrés Dung-Lac, presbítero, y compañeros, mártires",
+    "en": "Saint Andrew Dung-Lac, priest, and companions, martyrs"
+   },
+   "region": "general"
+  },
+  {
+   "id": "saint-catherine-of-alexandria-virgin-and-martyr",
+   "month": 11,
+   "day": 25,
+   "rank": "m",
+   "color": "red",
+   "titles": {
+    "es": "Santa Catalina de Alejandría, virgen y mártir",
+    "en": "Saint Catherine of Alexandria, virgin and martyr"
+   },
+   "region": "general"
+  },
+  {
+   "id": "saint-andrew-apostle",
+   "month": 11,
+   "day": 30,
+   "rank": "F",
+   "color": "red",
+   "titles": {
+    "es": "San Andrés, apóstol",
+    "en": "Saint Andrew, apostle"
+   },
+   "region": "general"
+  },
+  {
+   "id": "saint-francis-xavier-priest",
+   "month": 12,
+   "day": 3,
+   "rank": "M",
+   "color": "white",
+   "titles": {
+    "es": "San Francisco Javier, presbítero",
+    "en": "Saint Francis Xavier, priest"
+   },
+   "region": "general"
+  },
+  {
+   "id": "saint-john-damascene-priest-and-doctor-of-the-church",
+   "month": 12,
+   "day": 4,
+   "rank": "m",
+   "color": "white",
+   "titles": {
+    "es": "San Juan Damasceno, presbítero y doctor de la Iglesia",
+    "en": "Saint John Damascene, priest and doctor of the Church"
+   },
+   "region": "general"
+  },
+  {
+   "id": "saint-nicholas-bishop",
+   "month": 12,
+   "day": 6,
+   "rank": "m",
+   "color": "white",
+   "titles": {
+    "es": "San Nicolás, obispo",
+    "en": "Saint Nicholas, bishop"
+   },
+   "region": "general"
+  },
+  {
+   "id": "saint-ambrose-bishop-and-doctor-of-the-church",
+   "month": 12,
+   "day": 7,
+   "rank": "M",
+   "color": "white",
+   "titles": {
+    "es": "San Ambrosio, obispo y doctor de la Iglesia",
+    "en": "Saint Ambrose, bishop and doctor of the Church"
+   },
+   "region": "general"
+  },
+  {
+   "id": "the-immaculate-conception-of-the-blessed-virgin-mary",
+   "month": 12,
+   "day": 8,
+   "rank": "S",
+   "color": "white",
+   "titles": {
+    "es": "La Inmaculada Concepción de la Bienaventurada Virgen María",
+    "en": "The Immaculate Conception of the Blessed Virgin Mary"
+   },
+   "region": "general"
+  },
+  {
+   "id": "saint-juan-diego-cuauhtlatoatzin",
+   "month": 12,
+   "day": 9,
+   "rank": "m",
+   "color": "white",
+   "titles": {
+    "es": "San Juan Diego Cuauhtlatoatzin",
+    "en": "Saint Juan Diego Cuauhtlatoatzin"
+   },
+   "region": "general"
+  },
+  {
+   "id": "our-lady-of-loreto",
+   "month": 12,
+   "day": 10,
+   "rank": "m",
+   "color": "white",
+   "titles": {
+    "es": "Bienaventurada Virgen María de Loreto",
+    "en": "Our Lady of Loreto"
+   },
+   "region": "general"
+  },
+  {
+   "id": "saint-damasus-i-pope",
+   "month": 12,
+   "day": 11,
+   "rank": "m",
+   "color": "white",
+   "titles": {
+    "es": "San Dámaso I, papa",
+    "en": "Saint Damasus I, pope"
+   },
+   "region": "general"
+  },
+  {
+   "id": "our-lady-of-guadalupe",
+   "month": 12,
+   "day": 12,
+   "rank": "m",
+   "color": "white",
+   "titles": {
+    "es": "Bienaventurada Virgen María de Guadalupe",
+    "en": "Our Lady of Guadalupe"
+   },
+   "region": "general"
+  },
+  {
+   "id": "saint-lucy-virgin-and-martyr",
+   "month": 12,
+   "day": 13,
+   "rank": "M",
+   "color": "red",
+   "titles": {
+    "es": "Santa Lucía, virgen y mártir",
+    "en": "Saint Lucy, virgin and martyr"
+   },
+   "region": "general"
+  },
+  {
+   "id": "saint-john-of-the-cross-priest-and-doctor-of-the-church",
+   "month": 12,
+   "day": 14,
+   "rank": "M",
+   "color": "white",
+   "titles": {
+    "es": "San Juan de la Cruz, presbítero y doctor de la Iglesia",
+    "en": "Saint John of the Cross, priest and doctor of the Church"
+   },
+   "region": "general"
+  },
+  {
+   "id": "saint-peter-canisius-priest-and-doctor-of-the-church",
+   "month": 12,
+   "day": 21,
+   "rank": "m",
+   "color": "white",
+   "titles": {
+    "es": "San Pedro Canisio, presbítero y doctor de la Iglesia",
+    "en": "Saint Peter Canisius, priest and doctor of the Church"
+   },
+   "region": "general"
+  },
+  {
+   "id": "saint-john-of-kanty-priest",
+   "month": 12,
+   "day": 23,
+   "rank": "m",
+   "color": "white",
+   "titles": {
+    "es": "San Juan Kety, presbítero",
+    "en": "Saint John of Kanty, priest"
+   },
+   "region": "general"
+  },
+  {
+   "id": "saint-stephen-first-martyr",
+   "month": 12,
+   "day": 26,
+   "rank": "F",
+   "color": "red",
+   "titles": {
+    "es": "San Esteban, protomártir",
+    "en": "Saint Stephen, first martyr"
+   },
+   "region": "general"
+  },
+  {
+   "id": "saint-john-apostle-and-evangelist",
+   "month": 12,
+   "day": 27,
+   "rank": "F",
+   "color": "white",
+   "titles": {
+    "es": "San Juan, apóstol y evangelista",
+    "en": "Saint John, apostle and evangelist"
+   },
+   "region": "general"
+  },
+  {
+   "id": "the-holy-innocents-martyrs",
+   "month": 12,
+   "day": 28,
+   "rank": "F",
+   "color": "red",
+   "titles": {
+    "es": "Los Santos Inocentes, mártires",
+    "en": "The Holy Innocents, martyrs"
+   },
+   "region": "general"
+  },
+  {
+   "id": "saint-thomas-becket-bishop-and-martyr",
+   "month": 12,
+   "day": 29,
+   "rank": "m",
+   "color": "red",
+   "titles": {
+    "es": "San Tomás Becket, obispo y mártir",
+    "en": "Saint Thomas Becket, bishop and martyr"
+   },
+   "region": "general"
+  },
+  {
+   "id": "saint-sylvester-i-pope",
+   "month": 12,
+   "day": 31,
+   "rank": "m",
+   "color": "white",
+   "titles": {
+    "es": "San Silvestre I, papa",
+    "en": "Saint Sylvester I, pope"
+   },
+   "region": "general"
+  },
+  {
+   "id": "saint-catherine-of-siena-virgin-and-doctor-of-the-church",
+   "region": "europe",
+   "rank": "F"
+  },
+  {
+   "id": "saint-benedict-abbot",
+   "region": "europe",
+   "rank": "F"
+  },
+  {
+   "id": "saint-bridget-religious",
+   "region": "europe",
+   "rank": "F"
+  },
+  {
+   "id": "saint-cyril-monk-and-saint-methodius-bishop",
+   "region": "europe",
+   "rank": "F"
+  },
+  {
+   "id": "saint-teresa-benedicta-of-the-cross-virgin-and-martyr",
+   "region": "europe",
+   "rank": "F"
+  },
+  {
+   "id": "saint-vincent-deacon-and-martyr",
+   "region": "es",
+   "rank": "M"
+  },
+  {
+   "id": "saint-john-of-avila-priest-and-doctor-of-the-church",
+   "region": "es",
+   "rank": "M"
+  },
+  {
+   "id": "our-lady-of-mount-carmel",
+   "region": "es",
+   "rank": "M"
+  },
+  {
+   "id": "saint-james-apostle",
+   "region": "es",
+   "rank": "S"
+  },
+  {
+   "id": "saint-teresa-of-jesus-virgin-and-doctor-of-the-church",
+   "region": "es",
+   "rank": "F"
+  },
+  {
+   "id": "the-immaculate-conception-of-the-blessed-virgin-mary",
+   "region": "es",
+   "color": "blue"
+  },
+  {
+   "id": "saint-eulogius-of-cordoba-priest-and-martyr",
+   "month": 1,
+   "day": 9,
+   "rank": "m",
+   "color": "red",
+   "titles": {
+    "es": "San Eulogio de Córdoba, presbítero y mártir",
+    "en": "Saint Eulogius of Cordoba, priest and martyr"
+   },
+   "region": "es"
+  },
+  {
+   "id": "saint-fructuosus-bishop-and-saint-augurius-and-saint-eulogius-deacons-martyrs",
+   "month": 1,
+   "day": 20,
+   "rank": "m",
+   "color": "red",
+   "titles": {
+    "es": "Santos Fructuoso, obispo, y Augurio y Eulogio, diáconos, mártires",
+    "en": "Saint Fructuosus, bishop, and Saint Augurius and Saint Eulogius, deacons, martyrs"
+   },
+   "region": "es"
+  },
+  {
+   "id": "saint-ildephonsus-of-toledo-bishop",
+   "month": 1,
+   "day": 23,
+   "rank": "M",
+   "color": "white",
+   "titles": {
+    "es": "San Ildefonso de Toledo, obispo",
+    "en": "Saint Ildephonsus of Toledo, bishop"
+   },
+   "region": "es"
+  },
+  {
+   "id": "saint-hermenegild-martyr",
+   "month": 4,
+   "day": 13,
+   "rank": "m",
+   "color": "red",
+   "titles": {
+    "es": "San Hermenegildo, mártir",
+    "en": "Saint Hermenegild, martyr"
+   },
+   "region": "es"
+  },
+  {
+   "id": "saint-isidore-bishop-and-doctor-of-the-church",
+   "region": "es",
+   "month": 4,
+   "day": 26
+  },
+  {
+   "id": "saint-isidore-the-farmer",
+   "month": 5,
+   "day": 15,
+   "rank": "M",
+   "color": "white",
+   "titles": {
+    "es": "San Isidro Labrador",
+    "en": "Saint Isidore the Farmer"
+   },
+   "region": "es"
+  },
+  {
+   "id": "saint-paschal-baylon-religious",
+   "month": 5,
+   "day": 17,
+   "rank": "m",
+   "color": "white",
+   "titles": {
+    "es": "San Pascual Bailón, religioso",
+    "en": "Saint Paschal Baylon, religious"
+   },
+   "region": "es"
+  },
+  {
+   "id": "saint-joaquina-vedruna-religious",
+   "month": 5,
+   "day": 22,
+   "rank": "m",
+   "color": "white",
+   "titles": {
+    "es": "Santa Joaquina Vedruna, religiosa",
+    "en": "Saint Joaquina Vedruna, religious"
+   },
+   "region": "es"
+  },
+  {
+   "id": "saint-ferdinand",
+   "month": 5,
+   "day": 30,
+   "rank": "m",
+   "color": "white",
+   "titles": {
+    "es": "San Fernando",
+    "en": "Saint Ferdinand"
+   },
+   "region": "es"
+  },
+  {
+   "id": "saint-maria-micaela-desmaisieres-virgin",
+   "month": 6,
+   "day": 15,
+   "rank": "m",
+   "color": "white",
+   "titles": {
+    "es": "Santa María Micaela del Santísimo Sacramento, virgen",
+    "en": "Saint Maria Micaela Desmaisieres, virgin"
+   },
+   "region": "es"
+  },
+  {
+   "id": "saint-pelagius-of-cordoba-martyr",
+   "month": 6,
+   "day": 26,
+   "rank": "m",
+   "color": "red",
+   "titles": {
+    "es": "San Pelayo, mártir",
+    "en": "Saint Pelagius of Córdoba, martyr"
+   },
+   "region": "es"
+  },
+  {
+   "id": "saint-ezequiel-moreno-diaz-bishop",
+   "month": 8,
+   "day": 19,
+   "rank": "m",
+   "color": "white",
+   "titles": {
+    "es": "San Ezequiel Moreno Díaz, obispo",
+    "en": "Saint Ezequiel Moreno Díaz, bishop"
+   },
+   "region": "es"
+  },
+  {
+   "id": "saint-teresa-jornet-ibars-virgin",
+   "month": 8,
+   "day": 26,
+   "rank": "M",
+   "color": "white",
+   "titles": {
+    "es": "Santa Teresa de Jesús Jornet e Ibars, virgen",
+    "en": "Saint Teresa Jornet Ibars, virgin"
+   },
+   "region": "es"
+  },
+  {
+   "id": "our-lady-of-mercy",
+   "month": 9,
+   "day": 24,
+   "rank": "m",
+   "color": "white",
+   "titles": {
+    "es": "Bienaventurada Virgen María de la Merced",
+    "en": "Our Lady of Mercy"
+   },
+   "region": "es"
+  },
+  {
+   "id": "saint-francis-borgia-priest",
+   "month": 10,
+   "day": 3,
+   "rank": "m",
+   "color": "white",
+   "titles": {
+    "es": "San Francisco de Borja, presbítero",
+    "en": "Saint Francis Borgia, priest"
+   },
+   "region": "es"
+  },
+  {
+   "id": "time-of-thanksgiving-and-petition",
+   "month": 10,
+   "day": 5,
+   "rank": "T",
+   "color": "white",
+   "titles": {
+    "es": "Témporas de Acción de Gracias y de Petición",
+    "en": "Time of Thanksgiving and Petition"
+   },
+   "region": "es"
+  },
+  {
+   "id": "saint-faustina-kowalska-virgin",
+   "region": "es",
+   "month": 10,
+   "day": 8
+  },
+  {
+   "id": "saint-thomas-of-villanova-bishop",
+   "month": 10,
+   "day": 10,
+   "rank": "m",
+   "color": "white",
+   "titles": {
+    "es": "Santo Tomás de Villanueva, obispo",
+    "en": "Saint Thomas of Villanova, bishop"
+   },
+   "region": "es"
+  },
+  {
+   "id": "saint-maria-soledad-torres-acosta-virgin",
+   "month": 10,
+   "day": 11,
+   "rank": "m",
+   "color": "white",
+   "titles": {
+    "es": "Santa María Soledad Torres Acosta, virgen",
+    "en": "Saint María Soledad Torres Acosta, virgin"
+   },
+   "region": "es"
+  },
+  {
+   "id": "our-lady-of-the-pillar",
+   "month": 10,
+   "day": 12,
+   "rank": "F",
+   "color": "white",
+   "titles": {
+    "es": "Bienaventurada Virgen María del Pilar",
+    "en": "Our Lady of the Pillar"
+   },
+   "region": "es"
+  },
+  {
+   "id": "saint-peter-of-alcantara-priest",
+   "month": 10,
+   "day": 19,
+   "rank": "m",
+   "color": "white",
+   "titles": {
+    "es": "San Pedro de Alcántara, presbítero",
+    "en": "Saint Peter of Alcantara, priest"
+   },
+   "region": "es"
+  },
+  {
+   "id": "saint-angela-of-the-cross-guerrero-gonzalez-virgin",
+   "month": 11,
+   "day": 5,
+   "rank": "m",
+   "color": "white",
+   "titles": {
+    "es": "Santa Ángela de la Cruz Guerrero González, virgen",
+    "en": "Saint Angela of the Cross Guerrero González, virgin"
+   },
+   "region": "es"
+  },
+  {
+   "id": "saint-pedro-poveda-castroverde-saint-innocencio-of-mary-immaculate-priests-and-companions-martyrs",
+   "month": 11,
+   "day": 6,
+   "rank": "M",
+   "color": "red",
+   "titles": {
+    "es": "Santos Pedro Poveda Castroverde e Inocencio de la Inmaculada Canoura Arnau, presbíteros, y compañeros, mártires",
+    "en": "Saint Pedro Poveda Castroverde, Saint Innocencio of Mary Immaculate, priests, and companions, martyrs"
+   },
+   "region": "es"
+  },
+  {
+   "id": "saint-leander-of-seville-bishop",
+   "month": 11,
+   "day": 13,
+   "rank": "m",
+   "color": "white",
+   "titles": {
+    "es": "San Leandro de Sevilla, obispo",
+    "en": "Saint Leander of Seville, bishop"
+   },
+   "region": "es"
+  },
+  {
+   "id": "saint-eulalia-of-merida-virgin-and-martyr",
+   "month": 12,
+   "day": 10,
+   "rank": "m",
+   "color": "red",
+   "titles": {
+    "es": "Santa Eulalia de Mérida, virgen y mártir",
+    "en": "Saint Eulalia of Mérida, virgin and martyr"
+   },
+   "region": "es"
+  },
+  {
+   "id": "saint-anthony-abbot",
+   "region": "es-menorca",
+   "rank": "S"
+  },
+  {
+   "id": "our-lady-of-toro",
+   "month": 5,
+   "day": 8,
+   "rank": "S",
+   "color": "white",
+   "titles": {
+    "es": "Nuestra Señora del Toro",
+    "en": "Our Lady of Toro"
+   },
+   "region": "es-menorca"
+  },
+  {
+   "id": "our-lady-help-of-christians",
+   "month": 5,
+   "day": 24,
+   "rank": "S",
+   "color": "white",
+   "titles": {
+    "es": "María, Auxilio de los cristianos",
+    "en": "Our Lady Help of Christians"
+   },
+   "region": "es-menorca"
+  },
+  {
+   "id": "anniversary-of-the-dedication-of-the-cathedral",
+   "month": 6,
+   "day": 18,
+   "rank": "F",
+   "color": "white",
+   "titles": {
+    "es": "Aniversario de la Dedicación de la Catedral",
+    "en": "Anniversary of the Dedication of the Cathedral"
+   },
+   "region": "es-menorca",
+   "transfer": true
+  },
+  {
+   "id": "saint-catherine-of-palma-virgin",
+   "month": 7,
+   "day": 28,
+   "rank": "M",
+   "color": "white",
+   "titles": {
+    "es": "Santa Catalina Thomas, virgen",
+    "en": "Saint Catherine of Palma, virgin"
+   },
+   "region": "es-menorca"
+  },
+  {
+   "id": "blessed-jose-maria-castell-camps-priest-and-martyr",
+   "month": 9,
+   "day": 22,
+   "rank": "m",
+   "color": "red",
+   "titles": {
+    "es": "Beato José María Castell Camps, presbítero y mártir",
+    "en": "Blessed José María Castell Camps, priest and martyr"
+   },
+   "region": "es-menorca"
+  },
+  {
+   "id": "blessed-ramon-llull-martyr",
+   "month": 11,
+   "day": 27,
+   "rank": "M",
+   "color": "red",
+   "titles": {
+    "es": "Beato Raimundo Llull, mártir",
+    "en": "Blessed Ramon Llull, martyr"
+   },
+   "region": "es-menorca"
+  }
+ ]
+}
