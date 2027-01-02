@@ -39,6 +39,29 @@ final class MovableDates
         return [(int) $date->format('Y'), (int) $date->format('n'), (int) $date->format('j')];
     }
 
+    /**
+     * Día del calendario juliano («estilo antiguo») en el civil: 25 de diciembre juliano = 7 de enero.
+     * Pasa por el número de día juliano, sin la extensión calendar de PHP.
+     *
+     * @return array{int,int,int} año, mes y día civil (gregoriano)
+     */
+    public static function julianToGregorian(int $year, int $month, int $day): array
+    {
+        $a = intdiv(14 - $month, 12);
+        $y = $year + 4800 - $a;
+        $m = $month + 12 * $a - 3;
+        $jdn = $day + intdiv(153 * $m + 2, 5) + 365 * $y + intdiv($y, 4) - 32083;
+
+        $a = $jdn + 32044;
+        $b = intdiv(4 * $a + 3, 146097);
+        $c = $a - intdiv(146097 * $b, 4);
+        $d = intdiv(4 * $c + 3, 1461);
+        $e = $c - intdiv(1461 * $d, 4);
+        $m = intdiv(5 * $e + 2, 153);
+
+        return [100 * $b + $d - 4800 + intdiv($m, 10), $m + 3 - 12 * intdiv($m, 10), $e - intdiv(153 * $m + 2, 5) + 1];
+    }
+
     /** Instante del equinoccio o solsticio (Meeus, cap. 27). */
     public static function season(int $year, string $event): ?\DateTimeImmutable
     {

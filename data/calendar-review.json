@@ -1,6 +1,18 @@
 {
   "reviewed_on": "2026-12-16",
   "packs": {
+    "byzantine-gregorian": {
+      "year": 2028,
+      "how": "Cálculo: doce grandes fiestas, ciclo pascual, ayunos y año nuevo eclesiástico. Pascua gregoriana; fijas en el calendario civil."
+    },
+    "byzantine-new": {
+      "year": 2028,
+      "how": "Cálculo: doce grandes fiestas, ciclo pascual, ayunos y año nuevo eclesiástico. Pascua juliana (2 de mayo de 2027); fijas en el calendario civil."
+    },
+    "byzantine-old": {
+      "year": 2028,
+      "how": "Cálculo: doce grandes fiestas, ciclo pascual, ayunos y año nuevo eclesiástico. Fijas en el juliano, +13 días hasta 2100 (Navidad 7 de enero, año nuevo 14 de septiembre)."
+    },
     "civic-cn": {
       "year": 2027,
       "how": "Aviso del Consejo de Estado de 5 de noviembre de 2026 (gov.cn, content_7085101). Se guardan los días legales, sin puentes."

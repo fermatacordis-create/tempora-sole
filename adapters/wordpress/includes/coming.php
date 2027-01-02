@@ -32,7 +32,7 @@ function tempora_coming(array $settings, \DateTimeImmutable $now): array
     $agenda = admin_url('admin.php?page=tempora');
 
     $shop = tempora_has_shop();
-    $templates = tempora_templates((string) ($settings['country'] ?? ''), (string) ($settings['hemisphere'] ?? '') === 'south' ? 'south' : 'north', $now, $shop, (string) ($settings['faith'] ?? ''), (string) ($settings['liturgy'] ?? 'general'));
+    $templates = tempora_templates((string) ($settings['country'] ?? ''), (string) ($settings['hemisphere'] ?? '') === 'south' ? 'south' : 'north', $now, $shop, (string) ($settings['faith'] ?? ''), tempora_settings_calendar($settings));
 
     // Lo que empieza pronto y lo que falta por escribir: una línea por campaña o por plantilla, no por cada aviso.
     $starts = [];
