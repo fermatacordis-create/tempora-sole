@@ -173,6 +173,8 @@ add_action('wp_enqueue_scripts', static function (): void {
         'left' => rest_url('tempora/v1/left'),
         'egg' => empty(tempora_get_settings()['egg']) || !in_array('countdown', array_column($today['content'], 'what'), true) ? null : tempora_egg(),
         'preview' => tempora_preview() !== '',
+        // Si coinciden varios avisos, uno cada vez.
+        'one' => !empty(tempora_get_settings()['one']),
     ]) . ';', 'before');
 });
 
@@ -278,17 +280,18 @@ function tempora_print_content(): void
     $printed = true;
 
     // phpcs:disable WordPress.Security.EscapeOutput.OutputNotEscaped -- $html, $attributes, $link, $close and $count are built and escaped in this function.
-    echo '<div class="tempora-slot"' . (doing_action('wp_footer') ? ' data-late="1"' : '') . '>';
+    echo '<div class="tempora-slot"' . (doing_action('wp_footer') ? ' data-late="1"' : '') . (empty(tempora_get_settings()['one']) ? '' : ' data-one="1"') . '>';
     foreach ($items as $item) {
         $waits = $item['what'] === 'popup' ? [] : tempora_waits($item, $today);
         $html = static fn (string $key): string => tempora_fill_html($item[$key], $item['tokens'], tempora_preview() !== '');
         $attributes = sprintf(
-            ' data-id="%s" data-camp="%s" data-step="%d" data-start="%d" data-end="%d"%s style="--tp-bg:%s;--tp-ink:%s"',
+            ' data-id="%s" data-camp="%s" data-step="%d" data-start="%d" data-end="%d" data-prio="%s"%s style="--tp-bg:%s;--tp-ink:%s"',
             esc_attr(tempora_notice_id($item)),
             esc_attr($item['camp']),
             $item['step'],
             $item['start'],
             $item['end'],
+            esc_attr($item['prio'] ?? 'normal'),
             ($item['langs'] ?? []) === [] ? '' : ' data-langs="' . esc_attr(implode(' ', $item['langs'])) . '"',
             esc_attr($item['color']),
             esc_attr(tempora_text_color($item['color']))
@@ -329,6 +332,10 @@ n.hidden=seen(x.id)||!inside(x.start,x.end)||!speaks(x.langs)||!!n.querySelector
 var b=n.querySelectorAll('.tempora-count b'),r=Math.max(0,Math.floor(+x.end+1-t));
 if(b.length===4){[Math.floor(r/86400),Math.floor(r/3600)%24,Math.floor(r/60)%60,r%60].forEach(function(v,i){b[i].textContent=i?('0'+v).slice(-2):String(v);});}
 });
+if(s.dataset.one){var spin=1,k={high:0,normal:1,low:2};try{spin=+sessionStorage.getItem('tempora-turno')||0;if(!spin){spin=1+Math.floor(Math.random()*997);sessionStorage.setItem('tempora-turno',String(spin));}}catch(e){spin=1;}
+function mix(id){var h=spin;for(var i=0;i<id.length;i++){h=(h*31+id.charCodeAt(i))%1000003;}return h;}
+function r(n){var v=k[n.dataset.prio];return v===undefined?1:v;}
+[].filter.call(s.querySelectorAll('.is-bar'),function(n){return !n.hidden;}).sort(function(a,b){return r(a)-r(b)||mix(a.dataset.id)-mix(b.dataset.id);}).slice(1).forEach(function(n){n.hidden=true;});}
 })(document.currentScript.previousElementSibling);
 JS);
     }

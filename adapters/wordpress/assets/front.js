@@ -101,9 +101,12 @@
 
     function effects() {
         if (calm || broken) { return; }
-        var lasting = 0, ready = !!w.TemporaEffects;
+        var lasting = 0, ready = !!w.TemporaEffects, taken = {};
         data.effects.forEach(function (e) {
             var on = inside(e.start, e.end) && turn(e.camp, e.step);
+            // Dos fuegos artificiales a la vez son uno repetido: se queda el primero mientras dure.
+            var key = e.mode + ':' + e.type;
+            if (on && taken[key] && taken[key] !== e.id) { on = false; } else if (on) { taken[key] = e.id; }
             if (e.mode === 'micro') {
                 if (on && !seen('m-' + e.id)) {
                     if (!ready) { fetchEffects(); return; }
@@ -207,15 +210,47 @@
         return soon;
     })());
 
+    /* «Un aviso cada vez»: de los que tocan, sale el de más prioridad; si empatan, uno distinto en cada visita.
+       El elegido no cambia en esta página; si se cierra, el siguiente sale en la próxima. */
+    var rank = { high: 0, normal: 1, low: 2 }, chosen = null, spin = 0;
+    if (data.one) {
+        try { spin = +sessionStorage.getItem('tempora-turno') || 0; if (!spin) { spin = 1 + Math.floor(Math.random() * 997); sessionStorage.setItem('tempora-turno', String(spin)); } } catch (e) { spin = 1 + Math.floor(Math.random() * 997); }
+    }
+    function mix(id) { var h = spin; for (var i = 0; i < id.length; i++) { h = (h * 31 + id.charCodeAt(i)) % 1000003; } return h; }
+    function pick(list) {
+        if (chosen && (chosen.open || list.indexOf(chosen) >= 0)) { return chosen; }
+        list.sort(function (a, b) {
+            return (rank[a.dataset.prio] === undefined ? 1 : rank[a.dataset.prio]) - (rank[b.dataset.prio] === undefined ? 1 : rank[b.dataset.prio]) || mix(a.dataset.id) - mix(b.dataset.id);
+        });
+        return list[0] || null;
+    }
+    var closedThisVisit = false;
+
     function update() {
+        var ready = [];
         notices.forEach(function (n) {
-            n.hidden = seen(n.dataset.id) || !inside(n.dataset.start, n.dataset.end) || known(n) !== 'yes' || !turn(n.dataset.camp, n.dataset.step);
-            if (!n.hidden) { count(n); grapes(n); }
+            var on = !seen(n.dataset.id) && inside(n.dataset.start, n.dataset.end) && known(n) === 'yes' && turn(n.dataset.camp, n.dataset.step);
+            n.temporaOn = on;
+            if (on) { ready.push(n); }
         });
         popups.forEach(function (p) {
             var on = inside(p.dataset.start, p.dataset.end) && known(p) === 'yes';
-            if (on && !p.open && turn(p.dataset.camp, p.dataset.step) && !seen(p.dataset.id) && p.showModal && !d.querySelector('dialog[open]')) { p.showModal(); }
-            if (!on && p.open) { p.close(); }
+            p.temporaOn = on;
+            if (p.open || (on && turn(p.dataset.camp, p.dataset.step) && !seen(p.dataset.id) && p.showModal)) { ready.push(p); }
+        });
+        if (data.one) {
+            // Cerrado el elegido, no sale otro en esta página.
+            if (chosen && seen(chosen.dataset.id)) { closedThisVisit = true; }
+            chosen = closedThisVisit ? chosen : pick(ready);
+        }
+        notices.forEach(function (n) {
+            n.hidden = !n.temporaOn || (data.one && n !== chosen) || (data.one && closedThisVisit);
+            if (!n.hidden) { count(n); grapes(n); }
+        });
+        popups.forEach(function (p) {
+            var may = !data.one || (p === chosen && !closedThisVisit);
+            if (may && p.temporaOn && !p.open && turn(p.dataset.camp, p.dataset.step) && !seen(p.dataset.id) && p.showModal && !d.querySelector('dialog[open]')) { p.showModal(); }
+            if (!p.temporaOn && p.open) { p.close(); }
         });
         clear();
         effects();
