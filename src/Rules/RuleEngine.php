@@ -11,6 +11,23 @@ final class RuleEngine
     /** @return list<Occurrence> */
     public function resolve(Rule $rule, int $year, string $timezone): array
     {
+        if ($rule instanceof FixedRule && $rule->julian) {
+            // El año juliano empieza trece días después: su 25 de diciembre cae en enero del año siguiente.
+            $out = [];
+            foreach ([$year - 1, $year] as $julianYear) {
+                // En el juliano, todo año divisible por 4 es bisiesto.
+                if ($rule->month === 2 && $rule->day === 29 && $julianYear % 4 !== 0) {
+                    continue;
+                }
+                [$y, $m, $d] = MovableDates::julianToGregorian($julianYear, $rule->month, $rule->day);
+                if ($y === $year) {
+                    $out[] = $this->window($y, $m, $d, $timezone, 'computed');
+                }
+            }
+
+            return $out;
+        }
+
         if ($rule instanceof FixedRule) {
             // Una fecha que no existe ese año (29 de febrero, mes 13) no ocurre.
             if (!checkdate($rule->month, $rule->day, $year)) {

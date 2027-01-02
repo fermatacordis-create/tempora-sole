@@ -38,15 +38,15 @@ function tempora_site_kinds(): array
 }
 
 /**
- * La religión y la región del calendario católico que se eligen en el paso 1.
+ * La religión y su calendario, como se eligen en el paso 1: la región católica o uno bizantino.
  *
  * @return array{0: string, 1: string}
  */
-function tempora_wizard_faith(string $faith, string $region): array
+function tempora_wizard_faith(string $faith, string $calendar): array
 {
     $faith = isset(tempora_faiths()[$faith]) ? $faith : '';
 
-    return [$faith, $faith === 'catholic' && isset(tempora_liturgy_regions()[$region]) ? $region : 'general'];
+    return [$faith, tempora_faith_calendar($faith, $calendar)];
 }
 
 function tempora_render_wizard(): void
@@ -106,11 +106,21 @@ function tempora_render_wizard_start(array $settings): void
         echo '<option value="' . esc_attr($value) . '"' . selected((string) ($settings['faith'] ?? ''), $value, false) . '>' . esc_html($name) . '</option>';
     }
     echo '</select><p class="tp-help">' . esc_html__('Its whole year is set up for you, its new year included.', 'tempora-sole') . '</p></div>';
-    echo '<div class="tp-field"><label for="tw-region">' . esc_html__('Catholic calendar', 'tempora-sole') . '</label><select id="tw-region" name="rito">';
-    foreach (tempora_liturgy_regions() as $value => $name) {
-        echo '<option value="' . esc_attr($value) . '"' . selected((string) ($settings['liturgy'] ?? 'general'), $value, false) . '>' . esc_html($name) . '</option>';
+    // Un solo desplegable: las regiones católicas y los tres calendarios bizantinos. Cada religión usa los suyos.
+    $current = tempora_settings_calendar($settings);
+    $groups = [
+        'catholic' => [tempora_faiths()['catholic'][0], tempora_liturgy_regions()],
+        'orthodox eastern-catholic' => [__('Byzantine rite', 'tempora-sole'), tempora_byzantine_calendars()],
+    ];
+    echo '<div class="tp-field"><label for="tw-region">' . esc_html__('Calendar', 'tempora-sole') . '</label><select id="tw-region" name="rito">';
+    foreach ($groups as $faiths => [$label, $options]) {
+        echo '<optgroup label="' . esc_attr($label) . '" data-faith="' . esc_attr($faiths) . '">';
+        foreach ($options as $value => $name) {
+            echo '<option value="' . esc_attr($value) . '"' . selected($current, $value, false) . '>' . esc_html($name) . '</option>';
+        }
+        echo '</optgroup>';
     }
-    echo '</select><p class="tp-help">' . esc_html__('Only for the Catholic calendar: it adds the saints and feasts of your country and diocese.', 'tempora-sole') . '</p></div></div></fieldset>';
+    echo '</select><p class="tp-help">' . esc_html__('Catholic: the saints and feasts of your country and diocese. Byzantine rite: with the new calendar Christmas is on December 25; with the old one, on January 7; with the Gregorian one, Easter is on the same day as in the Latin Church.', 'tempora-sole') . '</p></div></div></fieldset>';
     echo '<div class="tw-nav"><a class="tw-back" href="' . esc_url(admin_url('admin.php?page=tempora')) . '">' . esc_html__('Exit', 'tempora-sole') . '</a><button class="button button-primary button-hero">' . esc_html__('See templates', 'tempora-sole') . '</button></div></form>';
 }
 
@@ -152,7 +162,7 @@ function tempora_render_wizard_choose(array $settings, string $kind, string $cou
     delete_transient($draftKey);
 
     $cards = [];
-    $runtime = tempora_runtime($region);
+    $runtime = tempora_runtime($faith === 'catholic' ? $region : null);
     foreach (tempora_templates($country, $hemisphere, $now, tempora_has_shop(), $faith, $region) as $id => $template) {
         $registry = [];
         foreach ($template['packs'] as $pack) {
@@ -425,6 +435,8 @@ add_action('admin_post_tempora_wizard', static function (): void {
     }
     if ($faith === 'catholic') {
         $settings['liturgy'] = $region;
+    } elseif ($region !== '') {
+        $settings['eastern'] = $region;
     }
     $settings['packs'] = array_values(array_unique([...(is_array($settings['packs'] ?? null) ? $settings['packs'] : []), ...$enable]));
     $settings['agenda'] = [...$agenda, ...$rows];

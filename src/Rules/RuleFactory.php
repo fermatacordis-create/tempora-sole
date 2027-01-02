@@ -35,7 +35,7 @@ final class RuleFactory
             return null;
         }
 
-        return new FixedRule($month, $day);
+        return new FixedRule($month, $day, ($data['calendar'] ?? null) === 'julian');
     }
 
     private static function relative(array $data): ?Rule

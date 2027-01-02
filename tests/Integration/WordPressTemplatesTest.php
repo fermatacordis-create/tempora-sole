@@ -76,8 +76,9 @@ final class WordPressTemplatesTest extends TestCase
         // Sin religión, el asistente no enseña ningún calendario religioso propio.
         $this->assertSame([], array_filter(tempora_templates('ES', 'north', $now), static fn (array $t): bool => $t['group'] === 'faith'));
 
+        $calendars = ['catholic' => ['general', 'es-menorca'], 'orthodox' => array_keys(tempora_byzantine_calendars()), 'eastern-catholic' => array_keys(tempora_byzantine_calendars())];
         foreach (array_keys(tempora_faiths()) as $faith) {
-            foreach (['general', 'es-menorca'] as $region) {
+            foreach ($calendars[$faith] ?? [''] as $region) {
                 $templates = array_filter(tempora_templates('ES', 'north', $now, false, $faith, $region), static fn (array $t): bool => $t['group'] === 'faith');
                 $this->assertNotSame([], $templates, $faith);
                 foreach ($templates as $id => $template) {
@@ -108,6 +109,32 @@ final class WordPressTemplatesTest extends TestCase
         $this->assertSame('2027-01-17', $next('roman-saint-anthony-abbot'));
         $this->assertSame('2027-03-28', $next('roman-easter'));
         $this->assertSame('2027-11-28', $next('roman-new-year'));
+
+        // Rito bizantino: el calendario elegido decide el paquete; lo que no vale, al calendario nuevo.
+        $east = static fn (string $faith, string $cal): array => tempora_templates('ES', 'north', $now, false, $faith, $cal);
+        $old = $east('orthodox', 'byzantine-old')['faith-year-byzantine-old'];
+        $this->assertSame(['byzantine-old'], $old['packs']);
+        $this->assertSame('El año del rito bizantino', $old['name']);
+        $this->assertSame('¡Cristo ha resucitado! ¡En verdad ha resucitado!', $old['pieces']['byz-old-pascha']['text']);
+        $this->assertSame('¡Cristo nace! ¡Glorificadle!', $old['pieces']['byz-old-nativity']['text']);
+        $this->assertSame('Gran Cuaresma', $old['pieces']['byz-old-great-lent']['text']);
+        $this->assertSame('Hoy: Año nuevo eclesiástico (Indicción)', $old['pieces']['byz-old-church-new-year']['text']);
+        $this->assertArrayHasKey('faith-year-byzantine-new', $east('eastern-catholic', 'es-menorca'));
+        $this->assertArrayHasKey('faith-year-byzantine-gregorian', $east('eastern-catholic', 'byzantine-gregorian'));
+
+        $at = static function (string $pack, string $event) use ($runtime, $now): string {
+            $o = $runtime('general')->next(Agenda::rule(Agenda::normalize(['what' => 'banner', 'when' => $event, 'text' => 'x']), $runtime('general')->registry(['packs' => [$pack]])), self::TZ, $now);
+
+            return $o->start->format('Y-m-d') . '/' . $o->end->format('Y-m-d');
+        };
+        // A 2 de enero de 2027: Navidad del calendario antiguo el 7 de enero, dentro de su ayuno; Pascua oriental el 2 de mayo.
+        $this->assertSame('2027-01-07/2027-01-07', $at('byzantine-old', 'byz-old-nativity'));
+        $this->assertSame('2026-11-28/2027-01-06', $at('byzantine-old', 'byz-old-nativity-fast'));
+        $this->assertSame('2027-09-14/2027-09-14', $at('byzantine-old', 'byz-old-church-new-year'));
+        $this->assertSame('2027-05-02/2027-05-02', $at('byzantine-new', 'byz-new-pascha'));
+        $this->assertSame('2027-09-01/2027-09-01', $at('byzantine-new', 'byz-new-church-new-year'));
+        $this->assertSame('2027-03-28/2027-03-28', $at('byzantine-gregorian', 'byz-greg-pascha'));
+        $this->assertSame('2027-03-15/2027-04-23', $at('byzantine-new', 'byz-new-great-lent'));
     }
 
     public function test_whole_campaigns_cover_the_season(): void

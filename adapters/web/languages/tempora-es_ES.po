@@ -119,7 +119,7 @@ msgstr "Ya lo he repasado"
 
 #: admin.php:96
 #: admin.php:1098
-#: wizard.php:351
+#: wizard.php:361
 msgid "You are not allowed to do this."
 msgstr "Sin permiso."
 
@@ -142,7 +142,7 @@ msgstr "Escribe el nombre de un producto"
 
 #: admin.php:118
 #: admin.php:427
-#: wizard.php:298
+#: wizard.php:308
 msgid "Discount"
 msgstr "Descuento"
 
@@ -311,17 +311,17 @@ msgstr "Marca un calendario en su pestaña y guarda: aquí saldrán sus días, c
 
 #: admin.php:322
 #: hours.php:255
-#: wizard.php:273
+#: wizard.php:283
 msgid "From"
 msgstr "Desde"
 
 #: admin.php:323
-#: wizard.php:273
+#: wizard.php:283
 msgid "To, inclusive"
 msgstr "Hasta, incluido"
 
 #: admin.php:324
-#: wizard.php:276
+#: wizard.php:286
 msgid "Repeat every year"
 msgstr "Repetir cada año"
 
@@ -358,7 +358,7 @@ msgid "What it says"
 msgstr "Qué dice"
 
 #: admin.php:399
-#: wizard.php:320
+#: wizard.php:330
 msgid "Text"
 msgstr "Texto"
 
@@ -367,12 +367,12 @@ msgid "Autumn sale: up to 30% off"
 msgstr "Rebajas de otoño: hasta un 30 %"
 
 #: admin.php:400
-#: wizard.php:322
+#: wizard.php:332
 msgid "Explanation"
 msgstr "Explicación"
 
 #: admin.php:401
-#: wizard.php:343
+#: wizard.php:353
 msgid "Link, if you want one"
 msgstr "Enlace, si quieres"
 
@@ -382,7 +382,7 @@ msgstr "Texto del botón"
 
 #: admin.php:403
 #: admin.php:454
-#: wizard.php:344
+#: wizard.php:354
 msgid "Color"
 msgstr "Color"
 
@@ -400,7 +400,7 @@ msgid "Card in the corner"
 msgstr "Tarjeta en la esquina"
 
 #: admin.php:407
-#: wizard.php:342
+#: wizard.php:352
 msgid "How it will look"
 msgstr "Así se verá"
 
@@ -409,7 +409,7 @@ msgid "How much is taken off"
 msgstr "Cuánto se descuenta"
 
 #: admin.php:424
-#: wizard.php:296
+#: wizard.php:306
 msgid "Code"
 msgstr "Código"
 
@@ -422,7 +422,7 @@ msgid "Minimum spend, if you want one"
 msgstr "Compra mínima, si quieres"
 
 #: admin.php:435
-#: wizard.php:300
+#: wizard.php:310
 msgid "No limit"
 msgstr "Sin límite"
 
@@ -464,7 +464,7 @@ msgid "It appears on the photo in the shop and next to the name on the product p
 msgstr "Sale sobre la foto en la tienda y junto al nombre en la ficha."
 
 #: admin.php:462
-#: wizard.php:280
+#: wizard.php:290
 msgid "On which products"
 msgstr "En qué productos"
 
@@ -493,7 +493,7 @@ msgid "It opens and closes by itself on its dates"
 msgstr "Se abre y se cierra sola en sus fechas"
 
 #: admin.php:478
-#: wizard.php:311
+#: wizard.php:321
 msgid "Choose a page"
 msgstr "Elige una página"
 
@@ -508,7 +508,7 @@ msgid "Edit the page"
 msgstr "Editar la página"
 
 #: admin.php:482
-#: wizard.php:315
+#: wizard.php:325
 msgid "Create a page"
 msgstr "Crear una página"
 
@@ -1698,109 +1698,109 @@ msgstr "Sur: verano en enero"
 msgid "So that each season starts when it should."
 msgstr "Para que cada estación empiece cuando toca."
 
-#: wizard.php:114
+#: wizard.php:124
 msgid "Exit"
 msgstr "Salir"
 
-#: wizard.php:114
+#: wizard.php:124
 msgid "See templates"
 msgstr "Ver plantillas"
 
-#: wizard.php:178
+#: wizard.php:188
 msgid "Nothing has been added yet: fix what is marked in red."
 msgstr "No se ha añadido nada todavía: corrige lo marcado en rojo."
 
-#: wizard.php:187
+#: wizard.php:197
 msgid "Which dates do you want to prepare?"
 msgstr "¿Qué fechas quieres preparar?"
 
-#: wizard.php:187
+#: wizard.php:197
 msgid "Choose as many as you like. In the next step you can change the texts, colors and dates."
 msgstr "Elige todas las que quieras. En el paso siguiente podrás cambiar los textos, los colores y las fechas."
 
-#: wizard.php:203
+#: wizard.php:213
 msgid "Make it yours"
 msgstr "Déjalo a tu gusto"
 
-#: wizard.php:203
+#: wizard.php:213
 msgid "You can leave it as it is. Untick what you do not want."
 msgstr "Puedes dejarlo como está. Desmarca lo que no quieras."
 
-#: wizard.php:213
+#: wizard.php:223
 msgid "All good?"
 msgstr "¿Todo bien?"
 
-#: wizard.php:214
+#: wizard.php:224
 msgid "When it is added to the schedule"
 msgstr "Al añadirlo a la agenda"
 
-#: wizard.php:215
+#: wizard.php:225
 msgid "On: each thing will appear by itself on its date"
 msgstr "Encendido: cada cosa saldrá sola en su fecha"
 
-#: wizard.php:216
+#: wizard.php:226
 msgid "Off: I will switch it on when I want"
 msgstr "Apagado: lo enciendo yo cuando quiera"
 
-#: wizard.php:218
+#: wizard.php:228
 msgid "Back"
 msgstr "Atrás"
 
-#: wizard.php:218
+#: wizard.php:228
 msgid "Continue"
 msgstr "Seguir"
 
-#: wizard.php:218
+#: wizard.php:228
 msgid "Add to my schedule"
 msgstr "Añadir a mi agenda"
 
-#: wizard.php:241
+#: wizard.php:251
 msgid "Already in your schedule"
 msgstr "Ya está en tu agenda"
 
-#: wizard.php:243
+#: wizard.php:253
 msgid "Recommended"
 msgstr "Recomendada"
 
-#: wizard.php:247
+#: wizard.php:257
 msgid "You set the dates"
 msgstr "Tú pones las fechas"
 
-#: wizard.php:248
+#: wizard.php:258
 msgid "It would start today"
 msgstr "Empezaría hoy"
 
 #. translators: %s: date
-#: wizard.php:250
+#: wizard.php:260
 #, php-format
 msgid "Starts on %s"
 msgstr "Empieza el %s"
 
-#: wizard.php:280
+#: wizard.php:290
 msgid "On which products (empty: the whole shop)"
 msgstr "En qué productos (vacío, toda la tienda)"
 
-#: wizard.php:307
+#: wizard.php:317
 msgid "Badge text"
 msgstr "Texto de la etiqueta"
 
-#: wizard.php:311
+#: wizard.php:321
 msgid "Page"
 msgstr "Página"
 
-#: wizard.php:315
+#: wizard.php:325
 msgid "Outside those dates visitors cannot see it: they are told that it is not open yet or that it has ended. The notice links to it by itself."
 msgstr "Fuera de esas fechas los visitantes no la ven: se les explica que aún no está abierta o que ya terminó. El aviso enlaza solo con ella."
 
-#: wizard.php:329
+#: wizard.php:339
 msgid "The discount really lowers the prices. To choose categories, open it in the schedule afterwards."
 msgstr "El descuento baja los precios de verdad. Para elegir categorías, ábrelo después en la agenda."
 
-#: wizard.php:329
+#: wizard.php:339
 msgid "The discount applies to the whole shop and really lowers the prices. To limit it to some products or categories, open it in the schedule afterwards."
 msgstr "El descuento vale para toda la tienda y baja los precios de verdad. Para limitarlo a unos productos o categorías, ábrelo después en la agenda."
 
-#: wizard.php:337
+#: wizard.php:347
 msgid "{back} is replaced by the day you are back: the day after the last one, even if you change the dates."
 msgstr "{vuelta} se cambia solo por el día en que vuelves: el siguiente al último, también si cambias las fechas."
 
@@ -1925,15 +1925,15 @@ msgstr "Resérvalo ya: sale el {vuelta}"
 msgid "It comes out in"
 msgstr "Sale en"
 
-#: wizard.php:304
+#: wizard.php:314
 msgid "The shop says the launch price and what it will cost later, with nothing crossed out."
 msgstr "La tienda dice el precio de lanzamiento y lo que costará después, sin tachar nada."
 
-#: wizard.php:309
+#: wizard.php:319
 msgid "The button says “Pre-order” and the customer pays the full amount. It comes out the day after the last one, and customers see that day before paying."
 msgstr "El botón dice «Reservar» y el cliente paga el importe completo. Sale el día siguiente al último, y el cliente ve ese día antes de pagar."
 
-#: wizard.php:336
+#: wizard.php:346
 msgid "{back} is replaced by the day it comes out: the day after the last one, even if you change the dates."
 msgstr "{vuelta} se cambia por el día de salida: el siguiente al último, aunque cambies las fechas."
 
@@ -2477,7 +2477,7 @@ msgid "Christmas Day: closed"
 msgstr "Día de Navidad: cerrado"
 
 #: templates.php:248
-#: templates.php:881
+#: templates.php:929
 msgid "Merry Christmas!"
 msgstr "¡Feliz Navidad!"
 
@@ -2626,7 +2626,7 @@ msgstr "Dos semanas antes, un aviso para reservar la cena; corazones esa noche."
 msgid "Valentine's dinner: book your table"
 msgstr "Cena de San Valentín: reserva tu mesa"
 
-#: wizard.php:332
+#: wizard.php:342
 msgid "What is between [ and …] is for you to write. Until you do, that piece does not appear on the site, and Tempora reminds you a week before."
 msgstr "Lo que va entre [ y …] lo escribes tú. Mientras no lo hagas, esa pieza no sale en la web, y Tempora te lo recuerda una semana antes."
 
@@ -3489,7 +3489,6 @@ msgid "When several notices fall on the same days, the site shows only one: the 
 msgstr "Cuando varios avisos caen en los mismos días, la web enseña solo uno: el de más prioridad y, si empatan, uno en cada visita. Al cerrarlo, el siguiente sale en la página siguiente. Dos efectos iguales a la vez, como dos fuegos artificiales, siempre salen una sola vez."
 
 #: admin.php:972
-#: wizard.php:109
 msgid "Catholic calendar"
 msgstr "Calendario católico"
 
@@ -3505,81 +3504,81 @@ msgstr "El calendario de tu comunidad"
 msgid "Catholic (Roman rite)"
 msgstr "Católica (rito romano)"
 
-#: templates.php:800
+#: templates.php:801
 msgid "Orthodox Christian"
 msgstr "Cristiana ortodoxa"
 
-#: templates.php:801
+#: templates.php:802
 msgid "Jewish"
 msgstr "Judía"
 
-#: templates.php:802
+#: templates.php:803
 msgid "Muslim"
 msgstr "Musulmana"
 
-#: templates.php:803
+#: templates.php:804
 msgid "Hindu"
 msgstr "Hindú"
 
-#: templates.php:804
+#: templates.php:805
 msgid "Buddhist"
 msgstr "Budista"
 
-#: templates.php:805
+#: templates.php:806
 msgid "Sikh"
 msgstr "Sij"
 
 #. translators: %s: name of a religious feast, such as “Rosh Hashanah”
 #. translators: %s: name of a liturgical day, such as “Good Friday”
-#: templates.php:863
-#: templates.php:896
+#: templates.php:910
+#: templates.php:944
 #, php-format
 msgid "Today: %s"
 msgstr "Hoy: %s"
 
-#: templates.php:868
+#: templates.php:916
 msgid "A notice on each great feast of the year, its new year included, with the name it has in its calendar. Untick the ones you do not want and change the words if you like."
 msgstr "Un aviso en cada gran fiesta del año, también en su año nuevo, con el nombre que tiene en su calendario. Desmarca las que no quieras y cambia las palabras si lo prefieres."
 
-#: templates.php:882
+#: templates.php:930
 msgid "Happy Easter! The Lord is risen."
 msgstr "¡Feliz Pascua! El Señor ha resucitado."
 
 #. translators: %s: name of a liturgical celebration, such as “The Assumption of the Blessed Virgin Mary”
-#: templates.php:898
+#: templates.php:946
 #, php-format
 msgid "Today we celebrate: %s"
 msgstr "Hoy celebramos: %s"
 
-#: templates.php:905
+#: templates.php:953
 msgid "Today the liturgical year begins: first Sunday of Advent."
 msgstr "Hoy empieza el año litúrgico: primer domingo de Adviento."
 
-#: templates.php:906
+#: templates.php:954
 msgid "Advent: we prepare for the coming of the Lord."
 msgstr "Adviento: nos preparamos para la venida del Señor."
 
-#: templates.php:907
+#: templates.php:955
 msgid "Christmas season"
 msgstr "Tiempo de Navidad"
 
-#: templates.php:908
+#: templates.php:956
 msgid "Lent: forty days on the way to Easter."
 msgstr "Cuaresma: cuarenta días de camino hacia la Pascua."
 
-#: templates.php:909
+#: templates.php:957
 msgid "Easter season: fifty days of joy, until Pentecost."
 msgstr "Tiempo de Pascua: cincuenta días de alegría, hasta Pentecostés."
 
-#: templates.php:913
+#: templates.php:961
 msgid "The liturgical year, day by day"
 msgstr "El año litúrgico, día a día"
 
-#: templates.php:917
+#: templates.php:965
 msgid "The liturgical seasons"
 msgstr "Los tiempos litúrgicos"
 
-#: templates.php:918
+#: templates.php:966
 msgid "The start of the liturgical year on the first Sunday of Advent, and a notice throughout Advent, Christmas, Lent and Easter."
 msgstr "El comienzo del año litúrgico el primer domingo de Adviento, y un aviso durante todo el Adviento, la Navidad, la Cuaresma y la Pascua."
 
@@ -3607,19 +3606,44 @@ msgstr "Ninguna"
 msgid "Its whole year is set up for you, its new year included."
 msgstr "Te preparamos su año entero, también su año nuevo."
 
-#: wizard.php:113
-msgid "Only for the Catholic calendar: it adds the saints and feasts of your country and diocese."
-msgstr "Solo para el calendario católico: añade los santos y las fiestas de tu país y tu diócesis."
-
 #. translators: %s: name of a religion's calendar, such as “Judaism”
-#: templates.php:867
+#: templates.php:915
 #, php-format
 msgid "Feasts: %s"
 msgstr "Fiestas: %s"
 
-#: templates.php:914
+#: templates.php:962
 msgid "A notice on each solemnity and great day of the year, on the day it is kept: when two fall on the same day, it goes on the date the calendar moves it to. Feasts and memorials come unticked. It follows the calendar of your country and diocese."
 msgstr "Un aviso en cada solemnidad y cada gran día del año, el día en que se celebra: si dos caen el mismo día, sale en la fecha a la que la traslada el calendario. Las fiestas y las memorias vienen desmarcadas. Sigue el calendario de tu país y tu diócesis."
+
+#: templates.php:800
+msgid "Catholic (Byzantine rite)"
+msgstr "Católica (rito bizantino)"
+
+#: templates.php:900
+msgid "Christ is risen! Truly he is risen!"
+msgstr "¡Cristo ha resucitado! ¡En verdad ha resucitado!"
+
+#: templates.php:901
+msgid "Christ is born! Glorify him!"
+msgstr "¡Cristo nace! ¡Glorificadle!"
+
+#. translators: %s: name of a religion's calendar, such as “Judaism”
+#: templates.php:915
+msgid "The year of the Byzantine rite"
+msgstr "El año del rito bizantino"
+
+#: wizard.php:113
+msgid "Byzantine rite"
+msgstr "Rito bizantino"
+
+#: wizard.php:115
+msgid "Calendar"
+msgstr "Calendario"
+
+#: wizard.php:123
+msgid "Catholic: the saints and feasts of your country and diocese. Byzantine rite: with the new calendar Christmas is on December 25; with the old one, on January 7; with the Gregorian one, Easter is on the same day as in the Latin Church."
+msgstr "Católico: los santos y las fiestas de tu país y tu diócesis. Rito bizantino: con el calendario nuevo la Navidad es el 25 de diciembre; con el antiguo, el 7 de enero; con el gregoriano, la Pascua es el mismo día que en la Iglesia latina."
 
 #: admin.php:988
 msgid "With whose words"
