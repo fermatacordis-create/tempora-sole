@@ -411,7 +411,12 @@ function tempora_render_fields(int $i, array $row, array $errors, array $events,
     foreach (\Tempora\Site\Agenda::LANGUAGES as $code => $native) {
         echo '<label class="tp-pill"><input type="checkbox" name="' . esc_attr($name('langs')) . '[]" value="' . esc_attr($code) . '"' . checked(in_array($code, $row['langs'], true), true, false) . ' /><span lang="' . esc_attr($code) . '">' . esc_html($native) . '</span></label>';
     }
-    echo '</div><p class="tp-help">' . esc_html__('If you tick none, everyone sees it. Each visitor\'s browser decides, using the languages chosen in it: Tempora does not look up where the visitor is and keeps nothing.', 'tempora-sole') . '</p></details></fieldset>';
+    echo '</div><p class="tp-help">' . esc_html__('If you tick none, everyone sees it. Each visitor\'s browser decides, using the languages chosen in it: Tempora does not look up where the visitor is and keeps nothing.', 'tempora-sole') . '</p></details>';
+    echo '<div class="tp-field tp-field-prio tp-gap"><label for="' . esc_attr($id('prio')) . '">' . esc_html__('If it coincides with other notices', 'tempora-sole') . '</label><select id="' . esc_attr($id('prio')) . '" name="' . esc_attr($name('prio')) . '">';
+    foreach (['high' => __('Show it first', 'tempora-sole'), 'normal' => __('Normal', 'tempora-sole'), 'low' => __('Show it last', 'tempora-sole')] as $value => $text) {
+        echo '<option value="' . esc_attr($value) . '"' . selected($row['prio'], $value, false) . '>' . esc_html($text) . '</option>';
+    }
+    echo '</select><p class="tp-help">' . esc_html__('It only matters when “One notice at a time” is on, in Settings. If two have the same priority, they take turns from one visit to the next.', 'tempora-sole') . '</p></div></fieldset>';
 
     if ($commerce) {
         echo '<fieldset class="tp-for-money"><legend>' . esc_html__('How much is taken off', 'tempora-sole') . '</legend><div class="tp-grid">';
@@ -512,6 +517,75 @@ function tempora_render_fields(int $i, array $row, array $errors, array $events,
     $check('on', __('On', 'tempora-sole'), $row['on']);
     if (!$new) {
         $check('delete', __('Delete when saving', 'tempora-sole'), false);
+    }
+    echo '</div>';
+}
+
+/** Calendario del que sale un día: su paquete y su clase (religioso, cultural…). @return array{0:string,1:string} */
+function tempora_event_pack(string $eventId): array
+{
+    static $map = null;
+    if ($map === null) {
+        $map = [];
+        $packs = tempora_packs();
+        foreach ($packs->available() as $pack) {
+            $info = $packs->describe($pack, get_locale());
+            foreach (array_keys($info['events']) as $id) {
+                $map[(string) $id] ??= [$pack, (string) $info['class']];
+            }
+        }
+    }
+
+    return $map[$eventId] ?? ['', ''];
+}
+
+/**
+ * Avisos que salen a la vez en los próximos doce meses. Solo lo que el visitante ve: carteles y efectos.
+ *
+ * @param list<array<string, mixed>> $items
+ */
+function tempora_render_overlaps(array $items, bool $one): void
+{
+    $list = [];
+    $titles = [];
+    foreach ($items as $item) {
+        $row = $item['row'];
+        $shown = in_array($row['what'], \Tempora\Site\ActionConsumer::CONTENT, true);
+        if (!$row['on'] || $item['spans'] === [] || in_array($item['status']['state'], ['done', 'error', 'off'], true) || (!$shown && !\Tempora\Site\Agenda::isEffect($row))) {
+            continue;
+        }
+        [$pack, $class] = $row['when'] === '' ? ['', ''] : tempora_event_pack($row['when']);
+        $list[] = [
+            'id' => $row['id'], 'title' => $item['title'], 'kind' => $shown ? 'show' : 'effect:' . $row['what'], 'pack' => $pack, 'class' => $class,
+            'spans' => array_map(static fn ($span): array => [$span->start->getTimestamp(), $span->end->getTimestamp()], $item['spans']),
+        ];
+        $titles[$row['id']] = [$item['title'] !== '' ? $item['title'] : $item['kind'], $row['when'] === '' ? '' : tempora_event_home($row['when'])[1]];
+    }
+    $found = \Tempora\Site\Overlaps::find($list);
+    if ($found === []) {
+        return;
+    }
+    echo '<div class="notice notice-warning inline tp-overlaps"><p><strong>' . esc_html__('Notices that coincide', 'tempora-sole') . '</strong></p><ul>';
+    foreach (array_slice($found, 0, 8) as $pair) {
+        $from = tempora_day((new \DateTimeImmutable('@' . $pair['start']))->setTimezone(wp_timezone()));
+        $to = tempora_day((new \DateTimeImmutable('@' . $pair['end']))->setTimezone(wp_timezone()));
+        /* translators: 1: first notice, 2: second notice, 3: dates */
+        $text = sprintf(__('“%1$s” and “%2$s” appear at the same time: %3$s.', 'tempora-sole'), $titles[$pair['a']][0], $titles[$pair['b']][0], $from === $to ? $from : $from . ' – ' . $to);
+        if ($pair['same']) {
+            $text .= ' ' . __('They look like the same notice: visitors would see it twice. Switch one of them off.', 'tempora-sole');
+        } elseif ($pair['traditions']) {
+            /* translators: 1 and 2: calendar names, such as “Christianity” and “Islam” */
+            $text .= ' ' . sprintf(__('They come from different calendars (%1$s and %2$s): decide which one goes first with their priority, or let them take turns.', 'tempora-sole'), $titles[$pair['a']][1], $titles[$pair['b']][1]);
+        }
+        echo '<li>' . esc_html($text) . '</li>';
+    }
+    echo '</ul>';
+    if (count($found) > 8) {
+        /* translators: %d: number of other coincidences */
+        echo '<p>' . esc_html(sprintf(_n('And %d more.', 'And %d more.', count($found) - 8, 'tempora-sole'), count($found) - 8)) . '</p>';
+    }
+    if (!$one) {
+        echo '<p>' . esc_html__('To show only one at a time, switch on “One notice at a time” in Settings.', 'tempora-sole') . '</p>';
     }
     echo '</div>';
 }
@@ -814,6 +888,7 @@ function tempora_render_admin_page(): void
 
     // Agenda.
     echo '<section class="tp-panel" id="tp-agenda" role="tabpanel" aria-labelledby="tp-tab-agenda">';
+    tempora_render_overlaps($items, !empty($settings['one']));
     $coming = tempora_coming($settings, $now);
     if ($coming !== []) {
         echo '<div class="tp-coming"><p class="tp-label">' . esc_html__('What is coming', 'tempora-sole') . '</p>';
@@ -905,6 +980,8 @@ function tempora_render_admin_page(): void
     echo '</div></div>';
 
     echo '<div class="tp-box"><label class="tp-check"><input type="checkbox" name="tempora_egg" value="1"' . checked(!empty($settings['egg']), true, false) . ' /> ' . esc_html__('Hide a little surprise in the countdowns', 'tempora-sole') . '</label><p class="tp-help">' . esc_html__('Whoever clicks a countdown three times in a row gets a visit from another time. It lasts a few seconds, appears once per visit and changes nothing. And if a countdown ends with the year, its last twelve seconds bring the twelve grapes.', 'tempora-sole') . '</p><p><button type="button" class="button tp-egg" data-egg="' . esc_attr((string) wp_json_encode(tempora_egg())) . '">' . esc_html__('See it now', 'tempora-sole') . '</button></p></div>';
+
+    echo '<div class="tp-box"><label class="tp-check"><input type="checkbox" name="tempora_one" value="1"' . checked(!empty($settings['one']), true, false) . ' /> ' . esc_html__('One notice at a time', 'tempora-sole') . '</label><p class="tp-help">' . esc_html__('When several notices fall on the same days, the site shows only one: the one with the highest priority, and if they are equal, one each visit. When it is closed, the next one appears on the following page. Two identical effects at the same time, such as two fireworks, always play only once.', 'tempora-sole') . '</p></div>';
 
     echo '<div class="tp-box"><label class="tp-check"><input type="checkbox" name="tempora_voice" value="1"' . checked(!empty($settings['voice']), true, false) . ' /> ' . esc_html__('Let the site make remarks', 'tempora-sole') . '</label><p class="tp-help">' . esc_html__('After 20 seconds, the site says one short sentence with a bit of irony about itself, depending on the time of day: it never gets a day off. Whoever stays gets another after 5 minutes, 45 minutes and two hours. Each one once per visit, never in the cart or at checkout, and none after sending a form or adding to the cart. Every remark has a “Do not disturb” button.', 'tempora-sole') . '</p></div>';
     if (tempora_counts_purchases()) {
@@ -1028,6 +1105,7 @@ add_action('admin_post_tempora_save_settings', static function (): void {
     $settings['wipe'] = $post('tempora_wipe') === '1';
     $settings['egg'] = $post('tempora_egg') === '1';
     $settings['voice'] = $post('tempora_voice') === '1';
+    $settings['one'] = $post('tempora_one') === '1';
     if (tempora_has_pages()) {
         $settings['lost'] = tempora_lost_from_post();
     }

@@ -56,6 +56,7 @@ Tempora es un producto independiente. No forma parte de otro plugin ni lo necesi
 - **En el idioma de la visita** (0.21.0, publicada el 22 de diciembre de 2026): cada aviso, ventana o efecto puede ser solo para quien tiene el navegador en unos idiomas (campo «Quién lo ve», 35 idiomas con su nombre en su lengua). Lo decide el navegador en cada visita (`navigator.languages`): nada de IP ni de país, no se guarda nada y funciona con caché. «Ver en la web» lo enseña todo. Plantillas: Año Nuevo lunar (chino, coreano, vietnamita) y Medio Otoño / Chuseok (chino, coreano). Los descuentos no se pueden filtrar así (los decide el servidor).
 - **No tapar el menú del móvil** (0.21.1, publicada el 23 de diciembre de 2026): el botón «Parar la animación», las tarjetas de la esquina y el horario flotante detectan las barras fijas abajo de la web (menús de móvil) y se colocan encima. En el móvil el botón es más pequeño.
 - **Botón traducible** (0.21.2, publicada el 23 de diciembre de 2026): los textos del botón «Parar la animación» y del aviso «Quedan N» van también en la página como texto oculto (`#tempora-text`), porque los traductores de webs no traducen los datos de los scripts. Si el traductor rompe `%d`, se usa el texto de siempre. Los kits de los otros CMS lo llevarán en su próxima versión (recogen el pie de página).
+- **Avisos que coinciden** (0.25.0, preparada el 2 de enero de 2027, sin publicar): la agenda avisa cuando dos avisos o dos efectos iguales salen los mismos días, y dice si parecen el mismo aviso o son de calendarios distintos (dos religiones). Ajuste «Un aviso cada vez», apagado de serie: sale solo el de más prioridad y, si empatan, uno en cada visita. Cada aviso tiene prioridad (primero, normal, último). Dos efectos iguales a la vez salen una sola vez.
 
 - **Los seis CMS y Moodle, cuarta tanda:** las plantillas de todo el año de WordPress 0.22.0 y el botón traducible. Publicado el 29 de diciembre de 2026 (0.5.0 en las tiendas, 0.4.0 en Drupal, Joomla, TYPO3 y Moodle).
 - **Moodle, la agenda del campus:** las mismas pantallas que los demás sistemas, con campañas y el saludo en el idioma de la visita. Publicado el 23 de diciembre de 2026 (0.3.0).
@@ -63,7 +64,7 @@ Tempora es un producto independiente. No forma parte de otro plugin ni lo necesi
 - **Los seis CMS, segunda tanda:** el arreglo del JSON, los efectos nuevos, la sorpresa y los comentarios. Publicado el 21 de diciembre de 2026 (0.3.0 en las tiendas, 0.2.0 en Drupal, Joomla y TYPO3).
 - **TYPO3 y OpenCart:** cerrado el 21 de diciembre de 2026 (0.1.0) y publicado en GitHub. Lo mismo que los anteriores, en `docs/MILESTONES/CMS.md`.
 
-`vendor/bin/phpunit`: 174 tests, 7100 assertions, OK (PHP 8.5.4).
+`vendor/bin/phpunit`: 204 tests, 16072 assertions, OK (PHP 8.5.4).
 
 ## Publicar en WordPress.org (preparado en 0.11.0, sin enviar)
 
@@ -85,6 +86,8 @@ Detalle en [WORDPRESS-ORG.md](MILESTONES/WORDPRESS-ORG.md).
 - **PrestaShop y Magento:** descuentos, cupones y preventas con los precios de cada tienda. **PrestaShop, Drupal, Joomla y Magento:** páginas con fecha, y publicación en sus directorios.
 - **Hatamoto CMS** y otros sistemas en Go: el motor tendría que escribirse también en Go. Esperar a que su sistema de extensiones sea estable.
 - **Tempora Context.** No crea una v2 ni toca Resolver, Scheduler ni Action Bus. Solo rellenará `context`; las ampliaciones futuras solo podrán añadir claves opcionales, y ninguna clave existente cambiará de significado.
+- **Calendarios completos por religión** (pedido por el owner el 2 de enero de 2027, siguiente tras los avisos que coinciden): el litúrgico romano entero con su precedencia y los propios de España; el de las Iglesias greco-católicas y el ortodoxo de juliano revisado; un asistente que monta el año de una religión, con su año nuevo; frases con citas de cada tradición.
+- **Importar calendarios por iCal** (enlace o archivo .ics), para lo propio de cada diócesis, asociación o comercio.
 - **Calendarios:** Losar y fiestas propias de Tailandia, Birmania y Sri Lanka; más países y regiones.
 - **Avisos fuera de la web:** correo, push, webhook y cola.
 - **Para desarrolladores:** REST, GraphQL, SDK de PHP y JavaScript, móvil y SOLΞ.

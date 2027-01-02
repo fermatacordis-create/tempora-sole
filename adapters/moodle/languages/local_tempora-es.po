@@ -6,6 +6,10 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "Language: es\n"
 
+msgctxt "agenda"
+msgid "Tempora: notices, campaigns and effects"
+msgstr "Tempora: avisos, campañas y efectos"
+
 msgctxt "banner_label"
 msgid "Your upcoming exams and assignments"
 msgstr "Tus próximos exámenes y entregas"

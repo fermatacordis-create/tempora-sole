@@ -4,7 +4,7 @@ Tags: scheduled content, opening hours, countdown, announcement bar, woocommerce
 Requires at least: 6.5
 Tested up to: 7.2
 Requires PHP: 8.2
-Stable tag: 0.24.0
+Stable tag: 0.25.0
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -91,6 +91,12 @@ English and Spanish. Each notice has a single text for the whole site.
 6. What visitors see: the opening hours.
 
 == Changelog ==
+
+= 0.25.0 =
+* The schedule warns about notices that coincide: when two appear on the same days, it says so, and whether they look like the same notice (visitors would see it twice) or come from different calendars, such as two religions.
+* New setting, off by default: “One notice at a time”. When several notices fall on the same days, the site shows only one: the one with the highest priority, and if they are equal, one each visit.
+* Each notice has a priority for when it coincides with others: first, normal or last.
+* Two identical effects at the same time, such as the fireworks of two campaigns, play only once.
 
 = 0.24.0 =
 * Your own phrases on the “under construction” page: write them one per line, up to 30. One of yours comes right after the welcome, then one in every three; you can switch them off like the others.
@@ -210,6 +216,9 @@ English and Spanish. Each notice has a single text for the whole site.
 * Option to delete all data when the plugin is removed.
 
 == Upgrade Notice ==
+
+= 0.25.0 =
+The schedule warns when two notices coincide, and you can show only one at a time.
 
 = 0.24.0 =
 Write your own phrases for the “under construction” page.

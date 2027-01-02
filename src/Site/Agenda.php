@@ -139,6 +139,8 @@ final class Agenda
             'color' => self::color($text('color')),
             // Solo para quien tiene el navegador en estos idiomas; vacío, para todos. Lo decide el navegador.
             'langs' => self::langs($row['langs'] ?? null),
+            // Si coincide con otros avisos y la web enseña uno cada vez: primero, normal o último.
+            'prio' => in_array($text('prio'), ['high', 'low'], true) ? $text('prio') : 'normal',
         ];
     }
 
