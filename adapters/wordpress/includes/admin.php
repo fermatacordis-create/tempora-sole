@@ -969,6 +969,7 @@ function tempora_render_admin_page(): void
     $selects = [
         'hemisphere' => [__('Hemisphere', 'tempora-sole'), $hemisphere, ['' => __('Not set', 'tempora-sole'), 'north' => __('Northern', 'tempora-sole'), 'south' => __('Southern', 'tempora-sole')], __('It names the seasons.', 'tempora-sole')],
         'country' => [__('Country', 'tempora-sole'), $country, ['' => __('Not set', 'tempora-sole')] + tempora_countries(), __('Only used to suggest a calendar.', 'tempora-sole')],
+        'liturgy' => [__('Catholic calendar', 'tempora-sole'), (string) ($settings['liturgy'] ?? 'general'), tempora_liturgy_regions(), __('The liturgical calendars follow it: the saints and feasts of your country and diocese.', 'tempora-sole')],
     ];
     foreach ($selects as $key => [$text, $current, $options, $help]) {
         echo '<div class="tp-field"><label for="tempora_' . esc_attr($key) . '">' . esc_html($text) . '</label><select id="tempora_' . esc_attr($key) . '" name="tempora_' . esc_attr($key) . '">';
@@ -1102,6 +1103,7 @@ add_action('admin_post_tempora_save_settings', static function (): void {
     $settings = tempora_get_settings();
     $settings['hemisphere'] = in_array($post('tempora_hemisphere'), ['north', 'south'], true) ? $post('tempora_hemisphere') : '';
     $settings['country'] = isset(tempora_countries()[$post('tempora_country')]) ? $post('tempora_country') : '';
+    $settings['liturgy'] = isset(tempora_liturgy_regions()[$post('tempora_liturgy')]) ? $post('tempora_liturgy') : 'general';
     $settings['wipe'] = $post('tempora_wipe') === '1';
     $settings['egg'] = $post('tempora_egg') === '1';
     $settings['voice'] = $post('tempora_voice') === '1';

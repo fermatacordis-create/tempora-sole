@@ -9,7 +9,9 @@ use PHPUnit\Framework\TestCase;
 use Tempora\Site\PackLoader;
 use Tempora\Authority\AuthorityProviders;
 use Tempora\CalendarReview;
+use Tempora\Liturgy\LiturgyAuthority;
 use Tempora\Resolver\Resolver;
+use Tempora\Rules\AuthorityRule;
 use Tempora\Rules\RuleEngine;
 
 /** Fechas publicadas de cada año. Se amplía en la revisión anual (docs/REVISION-ANUAL.md). */
@@ -53,14 +55,20 @@ final class CalendarYearTest extends TestCase
     public function test_every_event_of_every_pack_happens_next_year(): void
     {
         $loader = new PackLoader(self::root() . '/packs');
-        $resolver = new Resolver(new RuleEngine(), AuthorityProviders::fromDirectory(self::root() . '/data/authority'));
-        $this->assertCount(27, $loader->available());
+        $authority = AuthorityProviders::fromDirectory(self::root() . '/data/authority');
+        // La diócesis más concreta contiene todas las regiones del calendario litúrgico.
+        LiturgyAuthority::register($authority, 'es-menorca');
+        $resolver = new Resolver(new RuleEngine(), $authority);
+        $this->assertCount(31, $loader->available());
 
         foreach ($loader->available() as $pack) {
             $rules = $loader->load($pack);
             $this->assertSame(array_keys($loader->describe($pack, 'es_ES')['events']), array_keys($rules), $pack);
             foreach ($rules as $id => $rule) {
-                $this->assertNotSame([], $resolver->resolve($rule, 2027, 'Europe/Madrid'), "$pack/$id");
+                // Una fiesta litúrgica que cae en domingo no se celebra ese año: basta con que salga en cuatro.
+                $years = $rule instanceof AuthorityRule && $authority->isComputed($rule->provider) ? range(2027, 2030) : [2027];
+                $found = array_filter($years, static fn (int $y): bool => $resolver->resolve($rule, $y, 'Europe/Madrid') !== []);
+                $this->assertNotSame([], $found, "$pack/$id");
             }
         }
     }

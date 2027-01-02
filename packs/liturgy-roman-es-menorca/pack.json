@@ -1,0 +1,25 @@
+{
+    "id": "liturgy-roman-es-menorca",
+    "class": "religious",
+    "titles": {
+        "es_ES": "Calendario litúrgico: diócesis de Menorca",
+        "es_MX": "Calendario litúrgico: diócesis de Menorca",
+        "en_US": "Liturgical calendar: Diocese of Menorca"
+    },
+    "sources": [
+        "Calendario Romano General (Normas universales sobre el año litúrgico y el calendario)",
+        "Calendario litúrgico propio de España",
+        "Calendario propio de la diócesis de Menorca",
+        "Comprobado día a día con GCatholic.org, 2027 y 2028"
+    ],
+    "note": {
+        "es": "Sigue el calendario católico elegido en Ajustes. Cada fecha sale del calendario litúrgico de ese año: una solemnidad que coincide con otra se traslada, y una fiesta que cae en domingo no se celebra ese año.",
+        "en": "It follows the Catholic calendar chosen in Settings. Each date comes from that year's liturgical calendar: a solemnity that clashes with another one is moved, and a feast that falls on a Sunday is not kept that year."
+    },
+    "rules": [
+        {"id":"roman-saint-anthony-abbot","type":"authority","provider":"roman","key":"saint-anthony-abbot","titles":{"es":"San Antonio, abad","en":"Saint Anthony, abbot"}},
+        {"id":"roman-our-lady-of-toro","type":"authority","provider":"roman","key":"our-lady-of-toro","titles":{"es":"Nuestra Señora del Toro","en":"Our Lady of Toro"}},
+        {"id":"roman-our-lady-help-of-christians","type":"authority","provider":"roman","key":"our-lady-help-of-christians","titles":{"es":"María, Auxilio de los cristianos","en":"Our Lady Help of Christians"}},
+        {"id":"roman-anniversary-of-the-dedication-of-the-cathedral","type":"authority","provider":"roman","key":"anniversary-of-the-dedication-of-the-cathedral","titles":{"es":"Aniversario de la Dedicación de la Catedral","en":"Anniversary of the Dedication of the Cathedral"}}
+    ]
+}

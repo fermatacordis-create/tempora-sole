@@ -10,6 +10,7 @@ if (!defined('ABSPATH')) {
 function tempora_template_groups(): array
 {
     return [
+        'faith' => __('Your community\'s calendar', 'tempora-sole'),
         'sales' => __('Sales', 'tempora-sole'),
         'feasts' => __('Celebrations', 'tempora-sole'),
         'seasons' => __('Change of season', 'tempora-sole'),
@@ -39,7 +40,7 @@ function tempora_template_groups(): array
  *
  * @return array<string, array<string, mixed>>
  */
-function tempora_templates(string $country, string $hemisphere, \DateTimeImmutable $now, bool $shop = false): array
+function tempora_templates(string $country, string $hemisphere, \DateTimeImmutable $now, bool $shop = false, string $faith = '', string $region = 'general'): array
 {
     $kinds = $shop ? tempora_commerce_kinds() : [];
     $counts = $shop && tempora_counts_purchases();
@@ -783,5 +784,138 @@ function tempora_templates(string $country, string $hemisphere, \DateTimeImmutab
         ];
     }
 
-    return $list;
+    return $list + tempora_faith_templates($faith, $region, $banner);
+}
+
+/**
+ * Las religiones cuyo año puede montar el asistente, con los calendarios que usa cada una.
+ * El católico lleva además los de su país y su diócesis: tempora_liturgy_packs().
+ *
+ * @return array<string, array{0: string, 1: list<string>}>
+ */
+function tempora_faiths(): array
+{
+    return [
+        'catholic' => [__('Catholic (Roman rite)', 'tempora-sole'), []],
+        'orthodox' => [__('Orthodox Christian', 'tempora-sole'), ['religious-orthodox']],
+        'jewish' => [__('Jewish', 'tempora-sole'), ['religious-judaism']],
+        'muslim' => [__('Muslim', 'tempora-sole'), ['religious-islam']],
+        'hindu' => [__('Hindu', 'tempora-sole'), ['religious-hinduism']],
+        'buddhist' => [__('Buddhist', 'tempora-sole'), ['religious-buddhism']],
+        'sikh' => [__('Sikh', 'tempora-sole'), ['religious-sikhism']],
+    ];
+}
+
+function tempora_roman_calendar(): \Tempora\Liturgy\RomanCalendar
+{
+    static $calendar = null;
+
+    return $calendar ??= \Tempora\Liturgy\RomanCalendar::fromFile(TEMPORA_ROOT . '/data/liturgy/roman.json');
+}
+
+/** @return array<string, string> región del calendario católico => nombre, de la más general a la más concreta */
+function tempora_liturgy_regions(): array
+{
+    $lang = str_starts_with(get_locale(), 'es') ? 'es' : 'en';
+    $regions = tempora_roman_calendar()->regions($lang);
+    $names = [];
+    foreach ($regions as $id => $region) {
+        // «España › Diócesis de Menorca»: así se ve de dónde cuelga cada una. Europa solo se nombra sola.
+        $chain = array_reverse(tempora_roman_calendar()->chain($id));
+        $shown = array_filter($chain, static fn (string $r): bool => $r === $id || !in_array($r, ['general', 'europe'], true));
+        $names[$id] = implode(' › ', array_map(static fn (string $r): string => $regions[$r]['title'], $shown));
+    }
+
+    return $names;
+}
+
+/** @return list<string> los paquetes de una región y de las que la contienen, el general primero */
+function tempora_liturgy_packs(string $region): array
+{
+    $packs = array_map(
+        static fn (string $r): string => $r === 'general' ? 'liturgy-roman' : 'liturgy-roman-' . $r,
+        array_reverse(tempora_roman_calendar()->chain($region))
+    );
+
+    return array_values(array_intersect($packs, tempora_packs()->available()));
+}
+
+/**
+ * Plantillas del año de una religión. Los textos dicen lo que se celebra, con el nombre que le da su calendario.
+ *
+ * @param \Closure(string, string, int=, int=): array<string, mixed> $banner
+ * @return array<string, array<string, mixed>>
+ */
+function tempora_faith_templates(string $faith, string $region, \Closure $banner): array
+{
+    if (!isset(tempora_faiths()[$faith])) {
+        return [];
+    }
+    $locale = get_locale();
+
+    if ($faith !== 'catholic') {
+        $list = [];
+        foreach (tempora_faiths()[$faith][1] as $pack) {
+            $info = tempora_packs()->describe($pack, $locale);
+            $pieces = [];
+            foreach ($info['events'] as $eventId => $title) {
+                /* translators: %s: name of a religious feast, such as “Rosh Hashanah” */
+                $pieces[$eventId] = ['name' => $title] + $banner($eventId, sprintf(__('Today: %s', 'tempora-sole'), $title));
+            }
+            $list['faith-year-' . $pack] = [
+                /* translators: %s: name of a religion's calendar, such as “Judaism” */
+                'group' => 'faith', 'name' => sprintf(__('Feasts: %s', 'tempora-sole'), $info['title']), 'for' => ['faith'], 'color' => '#3f4b63', 'packs' => [$pack], 'pieces' => $pieces, 'loose' => true,
+                'help' => __('A notice on each great feast of the year, its new year included, with the name it has in its calendar. Untick the ones you do not want and change the words if you like.', 'tempora-sole'),
+            ];
+        }
+
+        return $list;
+    }
+
+    $packs = tempora_liturgy_packs($region);
+    $ranks = tempora_roman_calendar()->ranks($region);
+    $seasons = ['roman-new-year', 'roman-season-advent', 'roman-season-christmas', 'roman-season-lent', 'roman-season-easter'];
+    // Días de duelo o de espera: se dice qué día es, no se felicita.
+    $plain = ['roman-ash-wednesday', 'roman-good-friday', 'roman-holy-saturday', 'roman-all-souls'];
+    $greetings = [
+        'roman-christmas' => __('Merry Christmas!', 'tempora-sole'),
+        'roman-easter' => __('Happy Easter! The Lord is risen.', 'tempora-sole'),
+    ];
+
+    $days = [];
+    $times = [];
+    foreach ($packs as $pack) {
+        foreach (tempora_packs()->describe($pack, $locale)['events'] as $eventId => $title) {
+            $key = substr($eventId, strlen('roman-'));
+            if (in_array($eventId, $seasons, true)) {
+                $times[$eventId] = ['name' => $title] + $banner($eventId, $title);
+                continue;
+            }
+            $text = $greetings[$eventId] ?? (in_array($eventId, $plain, true)
+                /* translators: %s: name of a liturgical day, such as “Good Friday” */
+                ? sprintf(__('Today: %s', 'tempora-sole'), $title)
+                /* translators: %s: name of a liturgical celebration, such as “The Assumption of the Blessed Virgin Mary” */
+                : sprintf(__('Today we celebrate: %s', 'tempora-sole'), $title));
+            // Vienen marcadas las solemnidades y los días del año; las fiestas y memorias, desmarcadas.
+            $off = ($ranks[$key] ?? 'S') !== 'S' || in_array($key, ['mother-church', 'immaculate-heart'], true);
+            $days[$eventId] = ['name' => $title, 'off' => $off] + $banner($eventId, $text);
+        }
+    }
+
+    $times['roman-new-year']['text'] = __('Today the liturgical year begins: first Sunday of Advent.', 'tempora-sole');
+    $times['roman-season-advent']['text'] = __('Advent: we prepare for the coming of the Lord.', 'tempora-sole');
+    $times['roman-season-christmas']['text'] = __('Christmas season', 'tempora-sole');
+    $times['roman-season-lent']['text'] = __('Lent: forty days on the way to Easter.', 'tempora-sole');
+    $times['roman-season-easter']['text'] = __('Easter season: fifty days of joy, until Pentecost.', 'tempora-sole');
+
+    return [
+        'liturgical-year' => [
+            'group' => 'faith', 'name' => __('The liturgical year, day by day', 'tempora-sole'), 'for' => ['faith'], 'color' => '#6b4e16', 'packs' => $packs, 'pieces' => $days, 'loose' => true,
+            'help' => __('A notice on each solemnity and great day of the year, on the day it is kept: when two fall on the same day, it goes on the date the calendar moves it to. Feasts and memorials come unticked. It follows the calendar of your country and diocese.', 'tempora-sole'),
+        ],
+        'liturgical-seasons' => [
+            'group' => 'faith', 'name' => __('The liturgical seasons', 'tempora-sole'), 'for' => ['faith'], 'color' => '#4a148c', 'packs' => $packs, 'pieces' => $times, 'loose' => true,
+            'help' => __('The start of the liturgical year on the first Sunday of Advent, and a notice throughout Advent, Christmas, Lent and Easter.', 'tempora-sole'),
+        ],
+    ];
 }

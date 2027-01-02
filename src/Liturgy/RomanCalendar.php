@@ -151,8 +151,19 @@ final class RomanCalendar
         return $out;
     }
 
-    /** @return list<string> the region and its parents, most specific first */
-    private function chain(string $region): array
+    /** @return array<string, string> saint id => rank (S, F, M, m, T) in $region, after the changes each region makes */
+    public function ranks(string $region = 'general'): array
+    {
+        $out = [];
+        foreach ($this->saints($this->chain($region), 'en') as $s) {
+            $out[$s['id']] = $s['rank'];
+        }
+
+        return $out;
+    }
+
+    /** @return list<string> the region and its parents, general last; an unknown region gives the general calendar */
+    public function chain(string $region): array
     {
         $chain = [];
         for ($r = $region; $r !== null && isset($this->data['regions'][$r]) && !in_array($r, $chain, true); $r = $this->data['regions'][$r]['parent'] ?? null) {

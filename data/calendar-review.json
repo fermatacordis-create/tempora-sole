@@ -41,6 +41,22 @@
       "year": 2027,
       "how": "Luna nueva en hora de Seúl. Sin contrastar con KASI."
     },
+    "liturgy-roman": {
+      "year": 2028,
+      "how": "Calculado con el motor del calendario romano; comprobado día a día con GCatholic.org en 2027 y 2028 (Menorca y España, 0 diferencias)."
+    },
+    "liturgy-roman-es": {
+      "year": 2028,
+      "how": "Propio de España (Sumo y Eterno Sacerdote, Santa Teresa y el Pilar; Santiago como solemnidad); comprobado con GCatholic.org en 2027 y 2028."
+    },
+    "liturgy-roman-es-menorca": {
+      "year": 2028,
+      "how": "Propio de la diócesis de Menorca; comprobado con GCatholic.org en 2027 y 2028."
+    },
+    "liturgy-roman-europe": {
+      "year": 2028,
+      "how": "Patronos de Europa como fiesta; comprobado con GCatholic.org en 2027 y 2028."
+    },
     "people-inuit": {
       "year": 2027,
       "how": "Fechas fijas o de regla, sin cambios."
