@@ -64,7 +64,9 @@
             if (data || level <= said || occupied() || covered()) { return; }
             store('voz', said = level);
             var now = new Date(), h = now.getHours();
-            var list = level ? mood.stay[level - 1] : h < 6 ? mood.night : now.getDay() % 6 ? mood.any : mood.weekend.concat(mood.any);
+            // Lo que celebra hoy la Iglesia, si la web habla con los santos: el día lo dice este reloj, no el de la caché.
+            var today = mood.day && mood.day[now.getFullYear() + '-' + ('0' + (now.getMonth() + 1)).slice(-2) + '-' + ('0' + now.getDate()).slice(-2)];
+            var list = level ? mood.stay[level - 1] : today && h >= 6 ? [today] : h < 6 ? mood.night : now.getDay() % 6 ? mood.any : mood.weekend.concat(mood.any);
             say(pick(list).replace('%s', level ? Math.floor(been / 60) : h + ':' + ('0' + now.getMinutes()).slice(-2)));
         }, 1000);
         // Quien envía un formulario o compra ya sabe a qué ha venido: no se le dice nada más.

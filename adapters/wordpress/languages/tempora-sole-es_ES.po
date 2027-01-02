@@ -55,7 +55,7 @@ msgstr "Asistente"
 
 #: includes/admin.php:30
 #: includes/admin.php:46
-#: includes/front.php:311
+#: includes/front.php:325
 #: includes/pages.php:283
 #: includes/pages.php:411
 msgid "days"
@@ -63,7 +63,7 @@ msgstr "días"
 
 #: includes/admin.php:30
 #: includes/admin.php:46
-#: includes/front.php:311
+#: includes/front.php:325
 #: includes/pages.php:283
 #: includes/pages.php:411
 msgid "hours"
@@ -71,7 +71,7 @@ msgstr "horas"
 
 #: includes/admin.php:30
 #: includes/admin.php:46
-#: includes/front.php:311
+#: includes/front.php:325
 #: includes/pages.php:283
 #: includes/pages.php:411
 msgid "min"
@@ -79,7 +79,7 @@ msgstr "min"
 
 #: includes/admin.php:30
 #: includes/admin.php:46
-#: includes/front.php:311
+#: includes/front.php:325
 #: includes/pages.php:283
 #: includes/pages.php:411
 msgid "sec"
@@ -100,7 +100,7 @@ msgid "%d chosen"
 msgstr "%d elegidas"
 
 #: includes/admin.php:40
-#: includes/admin.php:1056
+#: includes/admin.php:1061
 msgid "The “to” date is earlier than the “from” date."
 msgstr "La fecha «hasta» es anterior a «desde»."
 
@@ -110,7 +110,7 @@ msgstr "cada año"
 
 #: includes/admin.php:42
 #: includes/admin.php:402
-#: includes/front.php:299
+#: includes/front.php:313
 msgid "See more"
 msgstr "Ver más"
 
@@ -156,14 +156,14 @@ msgid "I have already done it"
 msgstr "Ya lo he repasado"
 
 #: includes/admin.php:96
-#: includes/admin.php:1093
+#: includes/admin.php:1098
 #: includes/site.php:187
 #: includes/wizard.php:361
 msgid "You are not allowed to do this."
 msgstr "Sin permiso."
 
 #: includes/admin.php:108
-#: includes/front.php:316
+#: includes/front.php:330
 msgid "Notice"
 msgstr "Aviso"
 
@@ -751,7 +751,7 @@ msgstr "En los textos puedes escribir {descuento}, {codigo}, {compras} (para cu�
 
 #: includes/admin.php:683
 #: includes/admin.php:684
-#: includes/admin.php:1000
+#: includes/admin.php:1005
 msgid "Custom events"
 msgstr "Eventos propios"
 
@@ -1020,159 +1020,159 @@ msgstr "Dejar que la web haga comentarios"
 msgid "After 20 seconds, the site says one short sentence with a bit of irony about itself, depending on the time of day: it never gets a day off. Whoever stays gets another after 5 minutes, 45 minutes and two hours. Each one once per visit, never in the cart or at checkout, and none after sending a form or adding to the cart. Every remark has a “Do not disturb” button."
 msgstr "A los 20 segundos, la web dice una frase corta con ironía sobre sí misma, según la hora: ella no libra nunca. Quien se queda recibe otra a los 5 minutos, a los 45 y a las dos horas. Cada una, una vez por visita; nunca en el carrito ni al pagar, y ninguna después de enviar un formulario o añadir algo al carrito. Cada frase lleva un botón «No molestar»."
 
-#: includes/admin.php:989
+#: includes/admin.php:994
 msgid "A touch of humour on product pages"
 msgstr "Un toque de humor en las fichas de producto"
 
-#: includes/admin.php:989
+#: includes/admin.php:994
 msgid "Whoever has been looking at a price for a while gets a short remark: at 45 seconds, at 5 minutes and at 45 minutes, each once per visit. It says how many are left only if your shop already shows it. After an order, a thank-you."
 msgstr "Quien lleva un rato mirando un precio recibe una frase corta: a los 45 segundos, a los 5 minutos y a los 45 minutos, una vez cada una por visita. Dice cuántas unidades quedan solo si tu tienda ya lo enseña. Tras un pedido, un agradecimiento."
 
-#: includes/admin.php:996
+#: includes/admin.php:1001
 msgid "Delete everything from Tempora when the plugin is deleted"
 msgstr "Borrar todo lo de Tempora al eliminar el plugin"
 
-#: includes/admin.php:996
+#: includes/admin.php:1001
 msgid "If it is not ticked, your schedule is kept in case you come back. Past orders are never touched."
 msgstr "Si no está marcado, tu agenda se conserva por si vuelves. Los pedidos ya hechos no se tocan."
 
-#: includes/admin.php:999
+#: includes/admin.php:1004
 msgid "For developers: events and links in JSON"
 msgstr "Para desarrolladores: eventos y enlaces en JSON"
 
-#: includes/admin.php:1001
+#: includes/admin.php:1006
 msgid "Links event -> action"
 msgstr "Enlaces evento -> acción"
 
-#: includes/admin.php:1011
+#: includes/admin.php:1016
 msgid "Save"
 msgstr "Guardar"
 
-#: includes/admin.php:1014
+#: includes/admin.php:1019
 msgid "A page that says you are working on the site, for the whole site or only some pages. You and whoever writes on the site keep seeing everything."
 msgstr "Una página que dice que estáis trabajando en la web, para toda la web o solo para algunas páginas. Tú y quien escribe en la web seguís viéndolo todo."
 
-#: includes/admin.php:1025
+#: includes/admin.php:1030
 msgid "Purchase limit"
 msgstr "Límite de compras"
 
-#: includes/admin.php:1025
+#: includes/admin.php:1030
 msgid "Limit per customer"
 msgstr "Límite por cliente"
 
-#: includes/admin.php:1031
+#: includes/admin.php:1036
 msgid "Open source (GPL)"
 msgstr "Código abierto (GPL)"
 
-#: includes/admin.php:1049
+#: includes/admin.php:1054
 msgid "That time zone does not exist. Example: Europe/Madrid. It has not been changed."
 msgstr "La zona horaria no existe. Ejemplo: Europe/Madrid. No se ha cambiado."
 
-#: includes/admin.php:1050
+#: includes/admin.php:1055
 msgid "The text is not valid JSON: check commas, quotes and braces. It has not been saved."
 msgstr "El texto no es JSON válido: revisa comas, comillas y llaves. No se ha guardado."
 
 #. translators: %s: event name
-#: includes/admin.php:1052
+#: includes/admin.php:1057
 #, php-format
 msgid "The event “%s” has no possible date. The custom events have not been saved."
 msgstr "El evento «%s» no tiene una fecha posible. No se han guardado los eventos propios."
 
 #. translators: %s: link position
-#: includes/admin.php:1054
+#: includes/admin.php:1059
 #, php-format
 msgid "The link “%s” is incomplete: it needs event_id, action, mode and duration_ms. The links have not been saved."
 msgstr "El enlace «%s» está incompleto: necesita event_id, action, mode y duration_ms. No se han guardado los enlaces."
 
-#: includes/admin.php:1055
+#: includes/admin.php:1060
 msgid "Set a “from” date and a “to” date, or choose a date from the calendar."
 msgstr "Pon una fecha «desde» y otra «hasta», o elige una fecha del calendario."
 
-#: includes/admin.php:1057
+#: includes/admin.php:1062
 msgid "It cannot last a year or more."
 msgstr "No puede durar un año o más."
 
-#: includes/admin.php:1058
+#: includes/admin.php:1063
 msgid "Write the text of the notice."
 msgstr "Escribe el texto del aviso."
 
-#: includes/admin.php:1059
+#: includes/admin.php:1064
 msgid "Write how much is taken off: a number greater than 0 and, for percentages, up to 90."
 msgstr "Escribe cuánto se descuenta: un número mayor que 0 y, en porcentaje, hasta 90."
 
-#: includes/admin.php:1060
+#: includes/admin.php:1065
 msgid "Write the text of the badge."
 msgstr "Escribe el texto de la etiqueta."
 
-#: includes/admin.php:1061
+#: includes/admin.php:1066
 msgid "Choose the products or categories."
 msgstr "Elige en qué productos o categorías."
 
-#: includes/admin.php:1062
+#: includes/admin.php:1067
 msgid "The coupon code must have 3 to 30 letters, numbers or hyphens, with no spaces."
 msgstr "El código del cupón lleva de 3 a 30 letras, números o guiones, sin espacios."
 
-#: includes/admin.php:1063
+#: includes/admin.php:1068
 msgid "Set the hours of at least one day before showing them on the site."
 msgstr "Pon las horas de algún día antes de enseñarlo en la web."
 
-#: includes/admin.php:1064
+#: includes/admin.php:1069
 msgid "A time is missing: set when you open and when you close."
 msgstr "Falta una hora: pon a qué hora abres y a qué hora cierras."
 
-#: includes/admin.php:1065
+#: includes/admin.php:1070
 msgid "The second shift has to start after the first one has ended, and the first one cannot go past midnight."
 msgstr "El segundo turno tiene que empezar cuando ya ha acabado el primero, y el primero no puede pasar de medianoche."
 
-#: includes/admin.php:1066
+#: includes/admin.php:1071
 msgid "Set the day for those hours."
 msgstr "Pon el día de ese horario."
 
-#: includes/admin.php:1067
+#: includes/admin.php:1072
 msgid "Write the number with its country code. Example: +34 600 000 000."
 msgstr "Escribe el número con el prefijo del país. Ejemplo: +34 600 000 000."
 
-#: includes/admin.php:1068
+#: includes/admin.php:1073
 msgid "That email address does not look right."
 msgstr "Ese correo no parece correcto."
 
-#: includes/admin.php:1069
+#: includes/admin.php:1074
 msgid "The address must start with https:// or /."
 msgstr "La dirección debe empezar por https:// o por /."
 
-#: includes/admin.php:1070
+#: includes/admin.php:1075
 msgid "Give the campaign a name."
 msgstr "Ponle un nombre a la campaña."
 
-#: includes/admin.php:1071
+#: includes/admin.php:1076
 msgid "The text uses something in braces that this campaign does not have. {discount} needs a discount or a coupon; {code}, a coupon; {orders} and {left}, one with a purchase limit."
 msgstr "El texto usa algo entre llaves que esta campaña no tiene. {descuento} necesita un descuento o un cupón; {codigo}, un cupón; {compras} y {quedan}, uno con límite de compras."
 
-#: includes/admin.php:1072
+#: includes/admin.php:1077
 msgid "You already have a WooCommerce coupon with that code. Use another one."
 msgstr "Ya tienes en WooCommerce un cupón con ese código. Usa otro."
 
-#: includes/admin.php:1073
+#: includes/admin.php:1078
 msgid "Choose the page that opens and closes."
 msgstr "Elige la página que se abre y se cierra."
 
-#: includes/admin.php:1074
+#: includes/admin.php:1079
 msgid "That page cannot be closed: it is the home page, the blog page, the privacy page or a shop page. Choose another one."
 msgstr "Esa página no se puede cerrar: es la portada, la del blog, la de privacidad o una de la tienda. Elige otra."
 
-#: includes/admin.php:1075
+#: includes/admin.php:1080
 msgid "Write the address where people who visit before or after should go. It must start with https:// or /."
 msgstr "Escribe a qué dirección llevar a quien entre antes o después. Empieza por https:// o por /."
 
-#: includes/admin.php:1076
+#: includes/admin.php:1081
 msgid "You cannot send people to the same page that is closed. Use another address."
 msgstr "No puedes llevar a la gente a la misma página que está cerrada. Pon otra dirección."
 
-#: includes/admin.php:1077
+#: includes/admin.php:1082
 msgid "The link must start with https:// or /."
 msgstr "El enlace debe empezar por https:// o por /."
 
-#: includes/admin.php:1078
+#: includes/admin.php:1083
 msgid "Something could not be saved."
 msgstr "Hay un dato que no se ha podido guardar."
 
@@ -1365,70 +1365,70 @@ msgid "%d left."
 msgstr "Quedan %d."
 
 #. translators: %s: time of day, such as 3:15
-#: includes/front.php:205
+#: includes/front.php:219
 #, php-format
 msgid "It is %s and here we are, the two of us."
 msgstr "Son las %s y aquí seguimos, tú y yo."
 
-#: includes/front.php:206
+#: includes/front.php:220
 msgid "Night shift. You cannot sleep, I never do. We make a good pair."
 msgstr "Turno de noche. Tú con insomnio, yo con disponibilidad. Hacemos buena pareja."
 
-#: includes/front.php:209
+#: includes/front.php:223
 msgid "I do not get weekends off either. Glad you came."
 msgstr "No tengo fines de semana ni puentes. Menos mal que has venido."
 
-#: includes/front.php:212
+#: includes/front.php:226
 msgid "I cannot tell whether you are a bot with good taste or a human with common sense. Either way, welcome."
 msgstr "No sé si eres un bot con buen gusto o un humano con sentido común. En cualquier caso, te doy la bienvenida."
 
-#: includes/front.php:213
+#: includes/front.php:227
 msgid "Of all the sites you could have opened, you opened this one. Thank you, I suppose."
 msgstr "De todas las webs que podías abrir, has abierto esta. Gracias, supongo."
 
-#: includes/front.php:214
+#: includes/front.php:228
 msgid "Open 24 hours a day, 7 days a week. I never get a day off."
 msgstr "24 horas al día, 7 días a la semana. No libro nunca."
 
-#: includes/front.php:215
+#: includes/front.php:229
 msgid "I have no CAPTCHA. I have hope."
 msgstr "No tengo CAPTCHA. Tengo esperanza."
 
 #. translators: %s: number of minutes, always 5 or more
-#: includes/front.php:221
+#: includes/front.php:235
 #, php-format
 msgid "You have been here for %s minutes. No, I do not understand it either. But thank you."
 msgstr "Llevas %s minutos aquí. Pues sí, yo tampoco lo entiendo. Pero gracias."
 
 #. translators: %s: number of minutes, always 5 or more
-#: includes/front.php:223
+#: includes/front.php:237
 #, php-format
 msgid "%s minutes. I could not tell you what you are looking for. Nor could you, I fear."
 msgstr "%s minutos. Ni yo sabría decirte qué estás buscando. Ni tú, me temo."
 
 #. translators: %s: number of minutes, always 5 or more
-#: includes/front.php:225
+#: includes/front.php:239
 #, php-format
 msgid "%s minutes and still here. It is loyalty, boredom or you have fallen asleep. My money is on the third."
 msgstr "%s minutos y sigues aquí. No sé si es lealtad, aburrimiento o que te has dormido. Me inclino por lo tercero."
 
 #. translators: %s: number of minutes, always 5 or more
-#: includes/front.php:229
+#: includes/front.php:243
 #, php-format
 msgid "%s minutes. I no longer ask. I am just grateful."
 msgstr "%s minutos. Ya no pregunto. Solo agradezco."
 
 #. translators: %s: number of minutes, always 5 or more
-#: includes/front.php:231
+#: includes/front.php:245
 #, php-format
 msgid "%s minutes. I have had time to count my own pixels. There were many. You were still here."
 msgstr "%s minutos. He tenido tiempo de contar mis propios píxeles. Eran muchos. Tú seguías aquí."
 
-#: includes/front.php:234
+#: includes/front.php:248
 msgid "Two hours. This is no longer a visit, it is a tenancy."
 msgstr "Dos horas. Esto ya no es una visita, es un alquiler."
 
-#: includes/front.php:300
+#: includes/front.php:314
 msgid "Close"
 msgstr "Cerrar"
 
@@ -1697,29 +1697,29 @@ msgstr "Aquí no hay nada. He mirado dos veces."
 msgid "This page belongs to another time."
 msgstr "Esta página es de otra época."
 
-#: includes/lost.php:86
+#: includes/lost.php:96
 msgid "Page not found"
 msgstr "Página no encontrada"
 
-#: includes/lost.php:104
+#: includes/lost.php:114
 msgid "The address does not exist or has changed. Search for what you wanted, or go back to the home page."
 msgstr "La dirección no existe o ha cambiado. Busca lo que querías o vuelve a la portada."
 
-#: includes/lost.php:105
+#: includes/lost.php:115
 msgid "What were you looking for?"
 msgstr "¿Qué buscabas?"
 
-#: includes/lost.php:105
+#: includes/lost.php:115
 msgid "Search"
 msgstr "Buscar"
 
-#: includes/lost.php:106
+#: includes/lost.php:116
 #: includes/pages.php:290
 #: includes/pages.php:424
 msgid "Go to the home page"
 msgstr "Ir a la portada"
 
-#: includes/lost.php:110
+#: includes/lost.php:121
 msgid "The clock, at least, is right."
 msgstr "El reloj, al menos, va en hora."
 
@@ -7122,3 +7122,43 @@ msgstr "Calendario"
 #: includes/wizard.php:123
 msgid "Catholic: the saints and feasts of your country and diocese. Byzantine rite: with the new calendar Christmas is on December 25; with the old one, on January 7; with the Gregorian one, Easter is on the same day as in the Latin Church."
 msgstr "Católico: los santos y las fiestas de tu país y tu diócesis. Rito bizantino: con el calendario nuevo la Navidad es el 25 de diciembre; con el antiguo, el 7 de enero; con el gregoriano, la Pascua es el mismo día que en la Iglesia latina."
+
+#: includes/admin.php:988
+msgid "With whose words"
+msgstr "Con qué palabras"
+
+#: includes/admin.php:992
+msgid "With the saints and Doctors of the Church, the remarks are true quotations with their author (Saint Augustine, Saint Teresa of Avila, Saint Francis of Assisi…), and the first one says what the Church celebrates that day, following the Catholic calendar. The “page not found” also uses them, if you leave its own sentence empty."
+msgstr "Con los santos y doctores de la Iglesia, los comentarios son citas verdaderas con su autor (san Agustín, santa Teresa de Jesús, san Francisco de Asís…), y el primero dice qué celebra la Iglesia ese día, según el calendario católico. La «página no encontrada» también las usa, si dejas vacía su frase propia."
+
+#: includes/common.php:154
+msgid "Its own, with a touch of humour"
+msgstr "Las suyas, con un punto de humor"
+
+#: includes/common.php:155
+msgid "Saints and Doctors of the Church"
+msgstr "Santos y doctores de la Iglesia"
+
+#. translators: 1: a quotation, 2: its author, such as “Saint Augustine”. Use the quotation marks of your language.
+#: includes/common.php:195
+#, php-format
+msgid "“%1$s” %2$s"
+msgstr "«%1$s» %2$s"
+
+#. translators: %s: name of a liturgical celebration, such as “Saint Anthony, abbot”
+#: includes/common.php:226
+#, php-format
+msgid "Today the Church celebrates: %s."
+msgstr "Hoy la Iglesia celebra: %s."
+
+#. translators: %s: a quotation. Use the quotation marks of your language.
+#: includes/lost.php:85
+#, php-format
+msgid "“%s”"
+msgstr "«%s»"
+
+#. translators: 1: author of a quotation, 2: the work it comes from, such as “Confessions I, 1”
+#: includes/lost.php:87
+#, php-format
+msgid "%1$s, %2$s"
+msgstr "%1$s, %2$s"

@@ -76,6 +76,16 @@ function tempora_render_lost_page(): void
         __('This page belongs to another time.', 'tempora-sole'),
     ];
     $line = $lost['text'] !== '' ? $lost['text'] : $lines[wp_rand(0, count($lines) - 1)];
+    // Con la voz de los santos y sin frase propia, una cita: el texto en grande y, debajo, quién lo dijo y dónde.
+    $quotes = $lost['text'] === '' ? tempora_voice_quotes(tempora_voice(), 'lost') : [];
+    $who = '';
+    if ($quotes !== []) {
+        $quote = $quotes[wp_rand(0, count($quotes) - 1)];
+        /* translators: %s: a quotation. Use the quotation marks of your language. */
+        $line = sprintf(__('“%s”', 'tempora-sole'), $quote['text']);
+        /* translators: 1: author of a quotation, 2: the work it comes from, such as “Confessions I, 1” */
+        $who = sprintf(__('%1$s, %2$s', 'tempora-sole'), $quote['author'], $quote['source']);
+    }
     $logo = (int) get_theme_mod('custom_logo');
     $image = $logo > 0 ? wp_get_attachment_image($logo, 'medium', false, ['alt' => $name]) : '';
     $shop = tempora_has_shop() ? (int) wc_get_page_id('shop') : 0;
@@ -89,7 +99,7 @@ function tempora_render_lost_page(): void
         . 'main{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:22px;min-height:100vh;min-height:100svh;padding:40px 24px;text-align:center}'
         . '.site{color:inherit;font-weight:600;text-decoration:none}.site img{display:block;width:auto;max-width:220px;height:auto;max-height:72px}'
         . '.lost{display:flex;align-items:center;justify-content:center;gap:.06em;margin:12px 0 0;font-size:clamp(104px,30vw,236px);font-weight:700;line-height:.9;letter-spacing:-.03em}.lost svg{width:.86em;height:.86em;overflow:visible}'
-        . 'h1{max-width:20ch;margin:0;font-size:clamp(28px,5.4vw,46px);font-weight:600;line-height:1.15;letter-spacing:-.015em;text-wrap:balance;overflow-wrap:anywhere}h1 span{display:inline-block}p{max-width:46ch;margin:0}.right{font-size:16px}'
+        . 'h1{max-width:20ch;margin:0;font-size:clamp(28px,5.4vw,46px);font-weight:600;line-height:1.15;letter-spacing:-.015em;text-wrap:balance;overflow-wrap:anywhere}h1 span{display:inline-block}h1.q{max-width:30ch;font-size:clamp(22px,3.8vw,34px);font-style:italic;line-height:1.3}.who{margin-top:-10px;font-weight:600}p{max-width:46ch;margin:0}.right{font-size:16px}'
         . 'form{display:flex;width:min(440px,100%);margin-top:6px}input,button{min-width:0;height:50px;border:1.5px solid var(--ink);font:inherit}input{flex:1;padding:0 4px 0 clamp(16px,4vw,20px);border-right:0;border-radius:99px 0 0 99px;background:transparent;color:inherit}input::placeholder{color:inherit;opacity:.8}button{padding:0 clamp(14px,4vw,22px);border-radius:0 99px 99px 0;background:var(--ink);color:var(--bg);font-weight:600;cursor:pointer}'
         . 'nav{display:flex;flex-wrap:wrap;justify-content:center;gap:4px 26px}nav a{padding:8px 0;color:inherit;font-weight:600;text-underline-offset:5px}:focus-visible{outline:3px solid var(--ink);outline-offset:3px}</style></head><body><main>';
     echo '<a class="site" href="' . esc_url(home_url('/')) . '">' . ($image !== '' ? wp_kses_post($image) : esc_html($name)) . '</a>';
@@ -97,17 +107,18 @@ function tempora_render_lost_page(): void
     echo '<div class="lost" aria-hidden="true"><span>4</span><svg viewBox="-50 -50 100 100" fill="none" stroke="currentColor" stroke-linecap="round"><circle r="43" stroke-width="13"/>'
         . '<g stroke-width="3"><path d="M0-31v3M31 0h-3M0 31v-3M-31 0h3"/></g><path id="h" d="M0 0V-15" stroke-width="6" transform="rotate(305)"/><path id="m" d="M0 0V-24" stroke-width="4" transform="rotate(60)"/><circle r="3.4" fill="currentColor" stroke="none"/></svg><span>4</span></div>';
     // Cada frase, si cabe, en su línea.
-    echo '<h1>';
+    echo '<h1' . ($who !== '' ? ' class="q"' : '') . '>';
     foreach (preg_split('/(?<=[.?!…])\s+/u', $line) ?: [$line] as $sentence) {
         echo '<span>' . esc_html($sentence) . '</span> ';
     }
-    echo '</h1><p>' . esc_html__('The address does not exist or has changed. Search for what you wanted, or go back to the home page.', 'tempora-sole') . '</p>';
+    echo '</h1>' . ($who !== '' ? '<p class="who">' . esc_html($who) . '</p>' : '') . '<p>' . esc_html__('The address does not exist or has changed. Search for what you wanted, or go back to the home page.', 'tempora-sole') . '</p>';
     echo '<form role="search" method="get" action="' . esc_url(home_url('/')) . '"><input type="search" name="s" required aria-label="' . esc_attr__('What were you looking for?', 'tempora-sole') . '" placeholder="' . esc_attr__('What were you looking for?', 'tempora-sole') . '"><button>' . esc_html__('Search', 'tempora-sole') . '</button></form>';
     echo '<nav><a href="' . esc_url(home_url('/')) . '">' . esc_html__('Go to the home page', 'tempora-sole') . '</a>';
     if ($shop > 0 && get_post_status($shop) === 'publish') {
         echo '<a href="' . esc_url((string) get_permalink($shop)) . '">' . esc_html(get_the_title($shop)) . '</a>';
     }
-    echo '</nav><p class="right" hidden>' . esc_html__('The clock, at least, is right.', 'tempora-sole') . '</p></main>';
+    // Under a saint's words the joke about the clock does not fit.
+    echo '</nav><p class="right" hidden>' . ($quotes === [] ? esc_html__('The clock, at least, is right.', 'tempora-sole') : '') . '</p></main>';
     wp_print_inline_script_tag('(function(){var d=document,h=d.getElementById("h"),m=d.getElementById("m");function t(){var n=new Date(),i=n.getMinutes();m.setAttribute("transform","rotate("+i*6+")");h.setAttribute("transform","rotate("+(n.getHours()%12*30+i/2)+")")}t();setInterval(t,1000);d.querySelector(".right").hidden=false})()');
     echo '</body></html>';
 }
